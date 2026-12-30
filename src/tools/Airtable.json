@@ -1,0 +1,359 @@
+{
+  "app": "Airtable",
+  "version": "1.0.4",
+  "tools": [
+    {
+      "name": "Airtable_CreateRecords",
+      "description": "Create rows in an Airtable table, up to 10 per call.\n\nRepeating this call creates additional rows rather than replacing the first set.\n`count` and `requested_count` are equal on success, and `record_ids` names the rows.\nIf Airtable confirms fewer rows than requested, this call raises instead of reporting\nan incomplete success, because new rows do not have caller-known IDs to reconcile.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The Airtable base to write to, as a base ID starting with 'app'."
+          },
+          "table": {
+            "type": "string",
+            "description": "The table to write to, as its name or a table ID starting with 'tbl'."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "column": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "column",
+                      "value"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "fields"
+              ]
+            },
+            "description": "The rows to create, at most 10 per call. Each row's fields are {column, value} pairs. Pass ordinary text directly; JSON-quote text that looks like JSON. Pass numbers, booleans, null, arrays, and objects as JSON text so Airtable receives their original type."
+          },
+          "typecast": {
+            "type": "boolean",
+            "description": "Let Airtable convert values to each column's type and create missing select options (true), or reject values that do not already match (false). Defaults to false."
+          }
+        },
+        "required": [
+          "base_id",
+          "table",
+          "records"
+        ]
+      }
+    },
+    {
+      "name": "Airtable_DeleteRecords",
+      "description": "Delete rows from an Airtable table, up to 10 per call.\n\nDeleted rows are removed from the table and cannot be restored through the API.\n`record_ids` holds only the rows Airtable confirmed deleted. When `count` is lower than\n`requested_count`, `unconfirmed_record_ids` names the rest; re-read those before\ndeleting again.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The Airtable base to delete from, as a base ID starting with 'app'."
+          },
+          "table": {
+            "type": "string",
+            "description": "The table to delete from, as its name or a table ID starting with 'tbl'."
+          },
+          "record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The rows to delete, at most 10 per call, each as a record ID starting with 'rec'."
+          }
+        },
+        "required": [
+          "base_id",
+          "table",
+          "record_ids"
+        ]
+      }
+    },
+    {
+      "name": "Airtable_GetBaseSchema",
+      "description": "Get the column names, column types and select options inside an Airtable base.\n\nRead this before writing records: writes key on column names, a select column\nrejects values outside the options reported here, and a linked-record column only\naccepts record IDs from the table it names.\n\n`views_included` is false whenever a table's views were not returned: include_views\nwas false, or they were left out to fit the response (then `truncated` is true). An\nempty views list with `views_included` true means the table has no saved views.\n\nNarrow with `table` when only one table matters. Airtable returns the whole base,\nso leaving it empty on a wide base costs the context the records themselves need.\n`truncated` says detail was left out to keep the response usable: descriptions and\nviews go first, then columns from the end of a table. Ask for one named table to give\nit the whole response; a table still too wide returns its leading columns in order,\nalways at least its first, whose select options may be cut from the end.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The Airtable base to describe, as a base ID starting with 'app'."
+          },
+          "table": {
+            "type": "string",
+            "description": "Describe only this table, by name or a table ID starting with 'tbl'. Defaults to an empty string, which describes every table in the base."
+          },
+          "include_views": {
+            "type": "boolean",
+            "description": "Include each table's saved views (true), or return only its columns (false). Defaults to false."
+          }
+        },
+        "required": [
+          "base_id"
+        ]
+      }
+    },
+    {
+      "name": "Airtable_GetRecord",
+      "description": "Get a single Airtable row by its record ID.\n\nReturns every column unless fields narrows it. Long cell values are clipped the same\nway they are in a listing, and `truncated` says when that happened. A record ID that\ndoes not exist, or was deleted, comes back as a refusal that does not distinguish\nthe two.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The Airtable base to read from, as a base ID starting with 'app'."
+          },
+          "table": {
+            "type": "string",
+            "description": "The table to read from, as its name or a table ID starting with 'tbl'."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "The record to retrieve, as a record ID starting with 'rec'."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only return these columns, by column name. Defaults to every column."
+          }
+        },
+        "required": [
+          "base_id",
+          "table",
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "Airtable_ListBases",
+      "description": "List the Airtable bases this authorization can reach, with permission levels.\n\nReturns bases in Airtable's default order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_cursor. Defaults to an empty string, which starts from the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Airtable_ListRecords",
+      "description": "List rows from an Airtable table, optionally filtered, sorted and column-limited.\n\nUse this when the condition combines columns, or compares numbers or dates. To match\none column against plain text, use the record search tool instead.\n\nReturns records in the view's order, or Airtable's default order when no view is\ngiven, unless sort_field overrides it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The Airtable base to read from, as a base ID starting with 'app'."
+          },
+          "table": {
+            "type": "string",
+            "description": "The table to read from, as its name or a table ID starting with 'tbl'."
+          },
+          "view": {
+            "type": "string",
+            "description": "Only return records visible in this view, by view name or view ID. Defaults to an empty string, which reads the whole table."
+          },
+          "filter_formula": {
+            "type": "string",
+            "description": "An Airtable formula that must evaluate true for a record to be returned, in the form {Column Name} = \"value\". Any literal value inside the formula must have its double quotes and backslashes escaped by the caller; this parameter is sent as written. To match one column against plain text, use the record search tool instead, which escapes the term for you. Defaults to an empty string, which applies no filter."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only return these columns, by column name. Defaults to every column."
+          },
+          "sort_field": {
+            "type": "string",
+            "description": "Column name to sort by. Defaults to an empty string, which keeps the table or view's own order."
+          },
+          "sort_direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Direction to sort by when sort_field is set. Defaults to ASCENDING."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum records to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_cursor. Defaults to an empty string, which starts from the first page."
+          }
+        },
+        "required": [
+          "base_id",
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "Airtable_SearchRecords",
+      "description": "Find rows in an Airtable table whose column matches a search term.\n\nUse this to match one column against text: quotes and backslashes in the search term\nare escaped, so arbitrary text is safe to pass. Use the formula-based listing instead\nwhen the condition combines columns or compares numbers or dates.\n\nReturns records in the table's order unless sort_field is given.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The Airtable base to search, as a base ID starting with 'app'."
+          },
+          "table": {
+            "type": "string",
+            "description": "The table to search, as its name or a table ID starting with 'tbl'."
+          },
+          "field_name": {
+            "type": "string",
+            "description": "The column to match against, by column name."
+          },
+          "search_text": {
+            "type": "string",
+            "description": "The text to look for in that column."
+          },
+          "exact_match": {
+            "type": "boolean",
+            "description": "Require the whole cell to equal search_text (true), or match any cell containing it, ignoring case (false). Defaults to false."
+          },
+          "view": {
+            "type": "string",
+            "description": "Only search records visible in this view, by view name or view ID. Defaults to an empty string, which searches the whole table."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only return these columns, by column name. Defaults to every column."
+          },
+          "sort_field": {
+            "type": "string",
+            "description": "Column name to sort matches by. Defaults to an empty string, which keeps the table's own order."
+          },
+          "sort_direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Direction to sort by when sort_field is set. Defaults to ASCENDING."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum records to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_cursor. Defaults to an empty string, which starts from the first page."
+          }
+        },
+        "required": [
+          "base_id",
+          "table",
+          "field_name",
+          "search_text"
+        ]
+      }
+    },
+    {
+      "name": "Airtable_UpdateRecords",
+      "description": "Change columns on existing Airtable rows, up to 10 per call.\n\nOnly the columns supplied are written; every other column is left untouched.\n`count` is how many rows Airtable confirmed. When it is lower than `requested_count`,\n`unconfirmed_record_ids` names the rest; re-read those before updating them again.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The Airtable base to write to, as a base ID starting with 'app'."
+          },
+          "table": {
+            "type": "string",
+            "description": "The table to write to, as its name or a table ID starting with 'tbl'."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "record_id": {
+                  "type": "string"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "column": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "column",
+                      "value"
+                    ]
+                  }
+                },
+                "created_time": {
+                  "type": "string"
+                },
+                "truncated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "fields",
+                "record_id"
+              ]
+            },
+            "description": "The rows to change, at most 10 per call. Each entry names the record to update and the columns to set on it as {column, value} pairs; columns left out keep their values. Pass ordinary text directly; JSON-quote text that looks like JSON. Pass numbers, booleans, null, arrays, and objects as JSON text so Airtable receives their original type."
+          },
+          "typecast": {
+            "type": "boolean",
+            "description": "Let Airtable convert values to each column's type and create missing select options (true), or reject values that do not already match (false). Defaults to false."
+          }
+        },
+        "required": [
+          "base_id",
+          "table",
+          "records"
+        ]
+      }
+    },
+    {
+      "name": "Airtable_WhoAmI",
+      "description": "Get the Airtable account this authorization belongs to, and its granted scopes.\n\nUseful for confirming whose bases are being read or changed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

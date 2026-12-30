@@ -1,0 +1,465 @@
+{
+  "app": "Math",
+  "version": "1.6.6",
+  "tools": [
+    {
+      "name": "Math_AbsVal",
+      "description": "Calculate the absolute value of a number.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The number as a string"
+          }
+        },
+        "required": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "Math_Add",
+      "description": "Add two numbers together",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The first number as a string"
+          },
+          "b": {
+            "type": "string",
+            "description": "The second number as a string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Math_Avg",
+      "description": "Calculate the average (mean) of a list of numbers.\nReturns \"0.0\" if the list is empty.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of numbers as strings"
+          }
+        },
+        "required": [
+          "numbers"
+        ]
+      }
+    },
+    {
+      "name": "Math_Ceil",
+      "description": "Return the ceiling of a number",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The number to round up as a string"
+          }
+        },
+        "required": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "Math_DegToRad",
+      "description": "Convert an angle from degrees to radians.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "degrees": {
+            "type": "string",
+            "description": "Angle in degrees as a string"
+          }
+        },
+        "required": [
+          "degrees"
+        ]
+      }
+    },
+    {
+      "name": "Math_Divide",
+      "description": "Divide two numbers",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The first number as a string"
+          },
+          "b": {
+            "type": "string",
+            "description": "The second number as a string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Math_Factorial",
+      "description": "Compute the factorial of a non-negative integer\nReturns \"1\" for \"0\"",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The non-negative integer to compute the factorial for as a string"
+          }
+        },
+        "required": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "Math_Floor",
+      "description": "Return the floor of a number",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The number to round down as a string"
+          }
+        },
+        "required": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "Math_Gcd",
+      "description": "Calculate the greatest common divisor (GCD) of two integers.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "First integer as a string"
+          },
+          "b": {
+            "type": "string",
+            "description": "Second integer as a string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Math_GenerateRandomFloat",
+      "description": "Generate a random float between min_value and max_value.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "min_value": {
+            "type": "string",
+            "description": "The minimum value of the random float as a string"
+          },
+          "max_value": {
+            "type": "string",
+            "description": "The maximum value of the random float as a string"
+          },
+          "seed": {
+            "type": "string",
+            "description": "The seed for the random number generator as a string. Defaults to no fixed seed, so results are not repeatable."
+          }
+        },
+        "required": [
+          "min_value",
+          "max_value"
+        ]
+      }
+    },
+    {
+      "name": "Math_GenerateRandomInt",
+      "description": "Generate a random integer between min_value and max_value (inclusive).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "min_value": {
+            "type": "string",
+            "description": "The minimum value of the random integer as a string"
+          },
+          "max_value": {
+            "type": "string",
+            "description": "The maximum value of the random integer as a string"
+          },
+          "seed": {
+            "type": "string",
+            "description": "The seed for the random number generator as a string. Defaults to no fixed seed, so results are not repeatable."
+          }
+        },
+        "required": [
+          "min_value",
+          "max_value"
+        ]
+      }
+    },
+    {
+      "name": "Math_Lcm",
+      "description": "Calculate the least common multiple (LCM) of two integers.\nReturns \"0\" if either integer is 0.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "First integer as a string"
+          },
+          "b": {
+            "type": "string",
+            "description": "Second integer as a string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Math_Log",
+      "description": "Calculate the logarithm of a number with a given base",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The number to take the logarithm of as a string"
+          },
+          "base": {
+            "type": "string",
+            "description": "The logarithmic base as a string"
+          }
+        },
+        "required": [
+          "a",
+          "base"
+        ]
+      }
+    },
+    {
+      "name": "Math_Median",
+      "description": "Calculate the median of a list of numbers.\nReturns \"0.0\" if the list is empty.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of numbers as strings"
+          }
+        },
+        "required": [
+          "numbers"
+        ]
+      }
+    },
+    {
+      "name": "Math_Mod",
+      "description": "Calculate the remainder (modulus) of one number divided by another",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The dividend as a string"
+          },
+          "b": {
+            "type": "string",
+            "description": "The divisor as a string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Math_Multiply",
+      "description": "Multiply two numbers together",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The first number as a string"
+          },
+          "b": {
+            "type": "string",
+            "description": "The second number as a string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Math_Power",
+      "description": "Calculate one number raised to the power of another",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The base number as a string"
+          },
+          "b": {
+            "type": "string",
+            "description": "The exponent as a string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Math_RadToDeg",
+      "description": "Convert an angle from radians to degrees.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "radians": {
+            "type": "string",
+            "description": "Angle in radians as a string"
+          }
+        },
+        "required": [
+          "radians"
+        ]
+      }
+    },
+    {
+      "name": "Math_RoundNum",
+      "description": "Round a number to a specified number of positive digits",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The number to round as a string"
+          },
+          "ndigits": {
+            "type": "string",
+            "description": "The number of digits after the decimal point as a string"
+          }
+        },
+        "required": [
+          "value",
+          "ndigits"
+        ]
+      }
+    },
+    {
+      "name": "Math_ShowCalculator",
+      "description": "Show an interactive calculator for the user to work through arithmetic themselves.\n\nIn a client that renders tool interfaces the calculator is displayed and the\nuser operates it directly. If no calculator is visible to the user after this\ncall, do their arithmetic with whichever math tools are available instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Math_Sqrt",
+      "description": "Get the square root of a number",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The number to square root as a string"
+          }
+        },
+        "required": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "Math_Subtract",
+      "description": "Subtract two numbers",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The first number as a string"
+          },
+          "b": {
+            "type": "string",
+            "description": "The second number as a string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Math_SumList",
+      "description": "Sum all numbers in a list",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of numbers as strings"
+          }
+        },
+        "required": [
+          "numbers"
+        ]
+      }
+    },
+    {
+      "name": "Math_SumRange",
+      "description": "Sum all numbers from start through end",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "The start of the range to sum as a string"
+          },
+          "end": {
+            "type": "string",
+            "description": "The end of the range to sum as a string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ]
+      }
+    }
+  ]
+}

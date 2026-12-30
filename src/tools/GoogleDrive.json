@@ -1,0 +1,658 @@
+{
+  "app": "GoogleDrive",
+  "version": "11.10.0",
+  "tools": [
+    {
+      "name": "GoogleDrive_CheckFileAccess",
+      "description": "Check whether this app can already read each of several Drive files, in one batched\npre-flight call, before attempting to read them.\n\nUse this when the user references multiple files, to learn which are readable up front\ninstead of hitting a separate access error for each one. Where this app reaches files\none grant at a time, the ungranted ones can then be granted together in a single picker\nstep. Each input may be a bare file id or a full Google Drive/Workspace URL (documents,\nspreadsheets, slides, PDFs, images, folders — any type).\n\nReturns ``files`` (a per-id list with ``accessible``, the ``title`` and ``mime_type``\nwhen the file was read, and a ``reason`` when not usable), ``all_accessible`` (true only\nwhen every id is already accessible), ``connected_account_email`` (the connected Google\naccount, empty when unknown), and a ``grant`` block. ``grant`` lists the ungranted\nids (``ungranted_ids``) plus, when the inline picker is enabled, a single picker URL\ncovering them all. Where this app already reaches every file the account can open there\nis no per-file grant to make, so ``ungranted_ids`` stays empty and only ``access_hint``\ncomes back.\n\nA ``reason`` of ``not_accessible_or_not_found`` is a file this app cannot read: one not\ngranted to it yet, one that does not exist, or one the connected account itself cannot\nopen — indistinguishable here. Empty ``ungranted_ids`` means no grant\nstep exists, so treat those ids as not found rather than asking the user to grant them.\n``invalid_reference`` is an input that is not a Drive id or link at all; ask the user to\nre-check it. ``error`` is a transient server-side failure (a timeout or 5xx) that no\ngrant can fix; the same inputs may be retried later.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The files to check access for, each given as a bare Drive file id or a full Google Drive/Workspace URL (the id is extracted from the URL). Provide at most 50 per call; split larger lists across multiple calls."
+          }
+        },
+        "required": [
+          "files"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_CreateFolder",
+      "description": "Create a new folder in Google Drive.\n\nBy default, parent folder paths are resolved in My Drive. For shared drives, use folder IDs\nor provide shared_drive_id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_name": {
+            "type": "string",
+            "description": "The name of the new folder to create"
+          },
+          "parent_folder_path_or_id": {
+            "type": "string",
+            "description": "The parent folder path like folder/subfolder or folder ID where to create. If providing a path, it will be resolved within My Drive by default. Do not include the folder to create in this path. Defaults to the root of My Drive."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If creating in a shared drive and using a parent folder path, provide the shared drive ID. Not needed when using folder IDs or creating in My Drive. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "folder_name"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_DownloadFileChunk",
+      "description": "Download a byte range of a file's raw content from Google Drive, as base64 for another\ntool; to look at an image, get the file with its content instead.\n\nThe file preview reads files through this, and another tool that takes a file's bytes can\ntoo. The user sees nothing it returns: when the user wants to see, save, download or export\na file, get the file instead, which is also how to read its text. Call repeatedly with\nincreasing start_byte values to retrieve the complete file. A Google Workspace file is\nexported, and its ranges are ranges of the export.\n\nReturns the chunk content as base64, along with progress information including\nwhether this is the final chunk.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The file path like folder/subfolder/filename or the file ID to download a chunk from. A folder downloads as a zip of its files. If providing a path, it will be resolved within 'My Drive' by default."
+          },
+          "start_byte": {
+            "type": "integer",
+            "description": "The starting byte position for this chunk (0-indexed)."
+          },
+          "chunk_size": {
+            "type": "integer",
+            "description": "The size of the chunk to download in bytes. Max 5MB (5242880). Defaults to 5MB (5242880)."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and using a path, provide the shared drive ID. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          },
+          "export_format": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "docx",
+              "xlsx",
+              "pptx",
+              "odt",
+              "ods",
+              "odp",
+              "rtf",
+              "txt",
+              "md",
+              "html",
+              "html_zip",
+              "epub",
+              "csv",
+              "tsv",
+              "svg",
+              "png",
+              "jpeg",
+              "json",
+              "mp4",
+              "zip"
+            ],
+            "description": "Export a Google Workspace file, such as a Doc, Sheet or Slides deck, in this format and download a range of the export. Other files always download as they are, and giving a format for one is an error. Defaults to PDF, or to the file's only format when it has no PDF."
+          },
+          "export_checksum": {
+            "type": "string",
+            "description": "The export_checksum returned with the first chunk of an export. Every chunk of an export after the first must carry it, and a chunk of an export that changed since then is refused. Defaults to no checksum, which only an export's first chunk may use."
+          }
+        },
+        "required": [
+          "file_path_or_id",
+          "start_byte"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_DownloadFileThumbnail",
+      "description": "Download the thumbnail Google Drive made of a file: you see it as a picture when it's\n1 MB or smaller, and its base64 comes back too, for another tool.\n\nThe file preview shows thumbnails. A thumbnail pictures the first page of a document or a\nframe of a video, up to 1600 pixels on its longer side. Google Drive makes them for most\nimages, videos, PDFs, Microsoft Office files and Google Workspace files.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The path (folder/subfolder/filename) or ID of the file whose thumbnail to download. A path is resolved within My Drive unless shared_drive_id is given."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and using a path, provide the shared drive ID. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "file_path_or_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_GenerateGoogleFilePickerUrl",
+      "description": "Generate a URL where the user can grant this app access to specific Drive files.\n\nCheck `url` first. An empty `url` means this app already reaches every file the\nconnected account can open, so there is no per-file grant to request: this tool cannot\nchange any outcome, and a file that could not be read is one the account itself cannot\nopen. Do not retry it.\n\nOtherwise the URL opens Google's first-party Drive picker, where the user selects which\nfiles to share with this application — it is not a sign-in or credential prompt. By\ndefault the picker shows files of all types; pass ``file_types`` to restrict it to\nspecific types. Use this when a prior tool reported that a file was not found or access\nwas denied, and the user expects the file to exist. After the user completes the picker\nflow, retry the prior tool.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "spreadsheet",
+                "slides",
+                "document",
+                "drawing",
+                "form",
+                "folder",
+                "image",
+                "video",
+                "audio",
+                "script",
+                "sites",
+                "pdf"
+              ]
+            },
+            "description": "Restrict the picker to these Google Drive file types. Defaults to letting the user pick files of any type."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleDrive_GetFile",
+      "description": "Get a Google Drive file: the user sees it in a preview where they can view it, save it,\nor open it in Google Drive, and you get its details and its text, and, when you ask for its\ncontent, an image as a picture you can see or another file's bytes. Not every app shows the\npreview, so whenever the user wants the file, also give them its download_link, or its\nweb_view_link when that is null.\n\nYou get a Google Doc as Markdown, the first sheet of a Google Sheet as CSV, a Slides deck,\na Site or a text file as plain text, an Apps Script project as JSON, and the items in a\nfolder. The preview shows Docs, Sheets, Slides and Drawings as PDFs and plays Google Vids\nvideos. Files up to 20 MB can be saved from it, Google Workspace files in any of their\nexport formats and folders as a zip; larger files show Google Drive's thumbnail and download\nfrom Google Drive. Use this whenever the user wants to see, open, download, save, export, or\nget a file, or look at an image, and whenever you need to read one.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The path (folder/subfolder/filename), ID, or Google Drive link of the file or folder to get. A path is resolved within My Drive unless shared_drive_id is given."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and using a path, provide the shared drive ID. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          },
+          "export_format": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "docx",
+              "xlsx",
+              "pptx",
+              "odt",
+              "ods",
+              "odp",
+              "rtf",
+              "txt",
+              "md",
+              "html",
+              "html_zip",
+              "epub",
+              "csv",
+              "tsv",
+              "svg",
+              "png",
+              "jpeg",
+              "json",
+              "mp4",
+              "zip"
+            ],
+            "description": "Offer a Google Workspace file for saving in this format first, such as docx when the user asks for a Word file. Other files save as they are, and a format the file can't be exported in leaves its first format first. Defaults to the file's first format, which is PDF when it has one."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Return the file's text from this character on, the next_offset of an earlier call. Each call returns at most 50,000 characters, and only a call from 0 returns the file's content. Defaults to 0, the start."
+          },
+          "include_content": {
+            "type": "boolean",
+            "description": "Also return the file's content: an image comes back as a picture you can see, a compressed or smaller copy when it's over 1 MB or in a type other than JPEG, PNG, GIF or WebP, and any other file that isn't a Google Workspace file as base64 bytes when it's 5 MB or smaller; a larger one downloads in byte ranges. The content isn't needed to show the user the file or let them download, save or export it, since the preview and the download link do that, or to read the file's text or details, which come without it, and some apps don't show the preview when it comes along. Set this to look at an image, or when you need the bytes themselves, such as to hand the file to another tool. Defaults to False."
+          }
+        },
+        "required": [
+          "file_path_or_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_GetFileTreeStructure",
+      "description": "Get the file/folder tree structure of the user's entire Google Drive.\nVery inefficient for large drives. Use with caution.\n\nEach file reports its owners and, when Drive has them, who last modified it\n(lastModifyingUser), when the user last modified it (modifiedByMeTime), and for a file\nshared with the user, who shared it (sharingUser) and when (sharedWithMeTime).\nincomplete_search is true when Drive did not finish listing every shared drive, so files\nmay be missing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_shared_drives": {
+            "type": "boolean",
+            "description": "Include every shared drive the user is a member of in the file tree structure. Defaults to False."
+          },
+          "restrict_to_shared_drive_id": {
+            "type": "string",
+            "description": "Only include files from this shared drive in the file tree structure. Defaults to every drive the other settings include."
+          },
+          "include_organization_domain_documents": {
+            "type": "boolean",
+            "description": "Whether to include documents from the organization's domain. This is applicable to admin users who have permissions to view organization-wide documents in a Google Workspace account. Ignored when restrict_to_shared_drive_id is set. Defaults to False."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "createdTime",
+                "createdTime desc",
+                "folder",
+                "folder desc",
+                "modifiedByMeTime",
+                "modifiedByMeTime desc",
+                "modifiedTime",
+                "modifiedTime desc",
+                "name",
+                "name desc",
+                "name_natural",
+                "name_natural desc",
+                "quotaBytesUsed",
+                "quotaBytesUsed desc",
+                "recency",
+                "recency desc",
+                "sharedWithMeTime",
+                "sharedWithMeTime desc",
+                "starred",
+                "starred desc",
+                "viewedByMeTime",
+                "viewedByMeTime desc"
+              ]
+            },
+            "description": "Sort order. Defaults to listing the most recently modified documents first."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of files and folders to list. Defaults to listing all files and folders."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleDrive_ListFilePermissions",
+      "description": "List permissions on a Google Drive file or folder.\n\nReturns the individual people (and groups) with access and the current General access\n(link sharing) state. `general_access` is computed across the ENTIRE file regardless of\nfiltering -- so \"is this doc public?\" is always answered authoritatively.\n\nWhen `roles` is provided, `people` and `total_people` reflect only collaborators whose\nrole matches the filter. Truncated collaborators beyond `limit` are not returned;\n`has_more` indicates whether truncation occurred.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The file path like folder/subfolder/filename or the file ID to inspect. If providing a path, it will be resolved within My Drive by default."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of user/group collaborators to include in the `people` list (1-500). Regardless of this cap, `general_access` reflects the entire file. Defaults to 100."
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "reader",
+                "commenter",
+                "writer",
+                "owner"
+              ]
+            },
+            "description": "Filter the `people` list to those holding one of these roles. For 'who can write?' pass [owner, writer]; for 'who can comment?' pass [owner, writer, commenter]. When provided, `total_people` reflects the count MATCHING the filter (not the whole ACL). Defaults to all roles."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and using a path, provide the shared drive ID. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "file_path_or_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_MoveFile",
+      "description": "Move a file or folder to a different folder within the same Google Drive.\n\nCan move to a folder (keeping name), or move and rename in one operation. By default, paths\nare resolved in My Drive. For shared drives, use file IDs or provide shared_drive_id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_file_path_or_id": {
+            "type": "string",
+            "description": "The source file path like folder/subfolder/filename or the file ID of the file to move. If providing a path, it will be resolved within 'My Drive' by default."
+          },
+          "destination_folder_path_or_id": {
+            "type": "string",
+            "description": "The path to the file's parent folder (exclude the file to be moved) or parent folder ID to move the file into. Defaults to the root of the drive."
+          },
+          "new_filename": {
+            "type": "string",
+            "description": "New name for the file after moving. Defaults to keeping the original name."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If working with paths in a shared drive, provide the shared drive ID. Not needed when using IDs. Defaults to resolving paths in My Drive."
+          }
+        },
+        "required": [
+          "source_file_path_or_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_RemoveOtherCollaborators",
+      "description": "Remove all user collaborators (and optionally groups) from a Google Drive file.\n\nThe file owner and the calling user are always preserved. Groups are preserved by default\nbecause the Drive API cannot verify group membership -- pass include_groups=True to opt in.\nInherited shared-drive permissions are never removable from the file level and are skipped.\n\nUse except_people to preserve additional people or groups by email or name. Ambiguous or\nunmatched except_people entries raise an error to avoid accidentally removing someone the\ncaller meant to keep.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The file path like folder/subfolder/filename or the file ID. If providing a path, it will be resolved within My Drive by default."
+          },
+          "except_people": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Emails or names of people (or groups) to preserve. The file owner and the caller are always preserved automatically. Defaults to removing everyone else."
+          },
+          "include_groups": {
+            "type": "boolean",
+            "description": "Whether to also remove group permissions. The Drive API does not expose group membership, so the tool cannot verify the caller is not a member of a group it is about to delete, and removing a group can lock the caller out even though the tool preserves their personal email. Opt in with True only when you have confirmed group removal is safe. Defaults to False."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and using a path, provide the shared drive ID. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "file_path_or_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_RevokeFileAccess",
+      "description": "Revoke access for specific people or groups on a Google Drive file.\n\nIdentifies matches by email (exact, case-insensitive) or display name. When an input\nmatches multiple people, the clear matches are still revoked and the ambiguous input is\nsurfaced in the `ambiguous` response field with candidate details so the agent can\nre-prompt the user for just the uncertain ones. Inputs that don't match any collaborator\nare returned in `not_found`. Pending-owner matches (mid-ownership-transfer) are skipped\nand surfaced in `skipped_pending_owner` so the clean revokes in the batch still land.\nOwner permissions cannot be revoked -- transfer ownership first.\n\nWhen a grantee has both a direct and an inherited permission (e.g., shared-drive member\nalso granted directly on the file), revoking the direct row leaves the inherited access\nintact. The inherited row is surfaced in `skipped_inherited` so callers don't assume the\ngrantee is fully removed -- inherited access must be adjusted at the shared drive level.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The file path like folder/subfolder/filename or the file ID. If providing a path, it will be resolved within My Drive by default."
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Emails or names of people (or groups) to remove access from. Emails match exactly; names use case-insensitive matching on display name, then first/last name token."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and using a path, provide the shared drive ID. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "file_path_or_id",
+          "people"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_SearchFiles",
+      "description": "Search for files and folders in Google Drive.\n\nEach file reports, when Drive has them, who last modified it (lastModifyingUser) and, for a\nfile shared with the user, who shared it (sharingUser).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Find files whose name or content contains these plain words. Every word has to match, in any order, so use only words from the file's name or text and set file_types for the kind of file rather than naming it here. In a name, a word also matches the start of a longer word, so 'graph' finds 'Brand Graphics'. Defaults to an empty string, which lists every file the other inputs allow."
+          },
+          "folder_path_or_id": {
+            "type": "string",
+            "description": "Search only the files directly inside this folder, not its subfolders. Provide a path like folder/subfolder, a folder ID, or a Google Drive folder link. Defaults to no folder limit."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "Search only within this shared drive, given as its ID. Defaults to the drives include_shared_drives selects."
+          },
+          "include_shared_drives": {
+            "type": "boolean",
+            "description": "Also search every shared drive the account is a member of, as Drive's own search does. Set it to false only when the user limits the search to My Drive. Ignored when shared_drive_id is set. Defaults to True."
+          },
+          "include_organization_domain_documents": {
+            "type": "boolean",
+            "description": "Whether to include documents from the organization's domain. This is applicable to admin users who have permissions to view organization-wide documents in a Google Workspace account. Defaults to False."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "createdTime",
+                "createdTime desc",
+                "folder",
+                "folder desc",
+                "modifiedByMeTime",
+                "modifiedByMeTime desc",
+                "modifiedTime",
+                "modifiedTime desc",
+                "name",
+                "name desc",
+                "name_natural",
+                "name_natural desc",
+                "quotaBytesUsed",
+                "quotaBytesUsed desc",
+                "recency",
+                "recency desc",
+                "sharedWithMeTime",
+                "sharedWithMeTime desc",
+                "starred",
+                "starred desc",
+                "viewedByMeTime",
+                "viewedByMeTime desc"
+              ]
+            },
+            "description": "Sort order for search results. Ignored when query has words. Defaults to listing the most recently modified documents first."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of search results to return (1-50). Defaults to 50."
+          },
+          "file_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "spreadsheet",
+                "slides",
+                "document",
+                "drawing",
+                "form",
+                "folder",
+                "image",
+                "video",
+                "audio",
+                "script",
+                "sites",
+                "pdf"
+              ]
+            },
+            "description": "Only include files of these types. Defaults to all file types."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Continue a previous search: pass next_page_token from a previous response of this tool, with the same other inputs. Defaults to the first page."
+          },
+          "modified_after": {
+            "type": "string",
+            "description": "Only include files last modified after this time: a date (YYYY-MM-DD) or a datetime (YYYY-MM-DDTHH:MM:SS), read as UTC unless it carries an offset. Leave query out to list every file changed since then. Defaults to any modified time."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleDrive_SetGeneralAccess",
+      "description": "Change the 'General access' (link sharing) setting on a Google Drive file.\n\nIdempotent: calling with the same state as the current configuration is a no-op. When access\nis 'domain', the link is scoped to the caller's email domain -- NOT the file owner's domain.\nFor cross-org collaboration (e.g., editing a file owned by another organization), confirm\nwith the user which domain they intend before calling. Google will reject domain sharing\nfor personal accounts (gmail.com, outlook.com, etc.) -- the tool translates that rejection\ninto a friendly error.\n\nThe response's `access` and `role` fields report the EFFECTIVE state after the transition,\nnot the requested state. For files on shared drives, inherited link permissions cannot be\nchanged from the file level -- if the request would have required removing an inherited\npermission, the effective state will reflect the inherited permission that remained. When\n`skipped_inherited` is non-empty, inspect it to understand why effective state may differ\nfrom what was requested.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The file path like folder/subfolder/filename or the file ID. If providing a path, it will be resolved within My Drive by default."
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "restricted",
+              "domain",
+              "anyone"
+            ],
+            "description": "The new General access setting. 'restricted' removes link sharing, 'domain' shares with the caller's Google Workspace domain, 'anyone' makes it public with the link. Defaults to 'restricted'."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "reader",
+              "commenter",
+              "writer"
+            ],
+            "description": "The role granted via the link when access is 'domain' or 'anyone'. Ignored when access is 'restricted'. Constrained to reader, commenter, or writer, because Drive rejects owner and organizer roles on link permissions. Defaults to reader (view-only)."
+          },
+          "allow_discovery": {
+            "type": "boolean",
+            "description": "Whether the file should be discoverable through search. Only meaningful when access is 'domain' or 'anyone'. Defaults to False."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and using a path, provide the shared drive ID. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "file_path_or_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_ShareFile",
+      "description": "Share a file or folder in Google Drive with specific people by granting them permissions.\n\nIf a user already has permission on the file, their role will be updated to the new role.\nBy default, paths are resolved in My Drive. For shared drives, use file IDs or provide\nshared_drive_id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The file path like folder/subfolder/filename or the file ID to share. If providing a path, it will be resolved within My Drive by default."
+          },
+          "email_addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of email addresses like user1@example.com to share with"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "reader",
+              "commenter",
+              "writer",
+              "owner"
+            ],
+            "description": "The permission role to grant. Defaults to reader (view-only)."
+          },
+          "send_notification_email": {
+            "type": "boolean",
+            "description": "Whether to send an email notification to the recipients. Defaults to True."
+          },
+          "message": {
+            "type": "string",
+            "description": "Message to include in the notification email. Defaults to no message."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and using a path, provide the shared drive ID. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "file_path_or_id",
+          "email_addresses"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_UpdateFile",
+      "description": "Rename a file or folder in Google Drive.\n\nBy default, paths are resolved in My Drive. For files in shared drives, either use the file ID\ndirectly or provide the shared_drive_id parameter.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path_or_id": {
+            "type": "string",
+            "description": "The path like folder/subfolder/filename or the file ID to rename. If providing a path, it will be resolved within 'My Drive' by default."
+          },
+          "new_filename": {
+            "type": "string",
+            "description": "The new name for the file"
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If the file is in a shared drive and you're using a path (not ID), provide the shared drive ID to resolve the path within that drive. Not needed when using file IDs. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "file_path_or_id",
+          "new_filename"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_UploadFile",
+      "description": "Upload a file to Google Drive from a URL.\n\nFetches the file content from the provided URL and uploads it to Google Drive.\nSupports files of any size - uses resumable upload internally for large files.\n\nCANNOT upload Google Workspace files (Google Docs, Sheets, Slides)\nCANNOT upload files larger than 25MB",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "The name for the uploaded file"
+          },
+          "source_url": {
+            "type": "string",
+            "description": "The public download URL to fetch the file content from. The tool will download from this URL and upload to Google Drive"
+          },
+          "mime_type": {
+            "type": "string",
+            "enum": [
+              "text/plain",
+              "text/csv",
+              "application/json",
+              "text/html",
+              "text/markdown",
+              "application/pdf",
+              "image/png",
+              "image/jpeg",
+              "image/gif",
+              "image/webp",
+              "image/svg+xml"
+            ],
+            "description": "The file type. Supported: text (txt, csv, json, html, md), pdf, images (png, jpeg, gif). Defaults to the type inferred from the URL or Content-Type header."
+          },
+          "destination_folder_path_or_id": {
+            "type": "string",
+            "description": "The folder path like folder/subfolder or folder ID where to upload. If providing a path, it will be resolved within 'My Drive' by default. Defaults to the root of 'My Drive'."
+          },
+          "shared_drive_id": {
+            "type": "string",
+            "description": "If uploading to a folder in a shared drive using a path, provide the shared drive ID. Not needed when using folder IDs or uploading to My Drive. Defaults to resolving the path in My Drive."
+          }
+        },
+        "required": [
+          "file_name",
+          "source_url"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDrive_WhoAmI",
+      "description": "Get comprehensive user profile and Google Drive environment information.\n\nThis tool provides detailed information about the authenticated user including\ntheir name, email, profile picture, Google Drive storage information, the shared\ndrives (and their IDs) the user has access to, and other\nimportant profile details from Google services.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

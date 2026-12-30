@@ -1,0 +1,30 @@
+{
+  "app": "GoogleShopping",
+  "version": "3.3.5",
+  "tools": [
+    {
+      "name": "GoogleShopping_SearchProducts",
+      "description": "Search for products on Google Shopping related to a given query.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for products in Google Shopping. E.g. 'Apple iPhone'."
+          },
+          "country_code": {
+            "type": "string",
+            "description": "2-character country code to search for products in Google Shopping. E.g. 'us' (United States). Defaults to 'us'."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "2-character language code to search for products on Google Shopping. E.g. 'en' (English). Defaults to 'en'."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "app": "Calendly",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Calendly_CancelScheduledEvent",
+      "description": "Cancel a booked Calendly meeting and notify its invitees.\n\nThe meeting cannot be restored afterwards; invitees must rebook.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "The meeting to cancel, as a Calendly event URI or UUID."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason shown to invitees in the cancellation notice. Defaults to an empty string, which cancels without a stated reason."
+          }
+        },
+        "required": [
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "Calendly_CreateSchedulingLink",
+      "description": "Create a single-use Calendly booking link for one of your event types.\n\nUseful for sending a specific person a link that expires once they book.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "description": "The event type to create a booking link for, as an event type URI or UUID."
+          },
+          "max_event_count": {
+            "type": "integer",
+            "description": "How many bookings the link accepts before it expires. Currently only 1 is supported by Calendly. Defaults to 1."
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      }
+    },
+    {
+      "name": "Calendly_GetScheduledEvent",
+      "description": "Get the full detail of one booked Calendly meeting.\n\nIncludes start and end times, location or join link, hosts, and cancellation\ndetails when the meeting has been canceled.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "The meeting to retrieve, as a Calendly event URI or UUID."
+          }
+        },
+        "required": [
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "Calendly_ListAvailabilitySchedules",
+      "description": "List a Calendly user's recurring availability rules and working hours.\n\nShows which hours the user accepts bookings on each weekday, per named schedule.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "Whose schedules to list, as a Calendly user URI or UUID. Defaults to an empty string, which uses the connected account."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Calendly_ListBusyTimes",
+      "description": "Find when a Calendly user is already busy over a time window.\n\nCombines Calendly bookings with events from external calendars the user has marked\n\"Check for conflicts\" in Calendly. A connected calendar without that setting is not\nrepresented, so an empty result is not proof the user is free.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "description": "Beginning of the window to check, as an ISO 8601 timestamp (YYYY-MM-DDTHH:MM:SSZ)."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of the window to check, as an ISO 8601 timestamp (YYYY-MM-DDTHH:MM:SSZ). Must be no more than 7 days after start_time."
+          },
+          "user": {
+            "type": "string",
+            "description": "Whose calendar to check, as a Calendly user URI or UUID. Defaults to an empty string, which uses the connected account."
+          }
+        },
+        "required": [
+          "start_time",
+          "end_time"
+        ]
+      }
+    },
+    {
+      "name": "Calendly_ListEventInvitees",
+      "description": "List who booked a Calendly meeting, with their emails, timezones and status.\n\nAlso returns each invitee's self-service cancel and reschedule links.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "The meeting whose invitees to list, as an event URI or UUID."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "canceled"
+            ],
+            "description": "Only return invitees in this state. Defaults to both active and canceled."
+          },
+          "email": {
+            "type": "string",
+            "description": "Only return the invitee with this exact email address. Defaults to an empty string, which returns all invitees."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum invitees to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_cursor. Defaults to an empty string, which starts from the first page."
+          }
+        },
+        "required": [
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "Calendly_ListEventTypeSlots",
+      "description": "Find the open booking slots for a Calendly event type over a time window.\n\nReturns each slot's start time and a direct booking link, soonest first. Narrow the\nwindow rather than raising the limit when `truncated` comes back true.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "description": "The event type to check openings for, as an event type URI or UUID."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Beginning of the window to search, as an ISO 8601 timestamp (YYYY-MM-DDTHH:MM:SSZ). Must be in the future."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of the window to search, as an ISO 8601 timestamp (YYYY-MM-DDTHH:MM:SSZ). Must be no more than 31 days after start_time."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum slots to return (1-200). A wide window on a short meeting can produce hundreds of slots, so the list is cut to this and `truncated` says when that happened. Defaults to 50."
+          }
+        },
+        "required": [
+          "event_type",
+          "start_time",
+          "end_time"
+        ]
+      }
+    },
+    {
+      "name": "Calendly_ListEventTypes",
+      "description": "List the meeting types a Calendly user offers, with their booking links.\n\nReturns event types in Calendly's default order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "Owner of the event types, as a Calendly user URI or UUID. Defaults to an empty string, which uses the connected account."
+          },
+          "active_only": {
+            "type": "boolean",
+            "description": "Return only event types currently accepting bookings (true) or every event type including disabled ones (false). Defaults to true."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum event types to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_cursor. Defaults to an empty string, which starts from the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Calendly_ListOrganizationMembers",
+      "description": "List the people in a Calendly organization, with their roles and booking pages.\n\nReturns members in Calendly's default order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "description": "Organization to list members of, as a Calendly organization URI or UUID. Defaults to an empty string, which uses the connected account's own organization."
+          },
+          "email": {
+            "type": "string",
+            "description": "Only return the member with this exact email address. Defaults to an empty string, which returns all members."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin",
+              "user"
+            ],
+            "description": "Only return members holding this role. Defaults to all roles."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum members to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_cursor. Defaults to an empty string, which starts from the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Calendly_ListScheduledEvents",
+      "description": "List a Calendly user's booked meetings, with times, locations and host details.\n\nCovers upcoming meetings unless min_start_time is set to a past timestamp, and\nreturns them sorted by start time in the requested direction.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "Host whose meetings to list, as a Calendly user URI or UUID. Defaults to an empty string, which uses the connected account."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "canceled"
+            ],
+            "description": "Only return meetings in this state. Defaults to both active and canceled."
+          },
+          "invitee_email": {
+            "type": "string",
+            "description": "Only return meetings booked by this exact email address. Defaults to an empty string, which applies no invitee filter."
+          },
+          "min_start_time": {
+            "type": "string",
+            "description": "Only return meetings starting at or after this ISO 8601 timestamp (YYYY-MM-DDTHH:MM:SSZ). Pass a past timestamp to read meeting history. Defaults to an empty string, which starts at now so only upcoming meetings show, unless max_start_time or status=CANCELED is set, in which case there is no lower bound."
+          },
+          "max_start_time": {
+            "type": "string",
+            "description": "Only return meetings starting at or before this ISO 8601 timestamp (YYYY-MM-DDTHH:MM:SSZ). Defaults to an empty string, which sets no upper bound."
+          },
+          "sort_direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Order meetings by start time. Defaults to ASCENDING (soonest first)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum meetings to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_cursor. Defaults to an empty string, which starts from the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Calendly_MarkNoShowInvitee",
+      "description": "Mark an invitee as having not attended their booked Calendly meeting.\n\nThe mark is visible in Calendly reporting and can be removed there.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invitee": {
+            "type": "string",
+            "description": "The invitee who did not attend, as a Calendly invitee URI. Invitee URIs are returned alongside each invitee on a meeting."
+          }
+        },
+        "required": [
+          "invitee"
+        ]
+      }
+    },
+    {
+      "name": "Calendly_WhoAmI",
+      "description": "Get the connected Calendly account's profile, timezone and organization.\n\nUseful for confirming whose calendar is being read or changed, and for reporting\nthe account's booking page and timezone back to the user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "app": "Walmart",
+  "version": "5.0.1",
+  "tools": [
+    {
+      "name": "Walmart_GetProduct",
+      "description": "Get product details from Walmart.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "Item ID. E.g. '414600577'. This can be retrieved from the search results of the SearchProducts tool."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "Walmart_SearchProducts",
+      "description": "Search Walmart products using SerpAPI.\n\nSerpAPI does not expose a total result count, so responses omit total_count;\nrely on has_more / next_offset to continue paging.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for. E.g. 'apple iphone' or 'samsung galaxy'"
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "relevance_according_to_keywords_searched",
+              "lowest_price_first",
+              "highest_price_first",
+              "best_selling_products_first",
+              "highest_rating_first",
+              "new_arrivals_first"
+            ],
+            "description": "Sort the results by the specified criteria. Defaults to 'relevance_according_to_keywords_searched'."
+          },
+          "min_price": {
+            "type": "number",
+            "description": "Minimum price to filter the results by. E.g. 100.00. Defaults to no minimum price."
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Maximum price to filter the results by. E.g. 100.00. Defaults to no maximum price."
+          },
+          "next_day_delivery": {
+            "type": "boolean",
+            "description": "Only include products eligible for next day delivery when true, or products with any delivery option when false. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of results to skip before the first returned item. Defaults to 0."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    }
+  ]
+}

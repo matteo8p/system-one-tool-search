@@ -1,0 +1,4035 @@
+{
+  "app": "BoxApi",
+  "version": "0.2.0",
+  "tools": [
+    {
+      "name": "BoxApi_AbortUploadSession",
+      "description": "Abort an upload session and discard all uploaded data.\n\nUse this tool to abort an ongoing upload session and discard all uploaded data. This action is irreversible, so it should be called when the user wants to cancel an upload session.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "upload_session_id": {
+            "type": "string",
+            "description": "The unique identifier of the upload session to be aborted. This ID is required to specify which upload session should be cancelled and its data discarded."
+          }
+        },
+        "required": [
+          "upload_session_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_CancelSignRequest",
+      "description": "Cancel an existing sign request to stop further processing.\n\nThis tool cancels a sign request based on the provided sign request ID, preventing any further action on it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sign_request_id": {
+            "type": "string",
+            "description": "The unique identifier of the signature request to be cancelled."
+          }
+        },
+        "required": [
+          "sign_request_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_CheckUserInviteStatus",
+      "description": "Retrieve the status of a specific user invite.\n\nThis tool is used to get the current status of a user invite by its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invite_id": {
+            "type": "string",
+            "description": "The unique identifier for the user invite you want to check. This ID is necessary to retrieve the invite's status."
+          },
+          "included_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response. Specify attributes not normally returned in a standard response. Only the mini representation fields are returned unless explicitly specified."
+          }
+        },
+        "required": [
+          "invite_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_CheckZipDownloadStatus",
+      "description": "Check the status of a zip archive download.\n\nUse this tool to inspect the download progress of a zip archive, including the number of skipped items. This endpoint should be accessed after the download starts and is available for 12 hours. Follow the `status_url` obtained from the Create zip download API.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "zip_archive_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier representing the zip archive for which to check download status. Obtainable from the `status_url` in the Create zip download API."
+          }
+        },
+        "required": [
+          "zip_archive_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteAiAgent",
+      "description": "Removes an AI agent by its ID.\n\nThis tool is used to delete an AI agent by specifying the agent's ID. It should be called when an AI agent needs to be removed from the system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The unique identifier of the AI agent you want to delete. This ID specifies which agent will be removed."
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteArchive",
+      "description": "Permanently delete an archive by ID.\n\nUse this tool to permanently delete an archive using its unique ID. This action cannot be undone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "archive_id": {
+            "type": "string",
+            "description": "The unique identifier of the archive to be permanently deleted. This ID is required for the deletion process."
+          }
+        },
+        "required": [
+          "archive_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteBoxFileVersion",
+      "description": "Delete a specific file version from Box.\n\nUse this tool to move a specific version of a file to the trash on Box. Applicable only for users with premium accounts.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file in Box. Obtain it from the file's URL in the web app. Example: '123' for URL 'https://*.app.box.com/files/123'."
+          },
+          "file_version_id": {
+            "type": "string",
+            "description": "The unique identifier of the file version to be deleted. Obtainable from the Box platform."
+          },
+          "if_match_etag_value": {
+            "type": "string",
+            "description": "Pass the item's last observed etag value to ensure it hasn't changed before deletion. Use this to prevent conflicts."
+          }
+        },
+        "required": [
+          "file_identifier",
+          "file_version_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteBoxHub",
+      "description": "Delete a specific Box Hub using its ID.\n\nThis tool is used to delete a specific Box Hub by providing its unique hub ID. It should be called when a user wants to remove a particular hub from the Box service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "box_hub_unique_id": {
+            "type": "string",
+            "description": "The unique identifier for a Box Hub, obtainable from the hub's URL."
+          }
+        },
+        "required": [
+          "box_hub_unique_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteBoxHubCollaboration",
+      "description": "Remove a specific Box Hub collaboration.\n\nUse this tool to delete a specific collaboration from a Box Hub by providing the collaboration ID. It should be called when you need to remove a user's collaboration access.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hub_collaboration_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the Box Hub collaboration to be deleted."
+          }
+        },
+        "required": [
+          "hub_collaboration_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteCollaboration",
+      "description": "Deletes a specified collaboration by ID.\n\nThis tool is used to delete a collaboration by providing the specific collaboration ID. It should be called when a collaboration needs to be removed from the system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collaboration_id_to_delete": {
+            "type": "string",
+            "description": "The unique identifier of the collaboration to be deleted. Provide this ID to remove the specified collaboration."
+          }
+        },
+        "required": [
+          "collaboration_id_to_delete"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteComment",
+      "description": "Permanently deletes a specific comment by ID.\n\nUse this tool to permanently remove a comment by providing its unique ID. Call this when you need to delete a comment and ensure it's not recoverable.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_id": {
+            "type": "string",
+            "description": "The unique identifier of the comment you want to permanently delete."
+          }
+        },
+        "required": [
+          "comment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteDevicePin",
+      "description": "Delete a specific device pin from the system.\n\nThis tool is used to delete a specified device pin by its unique identifier. It should be called when there is a need to remove a device pin.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "device_pin_id": {
+            "type": "string",
+            "description": "The unique identifier of the device pin to be deleted."
+          }
+        },
+        "required": [
+          "device_pin_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteFileFromBox",
+      "description": "Delete a file from Box or move it to trash.\n\nThis tool deletes a file from Box. Depending on enterprise settings, the file is either permanently deleted or moved to the trash. It should be called when a user requests to remove a file from their Box storage.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique ID representing a file in Box. Found in the URL when viewing a file: https://*.app.box.com/files/{file_id}."
+          },
+          "ensure_no_recent_changes_etag": {
+            "type": "string",
+            "description": "Pass the file's last observed etag value to ensure it hasn't changed before deletion. If the etag has changed, the operation will fail."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteFileMetadata",
+      "description": "Deletes metadata from a specified file.\n\nUse this tool to delete a specific piece of metadata from a file by providing the file ID, metadata scope, and template key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file, retrievable from the file URL, e.g., `https://*.app.box.com/files/123` where `123` is the ID."
+          },
+          "metadata_scope": {
+            "type": "string",
+            "description": "Specifies the scope of the metadata template. Choose 'global' or 'enterprise'."
+          },
+          "metadata_template_name": {
+            "type": "string",
+            "description": "The name of the metadata template to be deleted from the file."
+          }
+        },
+        "required": [
+          "file_identifier",
+          "metadata_scope",
+          "metadata_template_name"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteFileRequest",
+      "description": "Permanently delete a specific file request.\n\nUse this tool to permanently delete a file request by its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_request_identifier": {
+            "type": "string",
+            "description": "The unique ID representing a file request, extracted from the URL in the file request builder."
+          }
+        },
+        "required": [
+          "file_request_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteFolder",
+      "description": "Delete a folder permanently or move it to the trash.\n\nUse this tool to remove a folder from Box, either permanently or by sending it to the trash.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier representing a folder. Determine it by copying the ID from the folder's URL in the Box web application. The root folder ID is '0'."
+          },
+          "ensure_unchanged_etag": {
+            "type": "string",
+            "description": "Last observed `etag` value to ensure the folder hasn't changed before deletion. If changed, the operation fails with a 412 error."
+          },
+          "delete_recursively": {
+            "type": "boolean",
+            "description": "Set to true to delete a non-empty folder and all its content recursively."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteFolderLock",
+      "description": "Delete a specific folder lock if you're the owner or co-owner.\n\nUse this tool to delete a lock on a folder you own or co-own, ensuring that only authorized modifications are permitted.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_lock_identifier": {
+            "type": "string",
+            "description": "The unique ID of the folder lock to be deleted. You must be the owner or co-owner of the folder."
+          }
+        },
+        "required": [
+          "folder_lock_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteFolderMetadata",
+      "description": "Deletes metadata from a specified folder.\n\nUse this tool to remove a specific piece of metadata from a folder by providing the folder ID, scope, and template key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a folder. Obtainable from the folder URL; use '0' for the root folder."
+          },
+          "metadata_template_scope": {
+            "type": "string",
+            "description": "The scope of the metadata template. Choose either 'global' or 'enterprise'."
+          },
+          "metadata_template_name": {
+            "type": "string",
+            "description": "The name of the metadata template to be deleted from the folder."
+          }
+        },
+        "required": [
+          "folder_identifier",
+          "metadata_template_scope",
+          "metadata_template_name"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteGroup",
+      "description": "Permanently delete a group with admin permissions.\n\nThis tool is used to permanently delete a specified group. Only users with admin-level permissions are able to perform this action.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "description": "The unique identifier of the group to be permanently deleted. Must be used by an admin."
+          }
+        },
+        "required": [
+          "group_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteGroupMembership",
+      "description": "Delete a specific group membership by ID.\n\nThis tool deletes a group membership identified by its ID. It should be used by group admins or users with admin-level permissions to remove a member from a group.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_membership_id": {
+            "type": "string",
+            "description": "The unique identifier for the group membership to be deleted. Required for specifying which membership to remove."
+          }
+        },
+        "required": [
+          "group_membership_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteLegalHoldPolicy",
+      "description": "Initiate deletion of a legal hold policy.\n\nUse this tool to start the process of deleting an existing legal hold policy. The deletion is asynchronous, meaning the policy won't be fully deleted when the response is received.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "legal_hold_policy_id": {
+            "type": "string",
+            "description": "The ID of the legal hold policy to delete. This is necessary to identify and initiate the deletion of the specified policy."
+          }
+        },
+        "required": [
+          "legal_hold_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteMetadataCascadePolicy",
+      "description": "Deletes a metadata cascade policy by ID.\n\nThis tool deletes a specified metadata cascade policy using its unique ID. It should be called when you need to remove a cascade policy from your metadata handling.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "metadata_cascade_policy_id": {
+            "type": "string",
+            "description": "The unique ID of the metadata cascade policy to be deleted. Ensure it is valid and exists."
+          }
+        },
+        "required": [
+          "metadata_cascade_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteMetadataTemplate",
+      "description": "Permanently delete a metadata template and its instances.\n\nUse this tool to permanently delete a metadata template and all its instances. This action is irreversible and should be used with caution.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "metadata_template_scope": {
+            "type": "string",
+            "description": "Specifies the scope of the metadata template. Allowed values are 'global' or 'enterprise'."
+          },
+          "metadata_template_name": {
+            "type": "string",
+            "description": "The name of the metadata template to be permanently deleted."
+          }
+        },
+        "required": [
+          "metadata_template_scope",
+          "metadata_template_name"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteRetentionPolicy",
+      "description": "Permanently deletes a specified retention policy.\n\nUse this tool to permanently delete a retention policy by its ID. It should be called when there is a need to remove a retention policy completely.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "retention_policy_id": {
+            "type": "string",
+            "description": "The unique identifier of the retention policy to be permanently deleted."
+          }
+        },
+        "required": [
+          "retention_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteShieldBarrierSegmentRestriction",
+      "description": "Delete a specific shield barrier segment restriction by ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "barrier_segment_restriction_id": {
+            "type": "string",
+            "description": "The ID of the shield information barrier segment restriction to delete."
+          }
+        },
+        "required": [
+          "barrier_segment_restriction_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteShieldInformationBarrierSegment",
+      "description": "Delete a shield information barrier segment by ID.\n\nUse this tool to delete a specific shield information barrier segment by providing its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shield_information_barrier_segment_id": {
+            "type": "string",
+            "description": "The ID of the shield information barrier segment to delete. This should be a valid string representing the segment's unique identifier."
+          }
+        },
+        "required": [
+          "shield_information_barrier_segment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteShieldListById",
+      "description": "Delete a shield list using its ID.\n\nUse this tool to delete a specific shield list by providing its ID. Ideal for managing and updating list configurations when a list is no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shield_list_id": {
+            "type": "string",
+            "description": "The unique identifier for the shield list to be deleted. Obtainable from the response of fetching all shield lists for the enterprise."
+          }
+        },
+        "required": [
+          "shield_list_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteSlackIntegrationMapping",
+      "description": "Deletes a Slack integration mapping for Box content.\n\nThis tool deletes a specified Slack integration mapping in Box. It requires admin or co-admin permissions. Use it when a Slack integration mapping needs to be removed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "slack_integration_mapping_id": {
+            "type": "string",
+            "description": "The ID of the Slack integration mapping to be deleted. This requires Admin or Co-Admin permission."
+          }
+        },
+        "required": [
+          "slack_integration_mapping_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteStoragePolicyAssignment",
+      "description": "Delete a user's storage policy assignment.\n\nUse this tool to delete a storage policy assignment for a user. After deletion, the user will inherit the enterprise's default storage policy. Note the rate limit of two deletions per user within 24 hours.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "storage_policy_assignment_id": {
+            "type": "string",
+            "description": "The ID of the storage policy assignment to delete. This is required and identifies which assignment to delete, reverting the user to the default policy."
+          }
+        },
+        "required": [
+          "storage_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteTaskAssignment",
+      "description": "Delete a specific task assignment.\n\nUse this tool to remove a specific task assignment by its ID. It confirms the deletion upon successful completion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_assignment_id": {
+            "type": "string",
+            "description": "The unique identifier of the task assignment to be deleted."
+          }
+        },
+        "required": [
+          "task_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteTaskFromFile",
+      "description": "Removes a specific task from a file.\n\nUse this tool to delete a specific task from a file by providing the task ID. It is useful when tasks need to be removed as part of file management.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the task to be removed from the file."
+          }
+        },
+        "required": [
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteTeamsIntegrationMapping",
+      "description": "Deletes a Teams integration mapping in Box.\n\nUse this tool to delete a Teams integration mapping in Box. Admin or Co-Admin roles are required to perform this action.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "integration_mapping_identifier": {
+            "type": "string",
+            "description": "The ID of the Teams integration mapping to be deleted. Required for identifying the specific mapping."
+          }
+        },
+        "required": [
+          "integration_mapping_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteUserAccount",
+      "description": "Delete a user account from the system.\n\nUse this tool to delete a user account. Ensure the user does not own content, or use the 'force' option to remove the user along with their files.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier for the user to be deleted. Required for specifying which user account to delete."
+          },
+          "send_deletion_notification": {
+            "type": "boolean",
+            "description": "Indicate whether the user should receive an email notification about the deletion. Set to true to send notification."
+          },
+          "force_delete_user": {
+            "type": "boolean",
+            "description": "Set to true to delete the user and their files even if they still own content."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteWebLink",
+      "description": "Delete a specified web link based on its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "web_link_id": {
+            "type": "string",
+            "description": "The unique identifier for the web link to be deleted."
+          }
+        },
+        "required": [
+          "web_link_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DeleteWebhook",
+      "description": "Delete a specified webhook.\n\nThis tool deletes a webhook when provided with its unique identifier. Use it to manage and remove webhooks that are no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "The unique identifier of the webhook to be deleted. It must be a valid string."
+          }
+        },
+        "required": [
+          "webhook_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DownloadFileContent",
+      "description": "Retrieve the binary content of a specified file.\n\nThis tool is used to download the contents of a file from a given file ID. It should be called when access to the file data in binary format is required.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the file to download. Obtainable from the file's URL in the web application."
+          },
+          "file_version_to_download": {
+            "type": "string",
+            "description": "The specific version of the file to retrieve in binary format."
+          },
+          "optional_access_token": {
+            "type": "string",
+            "description": "A string for an optional access token to pre-authenticate the file download request. Ensure it's scoped for read access only."
+          },
+          "download_byte_range": {
+            "type": "string",
+            "description": "Specify the byte range for the content to download in the format `bytes={start_byte}-{end_byte}` to define which section of the file to retrieve."
+          },
+          "shared_link_with_optional_password": {
+            "type": "string",
+            "description": "Provide the shared link URL of the item. Include a password if required, using the format `shared_link=[link]` or `shared_link=[link]&shared_link_password=[password]`. This allows access to files not explicitly shared with the user."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_DownloadZipContent",
+      "description": "Download the contents of a zip archive.\n\nThis tool retrieves the contents of a zip archive from a specified URL, which is valid for a short time. It's useful for downloading the archive to a device, but remember that once a download starts, it cannot be paused or resumed. A new request must be created for a fresh URL.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "zip_archive_unique_id": {
+            "type": "string",
+            "description": "The unique identifier for the zip archive to be downloaded. This ID must be obtained from the 'Create zip download' API response."
+          }
+        },
+        "required": [
+          "zip_archive_unique_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FetchBoxSignTemplateDetails",
+      "description": "Retrieve details of a specific Box Sign template.\n\nThis tool is used to fetch information about a specific Box Sign template by its ID. It should be called when users need to access detailed information about a sign template in Box.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "box_sign_template_id": {
+            "type": "string",
+            "description": "The unique identifier for a Box Sign template to retrieve its details."
+          }
+        },
+        "required": [
+          "box_sign_template_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FetchCommentDetails",
+      "description": "Retrieve detailed information about a specific comment.\n\nThis tool fetches the message, metadata, and creator information for a specified comment ID. It should be used when detailed comment insights are needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_id": {
+            "type": "string",
+            "description": "The unique identifier for the comment whose details are being fetched. This ID is required to retrieve the comment's message, metadata, and creator information."
+          },
+          "include_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response. Only specified fields will be returned along with the mini representation."
+          }
+        },
+        "required": [
+          "comment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FetchEnterpriseStoragePolicies",
+      "description": "Fetches all storage policies in the enterprise.\n\nUse this tool to retrieve a complete list of storage policies available within an enterprise.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of attribute names to include in the response. Specify attributes not normally returned in a standard response. Only mini representation fields and requested attributes will be returned."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Defines the starting position for returning results using marker-based pagination. Requires `usemarker` to be `true`."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Specify the maximum number of storage policy items to return per page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_FetchMetadataTemplateById",
+      "description": "Retrieve a metadata template using its ID.\n\nUse this tool to get detailed information about a specific metadata template by providing its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "description": "The unique identifier for the metadata template to be retrieved. Provide a valid template ID."
+          }
+        },
+        "required": [
+          "template_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FetchSafeCollaborationDomain",
+      "description": "Retrieve a designated safe collaboration domain within an enterprise.\n\nThis tool is used to obtain information about a domain that has been marked as safe for creating collaborations within the current enterprise. It should be called when there is a need to verify if a domain can be trusted for collaboration purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collaboration_whitelist_entry_id": {
+            "type": "string",
+            "description": "The ID of the trusted domain entry in the whitelist. Provide this to retrieve its details."
+          }
+        },
+        "required": [
+          "collaboration_whitelist_entry_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FetchShieldBarrierReport",
+      "description": "Retrieve details of a shield information barrier report by ID.\n\nUse this tool to get information about a specific shield information barrier report by providing its unique ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shield_barrier_report_id": {
+            "type": "string",
+            "description": "The unique ID of the shield information barrier report to retrieve."
+          }
+        },
+        "required": [
+          "shield_barrier_report_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FetchSignatureRequests",
+      "description": "Retrieve signature requests created by a user.\n\nFetches a list of signature requests that have been created by a user. Signature requests won't be listed if their associated files or parent folder are deleted.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_marker": {
+            "type": "string",
+            "description": "Defines the starting point for returning results, used for marker-based pagination. Requires use_marker to be true."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Specify the maximum number of signature requests to return per page."
+          },
+          "sender_email_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of sender emails to filter the signature requests by sender. `shared_requests` must be `true` if provided."
+          },
+          "include_shared_requests": {
+            "type": "boolean",
+            "description": "Set to true to include signature requests where the user is a collaborator but not the owner. Must be true if sender emails are provided."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_FetchStoragePolicy",
+      "description": "Retrieve details of a specific storage policy.\n\nUse this tool to fetch information about a particular storage policy using its ID. It is useful when you need to view or verify details of a storage policy by its unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "storage_policy_identifier": {
+            "type": "string",
+            "description": "The unique ID of the storage policy to retrieve details for."
+          }
+        },
+        "required": [
+          "storage_policy_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FetchStoragePolicyAssignment",
+      "description": "Retrieve a storage policy assignment by ID.\n\nThis tool is used to fetch detailed information about a specific storage policy assignment using its unique ID. Call this tool when you need to get details about a particular storage policy assignment in the Box storage system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "storage_policy_assignment_id": {
+            "type": "string",
+            "description": "The unique identifier of the storage policy assignment to be retrieved."
+          }
+        },
+        "required": [
+          "storage_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FetchStoragePolicyAssignments",
+      "description": "Retrieve storage policy assignments for enterprise or user.\n\nUse this tool to fetch all storage policy assignments associated with a specific enterprise or user, providing insights into storage management configurations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "target_type_for_assignments": {
+            "type": "string",
+            "description": "Specifies whether to return storage policy assignments for a 'user' or 'enterprise'."
+          },
+          "target_user_or_enterprise_id": {
+            "type": "string",
+            "description": "The ID of the user or enterprise to fetch storage policy assignments for."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Defines the position marker to start returning results for pagination. Requires 'usemarker' to be true."
+          }
+        },
+        "required": [
+          "target_type_for_assignments",
+          "target_user_or_enterprise_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_FindMetadataTemplate",
+      "description": "Retrieve metadata template details by ID.\n\nUse this tool to find and retrieve details of a metadata template by searching for the ID of a template instance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "metadata_instance_id": {
+            "type": "string",
+            "description": "The ID of the metadata template instance to retrieve details for."
+          },
+          "pagination_position_marker": {
+            "type": "string",
+            "description": "Defines the starting position for marker-based pagination results. Requires `usemarker` to be `true`."
+          },
+          "items_per_page_limit": {
+            "type": "integer",
+            "description": "Specify the maximum number of items to return per page for pagination purposes."
+          }
+        },
+        "required": [
+          "metadata_instance_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetAiAgentDefaultConfig",
+      "description": "Retrieve the default configuration for the AI agent.\n\nCall this tool to get the default settings and configurations for the AI agent. Useful for understanding the baseline setup or preparing to customize AI agent parameters.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter_mode": {
+            "type": "string",
+            "description": "Specifies the mode to filter and return the agent configuration. Options: 'ask', 'text_gen', 'extract', 'extract_structured'."
+          },
+          "agent_config_language_code": {
+            "type": "string",
+            "description": "The ISO language code to specify the language for the AI agent configuration. Default is returned if unsupported."
+          },
+          "model_identifier": {
+            "type": "string",
+            "description": "Specify the model name to retrieve the default agent configuration. Ensure it matches the supported model names."
+          }
+        },
+        "required": [
+          "filter_mode"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetAiAgentDetails",
+      "description": "Retrieve details of a specific AI agent by ID.\n\nCall this tool to get detailed information about a specific AI agent using their unique agent ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the AI agent to retrieve details for."
+          },
+          "fields_to_return": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of specific fields to return in the response for the AI agent details."
+          }
+        },
+        "required": [
+          "agent_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetAuthenticatedUserInfo",
+      "description": "Retrieve details of the currently authenticated user.\n\nThis tool retrieves information about the user who is currently authenticated via OAuth 2.0 or JWT. It can also be used with the `As-User` header to retrieve information on behalf of another user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requested_user_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of user attributes to include in the response. Use to request non-standard fields, results in basic fields only unless specified."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetBoxDocgenJobDetails",
+      "description": "Retrieve details of a Box Doc Gen job using its ID.\n\nThis tool fetches detailed information about a specific Box Doc Gen job, identified by its job ID. It should be called when details about a particular document generation task in Box are needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "box_doc_gen_job_id": {
+            "type": "string",
+            "description": "The unique identifier for the Box Doc Gen job you want details for."
+          }
+        },
+        "required": [
+          "box_doc_gen_job_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetBoxDocgenTemplateDetails",
+      "description": "Fetch details of a specific Box Doc Gen template.\n\nCall this tool to retrieve detailed information about a specific template from Box Doc Gen using its template ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "box_docgen_template_id": {
+            "type": "string",
+            "description": "The ID of the Box Doc Gen template to retrieve details for."
+          }
+        },
+        "required": [
+          "box_docgen_template_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetBoxEvents",
+      "description": "Retrieve up to a year of past events for a user or enterprise.\n\nFetches past events for a specific user by default, or for the entire enterprise if the stream type is set. Requires admin privileges and appropriate application scope for enterprise events.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_stream_type": {
+            "type": "string",
+            "description": "Specifies the category of events to retrieve. Options: 'all' for all user events, 'changes' for file updates, 'sync' for synced folders, 'admin_logs' for full enterprise events (requires admin), and 'admin_logs_streaming' for live enterprise events (requires admin)."
+          },
+          "event_stream_start_position": {
+            "type": "string",
+            "description": "Specifies where to start receiving events in the stream. Use 'now' for initialization or '0' to retrieve all events."
+          },
+          "event_limit": {
+            "type": "integer",
+            "description": "The maximum number of events to retrieve. Fewer events may be returned if already available."
+          },
+          "event_type_filter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of event types to filter by. Only applicable for 'admin_logs' or 'admin_logs_streaming' stream types."
+          },
+          "event_start_date": {
+            "type": "string",
+            "description": "The start date and time for filtering events. Used only with 'admin_logs' stream type."
+          },
+          "event_time_upper_bound": {
+            "type": "string",
+            "description": "The upper bound date and time for returning events, used only with 'admin_logs' stream type. Ignored for other stream types."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetBoxHubCollaborationDetails",
+      "description": "Retrieve details for a Box Hub collaboration by ID.\n\nUse this tool to obtain information about a specific Box Hub collaboration by providing the collaboration ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hub_collaboration_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific Box Hub collaboration you want to retrieve details for."
+          }
+        },
+        "required": [
+          "hub_collaboration_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetBoxHubs",
+      "description": "Retrieve all Box Hubs for the user.\n\nThis tool retrieves all the Box Hubs associated with the requesting user. It should be called when there's a need to list or display the user's Box Hubs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hub_search_query": {
+            "type": "string",
+            "description": "The string to search for specific Box Hubs. Use keywords to refine search results."
+          },
+          "hub_scope": {
+            "type": "string",
+            "description": "Specifies which Box Hubs to retrieve. Options: `editable`, `view_only`, `all`. Default is `all`."
+          },
+          "sort_results_by": {
+            "type": "string",
+            "description": "Field to sort Box Hubs by: `name`, `updated_at`, `last_accessed_at`, `view_count`, `relevance` (default: `relevance`)."
+          },
+          "sort_direction": {
+            "type": "string",
+            "description": "Specify the sort order: 'ASC' for ascending or 'DESC' for descending."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the position marker to begin returning results, used for marker-based pagination."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of Box Hubs to return per page. Use for pagination control."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetBoxSignTemplates",
+      "description": "Retrieve Box Sign templates created by a user.\n\nCall this tool to get a list of all Box Sign templates that have been created by a specific user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_marker": {
+            "type": "string",
+            "description": "The starting position marker for result pagination. Requires `usemarker` to be set to `true`."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of templates to return in a single response."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetBoxSkillsMetadata",
+      "description": "Retrieve Box Skills metadata cards for a given file.\n\nThis tool is used to list the Box Skills metadata cards that are attached to a specific file in Box. It should be called when you need to obtain metadata information about the skills applied to a file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "description": "The unique identifier for the file in Box. Obtainable from the file's URL in the Box web app."
+          }
+        },
+        "required": [
+          "file_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetClassificationMetadata",
+      "description": "Retrieve classification metadata template for the enterprise.\n\nThis tool retrieves classification metadata templates and lists all classifications available to a specified enterprise. It can be used to understand the security classification options within the enterprise.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetCollaborationDetails",
+      "description": "Retrieve details of a specific collaboration.\n\nUse this tool to obtain information about a specific collaboration by its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collaboration_id": {
+            "type": "string",
+            "description": "The unique identifier for the collaboration to retrieve details about."
+          },
+          "include_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of specific attributes to include in the response, which are not typically returned. Specify explicitly to retrieve these fields."
+          }
+        },
+        "required": [
+          "collaboration_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetCollaborationWhitelistExemptUser",
+      "description": "Retrieve user exempt from collaboration restrictions.\n\nThis tool retrieves information about a user who is exempt from collaboration domain restrictions. It should be called when there is a need to identify such exempt users.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "exemption_target_id": {
+            "type": "string",
+            "description": "The ID of the user who is exempt from collaboration domain restrictions. This ID is required to retrieve specific user details."
+          }
+        },
+        "required": [
+          "exemption_target_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetCollaborationWhitelistExemptUsers",
+      "description": "Retrieve users exempt from collaboration restrictions.\n\nUse this tool to obtain a list of users who are not restricted by collaboration domain rules. It provides a quick way to identify exempt users.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_position_marker": {
+            "type": "string",
+            "description": "Start position for returning results. Used for marker-based pagination. Requires `usemarker` set to `true`."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of users to return per page. Controls pagination size."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetDevicePinInfo",
+      "description": "Retrieve details of a specific device pin.\n\nThis tool fetches information about a specific device pin by its identifier. It should be called when detailed information about a particular device pin is needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "device_pin_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the device pin to retrieve information about."
+          }
+        },
+        "required": [
+          "device_pin_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetEnterpriseBoxHubs",
+      "description": "Retrieve Box Hubs for an enterprise.\n\nThis tool retrieves all Box Hubs for a specified enterprise. It should be used by admins or Hub Co-admins with GCM scope to get information about the enterprise's Box Hubs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_query_for_box_hubs": {
+            "type": "string",
+            "description": "The search query string to find specific Box Hubs within an enterprise."
+          },
+          "sort_results_by": {
+            "type": "string",
+            "description": "The field to sort the Box Hubs by. Options: 'name', 'updated_at', 'last_accessed_at', 'view_count', 'relevance'. Default is 'relevance'."
+          },
+          "sort_direction": {
+            "type": "string",
+            "description": "The direction to sort results: alphabetical ascending ('ASC') or descending ('DESC')."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "The starting position marker for returning results, used in marker-based pagination."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of Box Hubs to return per page. This controls the page size for the result set."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetEnterpriseDevicePins",
+      "description": "Retrieve all device pins for a specific enterprise.\n\nThis tool should be used to retrieve all device pins within a specified enterprise. It requires admin privileges and the application needs the 'manage enterprise' scope to access the data.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise whose device pins are to be retrieved. This is a mandatory field."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the starting position for paginated results. Requires 'usemarker' to be true."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of device pins to retrieve per page."
+          },
+          "sort_direction": {
+            "type": "string",
+            "description": "The direction to sort results: alphabetical ascending ('ASC') or descending ('DESC')."
+          }
+        },
+        "required": [
+          "enterprise_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetEnterpriseRetentionPolicies",
+      "description": "Retrieve all retention policies for an enterprise.\n\nThis tool retrieves all retention policies associated with an enterprise. Use it to get a comprehensive list of retention policies.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter_by_policy_name_prefix": {
+            "type": "string",
+            "description": "Filter results using a case-sensitive prefix for retention policy names."
+          },
+          "filter_by_retention_policy_type": {
+            "type": "string",
+            "description": "Filter retention policies by type: 'finite' or 'indefinite'."
+          },
+          "filter_by_creator_user_id": {
+            "type": "string",
+            "description": "Filters the retention policies by the ID of the user who created them. Provide the user ID for specific filtering."
+          },
+          "include_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response, replacing standard fields unless specified."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of retention policies to return per page."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the position marker to begin returning results for marker-based pagination."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetEnterpriseShieldLists",
+      "description": "Retrieve all shield lists for the enterprise.\n\nThis tool retrieves all security shield lists available within an enterprise, providing information on the protection settings implemented.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetEnterpriseTermsOfService",
+      "description": "Retrieve the enterprise's terms of service.\n\nThis tool fetches the most recent terms of service text and settings for the enterprise. Use it to obtain or verify the terms currently in effect.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "terms_of_service_type": {
+            "type": "string",
+            "description": "Specify the type of terms of service to retrieve. Options are 'external' or 'managed'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetFileAppAssociations",
+      "description": "Retrieve app items associated with a specific file.\n\nThis tool retrieves all app items associated with a specified file, including those linked to its ancestors. It reveals type/ids even if the user lacks View permission on the app item, assuming the user has access to the file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique ID representing a file in Box. Can be obtained from the file URL."
+          },
+          "items_per_page_limit": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Defines the position marker for pagination. Required if using marker-based pagination. Ensure `usemarker` is set to `true`."
+          },
+          "filter_by_application_type": {
+            "type": "string",
+            "description": "Specify the application type to filter and return only app items related to it."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileClassificationMetadata",
+      "description": "Retrieve classification metadata for a specific file.\n\nFetches the applied classification metadata instance for a given file using its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file, obtained from the file's URL in the Box web application. For example, in `https://*.app.box.com/files/123`, the `file_id` is `123`."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileCollaborations",
+      "description": "Retrieve collaborations for a specific file.\n\nFetches pending and active collaborations for a file, showing all users with access or invitations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique file ID needed to retrieve collaborations. Obtainable from the file's URL in the web app."
+          },
+          "requested_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of specific attributes to include in the response. These fields are not typically included and override the standard response fields."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of collaboration items to return per page in the response. Useful for paginating results."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Specifies the position marker for starting result pagination. Requires 'usemarker' set to 'true'."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileComments",
+      "description": "Retrieve comments for a specific file.\n\nThis tool retrieves a list of comments associated with a given file. It should be called when you need to access comments on a file identified by its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique file ID, found in the Box web app URL, e.g., for `https://*.app.box.com/files/123`, the ID is `123`."
+          },
+          "include_fields_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attributes to include in the response. Only specified fields and mini representation are returned."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of comments to return per page for the specified file."
+          },
+          "response_start_offset": {
+            "type": "integer",
+            "description": "The starting point for comments retrieval. Must not exceed 10000, or a 400 error occurs."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileTasks",
+      "description": "Retrieve all tasks associated with a specific file.\n\nThis tool retrieves all tasks linked to a given file using its file ID. It's used when there is a need to fetch task details for file management or task tracking purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file, found in the file URL on the Box web application."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileVersionHistory",
+      "description": "Retrieve a list of past versions for a file.\n\nThis tool retrieves past versions of a specified file from Box, applicable only for premium account users. Use it to track file changes and version history.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique ID representing a file in Box. Obtainable from the file's URL, e.g., `https://*.app.box.com/files/123` where `123` is the ID."
+          },
+          "requested_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of specific file attributes to include in the response. Only these fields, plus the mini representation, will be returned."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Maximum number of file versions to return per page."
+          },
+          "response_start_offset": {
+            "type": "integer",
+            "description": "The item offset to begin the response from. Must not exceed 10000; otherwise, a 400 error will be returned."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileVersionRetentionInfo",
+      "description": "Retrieve details of a file version retention.\n\nThis tool provides information about a specific file version retention. Note that the file retention API is deprecated. For details on files and file versions under retention, refer to alternative endpoints.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_version_retention_id": {
+            "type": "string",
+            "description": "The ID of the specific file version retention to retrieve information for. This is required to access retention details."
+          }
+        },
+        "required": [
+          "file_version_retention_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileVersionRetentions",
+      "description": "Retrieve file version retentions for an enterprise.\n\nRetrieves all file version retentions for a specified enterprise. Note that this API is deprecated; consider using newer alternatives for files and file versions under retention.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter_by_file_id": {
+            "type": "string",
+            "description": "Filters results to include only files with this specific file ID."
+          },
+          "filter_by_file_version_id": {
+            "type": "string",
+            "description": "Filters results by file versions matching this ID."
+          },
+          "retention_policy_id": {
+            "type": "string",
+            "description": "Filter results by the specific retention policy ID."
+          },
+          "filter_by_disposition_action": {
+            "type": "string",
+            "description": "Filter results based on the retention policy's disposition action, such as 'permanently_delete' or 'remove_retention'."
+          },
+          "filter_by_disposition_before_date": {
+            "type": "string",
+            "description": "Provide a date to filter results by files that will have their disposition come into effect before this date. Format: YYYY-MM-DD."
+          },
+          "disposition_effective_after_date": {
+            "type": "string",
+            "description": "Filter results by files with disposition effective after this date. Use ISO 8601 format (e.g., '2023-10-01')."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the starting point for paginated results using a position marker. Requires marker-based pagination to be enabled."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetFileVersionsOnLegalHold",
+      "description": "Retrieve previous file versions under a legal hold assignment.\n\nUse this tool to obtain a list of previous file versions associated with a specific legal hold policy assignment. For current versions, use a different endpoint. This tool focuses on past file versions within the ongoing system architecture. It excludes content held due to custodian collaborations on a Hub.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "legal_hold_policy_assignment_id": {
+            "type": "string",
+            "description": "The ID of the legal hold policy assignment to retrieve previous file versions for."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the position marker to start returning results for paginated data retrieval. Requires `usemarker` to be set to `true`."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page when retrieving file versions."
+          },
+          "include_additional_fields_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attribute names to include in the response. Only specified fields and mini representation fields will be returned."
+          }
+        },
+        "required": [
+          "legal_hold_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileVersionsUnderRetention",
+      "description": "Fetch file versions under a specific retention policy assignment.\n\nThis tool retrieves a list of file versions that are currently under retention for a specified retention policy assignment. Use it to manage or review file retention statuses.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "retention_policy_assignment_id": {
+            "type": "string",
+            "description": "The ID of the retention policy assignment to retrieve file versions under retention."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the position marker to start returning results. Requires `usemarker` to be `true` for marker-based pagination."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Specifies the maximum number of file versions to return per page during retrieval."
+          }
+        },
+        "required": [
+          "retention_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFileWatermark",
+      "description": "Retrieve the watermark for a file by its ID.\n\nUse this tool to get the watermark information of a specific file. It requires the file ID to identify which file's watermark needs to be retrieved.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier of a file. Obtainable from the URL when viewing a file on the web application."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFilesOnLegalHold",
+      "description": "Retrieve files currently on legal hold for a specific assignment.\n\nThis tool retrieves a list of files with their current versions that are under a legal hold for a specified assignment. It should be used when you need to know which files are currently on hold for legal purposes associated with a specific legal hold policy assignment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "legal_hold_policy_assignment_id": {
+            "type": "string",
+            "description": "The ID of the legal hold policy assignment to retrieve files currently on hold."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Position marker for starting the result set when using marker-based pagination. Requires the 'usemarker' parameter to be true."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page. Use this to control pagination size."
+          },
+          "included_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of specific attributes to include in the response. Only these attributes will be returned unless others are explicitly specified. Use this to customize the response fields."
+          }
+        },
+        "required": [
+          "legal_hold_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFolderAppItemAssociations",
+      "description": "Retrieve app items associated with a specific folder.\n\nThis tool returns all app items associated with a specified folder, including those linked through ancestor folders. It reveals type and IDs of the app items if the user has access to the folder, regardless of their permission on the app items themselves.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier representing a folder. Obtainable from the folder's URL. The root folder ID is '0'."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page when retrieving app items associated with a folder."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Position marker to begin returning results. Used for marker-based pagination. Requires `usemarker` set to `true`."
+          },
+          "filter_by_application_type": {
+            "type": "string",
+            "description": "Return only app items for the specified application type."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFolderClassification",
+      "description": "Retrieve classification metadata for a specific folder.\n\nThis tool retrieves the security classification metadata applied to a specific folder. It can be used to understand how a folder is classified within an enterprise. The tool should be called when needing to access classification details for data management or security reviews.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a folder, retrievable from the folder's URL or as `0` for the root folder."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFolderCollaborations",
+      "description": "Retrieve pending and active collaborations for a folder.\n\nThis tool retrieves a list of users who have access to or have been invited to a specified folder. It returns both pending and active collaborations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a folder, obtainable from the folder's URL in the Box web application. For example, in the URL `https://*.app.box.com/folder/123`, the `folder_id` is `123`."
+          },
+          "included_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attributes to include in the response, overriding standard fields unless specified."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page."
+          },
+          "start_position_marker": {
+            "type": "string",
+            "description": "The position marker to begin returning results for marker-based pagination. Requires usemarker set to true."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFolderDetails",
+      "description": "Retrieve details for a folder and its first 100 entries.\n\nUse this tool to get information about a folder, along with the first 100 items it contains. This includes options for sorting and pagination. For accessing more items in the folder, a different endpoint should be used.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a folder. Obtainable from the folder's URL, e.g., `123` in `https://*.app.box.com/folder/123`. The root folder's ID is `0`."
+          },
+          "requested_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response. Use for fields not normally returned in standard responses or for querying file metadata."
+          },
+          "secondary_sort_attribute": {
+            "type": "string",
+            "description": "Defines the second attribute by which folder items are sorted. Options include 'id', 'name', 'date', or 'size'. Not supported for root folders."
+          },
+          "sort_direction": {
+            "type": "string",
+            "description": "The order to sort results: 'ASC' for ascending or 'DESC' for descending."
+          },
+          "response_offset": {
+            "type": "integer",
+            "description": "The zero-based index to start the response from. Values exceeding 10000 are rejected with a 400 error."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return in a single page of results. Controls pagination by limiting the number of entries per response."
+          },
+          "ensure_item_has_changed": {
+            "type": "string",
+            "description": "Supply the item's last known etag value to receive a response only if the item has changed. If unchanged, it returns a 304 status."
+          },
+          "shared_link_credentials": {
+            "type": "string",
+            "description": "The URL and optional password for the shared link to access items. Format as `shared_link=[link]` or `shared_link=[link]&shared_link_password=[password]`."
+          }
+        },
+        "required": [
+          "folder_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFolderMetadata",
+      "description": "Retrieve metadata template instance applied to a folder.\n\nThis tool retrieves the metadata template instance from a specified folder, excluding the root folder (ID `0`).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique ID representing a folder. Obtainable from the folder's URL, but not the root folder (ID `0`)."
+          },
+          "metadata_scope": {
+            "type": "string",
+            "description": "The scope of the metadata template. It can be either 'global' or 'enterprise'."
+          },
+          "metadata_template_name": {
+            "type": "string",
+            "description": "The name of the metadata template to retrieve from the folder. Excludes root folder (ID `0`)."
+          }
+        },
+        "required": [
+          "folder_identifier",
+          "metadata_scope",
+          "metadata_template_name"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFolderSharedLinkInfo",
+      "description": "Retrieve information for a shared link on a folder.\n\nUse this tool to get details about a shared link for a specific folder using its ID. Useful for accessing or managing shared folder links.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_shared_link_fields": {
+            "type": "string",
+            "description": "Specify if the shared_link fields should be explicitly returned for this folder."
+          },
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique ID of the folder to retrieve shared link info for. It can be found in the folder URL in Box or use '0' for the root folder."
+          }
+        },
+        "required": [
+          "include_shared_link_fields",
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetFolderWatermark",
+      "description": "Retrieve the watermark for a specific folder.\n\nUse this tool to get the watermark information for a folder identified by its ID. Useful for checking watermark status and details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique ID representing a folder. It can be found in the URL when viewing the folder in the web app. The root folder ID is '0'."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetGroupCollaborations",
+      "description": "Retrieve collaborations for a specified group.\n\nFetches all collaborations associated with a group, including access details for files or folders. Requires admin permissions to view enterprise groups.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "description": "The unique identifier of the group whose collaborations you want to retrieve. This ID is required to specify the group."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Specifies the maximum number of collaboration items to return per page. Accepts an integer value."
+          },
+          "response_offset": {
+            "type": "integer",
+            "description": "Starting point in the list of collaborations. Must be an integer not exceeding 10000 to avoid rejection."
+          }
+        },
+        "required": [
+          "group_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetLegacyFileVersionLegalHolds",
+      "description": "Retrieve file versions on legal hold in the legacy system.\n\nThis endpoint fetches file versions under legal hold in the legacy architecture for a specific legal hold assignment. It may not return all file versions for the policy ID. For file versions held in the new architecture, refer to the appropriate newer endpoints. This API will be deprecated after re-architecture completion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "legal_hold_policy_id": {
+            "type": "string",
+            "description": "The ID of the legal hold policy for which file version legal holds need to be retrieved."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "A string that defines the starting point for marker-based pagination. Requires `usemarker` to be true."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Specify the maximum number of items to return per page for the request."
+          }
+        },
+        "required": [
+          "legal_hold_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetLegalHoldPolicyAssignments",
+      "description": "Retrieve items assigned to a legal hold policy.\n\nUse this tool to fetch all items that have been associated with a specific legal hold policy.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "legal_hold_policy_id": {
+            "type": "string",
+            "description": "The unique identifier for the legal hold policy to retrieve assignments for."
+          },
+          "filter_by_assignment_type": {
+            "type": "string",
+            "description": "Specify the type of item (e.g., file, folder, user, etc.) the policy was applied to. Choices: ['file', 'file_version', 'folder', 'user', 'ownership', 'interactions']."
+          },
+          "filter_by_item_id": {
+            "type": "string",
+            "description": "Filters results by the ID of the item the policy was applied to."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Specifies the position to start retrieving results using marker-based pagination. Requires `usemarker` to be set to `true`."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "Set the maximum number of items to retrieve per page for optimal pagination control."
+          },
+          "response_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attributes to include in the response, overriding standard fields unless specified."
+          }
+        },
+        "required": [
+          "legal_hold_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetManualStartWorkflows",
+      "description": "Retrieve workflows with manual start triggers for a folder.\n\nUse this tool to get workflows associated with a specific folder ID that have a manual start trigger type. Ensure your application is authorized to use the 'Manage Box Relay' application scope.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "string",
+            "description": "The unique identifier representing a folder. You can find this by visiting the folder in the web application and copying the ID from the URL. The root folder is always represented by ID '0'."
+          },
+          "trigger_type_filter": {
+            "type": "string",
+            "description": "Specify the trigger type to search for in workflows. Use 'WORKFLOW_MANUAL_START' for manual triggers."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of workflows to retrieve per page. Adjust based on your needs to control pagination."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Specifies the position marker to start returning results. Used for marker-based pagination and requires `usemarker` to be set to `true`."
+          }
+        },
+        "required": [
+          "folder_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetMetadataCascadePolicies",
+      "description": "Retrieve metadata cascade policies for a folder.\n\nUse this tool to obtain a list of metadata cascade policies applied to a specific folder, excluding the root folder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "target_folder_id": {
+            "type": "string",
+            "description": "The ID of the folder to query for metadata cascade policies. The root folder with ID '0' is not allowed."
+          },
+          "owner_enterprise_id": {
+            "type": "string",
+            "description": "The ID of the enterprise to find metadata cascade policies for. Defaults to the current enterprise if not specified."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Position marker for paginating results. Set `usemarker` to true to enable."
+          },
+          "response_offset": {
+            "type": "integer",
+            "description": "The offset at which to begin the response, must not exceed 10000."
+          }
+        },
+        "required": [
+          "target_folder_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetPendingCollaborationInvites",
+      "description": "Retrieve user's pending collaboration invites from Box.\n\nThis tool fetches all pending collaboration invitations for a user from the Box service. It should be called when you need to check for any outstanding collaboration invites for a user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collaboration_status": {
+            "type": "string",
+            "description": "Set to 'pending' to retrieve all pending collaboration invitations."
+          },
+          "include_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attribute names to include in the response. This overrides default fields, returning only specified attributes."
+          },
+          "starting_item_offset": {
+            "type": "integer",
+            "description": "Starting index for the response items. Cannot exceed 10000 to avoid errors."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of collaboration invites to return per page."
+          }
+        },
+        "required": [
+          "collaboration_status"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetRecentItemsInfo",
+      "description": "Fetch recent items accessed by a user in Box.\n\nRetrieves information on the most recent items a user has accessed in Box, up to 1000 items or within the last 90 days.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_additional_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response, overriding the default fields."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page when fetching recent items accessed by a user."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "A position marker to begin returning results, used for marker-based pagination. Requires `usemarker=true`."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetRetentionPolicy",
+      "description": "Retrieve details of a specified retention policy.\n\nUse this tool to get details about a specific retention policy using its ID. It should be called when you need to understand or display the specifics of a particular retention policy.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "retention_policy_id": {
+            "type": "string",
+            "description": "The ID of the retention policy to retrieve details for. This ID is essential for accessing the specific policy information."
+          },
+          "include_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attributes to include in the response. Standard fields are omitted unless explicitly specified."
+          }
+        },
+        "required": [
+          "retention_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetRetentionPolicyAssignments",
+      "description": "Retrieve retention policy assignments by policy ID.\n\nThis tool returns a list of all retention policy assignments associated with a specified retention policy ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "retention_policy_id": {
+            "type": "string",
+            "description": "The unique identifier of the retention policy to retrieve assignments for."
+          },
+          "assignment_type": {
+            "type": "string",
+            "description": "The type of retention policy assignment to retrieve, such as 'folder', 'enterprise', or 'metadata_template'."
+          },
+          "include_fields_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attribute names to include in the response. These specify additional fields to return beyond the standard response."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "The position marker to begin returning results for marker-based pagination."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page when retrieving retention policy assignments."
+          }
+        },
+        "required": [
+          "retention_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetSafeCollaborationDomains",
+      "description": "Retrieve domains approved for safe collaboration.\n\nUse this tool to get a list of domains that are considered safe for creating collaborations within the current enterprise environment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "The position marker to begin returning results, used for marker-based pagination. Requires `usemarker` to be `true`."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of domains to return per page. Adjust this to control the page size of results."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetSharedAppItem",
+      "description": "Retrieve details of an app item using a shared link.\n\nUse this tool to get information about an app item by providing a shared link, which may originate from any enterprise.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shared_link_information": {
+            "type": "string",
+            "description": "A string with the format `shared_link=[link]&shared_link_password=[password]`, containing the shared link and an optional password."
+          }
+        },
+        "required": [
+          "shared_link_information"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetSharedFolderInfo",
+      "description": "Retrieve folder details using a shared link.\n\nFetch detailed information about a folder using a shared link. This tool is useful when only the shared link is available, regardless of the folder's origin.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shared_link_header": {
+            "type": "string",
+            "description": "A string containing the shared link and optional password formatted as 'shared_link=[link]&shared_link_password=[password]'."
+          },
+          "include_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of specific attributes to include in the response. Only these fields will be returned unless explicitly specified otherwise."
+          },
+          "etag_condition": {
+            "type": "string",
+            "description": "Provide the last observed etag to receive the item only if it has changed. Useful for caching and reducing unnecessary data transfer."
+          }
+        },
+        "required": [
+          "shared_link_header"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetSharedLinkInfo",
+      "description": "Retrieve shared link details for a specific file.\n\nThis tool is used to get information about a shared link for a specified file. It should be called when users need details about the shared link associated with a particular file in the Box service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_shared_link_fields": {
+            "type": "string",
+            "description": "Specify if the `shared_link` fields should be explicitly returned for the file item."
+          },
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file, found in the URL when accessing a file in the web application (e.g., for the URL `https://*.app.box.com/files/123`, the `file_id` is `123`)."
+          }
+        },
+        "required": [
+          "include_shared_link_fields",
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetSharedWebLinkInfo",
+      "description": "Retrieve shared link information for a web link.\n\nUse this tool to obtain detailed information about a shared link on a specific web link by providing the web link ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "request_shared_link_fields": {
+            "type": "string",
+            "description": "Specify the shared link fields to be explicitly returned for the web link."
+          },
+          "web_link_identifier": {
+            "type": "string",
+            "description": "The ID of the web link for which to retrieve shared link information."
+          }
+        },
+        "required": [
+          "request_shared_link_fields",
+          "web_link_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetShieldInfoBarrierMember",
+      "description": "Retrieve details of a shield information barrier segment member.\n\nThis tool retrieves details about a specific shield information barrier segment member based on its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "description": "The ID of the shield information barrier segment member to retrieve details for."
+          }
+        },
+        "required": [
+          "member_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetShieldInfoBarrierSegment",
+      "description": "Retrieve shield information barrier segment by ID.\n\nUse this tool to obtain details about a shield information barrier segment using its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "barrier_segment_id": {
+            "type": "string",
+            "description": "The unique ID of the shield information barrier segment to be retrieved."
+          }
+        },
+        "required": [
+          "barrier_segment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetShieldInformationBarrier",
+      "description": "Retrieve shield information barrier by ID.\n\nUse this tool to get details of a shield information barrier using its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shield_information_barrier_id": {
+            "type": "string",
+            "description": "The unique identifier for the shield information barrier to be retrieved."
+          }
+        },
+        "required": [
+          "shield_information_barrier_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetShieldInformationBarrierReports",
+      "description": "Retrieve shield information barrier reports.\n\nThis tool fetches a list of reports related to shield information barriers, which can be used to understand and analyze the barriers in place.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shield_information_barrier_id": {
+            "type": "string",
+            "description": "The unique identifier for the shield information barrier whose reports need to be fetched."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Position marker to start returning results for pagination. Requires 'usemarker' set to 'true'."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of shield information barrier reports to return per page. This integer value controls the page size for result sets."
+          }
+        },
+        "required": [
+          "shield_information_barrier_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetShieldInformationBarrierSegmentInfo",
+      "description": "Retrieve shield barrier segment restriction by ID.\n\nThis tool retrieves details of a shield information barrier segment restriction using the specified ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "segment_restriction_id": {
+            "type": "string",
+            "description": "The unique identifier for the shield information barrier segment restriction."
+          }
+        },
+        "required": [
+          "segment_restriction_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetShieldInformationBarrierSegments",
+      "description": "Retrieve shield information barrier segment details.\n\nUse this tool to fetch details of shield information barrier segment objects for a specified Information Barrier ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shield_information_barrier_id": {
+            "type": "string",
+            "description": "The unique identifier for the shield information barrier that specifies the segment objects to retrieve."
+          },
+          "pagination_position_marker": {
+            "type": "string",
+            "description": "Defines the position marker to start returning results from, used for marker-based pagination. Requires usemarker to be true."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of shield information barrier segment items to return in a single request. Ideal for controlling page size during pagination."
+          }
+        },
+        "required": [
+          "shield_information_barrier_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetShieldInformationBarriers",
+      "description": "Retrieve shield information barriers for the enterprise.\n\nThis tool fetches a list of shield information barrier objects associated with the enterprise according to the JWT.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_marker": {
+            "type": "string",
+            "description": "Defines the starting point for paginated results using marker-based pagination."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of shield information barrier objects to return per page. This controls the pagination size."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetShieldInformationRestrictions",
+      "description": "Retrieve restrictions for a shield information barrier segment.\n\nUse this tool to list restrictions for a specific shield information barrier segment based on its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": "string",
+            "description": "The unique identifier for the shield information barrier segment to retrieve restrictions."
+          },
+          "pagination_position_marker": {
+            "type": "string",
+            "description": "Defines the position marker to begin results, used for marker-based pagination. Requires `usemarker` to be `true`."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page when retrieving shield information barrier segment restrictions."
+          }
+        },
+        "required": [
+          "segment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetSpecificTermsOfService",
+      "description": "Fetches details of a specific terms of service.\n\nUse this tool to retrieve information about a specific terms of service using its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "terms_of_service_id": {
+            "type": "string",
+            "description": "The unique identifier for the terms of service to be fetched."
+          }
+        },
+        "required": [
+          "terms_of_service_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetSpecificWebhook",
+      "description": "Retrieve details of a specific webhook by ID.\n\nUse this tool to get information about a specific webhook by providing its ID. It retrieves details such as URL, triggers, and other related metadata.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "The unique identifier of the webhook to retrieve details for."
+          }
+        },
+        "required": [
+          "webhook_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetTeamsIntegrationMappings",
+      "description": "Retrieve Teams integration mappings for an enterprise.\n\nThis tool retrieves a list of Teams integration mappings within a user's enterprise. It requires Admin or Co-Admin access to execute this call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mapped_item_type": {
+            "type": "string",
+            "description": "Specify the type of item ('channel' or 'team') for which the mapping should be returned."
+          },
+          "mapped_item_id": {
+            "type": "string",
+            "description": "The ID of the mapped item for which the mapping should be returned. Required for retrieving specific integration mappings."
+          },
+          "box_item_id_for_mappings": {
+            "type": "string",
+            "description": "The Box item ID to retrieve integration mappings for. Required for fetching specific mappings."
+          },
+          "box_item_type": {
+            "type": "string",
+            "description": "Specify the type of Box item for which the mappings should be returned. Acceptable value is 'folder'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_GetUploadSessionDetails",
+      "description": "Retrieve details of a specific file upload session.\n\nThis tool retrieves information about a file upload session using the session ID. It is useful for checking the status or details of ongoing or past file uploads.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "upload_session_id": {
+            "type": "string",
+            "description": "The ID of the upload session to retrieve information for."
+          }
+        },
+        "required": [
+          "upload_session_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetUploadedChunksList",
+      "description": "Retrieve the list of uploaded chunks for an upload session.\n\nUse this tool to get a list of file chunks that have been uploaded to a specific upload session. This is helpful for tracking upload progress and ensuring all parts are correctly uploaded.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "upload_session_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the upload session. Use this to retrieve the list of uploaded chunks."
+          },
+          "response_offset": {
+            "type": "integer",
+            "description": "The starting position of the response item list. Must not exceed 10000, as higher values will result in a 400 error."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of uploaded chunks to return per page in the response."
+          }
+        },
+        "required": [
+          "upload_session_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetUserAvatar",
+      "description": "Retrieve the image of a user's avatar.\n\nUse this tool to get the avatar image for a specific user by their user ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The ID of the user whose avatar you want to retrieve."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetUserEmailAliases",
+      "description": "Retrieve all email aliases for a specific user.\n\nFetches all email aliases associated with a user, excluding their primary login email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "The unique ID of the user to retrieve email aliases for, formatted as a string."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetUserGroupMemberships",
+      "description": "Retrieve all groups a user belongs to.\n\nFetches all the groups associated with a specific user. This is accessible only to group members or users with admin-level permissions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "The ID of the user to retrieve group memberships for."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Maximum number of items to return per page. Set an integer value to limit the results displayed at once."
+          },
+          "response_offset": {
+            "type": "integer",
+            "description": "The starting point offset for the response items. Must be 10000 or less."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetUserInformation",
+      "description": "Retrieve detailed user information in the enterprise.\n\nUse this tool to get information about a user in the enterprise. Requires permission to access user details. Returns limited info for external users with appropriate scopes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the user whose information you want to retrieve."
+          },
+          "requested_user_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of attributes to include in the response. Only specified fields are returned unless otherwise stated."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_GetUserTosStatus",
+      "description": "Retrieve user acceptance status for terms of service.\n\nThis tool retrieves information about users and their status regarding terms of service acceptance, including whether they have accepted the terms and when.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "terms_of_service_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific terms of service document."
+          },
+          "filter_by_user_id": {
+            "type": "string",
+            "description": "Limits results to the specified user ID for retrieving their terms of service acceptance status."
+          }
+        },
+        "required": [
+          "terms_of_service_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_ListAiAgents",
+      "description": "Retrieve a list of AI agents with specified parameters.\n\nThis tool fetches AI agents from the service based on provided filters or parameters. It should be called when information about available AI agents is needed, such as their names, types, or statuses.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter_by_mode": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of modes to filter the agent configuration. Options: `ask`, `text_gen`, `extract`."
+          },
+          "response_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of fields to return for each AI agent in the response. Specify as an array of strings."
+          },
+          "agent_state_filter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify the states of agents to return. Acceptable values include: 'enabled', 'disabled', and 'enabled_for_selected_users'."
+          },
+          "results_start_position_marker": {
+            "type": "string",
+            "description": "The starting point marker for returning paginated results. Use this to continue a previous query from where it left off."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of AI agents to return for a single page of results."
+          },
+          "include_box_default_agents": {
+            "type": "boolean",
+            "description": "Set to true to include Box default AI agents in the response, false otherwise."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_ListBoxDocTemplates",
+      "description": "Retrieve Box Doc Gen templates the user collaborates on.\n\nFetches a list of Box Doc Gen templates where the user is a collaborator. Useful for managing or accessing document templates in Box.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the starting position for pagination of results. Requires `usemarker` to be set to `true`."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Specify the maximum number of Box Doc Gen templates to return in a single page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_ListBoxDocgenJobs",
+      "description": "Retrieves a list of Box Doc Gen jobs for a user.\n\nUse this tool to get all the Box Doc Gen job details associated with a user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_marker": {
+            "type": "string",
+            "description": "Starting position marker for paginating results. Requires 'usemarker' set to true."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page. Specify an integer value to set the limit for pagination."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_ListBoxDocgenTemplateTags",
+      "description": "Retrieve tags from a specific Box Doc Gen template.\n\nCall this tool to list all tags used in a specific Box Doc Gen template. Use it when you need to access or manage the tags associated with a given template.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "description": "The unique identifier for the Box Doc Gen template whose tags you want to retrieve."
+          },
+          "template_version_id": {
+            "type": "string",
+            "description": "The ID of the specific version of the template to retrieve tags from."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the starting position for results when using marker-based pagination. Must have `usemarker` set to `true`."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "Specifies the maximum number of tags to return per page from the Box Doc Gen template."
+          }
+        },
+        "required": [
+          "template_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_ListDefinedWebhooks",
+      "description": "Retrieve all webhooks for your application.\n\nUsed to get all webhooks defined for files or folders owned by the authenticated user. Note: Admins can't see webhooks created by service accounts unless they have access to those folders.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "The position marker to start returning results from. Required for marker-based pagination with `usemarker` set to `true`."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of webhooks to return per page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_ListDocgenBatchJobs",
+      "description": "Retrieve details of Box Doc Gen jobs in a batch.\n\nUse this tool to get a list of Box Doc Gen jobs contained within a specific batch using the batch ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "box_doc_gen_batch_id": {
+            "type": "string",
+            "description": "The identifier for a Box Doc Gen batch used to retrieve specific job details."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "The position marker to start returning results. Use for marker-based pagination. Requires `usemarker` set to `true`."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page when retrieving Box Doc Gen jobs."
+          }
+        },
+        "required": [
+          "box_doc_gen_batch_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_ListEnterpriseUsers",
+      "description": "Retrieve all users in the enterprise.\n\nFetches a list of users for the enterprise, including user IDs, public names, and login information. Requires appropriate permissions to access user data across the enterprise.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_term_for_user_filtering": {
+            "type": "string",
+            "description": "Limits results to users whose name or login begins with the specified term. Complete match required for external users."
+          },
+          "user_type_filter": {
+            "type": "string",
+            "description": "Specify the type of users to include: 'all', 'managed', or 'external'."
+          },
+          "filter_by_external_app_user_id": {
+            "type": "string",
+            "description": "Filter results to app users with the specified external app user ID. Used for retrieving users matching this ID."
+          },
+          "include_additional_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify additional attributes for inclusion in the response. Only selected fields and mini representation fields will be returned."
+          },
+          "response_offset": {
+            "type": "integer",
+            "description": "The starting point for the response; queries exceeding 10000 will return a 400 error."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of user records to return per page."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the position marker where results begin when using marker-based pagination. Requires `usemarker` set to `true`."
+          },
+          "use_marker_pagination": {
+            "type": "boolean",
+            "description": "Set to true to use marker-based pagination. This enables a `marker` field in the response for pagination."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_ListFilesUnderRetentionPolicy",
+      "description": "Retrieve files under a retention policy assignment.\n\nThis tool fetches a list of files that are under retention for a given retention policy assignment ID. It should be called when you need to identify files associated with a specific retention policy.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "retention_policy_assignment_id": {
+            "type": "string",
+            "description": "The ID of the retention policy assignment used to identify which retention policy's files to retrieve."
+          },
+          "position_marker": {
+            "type": "string",
+            "description": "A string to define where to start returning results for pagination using marker-based pagination. Requires `usemarker` to be `true`."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of files to retrieve per page. Determines the page size for the results."
+          }
+        },
+        "required": [
+          "retention_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_ListShieldBarrierSegmentMembers",
+      "description": "Retrieve members of shield information barrier segments.\n\nThis tool lists the members of shield information barrier segments based on provided segment IDs. It should be called when there's a need to identify or review members within these segments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": "string",
+            "description": "The ID of the shield information barrier segment to retrieve members for."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "The position marker to begin returning paginated results. Requires `usemarker` to be `true`."
+          },
+          "items_per_page_limit": {
+            "type": "integer",
+            "description": "The maximum number of segment members to return per page. Use this to control pagination by specifying the number of results per page."
+          }
+        },
+        "required": [
+          "segment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_ListSlackIntegrationMappings",
+      "description": "Retrieve Slack integration mappings for a Box enterprise.\n\nThis tool is used to list Slack integration mappings within a user's enterprise on Box. It requires Admin or Co-Admin privileges.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the starting position for pagination results. Requires 'usemarker' to be true."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of Slack integration mappings to return per page from the user's enterprise."
+          },
+          "mapped_item_type": {
+            "type": "string",
+            "description": "The type of mapped item for which the Slack integration mapping should be returned. Only 'channel' is supported."
+          },
+          "mapped_item_id": {
+            "type": "string",
+            "description": "ID of the mapped item for which the Slack integration mapping should be retrieved."
+          },
+          "box_item_id": {
+            "type": "string",
+            "description": "Box item ID for which to retrieve Slack integration mappings. Must be a valid ID within the user's enterprise."
+          },
+          "box_item_type": {
+            "type": "string",
+            "description": "Specify the type of Box item for which the mappings should be returned. Currently, only 'folder' is supported."
+          },
+          "include_manually_created_mappings": {
+            "type": "boolean",
+            "description": "Set to true to include mappings that have been manually created."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_ListTaskAssignments",
+      "description": "Retrieve all assignments for a specified task.\n\nThis tool is used to list all the assignments associated with a given task by providing the task ID. Use this tool to get details on who is assigned to a specific task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The unique identifier of the task for which assignments need to be retrieved. It must be provided as a string."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_ListTemplateJobs",
+      "description": "Retrieve jobs associated with a specific document template.\n\nUse this tool to get a list of all user jobs linked to a particular document generation template by providing the template ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "template_identifier": {
+            "type": "string",
+            "description": "The unique ID of the template for which jobs need to be retrieved."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the starting position for pagination. Requires 'usemarker' to be set to true."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page from the list of jobs."
+          }
+        },
+        "required": [
+          "template_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_PermanentlyDeleteFileFromTrash",
+      "description": "Permanently delete a file that is in the trash.\n\nThis tool is used to permanently remove a file that has been moved to the trash. This action is irreversible and should be called when a file needs to be deleted without the possibility of recovery.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier of a file to be permanently deleted from the trash. Obtainable from the file URL."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_PermanentlyDeleteFolderInTrash",
+      "description": "Permanently delete a folder from the trash.\n\nThis tool permanently deletes a folder that is in the trash, and this action cannot be undone. It should be called when there is a need to remove a folder from the trash permanently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier representing a folder to be permanently deleted from the trash. Obtainable from folder URL or use '0' for root folder."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_PermanentlyDeleteTrashedWebLink",
+      "description": "Permanently delete a trashed web link.\n\nUse this tool to permanently delete a web link that is currently in the trash. This action is irreversible and should be used when the web link is no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "web_link_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the web link to be permanently deleted from the trash. This ID is required to specify which web link should be removed."
+          }
+        },
+        "required": [
+          "web_link_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveBoxSkillsMetadata",
+      "description": "Remove Box Skills cards metadata from a file.\n\nUse this tool to delete any Box Skills cards metadata associated with a specific file. It should be called when there is a need to clean metadata from files stored in Box.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file, which can be extracted from the URL in the web application. For example, in `https://*.app.box.com/files/123`, the `file_id` is `123`."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveCollaborationWhitelistExemption",
+      "description": "Remove a user's exemption from domain restrictions in collaborations.\n\nThis tool is used to revoke a specific user's exemption from the list of allowed domains for collaborative activities, ensuring that the domain restrictions apply.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "exemption_id": {
+            "type": "string",
+            "description": "The ID of the user's exemption to be removed from the collaboration whitelist."
+          }
+        },
+        "required": [
+          "exemption_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveFileClassification",
+      "description": "Remove classifications from a specified file.\n\nThis tool is used to remove any security classifications from a file in the Box service. It should be called when there's a need to clear security classifications.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the file whose classification is to be removed. Obtainable from the Box file URL."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveFileWatermark",
+      "description": "Removes the watermark from a specified file.\n\nThis tool is used to remove a watermark from a file in the Box service. It should be called when there's a need to delete the watermark from a specified file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique ID for the file, found in its Box URL. For example, from `https://*.app.box.com/files/123`, `file_id` is `123`."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveFolderClassifications",
+      "description": "Remove classifications from a specified folder.\n\nUse this tool to remove any security classifications applied to a specific folder. It is useful when needing to update or clear the classification status of folders in an enterprise setting.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier representing a folder. Obtain this by visiting the folder URL (e.g., `https://*.app.box.com/folder/123`). The root folder ID is `0`."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveLegalHoldFromItem",
+      "description": "Initiate removal of a legal hold from an item.\n\nUse this tool to start the process of removing a legal hold from a specific item. It is an asynchronous operation, meaning the hold is not fully removed immediately upon response.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "legal_hold_policy_assignment_id": {
+            "type": "string",
+            "description": "The unique identifier for the legal hold policy assignment you wish to remove. This value is necessary to initiate the removal process."
+          }
+        },
+        "required": [
+          "legal_hold_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveRetentionPolicyAssignment",
+      "description": "Removes a retention policy assignment from content.\n\nThis tool is used to delete a specific retention policy assignment identified by its ID. It should be called when you need to remove the association of retention policies from specific content.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "retention_policy_assignment_id": {
+            "type": "string",
+            "description": "The unique identifier for the retention policy assignment to be removed."
+          }
+        },
+        "required": [
+          "retention_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveSafeCollaborationDomain",
+      "description": "Remove a domain from the safe collaboration list.\n\nUse this tool to delete a domain from the list of approved domains for collaborations in the enterprise.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "whitelist_entry_id": {
+            "type": "string",
+            "description": "The unique identifier for the domain entry in the safe collaboration list to be removed."
+          }
+        },
+        "required": [
+          "whitelist_entry_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveShieldBarrierMember",
+      "description": "Delete a shield information barrier segment member by ID.\n\nThis tool deletes a member from a shield information barrier segment using the provided member ID. Use this to manage and update segment member lists.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "member_id_for_deletion": {
+            "type": "string",
+            "description": "The ID of the shield information barrier segment member to be deleted."
+          }
+        },
+        "required": [
+          "member_id_for_deletion"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveUserAvatar",
+      "description": "Removes a user's existing avatar.\n\nUse this tool to permanently delete a user's avatar. This action is irreversible, so it should be called when you want to ensure a user's avatar is removed from their profile.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the user whose avatar is to be deleted. Ensure this ID is correct, as the operation cannot be reversed."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveUserEmailAlias",
+      "description": "Removes an email alias from a user account.\n\nCall this tool to delete a specific email alias from a user's account using their user ID and the email alias ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "The unique ID of the user whose email alias is to be removed."
+          },
+          "email_alias_id": {
+            "type": "string",
+            "description": "The unique identifier of the email alias to be removed. This is required to specify which alias to delete from the user account."
+          }
+        },
+        "required": [
+          "user_identifier",
+          "email_alias_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RemoveWatermarkFromFolder",
+      "description": "Removes the watermark from a specified folder.\n\nUse this tool to remove the watermark from a folder by providing the folder's ID in the request.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a folder. This ID can be found in the URL when visiting the folder in the Box web application. For instance, in `https://*.app.box.com/folder/123`, the `folder_id` is `123`. The root folder is always `0`."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_ResendSignatureRequestEmail",
+      "description": "Resend signature request email to outstanding signers.\n\nThis tool is used to resend a signature request email to all signers who have not yet completed the sign request. It should be called when you need to prompt signers again to complete a signing process.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "signature_request_id": {
+            "type": "string",
+            "description": "The unique identifier of the signature request to resend emails to outstanding signers."
+          }
+        },
+        "required": [
+          "signature_request_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveBoxHubCollaborations",
+      "description": "Retrieves collaborations for a Box Hub.\n\nThis tool fetches all the collaborations associated with a given Box Hub. It should be called when there is a need to access or review the collaborative associations within a Box Hub.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hub_identifier": {
+            "type": "string",
+            "description": "The unique string identifier for a Box Hub, found in the Hub's URL."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "The position marker to begin returning results, used for marker-based pagination. Ensure `usemarker` is set to `true`."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of collaboration items to return per page. Determines the page size for results."
+          }
+        },
+        "required": [
+          "hub_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveBoxHubDetails",
+      "description": "Fetch Box Hub details using its ID.\n\nUse this tool to obtain detailed information about a specific Box Hub by providing its unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "box_hub_identifier": {
+            "type": "string",
+            "description": "The unique ID representing a Box Hub, found in the URL when visiting the hub."
+          }
+        },
+        "required": [
+          "box_hub_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveBoxHubItems",
+      "description": "Fetch all items from a specified Box Hub.\n\nUse this tool to retrieve all items associated with a particular Box Hub. This is useful for accessing and managing the contents of a hub.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hub_identifier": {
+            "type": "string",
+            "description": "The unique ID representing a Box Hub, retrievable from the hub's URL."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the starting position for results when using marker-based pagination. Requires `usemarker` to be `true`."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page from a Box Hub. Specify an integer value to limit the number of items in each result set."
+          }
+        },
+        "required": [
+          "hub_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveCollectionById",
+      "description": "Retrieve details of a collection using its ID.\n\nUse this tool to get detailed information about a specific collection by providing its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_identifier": {
+            "type": "string",
+            "description": "The unique ID of the collection to retrieve details for."
+          }
+        },
+        "required": [
+          "collection_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveCollectionContents",
+      "description": "Fetch files and folders from a specific collection.\n\nThis tool retrieves the files and/or folders contained within a specified collection. It should be called when a user needs to access or browse the contents of a particular collection using its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The unique identifier for the collection whose contents are to be retrieved."
+          },
+          "attributes_to_include": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attributes to include in the response. Only the specified fields will be returned alongside the mini representation."
+          },
+          "response_offset": {
+            "type": "integer",
+            "description": "The starting position in the collection. Must not exceed 10000 to avoid errors."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Specifies the maximum number of items to return per page when retrieving the collection contents. This controls pagination and helps manage large datasets."
+          }
+        },
+        "required": [
+          "collection_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveEnterpriseArchives",
+      "description": "Retrieve archives for an enterprise from Box.\n\nThis tool retrieves archives for an enterprise using Box's API. It should be called when information about stored archives is needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of archive items to return per page when retrieving data."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Defines the position marker to start returning results for pagination in archive retrieval."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveEnterpriseGroups",
+      "description": "Retrieve all groups for an enterprise with admin rights.\n\nUse this tool to get a list of all groups within a specific enterprise. Requires admin permissions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_name_starts_with": {
+            "type": "string",
+            "description": "Returns groups whose names start with this search term."
+          },
+          "included_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of specific attributes to include in the response. Defaults to mini representation if unspecified."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of groups to return per page."
+          },
+          "starting_item_offset": {
+            "type": "integer",
+            "description": "The offset of the item at which to begin the response. Ensure the value does not exceed 10000 to avoid errors."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveEnterpriseMetadataTemplates",
+      "description": "Retrieve metadata templates for the user's enterprise.\n\nUsed to fetch all metadata templates designated for use within the user's enterprise.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Position marker to begin returning results, used with marker-based pagination. Requires `usemarker` to be `true`."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page when retrieving metadata templates."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFileDetails",
+      "description": "Fetch details about a specific file using its ID.\n\nUse this tool to get information about a file by providing its ID. It retrieves detailed metadata and properties of the file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file, found in the URL of the file in the web application. Example: from `https://*.app.box.com/files/123`, use `123`."
+          },
+          "included_file_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify attributes to include in the response as a list of strings. Additional attributes replace standard fields unless explicitly included. Metadata can be queried using 'metadata' with scope and key."
+          },
+          "etag_conditional_retrieval": {
+            "type": "string",
+            "description": "Provide the last observed etag value to retrieve the file only if it has changed. Returns a 304 status if unchanged."
+          },
+          "shared_link_with_optional_password": {
+            "type": "string",
+            "description": "Provide the shared link URL for the item. Use the format 'shared_link=[link]' or 'shared_link=[link]&shared_link_password=[password]' if a password is required."
+          },
+          "file_representations_request": {
+            "type": "string",
+            "description": "Request specific representations of a file using hints, e.g., '[jpg?dimensions=32x32][jpg?dimensions=64x64]'."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFileMetadata",
+      "description": "Retrieve all metadata for a specific file.\n\nThis tool is used to obtain comprehensive metadata information for a given file. It should be called when there is a need to access detailed metadata associated with a specific file ID in the Box service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier of a file, obtained from the URL in the Box web application. For example, from `https://*.app.box.com/files/123`, the `file_id` is `123`."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFileRequestInfo",
+      "description": "Retrieve information about a specific file request.\n\nThis tool retrieves detailed information about a file request using its unique identifier. It should be called when you need to access metadata or details related to a specific file request.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_request_unique_id": {
+            "type": "string",
+            "description": "The unique identifier for a file request, obtainable from the URL in the file request builder."
+          }
+        },
+        "required": [
+          "file_request_unique_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFileTemplateMetadata",
+      "description": "Retrieve metadata for a specific file template.\n\nUse this tool to get the metadata template instance applied to a file. It should be called when metadata information about a file is needed, such as tags, classifications, or other custom data types.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file, obtainable from the file URL in the Box web application."
+          },
+          "metadata_scope": {
+            "type": "string",
+            "description": "Defines the scope of the metadata template to be retrieved. Options are 'global' or 'enterprise'."
+          },
+          "metadata_template_name": {
+            "type": "string",
+            "description": "The name of the metadata template to retrieve for the specified file."
+          }
+        },
+        "required": [
+          "file_identifier",
+          "metadata_scope",
+          "metadata_template_name"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFileThumbnail",
+      "description": "Retrieves a thumbnail image of a specified file.\n\nThis tool retrieves a thumbnail of a file in various sizes, such as 32x32, 64x64, 128x128, and 256x256 in .png format, or 32x32, 160x160, and 320x320 in .jpg format. Use this tool to get a smaller image representation of images and videos.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the file. You can find this ID in the file URL on the Box web application."
+          },
+          "thumbnail_file_format": {
+            "type": "string",
+            "description": "Specify the file format for the thumbnail, either 'png' or 'jpg'."
+          },
+          "minimum_thumbnail_height": {
+            "type": "integer",
+            "description": "Specify the minimum height for the thumbnail image required. Accepts an integer value."
+          },
+          "minimum_thumbnail_width": {
+            "type": "integer",
+            "description": "The minimum width of the thumbnail to be retrieved. Specify an integer value."
+          },
+          "maximum_thumbnail_height": {
+            "type": "integer",
+            "description": "The maximum height of the thumbnail in pixels. Valid values depend on the specified format. For .png, maximum is 256; for .jpg, maximum is 320."
+          },
+          "maximum_thumbnail_width": {
+            "type": "integer",
+            "description": "The maximum width for the thumbnail image in pixels. Define the width according to the available sizes in .png or .jpg formats."
+          }
+        },
+        "required": [
+          "file_identifier",
+          "thumbnail_file_format"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFileVersion",
+      "description": "Retrieve a specific version of a file for premium Box users.\n\nUse this tool to fetch details about a specific version of a file stored on Box. Only applicable for Box users with premium accounts who have version tracking enabled.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "unique_file_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a file on Box. Obtainable from the file's URL (e.g., '123' in 'https://*.app.box.com/files/123')."
+          },
+          "file_version_identifier": {
+            "type": "string",
+            "description": "The unique ID representing the specific version of a file to retrieve."
+          },
+          "include_additional_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of additional attributes to include in the response. Specify as an array of strings. Only fields specified will be returned, along with the mini representation."
+          }
+        },
+        "required": [
+          "unique_file_identifier",
+          "file_version_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFileVersionLegalHolds",
+      "description": "Get details of legal holds on a specific file version.\n\nUse this tool to retrieve information about legal hold policies assigned to a specific file version. This is useful for compliance and legal purposes when you need to know which legal holds are applied.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_version_legal_hold_id": {
+            "type": "string",
+            "description": "The unique identifier of the file version legal hold to retrieve specific legal hold policy details."
+          }
+        },
+        "required": [
+          "file_version_legal_hold_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFolderItems",
+      "description": "Retrieve items in a specified folder, including files and links.\n\nUse this tool to get a list of items such as files, folders, and web links contained within a specific folder. To obtain details about the folder itself, use a different endpoint.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "Unique ID of a folder. Obtainable from the folder's URL. Root folder ID is always '0'."
+          },
+          "included_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attributes to include in the response. Specify fields normally omitted in standard responses or query metadata using the format 'metadata.<scope>.<key>'."
+          },
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Specifies the starting point for marker-based pagination. Requires 'usemarker' to be set to true."
+          },
+          "starting_item_offset": {
+            "type": "integer",
+            "description": "Specifies the starting point for the items to be returned. Must be an integer and cannot exceed 10000, or a 400 response is returned."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page. Specify an integer value."
+          },
+          "sort_attribute": {
+            "type": "string",
+            "description": "Specifies the secondary attribute for sorting folder items. Options: 'id', 'name', 'date', or 'size'. Not supported for marker-based pagination on root folders."
+          },
+          "sort_direction": {
+            "type": "string",
+            "description": "The direction to sort results: alphabetical ascending (ASC) or descending (DESC)."
+          },
+          "shared_link_credentials": {
+            "type": "string",
+            "description": "Provide the shared link URL and optional password to access items not explicitly shared with a user. Use 'shared_link=[link]' or 'shared_link=[link]&shared_link_password=[password]'."
+          },
+          "use_marker_based_pagination": {
+            "type": "boolean",
+            "description": "Set to true to enable marker-based pagination, which returns a marker for fetching the next page. Only one pagination method can be active at a time."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFolderLockDetails",
+      "description": "Retrieve lock details for a specific folder.\n\nUse this tool to get information about locks on a folder. Authentication as the owner or co-owner is required.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a folder. Obtainable by visiting the folder URL in the Box web app. The root folder is ID '0'."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveFolderMetadata",
+      "description": "Retrieve all metadata for a specific folder.\n\nUse this tool to get metadata details for any folder except the root folder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a folder, excluding the root folder with ID `0`. Obtainable from the URL when viewing a folder in Box."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveGlobalMetadataTemplates",
+      "description": "Fetches global metadata templates from Box.\n\nUse this tool to retrieve all available global metadata templates provided by Box for enterprises.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_start_marker": {
+            "type": "string",
+            "description": "Specifies the position marker to begin returning results for paginated data."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of metadata templates to return per page from the Box global templates."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveGroupInfo",
+      "description": "Retrieve detailed information about a specified group.\n\nThis tool fetches information about a group from Box. It's intended for use by group members or users with admin-level permissions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "description": "The unique identifier of the group to retrieve information for. Ensure the user has the necessary permissions."
+          },
+          "include_additional_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response. Only specified fields will be returned alongside default mini representation fields."
+          }
+        },
+        "required": [
+          "group_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveGroupMembership",
+      "description": "Fetch details of a specific group membership.\n\nThis tool retrieves details for a specific group membership. It should be called by group admins or users with admin-level permissions to access membership information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_membership_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific group membership to retrieve. Only admins or users with admin-level permissions can access this information."
+          },
+          "include_fields_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of specific attributes to include in the response, overriding standard fields."
+          }
+        },
+        "required": [
+          "group_membership_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveGroupMemberships",
+      "description": "Fetch members of a specified group.\n\nRetrieves all the members of a specified group. This tool should be called when you need to get a list of users in a group. Note that access is restricted to members of the group or users with admin-level permissions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_identifier": {
+            "type": "string",
+            "description": "The unique ID of the group to fetch its members. Only members or admins can access this."
+          },
+          "max_items_per_page": {
+            "type": "integer",
+            "description": "Specify the maximum number of members to retrieve per page."
+          },
+          "response_offset": {
+            "type": "integer",
+            "description": "The starting point for retrieving members. Must not exceed 10000 to avoid errors."
+          }
+        },
+        "required": [
+          "group_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveLegalHoldPolicies",
+      "description": "Retrieve a list of enterprise legal hold policies.\n\nUse this tool to obtain a list of legal hold policies associated with an enterprise. Ideal for managing or reviewing legal compliance requirements.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "policy_name_prefix": {
+            "type": "string",
+            "description": "Limits results to policies where names start with this term. It's case-insensitive."
+          },
+          "response_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response. Only the specified fields and mini representation fields will be returned."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "The position marker to start returning results, used for marker-based pagination. Requires `usemarker` to be `true`."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page. This controls the number of legal hold policies retrieved in a single request."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveLegalHoldPolicy",
+      "description": "Retrieve information about a specific legal hold policy.\n\nThis tool is used to fetch details of a legal hold policy based on its ID. It should be called when users need to access information about a particular legal hold policy.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "legal_hold_policy_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific legal hold policy to retrieve."
+          }
+        },
+        "required": [
+          "legal_hold_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveLegalHoldPolicyAssignment",
+      "description": "Retrieve details of a specific legal hold policy assignment.\n\nUse this tool to get information about a specific legal hold policy assignment by its ID. It provides details such as the policy name, status, and related information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "legal_hold_policy_assignment_id": {
+            "type": "string",
+            "description": "The unique identifier for the legal hold policy assignment to retrieve details about."
+          }
+        },
+        "required": [
+          "legal_hold_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveMetadataCascadePolicy",
+      "description": "Retrieve a specific metadata cascade policy for a folder.\n\nThis tool retrieves detailed information about a specific metadata cascade policy that is assigned to a folder. Use this when you need to access the policy information by its unique ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "metadata_cascade_policy_id": {
+            "type": "string",
+            "description": "The unique identifier for the metadata cascade policy to retrieve."
+          }
+        },
+        "required": [
+          "metadata_cascade_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveMetadataTemplate",
+      "description": "Retrieve a metadata template by scope and template key.\n\nThis tool retrieves a metadata template using its `scope` and `templateKey`. It is useful for accessing specific template details for Box. To find these values, list all templates for an enterprise or globally, or list those applied to specific files or folders.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "metadata_template_scope": {
+            "type": "string",
+            "description": "Specifies the scope for the metadata template. Choose between 'global' or 'enterprise'."
+          },
+          "metadata_template_name": {
+            "type": "string",
+            "description": "The name of the metadata template to retrieve its details."
+          }
+        },
+        "required": [
+          "metadata_template_scope",
+          "metadata_template_name"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveRetentionPolicyAssignment",
+      "description": "Fetch details of a retention policy assignment by ID.\n\nUse this tool to retrieve information about a specific retention policy assignment by providing the assignment ID. Useful for managing and reviewing data retention policies in Box.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "retention_policy_assignment_id": {
+            "type": "string",
+            "description": "The ID of the specific retention policy assignment to retrieve details for."
+          },
+          "include_fields_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response. If specified, standard fields are excluded unless explicitly mentioned."
+          }
+        },
+        "required": [
+          "retention_policy_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveSharedFileInfo",
+      "description": "Retrieve file information from a shared link.\n\nFetches details of a file using a shared link, which may originate within the current enterprise or externally. Useful for accessing file metadata when you only have the shared link.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shared_link_credentials": {
+            "type": "string",
+            "description": "A header string containing the shared link and optional password. Format: `shared_link=[link]&shared_link_password=[password]`."
+          },
+          "include_attributes_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response, specifying non-standard fields and affecting returned data format."
+          },
+          "etag_for_change_detection": {
+            "type": "string",
+            "description": "Pass the last observed etag value to return the item only if it has changed."
+          }
+        },
+        "required": [
+          "shared_link_credentials"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveSharedWebLink",
+      "description": "Retrieve information about a shared web link using a shared link.\n\nThis tool is used to obtain details about a shared web link when you have a shared link, regardless of its origin.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shared_link_header": {
+            "type": "string",
+            "description": "A string containing the shared link and optional password in the format: 'shared_link=[link]&shared_link_password=[password]'."
+          },
+          "include_attributes_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response. Only specified fields and fields for the mini representation will be returned."
+          },
+          "etag_if_updated_only": {
+            "type": "string",
+            "description": "Provide the last observed etag value to only return the web link if it has been updated. This helps avoid unnecessary data transfer if no changes have occurred."
+          }
+        },
+        "required": [
+          "shared_link_header"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveShieldListById",
+      "description": "Retrieve details of a specific shield list by ID.\n\nUse this tool to get information about a shield list using its unique ID. It's called to access details of specific shield lists when needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "shield_list_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a shield list. Retrieve this ID by calling the endpoint that lists all shield lists for your enterprise."
+          }
+        },
+        "required": [
+          "shield_list_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveSignRequestById",
+      "description": "Retrieve details of a specific sign request by ID.\n\nUse this tool to obtain information about a sign request using its unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "signature_request_id": {
+            "type": "string",
+            "description": "The unique identifier for the signature request to retrieve."
+          }
+        },
+        "required": [
+          "signature_request_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveTaskAssignmentInfo",
+      "description": "Retrieve detailed information about a task assignment.\n\nThis tool is used to get information on a specific task assignment by its ID. It can be called when users need to understand the status, assignee, or other details related to a task assignment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_assignment_id": {
+            "type": "string",
+            "description": "The unique identifier for the task assignment to retrieve its details."
+          }
+        },
+        "required": [
+          "task_assignment_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveTaskInformation",
+      "description": "Fetch details of a specific task by ID.\n\nThis tool retrieves information about a specific task using its ID. It should be called when you need detailed information about a particular task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific task to retrieve information about."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveTrashedFile",
+      "description": "Retrieve a file that has been moved to the trash.\n\nThis tool retrieves details of a specific file that has been directly moved to the trash. It cannot be used if one of its parent folders was trashed instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_identifier": {
+            "type": "string",
+            "description": "The unique identifier of a file moved to trash, obtained from the file's URL in the web application."
+          },
+          "include_attributes_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attributes to include in the response. Only specified fields and mini representation fields are returned."
+          }
+        },
+        "required": [
+          "file_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveTrashedFolder",
+      "description": "Retrieve a specific folder from the trash.\n\nThis tool retrieves a folder that has been specifically moved to the trash. It can only be used if the folder itself, rather than a parent folder, is in the trash.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a folder. Obtainable from the folder's URL in the web application. '0' represents the root folder."
+          },
+          "include_attributes_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attribute names to include in the response, specifying non-standard fields for retrieval."
+          }
+        },
+        "required": [
+          "folder_identifier"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveTrashedItems",
+      "description": "Retrieve files and folders from the trash.\n\nUse this tool to access files and folders that have been moved to the trash. Supports retrieval of specific attributes and pagination options.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attributes to include in the response, such as non-default fields. Only these and mini representation fields will be returned."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "Specify the maximum number of items to return per page when retrieving trashed items. This value controls pagination to limit the items returned in a single request."
+          },
+          "pagination_offset": {
+            "type": "integer",
+            "description": "The index to start retrieving items from the trash. Must be less than or equal to 10000."
+          },
+          "pagination_marker": {
+            "type": "string",
+            "description": "Defines the position marker for marker-based pagination. Requires 'use_marker_based_pagination' to be true."
+          },
+          "sort_direction": {
+            "type": "string",
+            "description": "The direction to sort results: 'ASC' for ascending or 'DESC' for descending alphabetical order."
+          },
+          "secondary_sort_attribute": {
+            "type": "string",
+            "description": "Defines the second attribute by which items are sorted, such as 'name', 'date', or 'size'. Unsupported with marker-based pagination."
+          },
+          "use_marker_based_pagination": {
+            "type": "boolean",
+            "description": "Set to true to use marker-based pagination instead of offset-based pagination, allowing retrieval of the next page with a 'marker' field."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveTrashedWebLink",
+      "description": "Retrieves a web link that has been moved to the trash.\n\nUse this tool to get information about a specific web link that has been moved to the trash. Call this when you need to access details of a trashed web link by its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "web_link_id": {
+            "type": "string",
+            "description": "The unique identifier of the web link to retrieve from the trash."
+          },
+          "include_fields_in_response": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of attributes to include in the response, overriding standard fields; only mini representation plus these fields will be returned."
+          }
+        },
+        "required": [
+          "web_link_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveUserCollections",
+      "description": "Retrieve collections for a user, including favorites.\n\nThis tool retrieves all collections for a specified user, currently supporting only the 'favorites' collection.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requested_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of attribute names to include in the response. Only specified fields will be returned along with the mini representation."
+          },
+          "pagination_offset": {
+            "type": "integer",
+            "description": "Offset of the item to start the response. Must be 10000 or less to avoid rejection with a 400 error."
+          },
+          "maximum_items_per_page": {
+            "type": "integer",
+            "description": "The maximum number of items to return per page when retrieving user collections."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "BoxApi_RetrieveWebLinkInfo",
+      "description": "Retrieve information about a specific web link.\n\nThis tool is used to get details about a web link by its ID. Call this tool when you need information regarding a particular web link from the Box service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "web_link_id": {
+            "type": "string",
+            "description": "The unique identifier for the web link to retrieve information about."
+          },
+          "shared_link_access_details": {
+            "type": "string",
+            "description": "The URL and optional password for accessing the shared link, formatted as `shared_link=[link]` or `shared_link=[link]&shared_link_password=[password]`. Use this to access items not explicitly shared with a user."
+          }
+        },
+        "required": [
+          "web_link_id"
+        ]
+      }
+    },
+    {
+      "name": "BoxApi_UnmarkBoxDocTemplate",
+      "description": "Unmarks a file as a Box Doc Gen template.\n\nThis tool should be called to remove the designation of a Box file as a Doc Gen template. It confirms whether the unmarking was successful.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_id_to_unmark": {
+            "type": "string",
+            "description": "The ID of the file that will no longer be marked as a Box Doc Gen template."
+          }
+        },
+        "required": [
+          "file_id_to_unmark"
+        ]
+      }
+    }
+  ]
+}

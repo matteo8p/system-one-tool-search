@@ -1,0 +1,3899 @@
+{
+  "app": "ClickupApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "ClickupApi_AddChatViewComment",
+      "description": "Add a new comment to a Chat view.\n\nUse this tool to add a comment to a Chat view in ClickUp. This can be used to facilitate discussion and share information in a specific View context.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_text": {
+            "type": "string",
+            "description": "The text content of the comment to be added to the Chat view."
+          },
+          "send_notifications_to_all": {
+            "type": "boolean",
+            "description": "Set to true to send notifications to everyone, including the comment creator."
+          },
+          "view_id": {
+            "type": "string",
+            "description": "The ID of the Chat view where the comment will be added. Expected as a string."
+          }
+        },
+        "required": [
+          "comment_text",
+          "send_notifications_to_all",
+          "view_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddChecklistItemClickup",
+      "description": "Add an item to a checklist in ClickUp tasks.\n\nUse this tool to add a new line item to an existing checklist within a task in ClickUp. This can be useful for task management and ensuring all steps are documented within a checklist.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checklist_identifier": {
+            "type": "string",
+            "description": "A unique identifier for the checklist. Must be in UUID format."
+          },
+          "assignee_user_id": {
+            "type": "integer",
+            "description": "The unique ID of the user assigned to the checklist item. This should be an integer value representing the user's ID."
+          },
+          "checklist_item_name": {
+            "type": "string",
+            "description": "The name of the checklist item to be added. This should clearly describe the task or item to be completed."
+          }
+        },
+        "required": [
+          "checklist_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddChecklistToTask",
+      "description": "Add a new checklist to a task in ClickUp.\n\nUse this tool to add a checklist to a specific task in ClickUp by providing the task ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checklist_name": {
+            "type": "string",
+            "description": "The name or title of the checklist to be added to the task. It should be a descriptive string identifying the purpose or contents of the checklist."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "A unique identifier for the task to which the checklist will be added. It can be a custom or default task ID."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id_for_custom_task": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when 'custom_task_ids' is set to true. It's necessary to reference tasks by custom IDs."
+          }
+        },
+        "required": [
+          "checklist_name",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddCommentToList",
+      "description": "Add a comment to a specific list in ClickUp.\n\nThis tool allows you to add a comment to a specified list in ClickUp. Use it when you need to provide additional information or feedback on a list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assignee_id": {
+            "type": "integer",
+            "description": "The ID of the user to whom the comment is assigned. This should be an integer value representing the user's unique identifier."
+          },
+          "comment_text": {
+            "type": "string",
+            "description": "The text of the comment to be added to the list. This should contain the message or information you wish to convey."
+          },
+          "list_identifier": {
+            "type": "integer",
+            "description": "The unique ID of the list where the comment will be added."
+          },
+          "notify_all": {
+            "type": "boolean",
+            "description": "If true, notifications are sent to everyone, including the comment creator."
+          }
+        },
+        "required": [
+          "assignee_id",
+          "comment_text",
+          "list_identifier",
+          "notify_all"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddFolderlessListToSpace",
+      "description": "Add a new folderless list to a specified space.\n\nThis tool is used to create a new list within a specified space in ClickUp without associating it with a folder. It facilitates the organization of tasks directly within the space.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_name": {
+            "type": "string",
+            "description": "The name of the new list to be created within the space."
+          },
+          "space_id": {
+            "type": "integer",
+            "description": "The unique identifier of the space where the list will be added."
+          },
+          "due_date_timestamp": {
+            "type": "integer",
+            "description": "An integer representing the UNIX timestamp for the list's due date. This defines the deadline for the list."
+          },
+          "include_due_time": {
+            "type": "boolean",
+            "description": "Set to true if the due date should include a specific time."
+          },
+          "list_color_status": {
+            "type": "string",
+            "description": "Specifies the color representing the List. This is for visual identification and does not affect task statuses."
+          },
+          "list_description": {
+            "type": "string",
+            "description": "A text description for the new list. Use plain text. For markdown, use `markdown_content`."
+          },
+          "list_markdown_description": {
+            "type": "string",
+            "description": "Markdown formatted description for the list. Use this instead of a plain text description."
+          },
+          "list_owner_user_id": {
+            "type": "integer",
+            "description": "The user ID for the list owner to be assigned to the new list."
+          },
+          "list_priority_level": {
+            "type": "integer",
+            "description": "Set the priority level for the list. It should be an integer value indicating the list's urgency or importance."
+          }
+        },
+        "required": [
+          "list_name",
+          "space_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddGuestToFolder",
+      "description": "Share a folder with a guest in ClickUp's Enterprise Plan.\n\nThis tool shares a specific folder with a guest, available only for ClickUp Workspaces on the Enterprise Plan. Use it to collaborate by granting access to specified guests.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "integer",
+            "description": "The unique integer ID of the folder to be shared with the guest."
+          },
+          "guest_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the guest to whom the folder will be shared. This should be an integer representing the guest's ID."
+          },
+          "guest_permission_level": {
+            "type": "string",
+            "description": "Defines guest's access level: 'read' for view only, 'comment', 'edit', or 'create' for full access."
+          },
+          "include_shared_items": {
+            "type": "boolean",
+            "description": "Set to true to include details of items shared with the guest. Default is true."
+          }
+        },
+        "required": [
+          "folder_id",
+          "guest_identifier",
+          "guest_permission_level"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddGuestToList",
+      "description": "Add a guest to a specific list in ClickUp.\n\nThis tool adds a guest to a list within ClickUp, available only for Enterprise Plan workspaces.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "guest_id": {
+            "type": "integer",
+            "description": "The unique identifier for the guest to be added. This should be an integer value."
+          },
+          "guest_permission_level": {
+            "type": "string",
+            "description": "Permission level for the guest on the list. Options are `read`, `comment`, `edit`, or `create`."
+          },
+          "list_id": {
+            "type": "integer",
+            "description": "The identifier of the list to which the guest will be added."
+          },
+          "include_shared_details": {
+            "type": "boolean",
+            "description": "Set to false to exclude shared item details from the guest view; defaults to true to include them."
+          }
+        },
+        "required": [
+          "guest_id",
+          "guest_permission_level",
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddSpaceTaskTag",
+      "description": "Add a new task tag to a specified space in ClickUp.\n\nUse this tool to create a new tag for tasks within a specific space in ClickUp. It's useful for organizing tasks by category or priority.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the space where the tag will be added. It must be an integer."
+          },
+          "tag_background_color": {
+            "type": "string",
+            "description": "Hex code representing the background color for the tag. It should be a string in the format '#RRGGBB'."
+          },
+          "tag_foreground_color": {
+            "type": "string",
+            "description": "Hex code for the tag's foreground color. It defines the text color of the tag."
+          },
+          "tag_name": {
+            "type": "string",
+            "description": "Name of the new tag to be added to the space. It should be a descriptive and concise identifier for categorizing tasks."
+          }
+        },
+        "required": [
+          "space_identifier",
+          "tag_background_color",
+          "tag_foreground_color",
+          "tag_name"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddSpaceView",
+      "description": "Add a new view to a ClickUp space.\n\n    Use this tool to add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view to a ClickUp Space.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "space_id": {
+            "type": "integer",
+            "description": "The unique identifier of the ClickUp space where the view will be added. It should be an integer.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddTagToTask",
+      "description": "Add a tag to a specific task in ClickUp.\n\nUse this tool to assign a tag to a task in ClickUp by specifying the task ID and tag name. It helps in organizing and categorizing tasks efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "description": "Specifies the media type of the request. Typically set to 'application/json'."
+          },
+          "tag_name": {
+            "type": "string",
+            "description": "The name of the tag to add to the task. This should be a string representing the desired tag."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the task to which the tag will be added. Can be a custom task ID if specified."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true if you want to reference a task using its custom task ID."
+          },
+          "workspace_id_if_custom_task_ids": {
+            "type": "integer",
+            "description": "Workspace ID required when referencing a task by its custom task ID. Only needed if `custom_task_ids=true`."
+          }
+        },
+        "required": [
+          "content_type",
+          "tag_name",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddTagToTimeEntry",
+      "description": "Add a label to a specific time entry in ClickUp.\n\n    This tool is used to attach a label to a time entry for a specific team in ClickUp. It should be called when you want to organize or categorize time entries with tags for better tracking and management.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace where the time entry is located. This is required to specify which team the tag should be added to.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddTargetToGoal",
+      "description": "Add a target to a specific goal in ClickUp.\n\nUse this tool to add a key result target to an existing goal in ClickUp, enhancing goal tracking and achievement.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "goal_identifier": {
+            "type": "string",
+            "description": "The unique identifier (UUID) of the goal to which the target will be added."
+          },
+          "initial_value_steps": {
+            "type": "integer",
+            "description": "Specify the starting value for the target's progress steps, as an integer."
+          },
+          "linked_task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of task IDs to associate the target with tasks."
+          },
+          "list_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of List IDs to associate the target with multiple Lists."
+          },
+          "target_name": {
+            "type": "string",
+            "description": "Specify the name for the target being added to the goal. It should be a descriptive label for easy identification."
+          },
+          "target_owners_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "An array of user IDs representing the owners of the key result target."
+          },
+          "target_steps_end": {
+            "type": "integer",
+            "description": "Specify the final value for the target steps. It indicates the goal completion threshold."
+          },
+          "target_type": {
+            "type": "string",
+            "description": "Specify the type of target (key result) as one of the following: `number`, `currency`, `boolean`, `percentage`, or `automatic`."
+          },
+          "target_unit": {
+            "type": "string",
+            "description": "Specify the unit for the target if using types like number, currency, or percentage."
+          }
+        },
+        "required": [
+          "goal_identifier",
+          "initial_value_steps",
+          "linked_task_ids",
+          "list_ids",
+          "target_name",
+          "target_owners_ids",
+          "target_steps_end",
+          "target_type",
+          "target_unit"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddTaskComment",
+      "description": "Add a new comment to a specific task on ClickUp.\n\nThis tool allows users to add a new comment to a specified task on ClickUp. It should be called when there's a need to comment on a task, offering a way to communicate updates, feedback, or any relevant information directly related to the task in question.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_content": {
+            "type": "string",
+            "description": "The text of the comment to be added to the task. It should contain any updates, feedback, or relevant information."
+          },
+          "send_notifications_to_all": {
+            "type": "boolean",
+            "description": "If true, notifications will be sent to everyone, including the creator of the comment."
+          },
+          "specific_task_id": {
+            "type": "string",
+            "description": "The ID of the task to add the comment to. Required for identifying the target task."
+          },
+          "assignee_group": {
+            "type": "string",
+            "description": "Specifies a group of users (as a comma-separated string) to be assigned to the comment. Ensure the group is relevant to the task."
+          },
+          "comment_assignee_id": {
+            "type": "integer",
+            "description": "An integer representing the user ID of the assignee for the comment on the task."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id_for_custom_task": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing a task by its custom task ID (set `custom_task_ids` to true)."
+          }
+        },
+        "required": [
+          "comment_content",
+          "send_notifications_to_all",
+          "specific_task_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddTaskToClickupList",
+      "description": "Add a task to an additional list in ClickUp.\n\nThis tool adds a specified task to an additional list in ClickUp, requiring the 'Tasks in Multiple List' ClickApp to be enabled. Use this tool to manage tasks across multiple lists efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "target_list_id": {
+            "type": "integer",
+            "description": "The unique identifier for the target list where the task will be added. This is required to associate the task with the correct list in ClickUp."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "Specify the ID of the task to be added to an additional list in ClickUp."
+          }
+        },
+        "required": [
+          "target_list_id",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddViewToClickupList",
+      "description": "Add various views to a ClickUp list.\n\n    Use this tool to add different types of views (List, Board, Calendar, etc.) to a specific ClickUp list using the list ID.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "clickup_list_id": {
+            "type": "integer",
+            "description": "An integer representing the ID of the ClickUp list to which the view will be added.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_AddViewToFolder",
+      "description": "Add various view types to a ClickUp folder.\n\n    Use this tool to add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view to a specific folder in ClickUp.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "folder_id": {
+            "type": "integer",
+            "description": "The unique integer ID of the ClickUp folder where the view will be added. Required for specifying the target folder.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ClickupLegacyTimeTracking",
+      "description": "Log time entry for a ClickUp task using legacy endpoint.\n\nThis tool allows logging time entries for a specific ClickUp task using a legacy API endpoint. It should be called when you need to record time spent on tasks, although it's recommended to use the updated Time Tracking API for new implementations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "clickup_task_id": {
+            "type": "string",
+            "description": "The unique identifier of the task for which time is being logged. This can refer to either the standard task ID or a custom task ID if specified."
+          },
+          "end_timestamp": {
+            "type": "integer",
+            "description": "Epoch timestamp indicating when the time tracking ended for the task."
+          },
+          "start_time_unix_epoch": {
+            "type": "integer",
+            "description": "The start time of the time entry in Unix epoch format. This is required to log time for a task."
+          },
+          "time_spent_seconds": {
+            "type": "integer",
+            "description": "Duration of time spent on the task in seconds. This is the time you want to log for the specific task."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when `custom_task_ids` is `true`."
+          }
+        },
+        "required": [
+          "clickup_task_id",
+          "end_timestamp",
+          "start_time_unix_epoch",
+          "time_spent_seconds"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ConfigureWorkspaceGuest",
+      "description": "Configure options for a guest in a workspace.\n\nThis tool adjusts settings for a guest in a ClickUp workspace, specifically for teams on the Enterprise Plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "guest_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the guest to be configured in the workspace."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique identifier for the ClickUp workspace where the guest is being configured. This is required for identifying the specific workspace."
+          },
+          "allow_guest_to_edit_tags": {
+            "type": "boolean",
+            "description": "Set to true to allow the guest to edit tags in the workspace; false to disallow."
+          },
+          "allow_view_creation": {
+            "type": "boolean",
+            "description": "A boolean to specify if the guest can create views. True allows view creation, false denies it."
+          },
+          "allow_viewing_points_estimated": {
+            "type": "boolean",
+            "description": "Specify if the guest can view estimated points in the workspace. True allows viewing; false restricts it."
+          },
+          "allow_viewing_time_spent": {
+            "type": "boolean",
+            "description": "Set to true to allow the guest to view time spent on tasks, false to restrict."
+          },
+          "can_see_time_estimates": {
+            "type": "boolean",
+            "description": "Determines if the guest can view time estimates. Use true to allow, false to restrict."
+          },
+          "guest_custom_role_id": {
+            "type": "integer",
+            "description": "An integer representing the custom role ID assigned to the guest in the workspace."
+          }
+        },
+        "required": [
+          "guest_identifier",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateClickupList",
+      "description": "Create a new list in a ClickUp folder.\n\nUse this tool to add a new list to a specified folder in ClickUp. Ideal for organizing tasks or projects within a folder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "integer",
+            "description": "The unique integer identifier for the folder where the new list will be added."
+          },
+          "list_name": {
+            "type": "string",
+            "description": "The name of the new list to be created within the specified ClickUp folder."
+          },
+          "due_date_timestamp": {
+            "type": "integer",
+            "description": "The due date for the list in Unix timestamp format. Determines when the list should be completed."
+          },
+          "formatted_list_description": {
+            "type": "string",
+            "description": "Provide a markdown-formatted description for the List. Use this instead of plain text content."
+          },
+          "include_time_in_due_date": {
+            "type": "boolean",
+            "description": "Set to true to include a specific time with the due date."
+          },
+          "list_assignee_user_id": {
+            "type": "integer",
+            "description": "The user ID to assign this list to a specific user. This identifies who will be responsible for the list."
+          },
+          "list_color": {
+            "type": "string",
+            "description": "Specifies the color of the List, not related to task statuses."
+          },
+          "list_description": {
+            "type": "string",
+            "description": "A plain text description for the list. Use this to provide details about the list's purpose."
+          },
+          "list_priority": {
+            "type": "integer",
+            "description": "An integer value indicating the priority of the list, where a higher number typically means higher priority."
+          }
+        },
+        "required": [
+          "folder_id",
+          "list_name"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateFolderFromTemplate",
+      "description": "Creates a new folder from a template in a ClickUp space.\n\n    This tool creates a new folder using a predefined template within a specified ClickUp space. It can also incorporate nested assets like lists and tasks from the template into the new folder. Templates must be added to your Workspace before use. The operation can be executed asynchronously or synchronously.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "clickup_space_id": {
+            "type": "string",
+            "description": "ID of the ClickUp Space where the folder will be created.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "folder_template_id": {
+            "type": "string",
+            "description": "The ID of the folder template to be used for creating a new folder in a ClickUp space. Ensure the template is added to your Workspace.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateFolderInSpace",
+      "description": "Add a new Folder to a Space in ClickUp.\n\nThis tool allows you to create a new folder within a specified space in ClickUp. Use it when you need to organize tasks or projects into a new folder under an existing space.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_name": {
+            "type": "string",
+            "description": "The name of the new folder to be created in the specified space. It should be a string representing the folder's title."
+          },
+          "space_id": {
+            "type": "integer",
+            "description": "The unique identifier for the ClickUp Space where the folder will be created. It should be an integer."
+          }
+        },
+        "required": [
+          "folder_name",
+          "space_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateListFromFolderTemplate",
+      "description": "Create a new list in a folder using a template.\n\n    Use this tool to create a new list in a ClickUp folder using an existing list template. Ensure the template is added to your Workspace library before invoking this tool. The tool returns the future List ID immediately, though the list creation may continue asynchronously.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "folder_identifier": {
+            "type": "string",
+            "description": "The ID of the folder where the new list will be created using the specified template.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "template_id_for_list_creation": {
+            "type": "string",
+            "description": "ID of the template to use for creating a new list in the folder. Ensure the template is added to your Workspace library.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateListFromTemplate",
+      "description": "Create a new list in a ClickUp space using a template.\n\n    This tool creates a new list within a specified ClickUp space using a provided list template. Publicly shared templates must be added to the Workspace before they can be used. The operation can be performed asynchronously or synchronously based on the 'return_immediately' parameter.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "space_id_for_list_creation": {
+            "type": "string",
+            "description": "ID of the ClickUp Space where the new List will be created using the template.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "template_id": {
+            "type": "string",
+            "description": "ID of the template to use for creating the list in the specified ClickUp space. It must be accessible in your Workspace.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateNewClickupTask",
+      "description": "Create a new task in ClickUp.\n\n    This tool is used to create a new task in a specified list on ClickUp. It should be called when you need to add a task to your ClickUp project management system.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "target_list_id": {
+            "type": "integer",
+            "description": "The ID of the list where the new task will be created. This should be an integer identifying the list in ClickUp.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateSpaceInWorkspace",
+      "description": "Add a new Space to a Workspace.\n\n    Use this tool to create a new space within a specified workspace on ClickUp. It should be called when a user wants to organize tasks or projects under a new space in their team environment.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace where the new space will be added. It should be an integer value.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateTaskFromTemplate",
+      "description": "Create a task using an existing template.\n\nThis tool creates a new task in ClickUp using a specified task template from your workspace. Templates must be added to your Workspace before use. Ideal for automating the creation of standardized tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "target_list_id": {
+            "type": "integer",
+            "description": "The ID of the list where the task will be created. This should be an integer associated with the desired list in your workspace."
+          },
+          "task_name": {
+            "type": "string",
+            "description": "The name of the task to be created using the template."
+          },
+          "task_template_id": {
+            "type": "string",
+            "description": "A string representing the ID of the task template to be used for task creation. Ensure the template is added to your workspace."
+          }
+        },
+        "required": [
+          "target_list_id",
+          "task_name",
+          "task_template_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateTeamView",
+      "description": "Add various views to a workspace at the Everything Level.\n\n    This tool allows you to add different types of views such as List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt to a specified workspace within a team. Use this when you need to create or organize views for better workspace management.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique identifier for the workspace where the view will be added. This corresponds to the team or workspace ID.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateThreadedComment",
+      "description": "Create a threaded comment in a ClickUp task.\n\n    This tool is used to create a threaded comment as a reply to an existing comment in a ClickUp task. It is useful when you want to continue a discussion or provide additional information to a specific comment thread.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "parent_comment_id": {
+            "type": "integer",
+            "description": "The ID of the parent comment to which the threaded reply will be attached. It should be an integer.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateTimeEntry",
+      "description": "Create a new time entry for tracking work.\n\n    Use this tool to log a new time entry for a specific team. If the duration is negative, it indicates that a timer is running for the user.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "team_id_numeric": {
+            "type": "integer",
+            "description": "The numeric ID of the workspace. Required if referencing a task by custom task ID.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Required if `custom_task_ids` is true. Provide the Workspace ID for the team.  Only used when mode is 'execute'."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task id.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateUserGroup",
+      "description": "Create a user group within a ClickUp workspace.\n\nUse this tool to organize and manage users by creating a user group within a specific ClickUp workspace. Note that adding a guest with view-only permissions converts them to a paid guest, potentially incurring additional costs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "The name of the user group to be created within the workspace. This should be a descriptive name to identify the group easily."
+          },
+          "user_group_members": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "List of user IDs to include in the user group. Each ID should be an integer representing a user within the workspace."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique ID of the ClickUp workspace where the user group will be created."
+          },
+          "group_handle": {
+            "type": "string",
+            "description": "A unique string identifier for the user group to be created. This will be used as the group's handle within the workspace."
+          }
+        },
+        "required": [
+          "group_name",
+          "user_group_members",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_CreateWorkspaceGoal",
+      "description": "Add a new goal to a specified workspace.\n\nThis tool allows you to create a new goal in a specific workspace by providing the necessary details. Use it to set objectives and track progress within teams.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "allow_multiple_owners": {
+            "type": "boolean",
+            "description": "Set to true to allow a goal to have multiple owners, or false for a single owner."
+          },
+          "due_date_timestamp": {
+            "type": "integer",
+            "description": "The due date for the goal as a Unix timestamp in milliseconds. Represents when the goal should be completed."
+          },
+          "goal_color": {
+            "type": "string",
+            "description": "The color code for the goal. Expected to be a string representing a color, such as a hex code like '#FF5733'."
+          },
+          "goal_description": {
+            "type": "string",
+            "description": "A brief explanation of the goal to be added, providing context and details."
+          },
+          "goal_name": {
+            "type": "string",
+            "description": "The name or title of the goal to be added to the workspace."
+          },
+          "goal_owners": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Array of user IDs for those assigned to own the goal, allowing multiple owners."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace where the goal will be added. This is a numeric value."
+          }
+        },
+        "required": [
+          "allow_multiple_owners",
+          "due_date_timestamp",
+          "goal_color",
+          "goal_description",
+          "goal_name",
+          "goal_owners",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteChecklist",
+      "description": "Deletes a checklist from a task in ClickUp.\n\nUse this tool to delete a specific checklist from a task in ClickUp by providing the checklist ID. Ideal for when you need to manage or reorganize task checklists.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checklist_id": {
+            "type": "string",
+            "description": "The unique identifier for the checklist to be deleted. It should be in UUID format."
+          }
+        },
+        "required": [
+          "checklist_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteGoal",
+      "description": "Deletes a goal from your workspace in ClickUp.\n\nUse this tool to remove a specified goal from your ClickUp workspace by providing the goal ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "Specify the Content-Type header. Typically set to 'application/json'."
+          },
+          "goal_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the goal to be deleted. It must be a valid UUID."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "goal_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteGoalTarget",
+      "description": "Delete a target from a goal in ClickUp.\n\nUse this tool to delete a key result (target) from a goal in ClickUp when a specific target needs to be removed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "goal_target_id": {
+            "type": "string",
+            "description": "The unique identifier (UUID) of the key result to delete from the goal in ClickUp."
+          }
+        },
+        "required": [
+          "goal_target_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteSpaceTag",
+      "description": "Delete a task tag from a space in ClickUp.\n\n    Use this tool to delete a specific task tag from a designated space in ClickUp. Ideal for cleaning up or reorganizing tags within a space.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "space_identifier": {
+            "type": "integer",
+            "description": "The unique identifier of the space from which the tag will be deleted. This should be an integer value.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "tag_name_to_delete": {
+            "type": "string",
+            "description": "The name of the tag to be deleted from the specified space. Ensure this tag name exists in the target space.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteTask",
+      "description": "Delete a task from your ClickUp Workspace.\n\nUse this tool to delete a specific task from your ClickUp Workspace by providing the task ID. It should be called when you want to permanently remove a task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "description": "Specify the media type of the resource. Typically set as 'application/json'."
+          },
+          "task_id": {
+            "type": "string",
+            "description": "The ID of the task to be deleted. This is mandatory and should be a valid task identifier."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true if referencing a task by custom task ID is required."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing a task by its custom task ID. Required if `custom_task_ids` is true."
+          }
+        },
+        "required": [
+          "content_type",
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteTaskChecklistItem",
+      "description": "Delete an item from a task checklist in ClickUp.\n\nUse this tool to delete a specific line item from a checklist associated with a task. Ideal for managing and updating task checklists by removing unnecessary or completed items.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checklist_identifier": {
+            "type": "string",
+            "description": "The unique identifier (UUID) for the checklist. Used to specify the checklist from which the item will be deleted."
+          },
+          "checklist_item_uuid": {
+            "type": "string",
+            "description": "The unique identifier (UUID) of the checklist item to be deleted."
+          }
+        },
+        "required": [
+          "checklist_identifier",
+          "checklist_item_uuid"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteTaskComment",
+      "description": "Delete a comment from a task.\n\nUse this tool to delete a specific comment from a task. It should be called when you need to remove a comment based on its unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_id": {
+            "type": "integer",
+            "description": "The unique integer identifier of the comment to be deleted."
+          }
+        },
+        "required": [
+          "comment_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteTimeEntry",
+      "description": "Deletes a time entry from a ClickUp workspace.\n\nUse this tool to delete a specific time entry from a ClickUp workspace. This should be called when you need to remove a recorded time entry by specifying the team and timer identifiers.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "Specify the content type of the request, usually 'application/json'."
+          },
+          "timer_ids_to_delete": {
+            "type": "integer",
+            "description": "Comma-separated list of timer IDs to delete."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique identifier for the ClickUp workspace from which you want to delete the time entry."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "timer_ids_to_delete",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteUserGroup",
+      "description": "Delete a user group from your ClickUp workspace.\n\nThis tool removes a user group from your ClickUp workspace based on the provided group ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_group_id": {
+            "type": "string",
+            "description": "The identifier of the user group to be deleted from the workspace."
+          }
+        },
+        "required": [
+          "user_group_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteView",
+      "description": "Delete a specified view from ClickUp.\n\nUse this tool to delete a specific view in ClickUp by providing the view ID. Useful for managing and organizing views by removing those that are no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "view_id": {
+            "type": "string",
+            "description": "The ID of the view to be deleted in ClickUp. Must be provided as a string."
+          }
+        },
+        "required": [
+          "view_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteWebhook",
+      "description": "Delete a webhook to stop event monitoring.\n\nUse this tool to delete a webhook, which will stop monitoring events and locations associated with it. Useful for managing and updating your event tracking preferences.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "webhook_id": {
+            "type": "string",
+            "description": "The unique identifier for the webhook to be deleted. Must be in UUID format."
+          }
+        },
+        "required": [
+          "webhook_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteWorkspaceFolder",
+      "description": "Delete a folder from your ClickUp workspace.\n\nUse this tool to permanently delete a specific folder from your ClickUp workspace. Ensure you have the correct folder ID before performing this action.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "integer",
+            "description": "The unique ID of the folder to be deleted from your ClickUp workspace. Ensure this ID is correct to avoid unintended deletions."
+          }
+        },
+        "required": [
+          "folder_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteWorkspaceList",
+      "description": "Delete a list from your ClickUp workspace.\n\nUse this tool to remove a specific list from your ClickUp workspace when it's no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "Specifies the media type of the request. Typically set to 'application/json'."
+          },
+          "workspace_list_id": {
+            "type": "integer",
+            "description": "The unique integer ID of the list to be deleted from the ClickUp workspace."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "workspace_list_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_DeleteWorkspaceSpace",
+      "description": "Delete a space from your ClickUp workspace.\n\nUse this tool to delete a specific space in your ClickUp workspace by providing the space ID. It permanently removes the space and all associated data.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_space_id": {
+            "type": "integer",
+            "description": "The unique identifier for the space to delete in your ClickUp workspace. Provide the specific space ID to permanently remove the space and its data."
+          }
+        },
+        "required": [
+          "workspace_space_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_EditChecklist",
+      "description": "Rename or reorder a task checklist in ClickUp.\n\nUse this tool to rename a checklist or change its order within a task in ClickUp. It is suitable when you need to update the checklist name or adjust its position in relation to other checklists in a specific task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checklist_id": {
+            "type": "string",
+            "description": "The unique identifier (UUID) of the checklist to be edited or reordered."
+          },
+          "checklist_name": {
+            "type": "string",
+            "description": "The new name for the checklist. Leave empty if you do not wish to rename."
+          },
+          "checklist_position": {
+            "type": "integer",
+            "description": "Specify the order in which the checklist should appear on a task. Use 0 to place it at the top."
+          }
+        },
+        "required": [
+          "checklist_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_EditLegacyTimeEntry",
+      "description": "Edit a legacy time tracked entry for a task in ClickUp.\n\nUse this tool to modify an existing time entry on a specific task using the legacy endpoint in ClickUp. It's recommended to use newer APIs for time tracking, but this can be used for older integrations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "end_time_epoch": {
+            "type": "integer",
+            "description": "The end time of the tracked interval in Unix epoch format. It marks when the time entry should conclude."
+          },
+          "legacy_time_interval_id": {
+            "type": "string",
+            "description": "The unique identifier for the time interval to be edited."
+          },
+          "start_timestamp": {
+            "type": "integer",
+            "description": "The start time of the time entry as a Unix timestamp in milliseconds."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the task for which the legacy time entry is being edited. This is required to specify the task in ClickUp."
+          },
+          "time_duration_in_seconds": {
+            "type": "integer",
+            "description": "The total time duration (in seconds) for the time entry to be updated. This modifies the tracked time for a specific task."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The Workspace ID required when custom task IDs are used. This must be set if `custom_task_ids` is `true`."
+          }
+        },
+        "required": [
+          "end_time_epoch",
+          "legacy_time_interval_id",
+          "start_timestamp",
+          "task_identifier",
+          "time_duration_in_seconds"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetAuthorizedTeams",
+      "description": "Retrieve the workspaces for the authenticated user.\n\nUse this tool to get a list of workspaces (teams) available to the user who is currently authenticated. It provides an overview of the user's accessible workspaces in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "ClickupApi_GetClickupAccessToken",
+      "description": "Obtain an OAuth access token for ClickUp API authentication.\n\nUse this tool to obtain an OAuth access token for authenticating applications with the ClickUp API. This tool is not for personal API tokens and does not support the 'Try It' feature in browser-based API documentation.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetClickupUserDetails",
+      "description": "Get details of the authenticated ClickUp user's account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "ClickupApi_GetCurrentRunningTimeEntry",
+      "description": "Retrieve the current running time entry for the user.\n\nUse this tool to view the time entry that is currently tracking time for the authenticated user. It indicates which timer is actively running. A negative duration suggests an ongoing timer.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "The MIME type of the content, e.g., 'application/json'. Required for HTTP content negotiation."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace to retrieve the running time entry for. It identifies the specific workspace within ClickUp."
+          },
+          "assignee_user_id": {
+            "type": "number",
+            "description": "The user ID of the time entry assignee for whom the current running timer is being retrieved. This identifies which user's timer is actively running."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetFilteredTeamTasks",
+      "description": "Retrieve tasks from a workspace based on specified filters.\n\nThis tool retrieves tasks from a specified workspace that meet certain criteria. The response is limited to 100 tasks per page, and only tasks that the user has access to are returned. The tool is useful for viewing filtered task information from multiple lists, folders, or spaces.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace to retrieve tasks from. Must be an integer."
+          },
+          "assignee_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter tasks by assignee using their ClickUp user IDs."
+          },
+          "custom_task_type_filters": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Filter tasks by custom task types. Use `0` for tasks, `1` for Milestones, and other numbers for Workspace-defined types."
+          },
+          "display_tasks_in_reverse_order": {
+            "type": "boolean",
+            "description": "Set to true to display tasks in reverse order."
+          },
+          "due_date_before": {
+            "type": "integer",
+            "description": "Filter tasks with due dates earlier than the specified Unix timestamp in milliseconds."
+          },
+          "due_date_greater_than": {
+            "type": "integer",
+            "description": "Filter tasks by a due date greater than the specified Unix time in milliseconds."
+          },
+          "filter_by_custom_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Include tasks with specific values in Custom Fields. Provide an array of objects with field_id, operator, and value keys."
+          },
+          "filter_by_date_created_before": {
+            "type": "integer",
+            "description": "Filter tasks created before this date. Specify as Unix time in milliseconds."
+          },
+          "filter_by_date_done_after": {
+            "type": "integer",
+            "description": "Filter tasks by the completion date after the given Unix time in milliseconds."
+          },
+          "filter_by_done_date_before": {
+            "type": "integer",
+            "description": "Filter tasks completed before a specific date. Provide the date in Unix time (milliseconds)."
+          },
+          "filter_by_list_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of list IDs to filter tasks by. Example: [\"1234\", \"6789\"]."
+          },
+          "filter_by_project_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of folder IDs to filter tasks by specific folders. For example, ['1234', '6789']."
+          },
+          "filter_by_space_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of space IDs to filter tasks by. Example values: ['1234', '6789']."
+          },
+          "filter_by_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter tasks by tags. Use `%20` for spaces within tags. Example: `urgent%20task`."
+          },
+          "filter_by_update_date_before": {
+            "type": "integer",
+            "description": "Filter tasks updated before a specific date, provided as Unix time in milliseconds."
+          },
+          "filter_by_updated_date_greater_than": {
+            "type": "integer",
+            "description": "Filter tasks by their updated date, greater than the specified Unix time in milliseconds."
+          },
+          "filter_created_date_after": {
+            "type": "integer",
+            "description": "Filter tasks by creation date greater than the specified Unix time in milliseconds."
+          },
+          "include_closed_tasks": {
+            "type": "boolean",
+            "description": "Set to true to include closed tasks, false to exclude them. By default, closed tasks are excluded."
+          },
+          "include_markdown_description": {
+            "type": "boolean",
+            "description": "Set to true to return task descriptions in Markdown format. Default is false."
+          },
+          "include_subtasks": {
+            "type": "boolean",
+            "description": "Set to true to include subtasks, or false to exclude them. Defaults to false (exclude)."
+          },
+          "order_tasks_by": {
+            "type": "string",
+            "description": "Specify the field by which to order tasks. Options include: 'id', 'created', 'updated', 'due_date'. Defaults to 'created'."
+          },
+          "page_number_to_fetch": {
+            "type": "integer",
+            "description": "Page number to fetch, starting at 0, in the paginated list of tasks."
+          },
+          "parent_task_id": {
+            "type": "string",
+            "description": "Include the parent task ID to return subtasks in the response."
+          },
+          "status_filters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter tasks by their statuses. Use '%20' for spaces. Example: ['to%20do', 'in%20progress']."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetFolderCustomFields",
+      "description": "Retrieve accessible custom fields from a folder in ClickUp.\n\nThis tool retrieves the custom fields that are accessible at the folder level in ClickUp. It's useful when you need to know what folder-level custom fields are available for a specific folder. Custom fields created at the list level aren't included.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "description": "The MIME type of the content being sent. Typically, use 'application/json'."
+          },
+          "folder_id": {
+            "type": "integer",
+            "description": "The unique identifier of the folder to retrieve custom fields from. Must be an integer corresponding to a specific folder in ClickUp."
+          }
+        },
+        "required": [
+          "content_type",
+          "folder_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetFolderViews",
+      "description": "Retrieve available task and page views for a Folder in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "integer",
+            "description": "The ID of the folder to retrieve views for. This should be an integer value."
+          }
+        },
+        "required": [
+          "folder_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetFolderlessLists",
+      "description": "View Lists in a Space not located in a Folder.\n\nUse this tool to retrieve lists within a specified space that are not contained within any folder, providing an organized view of unassigned lists.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_identifier": {
+            "type": "integer",
+            "description": "The unique identifier of the space to retrieve the folderless lists from. It should be an integer."
+          },
+          "include_archived_lists": {
+            "type": "boolean",
+            "description": "Specify true to include archived lists, or false to exclude them."
+          }
+        },
+        "required": [
+          "space_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetGoalDetails",
+      "description": "Retrieve detailed information about a specific goal including its targets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "goal_identifier": {
+            "type": "string",
+            "description": "The unique identifier (UUID) for the goal to retrieve details and targets."
+          }
+        },
+        "required": [
+          "goal_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetGuestInformation",
+      "description": "Retrieve information about a guest in a workspace.\n\nThis tool is used to view details about a guest in a ClickUp workspace. It is available only for Workspaces on the Enterprise Plan. Use it when you need to obtain guest-related information, such as profile or access details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "guest_identifier": {
+            "type": "integer",
+            "description": "An integer representing the unique ID of the guest whose information is to be retrieved."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the ClickUp workspace. This is required for identifying the specific workspace where the guest information is being retrieved."
+          }
+        },
+        "required": [
+          "guest_identifier",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetListComments",
+      "description": "View comments from a specific ClickUp list.\n\nUse this tool to retrieve the most recent comments from a specified ClickUp list. It returns up to 25 comments by default. To fetch older comments, utilize the optional parameters `start` and `start_id`.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "integer",
+            "description": "The unique integer identifier of the ClickUp list for which comments are being retrieved."
+          },
+          "oldest_comment_id": {
+            "type": "string",
+            "description": "ID of the oldest comment to start retrieving additional comments from."
+          },
+          "start_date_unix_millis": {
+            "type": "integer",
+            "description": "Enter the date of a list info comment using Unix time in milliseconds to retrieve comments starting from this timestamp."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetListMembers",
+      "description": "Retrieve members with access to a specific list in ClickUp.\n\nUse this tool to get the members of a ClickUp workspace who have access to a specified list. It helps in managing and viewing user access to project resources.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "integer",
+            "description": "The unique identifier for the list in ClickUp. It is required to fetch the members with access to this list."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetListTasks",
+      "description": "Retrieve tasks from a specific list in ClickUp.\n\nThis tool retrieves tasks from a specified list in ClickUp, limited to 100 tasks per page. It includes tasks where the specified list is their home, while also allowing inclusion of tasks from multiple lists by using the `include_timl` parameter. It provides details accessible to the user, including time spent on tasks with time entries.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the list. Find it by copying the link and extracting the number following /li in the URL."
+          },
+          "custom_task_type_filters": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "An array of numbers to filter tasks by custom types. Use 0 for tasks, 1 for Milestones, and other numbers for custom types defined in your Workspace."
+          },
+          "date_created_less_than": {
+            "type": "integer",
+            "description": "Filter tasks created before the specified Unix timestamp in milliseconds."
+          },
+          "display_tasks_in_reverse_order": {
+            "type": "boolean",
+            "description": "Set to true to display tasks in reverse order."
+          },
+          "filter_by_assignees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter tasks by assignee IDs. Provide an array of assignee IDs to filter tasks assigned to specific users."
+          },
+          "filter_by_custom_field": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Include tasks with specific values in one Custom Field. This can be a Custom Relationship. Provide an array of strings representing the field values."
+          },
+          "filter_by_custom_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Include tasks with specific values in one or more Custom Fields. Use a JSON array of objects, where each object includes 'field_id', 'operator', and 'value'."
+          },
+          "filter_by_date_done_before": {
+            "type": "integer",
+            "description": "Filter tasks completed before a specified Unix time in milliseconds."
+          },
+          "filter_by_statuses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter tasks by their statuses. Use an array of status strings, such as ['to do', 'in progress']."
+          },
+          "filter_by_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter tasks by a list of tags. Provide an array of strings representing the tags to filter by."
+          },
+          "filter_by_watchers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of watcher IDs to filter tasks by watchers. Each ID should be a string."
+          },
+          "filter_date_created_after": {
+            "type": "integer",
+            "description": "Filter tasks created after this Unix timestamp in milliseconds."
+          },
+          "filter_date_done_after": {
+            "type": "integer",
+            "description": "Filter tasks completed after a specified date in Unix time (milliseconds)."
+          },
+          "filter_date_updated_after": {
+            "type": "integer",
+            "description": "Filter tasks updated after the specified Unix timestamp in milliseconds."
+          },
+          "filter_date_updated_less_than": {
+            "type": "integer",
+            "description": "Filter tasks updated before a specific date, using Unix time in milliseconds."
+          },
+          "filter_due_date_before": {
+            "type": "integer",
+            "description": "Filter tasks with due dates earlier than the specified Unix time in milliseconds."
+          },
+          "filter_due_date_greater_than": {
+            "type": "integer",
+            "description": "Filter tasks by a due date greater than the provided Unix time in milliseconds."
+          },
+          "include_archived_tasks": {
+            "type": "boolean",
+            "description": "Set to true to include archived tasks in the results. By default, archived tasks are excluded."
+          },
+          "include_closed_tasks": {
+            "type": "boolean",
+            "description": "Set to true to include closed tasks in the response. Defaults to false to exclude them."
+          },
+          "include_markdown_task_descriptions": {
+            "type": "boolean",
+            "description": "Set to true to return task descriptions in Markdown format."
+          },
+          "include_subtasks": {
+            "type": "boolean",
+            "description": "Set to true to include subtasks; false to exclude them. Defaults to false."
+          },
+          "include_tasks_in_multiple_lists": {
+            "type": "boolean",
+            "description": "Set to true to include tasks that exist in multiple lists. By default, these tasks are excluded."
+          },
+          "order_by_field": {
+            "type": "string",
+            "description": "Specify the field to order tasks by. Options: 'id', 'created', 'updated', 'due_date'. Defaults to 'created'."
+          },
+          "page_number_to_fetch": {
+            "type": "integer",
+            "description": "Specify the page number to fetch tasks from, starting at 0."
+          }
+        },
+        "required": [
+          "list_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetListViews",
+      "description": "Retrieve available views for a specific list.\n\nUse this tool to view the task and page views available for a specific list in ClickUp. It retrieves both regular and required views.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "target_list_id": {
+            "type": "integer",
+            "description": "The unique identifier for the list to retrieve views from. This should be an integer."
+          }
+        },
+        "required": [
+          "target_list_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetSpaceCustomFields",
+      "description": "Retrieve custom fields accessible in a specific ClickUp space.\n\nThis tool retrieves the custom fields available to you in a specified ClickUp space. It returns only the custom fields created at the space level, excluding those at the folder and list levels.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "The MIME type for the request header, typically 'application/json'."
+          },
+          "space_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the ClickUp space from which to fetch available custom fields. It should be an integer."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "space_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetSpaceFolders",
+      "description": "Retrieve a list of folders from a specified space.\n\nUse this tool to view folders within a specific space in ClickUp. It is useful when you need to access or manage the folders in a particular workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_id": {
+            "type": "integer",
+            "description": "The unique identifier of the space from which to retrieve folders. This is required to specify which space's folders are being requested."
+          },
+          "include_archived_folders": {
+            "type": "boolean",
+            "description": "Set to true to include archived folders in the results."
+          }
+        },
+        "required": [
+          "space_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetSpaceTags",
+      "description": "Retrieve task tags for a specified space.\n\nUse this tool to view the task tags available within a specific space. It helps in identifying and managing tags associated with tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "The MIME type of the request. Generally set to 'application/json'."
+          },
+          "space_identifier": {
+            "type": "integer",
+            "description": "An integer representing the ID of the space for which to retrieve task tags. This ID is required to specify the space."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "space_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetSpaceViews",
+      "description": "Retrieve the task and page views for a specified Space.\n\nThis tool is used to obtain the task and page views available within a specific Space in ClickUp. It should be called when you need to explore or list the views associated with a given space by providing the space ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_identifier": {
+            "type": "integer",
+            "description": "The unique integer ID of the space for which to retrieve task and page views."
+          }
+        },
+        "required": [
+          "space_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetTaskComments",
+      "description": "Retrieve comments from a specified task in ClickUp.\n\nUse this tool to view comments on a specific task within ClickUp. If no 'start' and 'start_id' parameters are provided, it will return the latest 25 comments. Provide 'start' and 'start_id' to paginate through older comments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_identifier": {
+            "type": "string",
+            "description": "Specify the unique identifier of the task whose comments you want to retrieve."
+          },
+          "comment_date_unix_time_ms": {
+            "type": "integer",
+            "description": "Specify the date of a task comment using Unix time in milliseconds for pagination."
+          },
+          "comment_start_id": {
+            "type": "string",
+            "description": "The ID of the earliest comment to start retrieving from, used for pagination."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to `true` if you want to reference a task by its custom task ID."
+          },
+          "workspace_id_for_custom_task": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when using a custom task ID (requires `custom_task_ids` to be true)."
+          }
+        },
+        "required": [
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetTaskMembers",
+      "description": "Retrieve members with direct access to a task.\n\nUse this tool to view the people who have direct access to a specific task in ClickUp. It does not include members with inherited permissions through the hierarchy.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the task to retrieve members for. This ID is necessary to specify the task in question."
+          }
+        },
+        "required": [
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetTaskTimeInStatus",
+      "description": "Retrieve duration of tasks in various statuses.\n\nUse this tool to find out how long multiple tasks have remained in each status. The Total Time in Status ClickApp must be enabled by the Workspace owner or an admin.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "The MIME type of the body of the request. Typically set to 'application/json'."
+          },
+          "task_ids_list": {
+            "type": "string",
+            "description": "A list of up to 100 task IDs to check duration in status. Include each task ID separated by commas."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference tasks by custom task IDs."
+          },
+          "workspace_id_for_custom_task_ids": {
+            "type": "integer",
+            "description": "Provide the Workspace ID if using custom task IDs. Required when `custom_task_ids` is `true`."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "task_ids_list"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetTeamViews",
+      "description": "Retrieve task and page views at the workspace level.\n\nUse this tool to view the task and page views available at the Everything Level of a specified workspace in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace to retrieve task and page views from in ClickUp."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetTimeEntriesInDateRange",
+      "description": "Retrieve time entries within a specified date range.\n\nUse this tool to view time entries filtered by start and end dates. By default, it returns entries from the last 30 days for the authenticated user. To access entries for other users, use the 'assignee' parameter. You may apply location filters with 'space_id', 'folder_id', 'list_id', or 'task_id', but only one at a time. Note: Negative duration entries indicate a running timer.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "description": "Specifies the format of the response content. Usually set to 'application/json'."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Specify the Workspace ID for filtering time entries when using custom task IDs."
+          },
+          "end_date_unix_milliseconds": {
+            "type": "number",
+            "description": "Specify the end date in Unix time (milliseconds) to filter time entries up to this point."
+          },
+          "filter_by_assignee": {
+            "type": "number",
+            "description": "Filter by user IDs. Use commas to separate multiple IDs (e.g., '1234,9876'). Only accessible to Workspace Owners/Admins."
+          },
+          "folder_id": {
+            "type": "integer",
+            "description": "Include time entries for tasks in a specific folder by providing its ID. Only one location filter (space, folder, list, or task) can be used at a time."
+          },
+          "include_approval_details": {
+            "type": "boolean",
+            "description": "Include detailed approval information for each time entry, such as Approver ID, Approved Time, List of Approvers, and Approval Status."
+          },
+          "include_approval_history": {
+            "type": "boolean",
+            "description": "Set to true to include the approval history for each time entry, with status changes, notes, and approvers."
+          },
+          "include_location_names": {
+            "type": "boolean",
+            "description": "Include the names of the List, Folder, and Space in the response along with their IDs when set to true."
+          },
+          "include_only_billable_entries": {
+            "type": "boolean",
+            "description": "Set to `true` to include only billable time entries, or `false` for non-billable entries."
+          },
+          "include_task_tags": {
+            "type": "boolean",
+            "description": "Set to true to include task tags in the response for associated time entries."
+          },
+          "space_id": {
+            "type": "integer",
+            "description": "Include time entries associated only with tasks in the specified Space using its ID."
+          },
+          "specific_list_id": {
+            "type": "integer",
+            "description": "Include only time entries associated with tasks in a specified List by providing the List ID."
+          },
+          "specific_task_id": {
+            "type": "string",
+            "description": "Include only time entries associated with the specified task."
+          },
+          "start_date_in_unix_milliseconds": {
+            "type": "number",
+            "description": "The start date of the time entries in Unix time (milliseconds)."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference tasks by their custom task IDs. Requires specifying the team_id."
+          },
+          "workspace_id_for_custom_task_ids": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing a task by its custom task ID, and `custom_task_ids` is set to true."
+          }
+        },
+        "required": [
+          "content_type",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetTimeEntryTags",
+      "description": "Retrieve all tags from time entries in a workspace.\n\nUse this tool to view all labels that have been applied to time entries within a specified workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "The media type of the resource, usually set to 'application/json'."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique ID of the workspace to retrieve tags from."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetTrackedTimeForTask",
+      "description": "Fetch tracked time for a specific task.\n\nUse this tool to get the tracked time recorded for a specific task in ClickUp. It's useful for retrieving time spent details on tasks, though it doesn't handle new time entries.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "set_content_type_header": {
+            "type": "string",
+            "description": "Set the Content-Type header for the request, typically as 'application/json'."
+          },
+          "task_id": {
+            "type": "string",
+            "description": "The unique identifier for the task whose tracked time you want to retrieve."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference tasks by their custom task IDs instead of default IDs."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the Workspace to be provided when referencing a task by its custom task ID. Required if `custom_task_ids` is `true`."
+          }
+        },
+        "required": [
+          "set_content_type_header",
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetUserGroupsInWorkspace",
+      "description": "Retrieve user groups in a ClickUp workspace.\n\nUse this tool to view the user groups within a specific ClickUp workspace. It's useful for managing and organizing user permissions and roles within a team environment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the ClickUp workspace to retrieve user groups from."
+          },
+          "user_group_ids": {
+            "type": "string",
+            "description": "List one or more User Group IDs to retrieve details about specific user groups in the workspace."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetVisibleTasksInView",
+      "description": "Retrieve all visible tasks from a ClickUp view.\n\nUse this tool to obtain a list of all tasks that are visible in a specific view within ClickUp. It is useful for task management and organization within the platform.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_page_number": {
+            "type": "integer",
+            "description": "The specific page number of tasks to retrieve. Used for pagination in task lists, starting at 1."
+          },
+          "view_identifier": {
+            "type": "string",
+            "description": "The ID of the ClickUp view from which to retrieve visible tasks. Must be a string."
+          }
+        },
+        "required": [
+          "pagination_page_number",
+          "view_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetWorkspaceCustomRoles",
+      "description": "Retrieve custom roles from a specific workspace.\n\nThis tool is used to retrieve the custom roles available in a specified workspace on ClickUp. It should be called when you need to view or manage roles in a ClickUp workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique identifier for the workspace to retrieve custom roles from."
+          },
+          "include_members": {
+            "type": "boolean",
+            "description": "Include member details in the response. Set to true to include, false to exclude."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetWorkspaceCustomTaskTypes",
+      "description": "Retrieve custom task types for a specific workspace.\n\nUse this tool to view the custom task types available in a specified workspace. Ideal for gaining insight into workspace-specific configurations and custom workflows.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the Workspace to retrieve custom task types for."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetWorkspacePlan",
+      "description": "Retrieve the current subscription plan for a workspace.\n\nUse this tool to get details about the current subscription plan for a specified workspace in ClickUp. It should be called when you need to view the plan or pricing details associated with a workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The unique ID for the workspace whose subscription plan you want to retrieve."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetWorkspaceSeatDetails",
+      "description": "Retrieve seat details for a workspace.\n\nUse this tool to view the used, total, and available member and guest seats for a specified workspace in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The unique ID of the workspace for which seat details are to be retrieved."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetWorkspaceSpaces",
+      "description": "Retrieve available Spaces in a Workspace.\n\nUse this tool to get information about the Spaces available in a specific Workspace identified by its space ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_space_id": {
+            "type": "integer",
+            "description": "The unique identifier for the specific space in the workspace to retrieve details."
+          }
+        },
+        "required": [
+          "workspace_space_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetWorkspaceUserInfo",
+      "description": "Retrieve user information from a specified workspace.\n\nCall this tool to get details about a user from a specific workspace on the ClickUp platform. This tool is applicable only to Workspaces that are on the Enterprise Plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "description": "The unique identifier of the user to retrieve information for. This is required to specify which user's information is being accessed in the workspace."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique ID of the Workspace. Used to specify which Workspace's user information is to be retrieved."
+          },
+          "show_shared_items": {
+            "type": "boolean",
+            "description": "Set to `true` to include details of shared items; `false` excludes them by default."
+          }
+        },
+        "required": [
+          "user_id",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_GetWorkspaceWebhooks",
+      "description": "Retrieve webhooks for a workspace.\n\nUse this tool to view the webhooks created via the API for a specific Workspace. It returns webhooks created by the authenticated user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the Workspace to retrieve the webhooks for."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_InviteGuestToWorkspace",
+      "description": "Invite a guest to join a ClickUp workspace.\n\nThis tool is used to invite a guest to a ClickUp workspace on an Enterprise Plan. Ensure the guest has access to specific items in the workspace using additional endpoints.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "guest_email": {
+            "type": "string",
+            "description": "The email address of the guest to be invited to the workspace. Ensure it is correctly formatted."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The integer ID of the Workspace to which the guest will be invited."
+          },
+          "allow_guest_to_create_views": {
+            "type": "boolean",
+            "description": "Indicates if the guest can create views in the workspace. Accepts a boolean value."
+          },
+          "allow_tag_editing": {
+            "type": "boolean",
+            "description": "Set to true if the guest should be allowed to edit tags in the workspace."
+          },
+          "allow_view_time_spent": {
+            "type": "boolean",
+            "description": "Allow the guest to view time spent in the workspace. Accepts a boolean value: true to allow, false to deny."
+          },
+          "can_view_estimated_times": {
+            "type": "boolean",
+            "description": "Set to true to allow the guest to view estimated times for tasks."
+          },
+          "can_view_points_estimated": {
+            "type": "boolean",
+            "description": "Set to true to allow the guest to view estimated points for tasks."
+          },
+          "custom_role_id": {
+            "type": "integer",
+            "description": "The ID of the custom role to assign to the guest. Must be an integer value."
+          }
+        },
+        "required": [
+          "guest_email",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_InviteUserToWorkspace",
+      "description": "Invite a user to your ClickUp Workspace as a member.\n\nUse this tool to invite someone to your ClickUp Workspace as a member. This is suitable for Workspaces on the Enterprise Plan. For inviting guests, use the appropriate tool instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invite_as_admin": {
+            "type": "boolean",
+            "description": "Indicate if the user should be invited as an admin. True for admin, False for regular member."
+          },
+          "user_email": {
+            "type": "string",
+            "description": "The email address of the user to be invited to the Workspace. Must be a valid email format."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique ID of the workspace to which the user is being invited."
+          },
+          "custom_role_id": {
+            "type": "integer",
+            "description": "The ID of the custom role to assign to the user in the Workspace. Must be an integer."
+          }
+        },
+        "required": [
+          "invite_as_admin",
+          "user_email",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_LinkTasksClickup",
+      "description": "Link two ClickUp tasks together.\n\nThis tool allows you to link two tasks in ClickUp via the Task Links feature in the right-hand sidebar of a task. It should be called when you need to associate tasks directly, but does not support linking to other types of objects.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_task_id": {
+            "type": "string",
+            "description": "The ID of the task from which the link will be initiated."
+          },
+          "task_to_link_to": {
+            "type": "string",
+            "description": "The ID of the task to link to the initiating task."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id_for_custom_task": {
+            "type": "integer",
+            "description": "Provide the Workspace ID if referencing a task by custom task id (when custom_task_ids is true)."
+          }
+        },
+        "required": [
+          "source_task_id",
+          "task_to_link_to"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_MergeTasksInClickup",
+      "description": "Merge multiple tasks into a target task in ClickUp.\n\nUse this tool to merge several tasks into a specified target task within ClickUp. The target task is identified by the task_id, with source tasks provided in the request. This is useful when consolidating tasks for better project management.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_task_ids_to_merge": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of task IDs to merge into the target task in ClickUp."
+          },
+          "target_task_id": {
+            "type": "string",
+            "description": "ID of the target task into which other tasks will be merged."
+          }
+        },
+        "required": [
+          "source_task_ids_to_merge",
+          "target_task_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveCustomFieldValue",
+      "description": "Remove a custom field value from a ClickUp task.\n\nUse this tool to remove the data from a custom field on a ClickUp task without deleting the field option itself.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "custom_field_id": {
+            "type": "string",
+            "description": "UUID of the custom field to be removed from the task. Example: b8a8-48d8-a0c6-b4200788a683"
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the task from which you want to remove the custom field value."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing a task by custom task id."
+          }
+        },
+        "required": [
+          "custom_field_id",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveGuestFromFolder",
+      "description": "Revoke a guest's access to a specified folder.\n\nUse this tool to remove a guest's access to a specific folder in ClickUp workspaces on the Enterprise Plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the folder from which the guest's access should be revoked. This ID is essential to specify the exact folder within the ClickUp workspace."
+          },
+          "guest_identifier": {
+            "type": "integer",
+            "description": "The unique numeric ID of the guest to be removed from the folder. This is required to identify which guest's access is being revoked."
+          },
+          "include_shared_items": {
+            "type": "boolean",
+            "description": "Set to true to include details of items shared with the guest. Defaults to true."
+          }
+        },
+        "required": [
+          "folder_identifier",
+          "guest_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveGuestFromList",
+      "description": "Revoke a guest's access to a specific list in ClickUp.\n\nThis tool removes a guest's access from a specified list within ClickUp. It is available only for Workspaces on the Enterprise Plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "guest_user_id": {
+            "type": "integer",
+            "description": "The unique identifier of the guest whose access is to be revoked from the list."
+          },
+          "list_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the list from which the guest's access will be revoked. This must be an integer."
+          },
+          "include_shared_details": {
+            "type": "boolean",
+            "description": "Set to `true` to include details of items shared with the guest. Default is `true`."
+          }
+        },
+        "required": [
+          "guest_user_id",
+          "list_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveGuestFromTask",
+      "description": "Revoke a guest's access to a specific task in ClickUp.\n\nUse this tool to remove a guest from a task in ClickUp. This action is available only for Workspaces on the Enterprise Plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "guest_id": {
+            "type": "integer",
+            "description": "The ID of the guest to remove from the task. This is a required integer value."
+          },
+          "task_id": {
+            "type": "string",
+            "description": "The unique identifier of the task from which the guest's access should be revoked. This is required to specify the task."
+          },
+          "include_shared_details": {
+            "type": "boolean",
+            "description": "Set to `true` to include details of items shared with the guest. Default is `true`."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id_for_custom_task": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing a task by its custom task ID. This is required if 'custom_task_ids' is set to 'true'."
+          }
+        },
+        "required": [
+          "guest_id",
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveGuestFromWorkspace",
+      "description": "Revoke a guest's access to a ClickUp workspace.\n\nRemove a guest from a ClickUp workspace. Available only for Workspaces on the Enterprise Plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "guest_id": {
+            "type": "integer",
+            "description": "The unique identifier for the guest to be removed from the workspace. This should be an integer value."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique ID of the ClickUp workspace from which the guest will be removed. This is an integer."
+          }
+        },
+        "required": [
+          "guest_id",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveTagFromTask",
+      "description": "Remove a tag from a specific task in ClickUp.\n\nUse this tool to remove a specified tag from a task in ClickUp without deleting the tag from the space.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "Specifies the media type of the request. Commonly set to 'application/json'."
+          },
+          "tag_name_to_remove": {
+            "type": "string",
+            "description": "The name of the tag to remove from the specified task."
+          },
+          "task_id": {
+            "type": "string",
+            "description": "The unique identifier of the task from which the tag will be removed. Use the task's regular ID unless custom task IDs are enabled."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID, or false to use the standard ID."
+          },
+          "workspace_id_for_custom_task": {
+            "type": "integer",
+            "description": "The Workspace ID required when referencing a task by its custom ID (if custom_task_ids is true)."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "tag_name_to_remove",
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveTagsFromTimeEntries",
+      "description": "Remove labels from specific time entries.\n\n    Use this tool to remove labels from time entries without affecting the labels in the Workspace.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique ID of the Workspace from which to remove labels from time entries. Must be an integer.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveTaskDependency",
+      "description": "Remove a dependency relationship between tasks.\n\nThis tool is used to remove the dependency relationship between two or more tasks in ClickUp. Call this when two tasks that are currently dependent on one another need to be independent.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "dependent_task_id": {
+            "type": "string",
+            "description": "The task ID that is dependent on another. Provide a valid task ID as a string."
+          },
+          "depends_on_task_id": {
+            "type": "string",
+            "description": "The ID of the task that another task depends on. Provide a valid task ID to specify the dependent task."
+          },
+          "task_id_to_remove_dependency": {
+            "type": "string",
+            "description": "Specify the task ID from which the dependency is to be removed. This is required to identify the task involved in the dependency relationship."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true if referencing tasks by their custom task IDs is desired."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when using custom task IDs by setting `custom_task_ids` to `true`."
+          }
+        },
+        "required": [
+          "dependent_task_id",
+          "depends_on_task_id",
+          "task_id_to_remove_dependency"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveTaskFromAdditionalList",
+      "description": "Remove a task from an additional list in ClickUp.\n\nUse this tool to remove a task from an additional list, not the task's home list. Requires the 'Tasks in Multiple Lists' feature to be enabled in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "additional_list_id": {
+            "type": "integer",
+            "description": "The ID of the additional list from which the task should be removed. This is required for identifying the secondary list, not the task's home list."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the task to be removed from the additional list."
+          }
+        },
+        "required": [
+          "additional_list_id",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveTaskLink",
+      "description": "Remove the link between two tasks.\n\nUse this tool to delete an existing link between two tasks in ClickUp. It is helpful when you need to unlink tasks that are no longer related.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "linked_task_id": {
+            "type": "string",
+            "description": "The task ID of the task to which the original task is linked. This specifies the connection to be removed."
+          },
+          "primary_task_id": {
+            "type": "string",
+            "description": "The ID of the primary task from which to remove the link. This is required to identify the task."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when `custom_task_ids` is set to `true`."
+          }
+        },
+        "required": [
+          "linked_task_id",
+          "primary_task_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveTimeEntry",
+      "description": "Delete a specific time entry from a task.\n\nUse this tool to delete a specific time tracking entry from a task. It's useful for managing or correcting time logs by removing unwanted entries.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "Specify the media type of the resource (usually 'application/json')."
+          },
+          "interval_id_for_removal": {
+            "type": "string",
+            "description": "The unique identifier of the time entry to delete from a task."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The identifier of the task from which to delete the time entry. This must match the task ID used in ClickUp."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when `use_custom_task_ids` is `true`. Required to identify the workspace in ClickUp."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "interval_id_for_removal",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RemoveUserFromWorkspace",
+      "description": "Remove a user from a ClickUp workspace.\n\nUse this tool to deactivate a user from a ClickUp workspace, applicable for Workspaces on the Enterprise Plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "description": "The ID of the user to be deactivated from the workspace."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the Workspace in ClickUp from which the user will be removed."
+          }
+        },
+        "required": [
+          "user_id",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RenameClickupFolder",
+      "description": "Rename a folder in ClickUp.\n\nUse this tool to update the name of a folder in ClickUp by specifying the folder ID and the new name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id_clickup": {
+            "type": "integer",
+            "description": "The unique identifier for the ClickUp folder you wish to rename."
+          },
+          "new_folder_name": {
+            "type": "string",
+            "description": "Specify the new name for the folder. This is the name that the folder will be renamed to in ClickUp."
+          }
+        },
+        "required": [
+          "folder_id_clickup",
+          "new_folder_name"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RenameTimeEntryLabel",
+      "description": "Rename a time entry label in ClickUp.\n\nUse this tool to change the name of a label associated with time entries for a specific team in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "current_label_name": {
+            "type": "string",
+            "description": "The current name of the time entry label that needs to be renamed."
+          },
+          "foreground_color_for_tag": {
+            "type": "string",
+            "description": "Specify the hexadecimal foreground color for the tag (e.g., '#FFFFFF')."
+          },
+          "label_background_color": {
+            "type": "string",
+            "description": "Hex code for the new background color of the label (e.g., '#FFFFFF')."
+          },
+          "new_label_name": {
+            "type": "string",
+            "description": "The new name for the time entry label to be applied in ClickUp."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace where the label is located. This is required to specify the team in ClickUp whose label you want to rename."
+          }
+        },
+        "required": [
+          "current_label_name",
+          "foreground_color_for_tag",
+          "label_background_color",
+          "new_label_name",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_RetrieveAvailableSpaces",
+      "description": "View available Spaces in a Workspace.\n\nThe tool retrieves the Spaces within a specified Workspace, providing member info for private Spaces if applicable.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace to retrieve available spaces from."
+          },
+          "include_archived_spaces": {
+            "type": "boolean",
+            "description": "Set to true to include archived Spaces in the results. Otherwise, only active Spaces are returned."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_SetTaskDependency",
+      "description": "Set a task as waiting on or blocking another task.\n\nUse this tool to establish a dependency between tasks in ClickUp, either setting a task as waiting on another or as blocking one.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id_of_dependency": {
+            "type": "string",
+            "description": "The ID of the task that is waiting on or blocking another task."
+          },
+          "dependent_task_id": {
+            "type": "string",
+            "description": "The ID of the task that the specified task depends on or is blocking. This establishes the task dependency relationship."
+          },
+          "depends_on_task_id": {
+            "type": "string",
+            "description": "Specify the task ID that this task depends on or is blocked by. It should be a valid task ID in ClickUp."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when `custom_task_ids` is true. Necessary for task identification."
+          }
+        },
+        "required": [
+          "task_id_of_dependency"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_SetupClickupWebhook",
+      "description": "Set up a ClickUp webhook to monitor events.\n\nUse this tool to create a webhook in ClickUp, enabling monitoring of events for a specific team. Useful for triggering actions or notifications based on certain events within a ClickUp team.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of event types to subscribe to, or use `*` to subscribe to all events. Refer to ClickUp documentation for available options."
+          },
+          "webhook_url": {
+            "type": "string",
+            "description": "The URL where the webhook will send POST requests. Must be reachable to receive event data."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace where the webhook will be set up. Use this to specify the team context for monitoring."
+          },
+          "folder_id": {
+            "type": "integer",
+            "description": "Specify the folder ID in ClickUp for which the webhook is to be created. It should be an integer value representing the folder."
+          },
+          "space_identifier": {
+            "type": "integer",
+            "description": "The numeric ID of the space within a ClickUp workspace for which the webhook is set up."
+          },
+          "specific_task_id": {
+            "type": "string",
+            "description": "Unique identifier for a specific task to monitor. Leave empty if not targeting a specific task."
+          },
+          "target_list_id": {
+            "type": "integer",
+            "description": "The ID of the list in ClickUp for which you want to set up a webhook."
+          }
+        },
+        "required": [
+          "event_types",
+          "webhook_url",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ShareTaskWithGuest",
+      "description": "Share a task with a guest in the ClickUp Workspace.\n\nThis tool shares a specified task with a guest, available only on ClickUp's Enterprise Plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "guest_id": {
+            "type": "integer",
+            "description": "The unique identifier for the guest to share the task with."
+          },
+          "guest_permission_level": {
+            "type": "string",
+            "description": "Defines the level of access for the guest. Options: 'read', 'comment', 'edit', 'create'."
+          },
+          "task_id": {
+            "type": "string",
+            "description": "The unique identifier for the task to share with the guest."
+          },
+          "include_shared_details": {
+            "type": "boolean",
+            "description": "Set to `true` to include details of items shared with the guest. Defaults to `true`."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id_when_custom_task_ids_enabled": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing tasks by custom task IDs. Required if `custom_task_ids` is `true`."
+          }
+        },
+        "required": [
+          "guest_id",
+          "guest_permission_level",
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_StartTimerClickup",
+      "description": "Start a timer for the authenticated ClickUp user.\n\n    Use this tool to initiate a timer for the authenticated user in ClickUp. It is ideal for tracking time on specific tasks or projects.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "workspace_identifier": {
+            "type": "integer",
+            "description": "The Workspace ID required when custom task IDs are used.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when `custom_task_ids` is `true`. Required for task referencing.  Only used when mode is 'execute'."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_StopTimerEntry",
+      "description": "Stops a running timer for the authenticated user.\n\nUse this tool to stop a currently running timer for the authenticated user on ClickUp. This action is initiated for a specific team, requiring the team ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "description": "Specifies the media type of the request. Usually 'application/json'."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace where the timer is running. Required to stop the timer."
+          }
+        },
+        "required": [
+          "content_type",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_TaskStatusDuration",
+      "description": "Get the duration a task spends in each status.\n\nUse this tool to find out how long a task has been in each status. Ensure that the 'Total time in Status' ClickApp is enabled by the Workspace owner or admin before using this tool.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "description": "Specify the content type for the API request, typically 'application/json'."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the task you want to query. Use this to specify which task's status duration you are interested in."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The Workspace ID must be provided when referencing a task by its custom task ID and `custom_task_ids` is set to `true`."
+          }
+        },
+        "required": [
+          "content_type",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateChecklistItem",
+      "description": "Modify or update a specific task checklist item.\n\nThis tool updates an individual line item in a task checklist. It can rename the item, set the assignee, mark it as resolved, or nest it under another item.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checklist_item_uuid": {
+            "type": "string",
+            "description": "The UUID for the specific checklist item to be updated."
+          },
+          "checklist_unique_identifier": {
+            "type": "string",
+            "description": "The UUID of the checklist to update. Example: b8a8-48d8-a0c6-b4200788a683."
+          },
+          "assign_item_to_user": {
+            "type": "string",
+            "description": "The user ID to which the checklist item will be assigned. This should be a string representing a valid user identifier in ClickUp."
+          },
+          "checklist_item_name": {
+            "type": "string",
+            "description": "The new name for the checklist item. Provide a string to rename the item."
+          },
+          "mark_as_resolved": {
+            "type": "boolean",
+            "description": "Boolean to mark the checklist item as resolved (true) or unresolved (false)."
+          },
+          "parent_checklist_item_id": {
+            "type": "string",
+            "description": "Include another item's `checklist_item_id` to nest this item under it."
+          }
+        },
+        "required": [
+          "checklist_item_uuid",
+          "checklist_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateClickupList",
+      "description": "Update the details of a ClickUp list.\n\nUse this tool to rename a ClickUp list, update its description, set a due date or time, change the priority, assign someone, or modify the list color.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the ClickUp list to update. This is a required string field."
+          },
+          "list_name": {
+            "type": "string",
+            "description": "The new name for the ClickUp list. This should be a string value."
+          },
+          "formatted_list_description": {
+            "type": "string",
+            "description": "Formatted description of the list using Markdown syntax instead of plain text."
+          },
+          "include_due_date_time": {
+            "type": "boolean",
+            "description": "Set to true to include a specific time with the due date."
+          },
+          "list_assignee_id": {
+            "type": "string",
+            "description": "The ID of the user to assign to the list. Provide a valid user ID string."
+          },
+          "list_color": {
+            "type": "string",
+            "description": "Specify the color of the list. This refers to the List color rather than task statuses."
+          },
+          "list_description_content": {
+            "type": "string",
+            "description": "The plain text description to update for the ClickUp list. Use this instead of markdown for simple text updates."
+          },
+          "list_due_date": {
+            "type": "integer",
+            "description": "Set the list's due date as a Unix timestamp in milliseconds, representing the time the list is due."
+          },
+          "list_priority": {
+            "type": "integer",
+            "description": "Set the list's priority as an integer. Usually, 1 is high, 2 is medium, and 3 is low priority."
+          },
+          "remove_list_color": {
+            "type": "boolean",
+            "description": "Set to `true` to remove the List color; default is `false`."
+          }
+        },
+        "required": [
+          "list_identifier",
+          "list_name"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateClickupSpace",
+      "description": "Update space attributes in ClickUp.\n\n    Use this tool to rename a ClickUp space, change its color, and enable or disable ClickApps for it. Call this when you need to modify the settings of an existing space.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "space_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the ClickUp space to be updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateClickupWebhookEvents",
+      "description": "Update a ClickUp webhook to modify monitored events.\n\nUse this tool to update the events a ClickUp webhook monitors, allowing for changes to event tracking as needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "monitored_events": {
+            "type": "string",
+            "description": "A comma-separated list of events for the webhook to monitor. Use valid event names as per ClickUp webhook documentation."
+          },
+          "webhook_endpoint_url": {
+            "type": "string",
+            "description": "The URL where the webhook should send POST requests for the events. Must be a valid and accessible URL."
+          },
+          "webhook_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the webhook to be updated, formatted as a UUID."
+          },
+          "webhook_status": {
+            "type": "string",
+            "description": "Specify the new status of the webhook. Use 'active' to enable or 'inactive' to disable it."
+          }
+        },
+        "required": [
+          "monitored_events",
+          "webhook_endpoint_url",
+          "webhook_identifier",
+          "webhook_status"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateGoalDetails",
+      "description": "Update goal details such as name, due date, and owners.\n\nUse this tool to rename a goal, set its due date, update its description, manage owners, or change its color in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "goal_color": {
+            "type": "string",
+            "description": "Set the color of the goal. Accepts a string representing the color, such as a hex code."
+          },
+          "goal_description": {
+            "type": "string",
+            "description": "The new description for the goal. This should provide an overview or details of the goal's purpose."
+          },
+          "goal_due_date": {
+            "type": "integer",
+            "description": "An integer representing the new due date for the goal, usually in Unix timestamp format."
+          },
+          "goal_id": {
+            "type": "string",
+            "description": "The unique identifier for the goal to be updated. This is a UUID."
+          },
+          "goal_name": {
+            "type": "string",
+            "description": "The new name for the goal. This will replace the current goal name."
+          },
+          "new_owners_to_add": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "List of user IDs to add as new owners for the goal."
+          },
+          "remove_owners_user_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Array of user IDs to be removed as owners of the goal."
+          }
+        },
+        "required": [
+          "goal_color",
+          "goal_description",
+          "goal_due_date",
+          "goal_id",
+          "goal_name",
+          "new_owners_to_add",
+          "remove_owners_user_ids"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateKeyResultTarget",
+      "description": "Update the target of a specific key result.\n\nUse this tool to update the target value of a specified key result. It should be called when there's a need to modify the target associated with a key result in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "current_steps_value": {
+            "type": "integer",
+            "description": "The current number of steps completed for the key result target. Provide an integer value."
+          },
+          "key_result_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the key result to be updated, provided as a UUID."
+          },
+          "note_update_description": {
+            "type": "string",
+            "description": "Text for the note associated with the key result. Use to add or update content related to the key result."
+          }
+        },
+        "required": [
+          "current_steps_value",
+          "key_result_identifier",
+          "note_update_description"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateTaskComment",
+      "description": "Update a task comment in ClickUp.\n\nUse this tool to replace a task comment's content, assign it, or mark it as resolved in ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assignee_user_id": {
+            "type": "integer",
+            "description": "The ID of the user to assign the comment to. This should be a numeric user ID in ClickUp."
+          },
+          "comment_identifier": {
+            "type": "integer",
+            "description": "The unique identifier of the comment to update. It must be an integer."
+          },
+          "mark_comment_as_resolved": {
+            "type": "boolean",
+            "description": "Set to true to mark the comment as resolved; false to leave it unresolved. Accepts a boolean value."
+          },
+          "new_comment_content": {
+            "type": "string",
+            "description": "The new content for the task comment. This will replace the existing comment text."
+          },
+          "assign_to_group": {
+            "type": "integer",
+            "description": "Assign the comment to a group by providing the group's ID."
+          }
+        },
+        "required": [
+          "assignee_user_id",
+          "comment_identifier",
+          "mark_comment_as_resolved",
+          "new_comment_content"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateTaskCustomField",
+      "description": "Update a custom field value for a specific task in ClickUp.\n\n    Use this tool to add data to a custom field on a task. Requires the `task_id` of the task and the `field_id` of the custom field. Retrieve `field_id` using the 'Get Accessible Custom Fields' or 'Get Task' endpoints.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "task_id": {
+            "type": "string",
+            "description": "The ID of the task to be updated with new custom field data.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "custom_field_uuid": {
+            "type": "string",
+            "description": "The UUID of the custom field to update for a specific task.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing a task by its Custom Task ID (`custom_task_ids` must be true).  Only used when mode is 'execute'."
+          },
+          "use_custom_task_id_reference": {
+            "type": "boolean",
+            "description": "Set to `true` to reference a task using its Custom Task ID.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateTaskInClickup",
+      "description": "Update task details in ClickUp.\n\n    Use this tool to update specific fields of a task in ClickUp by providing the task ID and desired changes.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The ID of the task to be updated. Provide either the standard task ID or a custom task ID if 'custom_task_ids' is true.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "workspace_id_for_custom_task": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing a task by its custom task ID (requires `custom_task_ids` set to true).  Only used when mode is 'execute'."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateTaskTag",
+      "description": "Update a task tag in a ClickUp space.\n\nUse this tool to update the details of a task tag within a specified ClickUp space. It is helpful for managing and organizing tasks by modifying existing tags.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "background_color_of_tag": {
+            "type": "string",
+            "description": "The background color for the task tag. It should be a valid hex color code (e.g., #FFFFFF)."
+          },
+          "current_tag_name": {
+            "type": "string",
+            "description": "The current name of the tag to be updated in the ClickUp space."
+          },
+          "new_tag_name": {
+            "type": "string",
+            "description": "The new name for the task tag to be updated in the ClickUp space. It must be a string representing the desired tag name after the update."
+          },
+          "space_id": {
+            "type": "integer",
+            "description": "The unique identifier of the ClickUp space where the tag will be updated. This is required to specify which space's tag needs modification."
+          },
+          "tag_foreground_color": {
+            "type": "string",
+            "description": "The foreground (text) color of the tag in a valid color format (e.g., HEX)."
+          }
+        },
+        "required": [
+          "background_color_of_tag",
+          "current_tag_name",
+          "new_tag_name",
+          "space_id",
+          "tag_foreground_color"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateTimeEntry",
+      "description": "Update the details of a time entry.\n\n    This tool updates specific details of a time entry in ClickUp. Use it when you need to modify data such as the duration, description, or other attributes of an existing time entry.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The Workspace ID is required when referencing a task by its custom task ID. Provide it if `custom_task_ids` is set to `true`.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "team_identifier": {
+            "type": "integer",
+            "description": "The ID of the workspace (team) where the time entry is located. This is an integer value.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "timer_id": {
+            "type": "integer",
+            "description": "The unique identifier of the time entry to be updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference tasks by custom task IDs instead of standard IDs.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateUserGroup",
+      "description": "Update and manage user groups within a ClickUp Workspace.\n\nUse this tool to update user groups in your ClickUp Workspace. Useful for managing team membership, permissions, or configurations. Note that adding a guest with view-only permissions will incur additional charges as they convert to paid guests.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_group_id": {
+            "type": "string",
+            "description": "The unique identifier of the User Group within the Workspace. This ID is required to specify which group to update."
+          },
+          "add_member_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "An array of user IDs to add to the User Group. Each ID should be an integer."
+          },
+          "handle_identifier": {
+            "type": "string",
+            "description": "A unique identifier or handle for the User Group. This is used to reference the group within ClickUp."
+          },
+          "remove_members_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "An array of integer IDs representing the users to be removed from the User Group."
+          },
+          "user_group_name": {
+            "type": "string",
+            "description": "The new name for the User Group within the ClickUp Workspace. This should be a string representing the desired name."
+          }
+        },
+        "required": [
+          "user_group_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateUserWorkspaceDetails",
+      "description": "Update a user's name and role in a ClickUp workspace.\n\nThis tool updates a user's name and role within a specific ClickUp workspace. It's only available to Workspaces on the Enterprise Plan. Use it to change user details in a team.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assign_admin_role": {
+            "type": "boolean",
+            "description": "Set to true to assign the user as an admin in the workspace, otherwise false."
+          },
+          "custom_role_id": {
+            "type": "integer",
+            "description": "An integer representing the custom role ID to assign to the user in the workspace. This is required for users with specific roles."
+          },
+          "user_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the user within the workspace. This value is required to specify which user's details need updating."
+          },
+          "user_name": {
+            "type": "string",
+            "description": "The new full name of the user to be updated in the ClickUp workspace."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the ClickUp workspace where the user's details will be updated."
+          }
+        },
+        "required": [
+          "assign_admin_role",
+          "custom_role_id",
+          "user_identifier",
+          "user_name",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_UpdateViewSettings",
+      "description": "Update the settings and configuration of a view.\n\n    Rename, regroup, sort, filter, and modify columns and settings of a view when needing to adjust its configuration.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "view_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the view to be updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewChatComments",
+      "description": "Retrieve the most recent comments from a Chat view.\n\nThis tool fetches comments from a Chat view in ClickUp. It returns the 25 most recent comments if no parameters are provided. To access older comments, use `start` and `start_id` parameters.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chat_view_id": {
+            "type": "string",
+            "description": "The unique identifier for the Chat view to retrieve comments from. It should be a string, typically '105'."
+          },
+          "comment_start_date_unix_ms": {
+            "type": "integer",
+            "description": "The start date of a Chat view comment in Unix time (milliseconds) to fetch older comments."
+          },
+          "start_comment_id": {
+            "type": "string",
+            "description": "The comment ID to start retrieving older comments from in the Chat view. Use this to fetch comments beyond the most recent 25."
+          }
+        },
+        "required": [
+          "chat_view_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewFolderLists",
+      "description": "Retrieve lists contained in a specified folder.\n\nCall this tool to access all the lists that are organized under a specific folder in ClickUp by providing the folder ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "integer",
+            "description": "The unique identifier for the folder whose lists you want to retrieve. This must be an integer."
+          }
+        },
+        "required": [
+          "folder_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewListCustomFields",
+      "description": "Retrieve accessible custom fields for a specific list.\n\nUse this tool to view the custom fields you have access to in a specific list. This is useful for understanding which custom fields are available for use or modification in your lists.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "description": "The MIME type of the request body, typically set to 'application/json'."
+          },
+          "list_id": {
+            "type": "integer",
+            "description": "The unique identifier of the list to retrieve accessible custom fields for."
+          }
+        },
+        "required": [
+          "content_type",
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewListDetails",
+      "description": "Retrieve details of a specific list in ClickUp.\n\nUse this tool to get detailed information about a specific list in ClickUp by providing the list ID. It helps in obtaining metadata and current status of the list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "integer",
+            "description": "The unique ID of the list to view details. Right-click the list in your ClickUp sidebar, select 'Copy link', and paste the URL's last string."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewListsInFolder",
+      "description": "Retrieve lists from a specific folder.\n\nUse this tool to view all the lists contained within a specified folder by providing the folder ID. It should be called when you need to access or manage lists within a folder within ClickUp.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "integer",
+            "description": "The unique identifier for the folder whose lists are to be retrieved. This is required to specify which folder's lists to view."
+          },
+          "include_archived_lists": {
+            "type": "boolean",
+            "description": "Specify whether to include archived lists. Set to true to include and false to exclude."
+          }
+        },
+        "required": [
+          "folder_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewSharedHierarchy",
+      "description": "View shared tasks, lists, and folders.\n\nUse this tool to view tasks, lists, and folders shared with the authenticated user in a specified team.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The Workspace ID to view shared tasks, lists, and folders."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewTaskDetails",
+      "description": "Retrieve detailed information about a specific task.\n\nUse this tool to get detailed information on a task you have access to in ClickUp, including any attachments associated with the task.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the task you want to retrieve details for in ClickUp."
+          },
+          "filter_custom_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Include tasks with specific values in one or more custom fields using the specified JSON format. Custom Relationships are supported."
+          },
+          "include_markdown_description": {
+            "type": "boolean",
+            "description": "Set to true to return task descriptions in Markdown format."
+          },
+          "include_subtasks": {
+            "type": "boolean",
+            "description": "Include subtasks in the task details if set to true. Defaults to false."
+          },
+          "use_custom_task_ids": {
+            "type": "boolean",
+            "description": "Set to true to reference a task by its custom task ID."
+          },
+          "workspace_id_for_custom_task": {
+            "type": "integer",
+            "description": "Provide the Workspace ID when referencing a task by its custom task ID. Required if `custom_task_ids` is true."
+          }
+        },
+        "required": [
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewTaskOrPageInfo",
+      "description": "Retrieve details of a specific task or page view.\n\nUse this tool to get detailed information about a specific task or page view in ClickUp using the view ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "view_identifier": {
+            "type": "string",
+            "description": "A unique identifier for the specific task or page view in ClickUp to be retrieved. This is required to obtain the relevant information."
+          }
+        },
+        "required": [
+          "view_identifier"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewTaskTemplates",
+      "description": "View available task templates in a workspace.\n\nRetrieve a list of task templates available for a specified workspace in ClickUp. Use this tool to explore task templates and plan tasks efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "Sets the 'Content-Type' for the API request, typically 'application/json'."
+          },
+          "page_number": {
+            "type": "integer",
+            "description": "The page number of results to retrieve. Used for pagination."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace for which to retrieve task templates. This is used to specify the target workspace in ClickUp."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "page_number",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewThreadedComments",
+      "description": "Retrieve threaded replies to a comment.\n\nThis tool allows for the retrieval of threaded comments in a ClickUp task, excluding the parent comment. Use this tool to view discussions or replies linked to a specific comment by providing the comment ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_comment_id": {
+            "type": "integer",
+            "description": "The ID of the comment for which threaded replies are to be retrieved. This ID should be an integer and corresponds to the comment in a ClickUp task whose replies you want to view."
+          }
+        },
+        "required": [
+          "thread_comment_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewTimeEntry",
+      "description": "Retrieve details of a specific time entry.\n\nUse this tool to view information about a single time entry, including its duration. If the duration is negative, it indicates an active timer for the user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "description": "Specifies the format of the content being sent or received, such as 'application/json'."
+          },
+          "time_entry_id": {
+            "type": "string",
+            "description": "The ID of a specific time entry, which can be found using the Get Time Entries Within a Date Range endpoint."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace (team) to which the time entry belongs."
+          },
+          "include_approval_details": {
+            "type": "boolean",
+            "description": "Include the details of the approval for the time entry when true."
+          },
+          "include_approval_history": {
+            "type": "boolean",
+            "description": "Include the approval history of the time entry in the response. Set to true to include."
+          },
+          "include_location_names": {
+            "type": "boolean",
+            "description": "Include names of the List, Folder, and Space in the response along with their respective IDs."
+          },
+          "include_task_tags": {
+            "type": "boolean",
+            "description": "Set to true to include task tags in the response."
+          }
+        },
+        "required": [
+          "content_type",
+          "time_entry_id",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewTimeEntryChanges",
+      "description": "View a list of changes made to a time entry.\n\nUse this tool to access the history of modifications for a specific time entry within a team in ClickUp. It provides insights into various changes made on the entry, such as updates or edits.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "The media type for the request, typically 'application/json'. Required for HTTP headers."
+          },
+          "time_entry_id": {
+            "type": "string",
+            "description": "The ID of a time entry. This ID can be obtained using the Get Time Entries Within a Date Range endpoint."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the workspace (team) where the time entry resides."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "time_entry_id",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewWorkspaceCustomFields",
+      "description": "Retrieve Workspace-level Custom Fields in ClickUp.\n\nUse this tool to view custom fields accessible at the workspace level in ClickUp. It doesn't include fields from Space, Folder, or List levels.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content_type_header": {
+            "type": "string",
+            "description": "The MIME type of the content. Typically set to 'application/json' for JSON data."
+          },
+          "workspace_id": {
+            "type": "integer",
+            "description": "The ID of the Workspace to retrieve custom fields for. This identifies which Workspace's fields you want to view."
+          }
+        },
+        "required": [
+          "content_type_header",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "ClickupApi_ViewWorkspaceGoals",
+      "description": "View the Goals available in a Workspace.\n\nThis tool retrieves the goals available in a specific workspace on ClickUp. It should be used when you need to access or display information about the goals associated with a given workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "integer",
+            "description": "The unique identifier for the workspace to view its goals."
+          },
+          "include_completed_goals": {
+            "type": "boolean",
+            "description": "Indicate whether to include completed goals in the results. Set to true to include completed goals, or false to exclude them."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    }
+  ]
+}

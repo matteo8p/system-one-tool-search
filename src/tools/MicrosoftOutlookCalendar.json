@@ -1,0 +1,1229 @@
+{
+  "app": "MicrosoftOutlookCalendar",
+  "version": "6.3.2",
+  "tools": [
+    {
+      "name": "MicrosoftOutlookCalendar_CancelEvent",
+      "description": "Cancel a meeting you organize and email a cancellation to every invitee.\n\nIrreversible. Invitees keep a cancelled copy. Refused when nobody else is\ninvited. A date already called off is reported as already cancelled, and nothing\nis sent for that date. this_and_future ends the series the day before the given\ndate, so invitees get an updated invitation instead, with no note.\n\nUse is_organizer, attendees, event_type and series_master_id from an earlier\nread to choose this tool and scope. Only events in your own mailbox, not\nshared or delegated calendars.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The meeting's event_id, exactly as an earlier read returned it."
+          },
+          "note": {
+            "type": "string",
+            "description": "Text included verbatim in the cancellation. Defaults to no note."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "instance",
+              "series",
+              "this_and_future"
+            ],
+            "description": "For a repeating meeting: instance (this date), series (every date) or this_and_future (this date and later). Required when it repeats. Defaults to cancelling a meeting that does not repeat."
+          }
+        },
+        "required": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_CreateCalendar",
+      "description": "Create a new calendar in your mailbox, a container you can later add events to; to put a\nmeeting or appointment on a calendar, create an event instead.\n\nReturns the new calendar.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the new calendar; must differ from your other calendars' names, ignoring case."
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "lightBlue",
+              "lightGreen",
+              "lightOrange",
+              "lightGray",
+              "lightYellow",
+              "lightTeal",
+              "lightPink",
+              "lightBrown",
+              "lightRed"
+            ],
+            "description": "Color Outlook shows the calendar in. Defaults to auto."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_CreateEvent",
+      "description": "Create an event in the user's default calendar, or in another calendar they can edit\nwhen calendar_id is given. Each attendee is sent a meeting invitation as soon as the event\nis created.\n\nThe event is created once: repeating a call with the same inputs, as after an error or a\ntimeout, returns the event the first call made, with outcome already_existed, and sends no\ninvitations again. Re-creating an event identical to one that was deleted makes a new event.\n\nPass calendar_id only when the user names a calendar, never matched from the subject;\notherwise the event goes on the default calendar. With calendar_id, the result echoes it.\nOn a calendar someone else owns, organizer_note names that person as organizer.\n\nSet recurrence for a repeating series: start and end are the first date's, and it\nneeds exactly one of recurrence.end_date, recurrence.occurrence_count or\nrecurrence.never_ends. When the request names no end, ask the user before creating\nanything. If start_date_time is not a day the pattern produces, the series starts on the\nfirst day it does, and first_date_note says so. Every weekday is weekly on monday to\nfriday. A step in working days, such as every third business day, cannot be expressed:\ntell the user instead of creating a nearby pattern.\n\nBook only at a time the user gave or picked, never one you chose. If no time was given,\npropose times and let the user pick first.\n\nbody is stored as plain text unless body_format says html, in which case it is\nstored as markup and rendered rather than shown literally.\n\nCopying a description from an event that was read means passing that event's\nbody_html as body with body_format html. Its body field is the same description\nwith the markup stripped, so an agenda copied from there arrives with its links,\nlists and emphasis gone.\n\nAny timezone offset in start_date_time and end_date_time is ignored. The returned start\nand end are in the mailbox's timezone, and event_time_zone names the zone the event\nruns in.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The text of the event's subject (title) line."
+          },
+          "body": {
+            "type": "string",
+            "description": "The description of the event. To reuse the description of an event that was read, pass that event's body_html here and set body_format to html: its body field is the same description with every link, list and emphasis stripped out, so passing that instead silently loses the formatting. Otherwise pass the text to store, which is kept as written."
+          },
+          "start_date_time": {
+            "type": "string",
+            "description": "The datetime of the event's start, represented in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored."
+          },
+          "end_date_time": {
+            "type": "string",
+            "description": "The datetime of the event's end, represented in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored. For a repeating series, the first date's end; the last date goes in recurrence.end_date."
+          },
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar ID from a calendar listing, including a shared one you can edit. Only for a calendar the user named; never inferred from the subject. Defaults to the default calendar."
+          },
+          "location": {
+            "type": "string",
+            "description": "The location of the event. Defaults to an empty string, which sets no location."
+          },
+          "attendee_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to invite, as plain addresses such as user1@example.com. Each one is sent a meeting invitation when the event is created. Defaults to no attendees."
+          },
+          "is_online_meeting": {
+            "type": "boolean",
+            "description": "Whether Outlook should host an online meeting for this event and generate its join link. Ignored when custom_meeting_url is given. Defaults to False"
+          },
+          "custom_meeting_url": {
+            "type": "string",
+            "description": "A join link to use instead of one Outlook generates. It is appended to body rather than stored as an Outlook meeting, so the created event comes back with is_online_meeting False and an empty online_meeting_join_url. The link is in the description: in body when body_format is plain_text, and in body_html when it is html. Leave unset and set is_online_meeting to True to have Outlook generate one. Defaults to no custom link."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "The form the body argument is written in. Set html only when the body you are passing actually carries HTML tags, as the body_html of an event that was read does. Declaring html over plain words stores them marked as markup and they render wrong. plain_text stores the body as written, escaping anything that looks like markup. Defaults to plain_text."
+          },
+          "recurrence": {
+            "type": "object",
+            "properties": {
+              "interval": {
+                "type": "integer",
+                "description": "Repeat every N days, weeks, months or years. Defaults to 1."
+              },
+              "days_of_week": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday",
+                    "sunday"
+                  ]
+                },
+                "description": "Weekdays it falls on; required for weekly, relative_monthly and relative_yearly.\nIn a relative pattern the days count as one set: monday to friday with last is the\nmonth's last weekday."
+              },
+              "day_of_month": {
+                "type": "integer",
+                "description": "Day of the month, 1 to 31; required for absolute_monthly and absolute_yearly.\nA shorter month uses its last day."
+              },
+              "week_index": {
+                "type": "string",
+                "enum": [
+                  "first",
+                  "second",
+                  "third",
+                  "fourth",
+                  "last"
+                ],
+                "description": "Which matching weekday of the month; required for relative_monthly and relative_yearly."
+              },
+              "month": {
+                "type": "string",
+                "enum": [
+                  "january",
+                  "february",
+                  "march",
+                  "april",
+                  "may",
+                  "june",
+                  "july",
+                  "august",
+                  "september",
+                  "october",
+                  "november",
+                  "december"
+                ],
+                "description": "Month; required for absolute_yearly and relative_yearly."
+              },
+              "end_date": {
+                "type": "string",
+                "description": "Last date the series may fall on, as YYYY-MM-DD."
+              },
+              "occurrence_count": {
+                "type": "integer",
+                "description": "How many times the event takes place in total."
+              },
+              "never_ends": {
+                "type": "boolean",
+                "description": "True only when the user asked for no end; never to fill in a missing end."
+              },
+              "frequency": {
+                "type": "string",
+                "enum": [
+                  "daily",
+                  "weekly",
+                  "absolute_monthly",
+                  "relative_monthly",
+                  "absolute_yearly",
+                  "relative_yearly"
+                ],
+                "description": "absolute_ falls on a day number, relative_ on a weekday such as the second Tuesday."
+              }
+            },
+            "required": [
+              "frequency"
+            ],
+            "description": "How the event repeats. Only the pattern asked for, never a close substitute. Leave out the fields a frequency does not use. Defaults to a one-off event."
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "Run the event in this timezone, and read the start and end wall clocks in it. Give a Windows zone name (<Region> Standard Time) or an IANA name (Area/Location). Defaults to the mailbox's timezone."
+          },
+          "is_all_day": {
+            "type": "boolean",
+            "description": "Whether the event occupies whole days. If True, start and end must both be at 00:00:00, and end is the day after the last day covered. Defaults to False."
+          },
+          "show_as": {
+            "type": "string",
+            "enum": [
+              "free",
+              "tentative",
+              "busy",
+              "oof",
+              "workingElsewhere"
+            ],
+            "description": "How the event shows to people checking the organizer's availability (Outlook's Show As). Defaults to busy."
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "personal",
+              "private",
+              "confidential"
+            ],
+            "description": "How private the event is. private hides details from people the calendar is shared with, except delegates allowed to see private items. Defaults to normal."
+          },
+          "optional_attendee_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to invite as optional; each gets a meeting invitation. Cannot share an address with attendee_emails. Defaults to no optional attendees."
+          },
+          "hide_attendees": {
+            "type": "boolean",
+            "description": "Whether each invitee sees only the organizer and themselves instead of the whole guest list. Defaults to False."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tag the event with these Outlook categories, each named as it appears in the category list. On a calendar someone else owns, their list applies. A name missing from the list is refused, never created. Defaults to no categories."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Identify this request, so repeating it returns the event it made instead of making another. Leave it unset: an identical repeat is then still not duplicated. Set it only to make a second event identical to an existing one, and pass the same value when repeating that call. Defaults to an identity taken from the event's details."
+          }
+        },
+        "required": [
+          "subject",
+          "body",
+          "start_date_time",
+          "end_date_time"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_DeleteCalendar",
+      "description": "Delete one of your own calendars and every event on it.\n\nIrreversible: the calendar and its events cannot be recovered. Refused for your main\ncalendar and for calendars someone else owns; to stop seeing someone else's calendar, remove\nit from your list instead. Returns the calendar as it was before deletion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar ID, exactly as a calendar listing returned it."
+          }
+        },
+        "required": [
+          "calendar_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ForwardEvent",
+      "description": "Send a meeting invitation to someone who is not invited yet; they join the attendee list and the organizer is told.\n\nWorks on a meeting you organize or one you were invited to. The attendee list can be edited\nonly on a meeting you organize, so for someone else's meeting this is the way to bring another\nperson in. One date's event_id invites them to that date only; the series' own event_id (a\ndate's series_master_id) invites them to every date. Any bounce goes to the organizer.\nRefused for a cancelled meeting and an event nobody else is invited to.\n\nName the meeting by event_id or by event_subject. Only events in your own mailbox, and a\nsubject is looked up in your default calendar only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "recipient_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to send the invitation to, as plain addresses such as user1@example.com. Each one not already invited joins the meeting's attendee list. At least one."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "Identifier of the meeting to forward, exactly as an earlier read returned it. Give this or event_subject, not both. Defaults to finding the event by event_subject."
+          },
+          "event_subject": {
+            "type": "string",
+            "description": "Text from the subject of the meeting to forward, matched case-insensitively against events in the search window. Only your default calendar is searched, so an event kept on another one is reachable by event_id but not by subject. Nothing is sent unless exactly one event matches. Give this or event_id, not both. Defaults to using event_id."
+          },
+          "search_start_date_time": {
+            "type": "string",
+            "description": "Start of the window an event_subject lookup scans, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Any timezone offset is ignored and the wall clock is read in the mailbox's timezone. Ignored when event_id is given. Defaults to 7 days ago."
+          },
+          "search_end_date_time": {
+            "type": "string",
+            "description": "End of the window an event_subject lookup scans, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Any timezone offset is ignored and the wall clock is read in the mailbox's timezone. The window may not exceed 90 days. Ignored when event_id is given. Defaults to 30 days from now."
+          },
+          "note": {
+            "type": "string",
+            "description": "Text included verbatim in the forwarded invitation. Defaults to no note."
+          }
+        },
+        "required": [
+          "recipient_emails"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_GetCalendar",
+      "description": "Read one calendar and what you can do on it: its owner, and whether you can edit its\nevents, share it, and see its private events. Call this before answering whether you can\nshare or edit a calendar; neither a calendar listing nor owning it settles that.\n\nA calendar that does not exist and one not shared with you look the same, so not finding it\nmeans either. Read-only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar ID, exactly as a calendar listing returned it. Give this or owner_email, not both. Defaults to reading by owner_email."
+          },
+          "owner_email": {
+            "type": "string",
+            "description": "Address of a person in your organization; reads only their main calendar, even when it is not in your calendar listing. Give this or calendar_id, not both. Defaults to reading by calendar_id."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_GetEvent",
+      "description": "Get one event from any of the user's calendars, with the calendar it is on.\n\nevent carries the subject, full body, times and the zone the event runs in, location,\norganizer, attendees, categories, privacy and reminder, plus change_key (the token\nidentifying which version of the event this is), event_type and series_master_id (which\ntogether say whether this is a one-off event, one date of a recurring series, or the series\nitself), and online_meeting_join_url (the link that joins the online meeting,\ndistinct from web_link, which opens the event in Outlook).\n\nBoth forms of the description come back: body is the plain text with markup\nstripped, and body_html is the stored markup, whole, which a listing row does not\ncarry at all. Take body_html when the formatting, links or lists matter, and\nsupply it as the body of a new event with body_format set to html, or it is\nstored as literal text. An event with no description still returns a non-empty\nbody_html, because Outlook stores an empty scaffold; body being empty is what says\nthere is no agenda.\n\nUse this to read an event in full, or after a listing to see a body the\nlisting only summarised.\n\nstart, end, organizer and response_status always come back, with their own\nfields empty when Microsoft Graph returned no underlying object. An empty\nstart is a value the event is missing, not an event that is missing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The ID of the event to get"
+          }
+        },
+        "required": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_GetSchedule",
+      "description": "Get free/busy and calendar items in a time window for one or more people. Use it to check\na specific time. It does not propose or rank slots across a range, nor count who is free per\nslot.\n\nTimes are in time_zone, the user's mailbox zone, which may be a Windows zone name\n(<Region> Standard Time) rather than an IANA name. On time_zone_source \"mailbox_utc\" or\n\"fallback\", treat times as unconfirmed and check the intended zone before acting.\n\navailability_view has one digit per interval from start_date_time: 0 = free or working\nelsewhere, 1 = tentative, 2 = busy, 3 = out of office. schedule_items can extend past the\nwindow. working_hours are on each person's own clock.\n\nvisibility is \"readable\" (an item overlaps the window), \"free_on_primary_calendar\" (no events\non the primary calendar; secondary calendars are not visible, so not proof of free), \"denied\"\n(no permission), or \"error\" (see the row's error). Subject, location and is_private appear\nonly when shared with you.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses whose free/busy availability to check - people, rooms, resources, or distribution lists. Up to 20 entities per call, where a distribution list counts as every one of its members, so prefer naming individuals when the membership is known. Split larger groups across multiple calls. Repeated addresses are ignored, so the result may cover fewer people than were passed."
+          },
+          "start_date_time": {
+            "type": "string",
+            "description": "The start of the window to check, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored; the authenticated user's calendar timezone is used."
+          },
+          "end_date_time": {
+            "type": "string",
+            "description": "The end of the window to check, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored; the authenticated user's calendar timezone is used. The window must be less than 62 days."
+          },
+          "availability_view_interval": {
+            "type": "integer",
+            "description": "Duration in minutes of each slot in the availability_view string (5-1440). Defaults to 30."
+          }
+        },
+        "required": [
+          "email_addresses",
+          "start_date_time",
+          "end_date_time"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ListCalendarAccess",
+      "description": "List who can see one of your calendars and at what level, including the level everyone in\nyour organization gets on your main calendar.\n\nOnly for calendars you own. Returns one row per person, not what you yourself can do on it:\neveryone in your organization first, then people by address.\nNot needed before sharing with or removing someone; those return the person's access.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar ID, exactly as a calendar listing returned it; your main calendar needs no listing. Defaults to your main calendar."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ListCalendars",
+      "description": "List all calendars the user has access to.\n\nReturns the user's own calendars plus any shared or delegated calendars. A coworker's\ncalendar missing from this list may still be shared with you; read it by their address.\n\nUse a calendar_id from the results to target a specific calendar\nin other calendar tools. To find which calendar an event is on, read the event instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of calendars to return. Max is 200. Defaults to 50."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ListEventAttachments",
+      "description": "List attachment metadata for a calendar event.\n\nReturns metadata only (name, size, type, etc.). Attachment content is not included.\nUse this tool when the user wants to know what files are attached to a calendar event\nor meeting.\n\nWorks for an event on any of the user's calendars, including shared ones.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The ID of the calendar event to list attachments for."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of attachments to return. Max is 100. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request. Defaults to the first page."
+          }
+        },
+        "required": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ListEventChanges",
+      "description": "Get the events created, changed, cancelled or deleted on one Outlook calendar by when they\nchanged, not when they happen, since a moment or a checkpoint an earlier read returned.\n\nChanges to events on any date are included; for what is on the calendar during some days,\nlist its events instead. Rows come most recently changed first, deletions last. Pass since\nto answer what changed since a day or time; to start keeping track now, pass now, never the\ncurrent time, and later read with the checkpoint the result returns. A since read cannot see\ndeleted events: only a checkpoint read reports them, by id. Cancelled meetings are left out\nunless include_cancelled is true. The last page of every read returns a checkpoint, which\nreading never uses up; a pagination_token means more changes follow, so read on before\nsummarizing.\n\nEach event appears once, as it is now, not as a record of what changed: it can appear\nbecause only a guest replied, so say only what the row shows. A repeating series appears\nonce, with the dates that now differ from it, moved or cancelled; times are in the\nmailbox time zone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "The calendar to read, by an id from the calendar listing. If a checkpoint is passed, defaults to the checkpoint's calendar. Defaults to the default calendar."
+          },
+          "since": {
+            "type": "string",
+            "description": "Read what changed from this moment on: now; a date (YYYY-MM-DD), meaning the start of that day; or YYYY-MM-DDTHH:MM:SS. Timezone offset is ignored. Defaults to reading from checkpoint instead; one of the two is needed."
+          },
+          "checkpoint": {
+            "type": "string",
+            "description": "checkpoint from an earlier read of the same calendar, to read what changed after it. Defaults to reading from since instead."
+          },
+          "include_cancelled": {
+            "type": "boolean",
+            "description": "Include cancelled events. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max changed events to return, 1-200. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "pagination_token from a previous result, for its next page; pass the same calendar_id, since or checkpoint, and include_cancelled. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ListEventInstances",
+      "description": "List the dates one recurring series falls on between two times.\n\nDates come back earliest first, a date moved on its own at its new time. To see\neverything on the calendar over a stretch of time, list the calendar for that window\ninstead. An event that does not repeat is refused.\n\nCancelled dates are left out unless include_cancelled is true; pass it to say which\nweeks are skipped. A date moved outside the window is not in it.\n\nA non-empty pagination_token means more dates remain in the window; pass it back to\nread them, and read every page before saying which dates are skipped. On the last page,\nmessage names the series' next date after the window, or says the series has ended.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "event_id of the series or of any one of its dates."
+          },
+          "start_date_time": {
+            "type": "string",
+            "description": "Window start, YYYY-MM-DDTHH:MM:SS in the mailbox's time zone; any offset is ignored, and a date alone means midnight."
+          },
+          "end_date_time": {
+            "type": "string",
+            "description": "Window end, same format, at most 5 years after start_date_time. A date alone means midnight, so end at the next day's midnight to include a whole day."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Dates per page, 1 to 100. Defaults to 25."
+          },
+          "include_cancelled": {
+            "type": "boolean",
+            "description": "Also list cancelled dates: those the organizer called off, marked is_cancelled, and those no longer on your calendar, in removed_dates. Defaults to False."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "pagination_token from an earlier call, to read that window's next page. When given, the other arguments are not used. Defaults to the first page."
+          }
+        },
+        "required": [
+          "event_id",
+          "start_date_time",
+          "end_date_time"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ListEvents",
+      "description": "List everything on the user's calendars between two times.\n\nUse this when the request is about a stretch of the calendar -- what is on\ntoday, this week, between two clock times -- rather than about a property of\none particular event, which a filtered search answers better.\n\nReads the default calendar unless calendar_scope is all (every calendar in the list,\nshared ones included) or listed. The same meeting can appear once per calendar it\nsits on.\n\nA pagination_token means more of the window remains; pass it for the next page.\nWith none, the window was read in full on searched_calendars, and an empty list means\nnothing is scheduled there, not on calendars left out: check skipped_calendars or use\ncalendar_scope all before saying the user is free. An empty page reached through a\ntoken means the earlier pages held every event.\n\nTimes are read in the mailbox time zone, or UTC when none is set.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_date_time": {
+            "type": "string",
+            "description": "The start date and time of the time range, represented in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored."
+          },
+          "end_date_time": {
+            "type": "string",
+            "description": "The end date and time of the time range, represented in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored."
+          },
+          "calendar_scope": {
+            "type": "string",
+            "enum": [
+              "default",
+              "all",
+              "listed"
+            ],
+            "description": "Calendars to read: default (the default calendar), all (every calendar in the calendar list, max 20) or listed (the ids in calendars). Defaults to default."
+          },
+          "calendars": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Calendar ids from the calendar list, max 20; only with calendar_scope listed. Defaults to no ids."
+          },
+          "include_cancelled": {
+            "type": "boolean",
+            "description": "Include cancelled events. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max events to return, 1-200. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "pagination_token from a previous result, for its next page; pass the same dates, calendars and include_cancelled. Defaults to the first page."
+          }
+        },
+        "required": [
+          "start_date_time",
+          "end_date_time"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ListMeetingTimes",
+      "description": "Propose times when a group could meet. Books nothing. Use it to find a time, and to set up\nor schedule a meeting when no time is given: offer the slots and let the user pick one.\n\nReturns up to max_candidates slots, best first. Each slot counts how many attendees are free\nand names those whose availability is unknown, so it answers per-slot who can make it.\n\nTimes are in time_zone, the user's mailbox zone. On time_zone_source \"mailbox_utc\" or\n\"fallback\", confirm the zone before stating times.\n\nA slot can include busy or out-of-office attendees; say a time works for everyone only when\navailability_count shows all free. Working elsewhere counts as free.\n\nNo suggestions is not an error; empty_reason and note explain it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "attendee_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses of the people to meet, excluding yourself. Up to 20."
+          },
+          "start_date_time": {
+            "type": "string",
+            "description": "The start of the search window in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored; the user's calendar timezone is used."
+          },
+          "end_date_time": {
+            "type": "string",
+            "description": "The end of the search window in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored; the user's calendar timezone is used. The window must be less than 62 days."
+          },
+          "meeting_duration_minutes": {
+            "type": "integer",
+            "description": "Length of the meeting in minutes. Defaults to 30."
+          },
+          "max_candidates": {
+            "type": "integer",
+            "description": "Maximum number of suggestions to return, 1-20. Defaults to 5."
+          },
+          "require_my_attendance": {
+            "type": "boolean",
+            "description": "Whether you must be free for a slot to be suggested. Defaults to true."
+          },
+          "hours": {
+            "type": "string",
+            "enum": [
+              "working",
+              "personal",
+              "all_hours"
+            ],
+            "description": "working: your working days and hours (default Mon-Fri 8am-5pm), so weekends only if they are working days; personal: working hours plus weekends; all_hours: any time, weekends included. Defaults to working."
+          },
+          "daily_start_time": {
+            "type": "string",
+            "description": "Only suggest times that start at or after this time each day, as HH:MM in your calendar timezone; give it with daily_end_time. With daily hours the window may span at most 30 calendar days, counting a partial first or last day, and daily hours outside your working hours need hours set to all_hours. Defaults to an empty string, which sets no daily hours."
+          },
+          "daily_end_time": {
+            "type": "string",
+            "description": "Only suggest times that end at or before this time each day, as HH:MM in your calendar timezone; give it with daily_start_time. Defaults to an empty string, which sets no daily hours."
+          }
+        },
+        "required": [
+          "attendee_emails",
+          "start_date_time",
+          "end_date_time"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ListWorkLocations",
+      "description": "List where you work each day in a window, oldest day first, from your Outlook work hours\nand location: office, remote, no_location_chosen (a working day with no place picked) or\nno_entry.\n\nUse it for where you are working on given days; it covers only you, not other people.\n\nno_entry means Outlook has no work-plan entry for that day, which happens on non-working\ndays and also when the plan was never set up, so on its own it does not mean you are off.\ntime_off listed on a day means you are off for those hours; a multi-day absence is listed on\neach day it covers.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_date_time": {
+            "type": "string",
+            "description": "The start of the window, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored; your calendar timezone is used."
+          },
+          "end_date_time": {
+            "type": "string",
+            "description": "The end of the window, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Timezone offset is ignored; your calendar timezone is used. Exclusive: an end at 00:00 does not include that day. At most 31 calendar dates."
+          }
+        },
+        "required": [
+          "start_date_time",
+          "end_date_time"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_RemoveCalendarFromList",
+      "description": "Remove a calendar someone else owns from your calendar list.\n\nTheir calendar, its events and your access stay as they are, and nobody is notified; only\nyour list changes. Refused for your own calendars. To stop someone seeing your calendar,\nrevoke their access instead. Returns the calendar as it was before removal.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar ID, exactly as a calendar listing returned it."
+          }
+        },
+        "required": [
+          "calendar_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_RemoveEventFromCalendar",
+      "description": "Take an event off your calendar without emailing anyone.\n\nFor a meeting someone else organizes, or your own appointment with no\ninvitees. Other attendees keep their copies. An organizer in your organization\nsees you declined; one outside it is not told. Refused for a meeting you\norganize with invitees. Irreversible.\n\nFor your own repeating appointment, scope this_and_future removes the date given\nand every later one; earlier dates stay.\n\nUse is_organizer, attendees, event_type and series_master_id from an earlier\nread to choose this tool and scope. A cancelled meeting stays on your calendar\nwith is_cancelled true, and listings hide it unless asked. Only events in your\nown mailbox, not shared or delegated calendars.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The event's event_id, exactly as an earlier read returned it."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "instance",
+              "series",
+              "this_and_future"
+            ],
+            "description": "For a repeating event: instance (this date), series (every date), or this_and_future (this date and every later one, for your own appointments only). Required when it repeats. Defaults to removing an event that does not repeat."
+          }
+        },
+        "required": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_RespondToEvent",
+      "description": "Accept, decline or tentatively accept a meeting someone else invited you to, and tell the organizer.\n\nDeclining takes the meeting off your calendar unless Show declined events is turned on in\nOutlook, and once it is gone it cannot be answered again from here. To answer every date of\na repeating meeting, pass the series' own event_id (a date's series_master_id) with scope\nseries; declining the series removes every date from your calendar, including dates already\naccepted. Answering from one date onward is not supported. Refused for a meeting you\norganize and a cancelled meeting.\n\nName the meeting by event_id or by event_subject. Only events in your own mailbox, and a\nsubject is looked up in your default calendar only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "declined",
+              "tentative"
+            ],
+            "description": "Your answer: accepted, declined or tentative."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "Identifier of the meeting to answer, exactly as an earlier read returned it. Give this or event_subject, not both. Defaults to finding the event by event_subject."
+          },
+          "event_subject": {
+            "type": "string",
+            "description": "Text from the subject of the meeting to answer, matched case-insensitively against events in the search window. Only your default calendar is searched, so an event kept on another one is reachable by event_id but not by subject. Nothing is sent unless exactly one event matches. Give this or event_id, not both. Defaults to using event_id."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "instance",
+              "series"
+            ],
+            "description": "Which dates to answer: series answers every date and needs the series' own event_id; instance answers only the date named. Required with the series' own event_id, refused for a meeting that does not repeat. Defaults to answering only the meeting or date named."
+          },
+          "search_start_date_time": {
+            "type": "string",
+            "description": "Start of the window an event_subject lookup scans, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Any timezone offset is ignored and the wall clock is read in the mailbox's timezone. Ignored when event_id is given. Defaults to 7 days ago."
+          },
+          "search_end_date_time": {
+            "type": "string",
+            "description": "End of the window an event_subject lookup scans, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Any timezone offset is ignored and the wall clock is read in the mailbox's timezone. The window may not exceed 90 days. Ignored when event_id is given. Defaults to 30 days from now."
+          },
+          "note": {
+            "type": "string",
+            "description": "Text sent to the organizer with your reply, verbatim. Needs notify_organizer true. Defaults to no note."
+          },
+          "notify_organizer": {
+            "type": "boolean",
+            "description": "Whether the organizer is emailed your reply. A note or a proposed time is only delivered when this is true. Set false to record your answer without emailing the organizer; an organizer in your organization may still see it. Required when the organizer did not ask for replies. Defaults to True."
+          },
+          "proposed_start_date_time": {
+            "type": "string",
+            "description": "A different start to suggest to the organizer, as a full ISO 8601 date and time (YYYY-MM-DDTHH:MM:SS). Take the date from the meeting as read; do not assume today. Any timezone offset is ignored and the wall clock is read in the mailbox's timezone. Only with declined or tentative, only when the organizer allows new times, and only with notify_organizer true. Not with scope series. Defaults to proposing no new time."
+          },
+          "proposed_end_date_time": {
+            "type": "string",
+            "description": "End of the suggested time, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS), read the same way. Needs proposed_start_date_time. Defaults to keeping the meeting's current length."
+          }
+        },
+        "required": [
+          "response"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_RevokeCalendarAccess",
+      "description": "Remove a person's access to one of your calendars; removing someone from your calendar means\nthis.\n\nThe result says what everyone in your organization can still see. Only for calendars you own;\nthe access everyone in your organization gets can't be removed here. Returns the access the\nperson had.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Address of the person whose access to remove; no need to list who has access first. Removing someone without access is safe and changes nothing."
+          },
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar ID, exactly as a calendar listing returned it; your main calendar needs no listing. Defaults to your main calendar."
+          }
+        },
+        "required": [
+          "email"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_SearchEvents",
+      "description": "Find calendar events by what is true about them: words in them, who attends or\norganizes them, importance, or whether they are online, including when the next or last\nsuch event is.\n\nUse this when the request names a property of the event, even within a single day; for\na stretch of the calendar with no such property, such as this week, read the time range\ninstead.\n\nSet direction to upcoming for a next event and to past for a last one, so the answer is\nnever on the wrong side of now. Without dates, upcoming reaches three months ahead and\npast six months back; with dates, only events starting inside them are searched. Search\nthe fewest, most distinctive words of query.\n\nSearches the default calendar unless calendar_scope says otherwise, and the same meeting\ncan appear once per calendar. A pagination_token means more of the search remains: read\nit before saying there are no others. When nothing matches, message says how far the\nsearch reached; tell the user that and offer other dates or words, never that no such\nevent exists.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to find. Every word must appear, whole, in the subject, body summary, location, or a guest's or organizer's name or email; put an exact phrase in double quotes. Defaults to no words."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "upcoming",
+              "past",
+              "either"
+            ],
+            "description": "Which side of now to search, and the order of matches. upcoming: events from now, soonest first. past: events that have ended, most recent first. either: nearest to now first, including a meeting under way. If dates are given, either orders by start time. Defaults to either."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Only include events whose subject contains this text (case-insensitive); query matches the subject too. Defaults to any subject."
+          },
+          "attendee_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include events that have these attendees, matched by exact email address. Multiple emails are combined with AND (all must be attendees). Defaults to any attendees."
+          },
+          "organizer_name": {
+            "type": "string",
+            "description": "Only include events organized by another person whose display name contains this text (case-insensitive). Do not use this for events organized by the current authenticated user; use organized_by_me=True instead, which does not depend on knowing your own display name. Defaults to any organizer."
+          },
+          "organized_by_me": {
+            "type": "boolean",
+            "description": "Only include the user's own events when true, or events organized by others when false, including the owner's events on a shared calendar. Prefer this over organizer_name for the user's own events. Defaults to any organizer."
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "Only include events with this importance level. Defaults to any importance."
+          },
+          "is_online_meeting": {
+            "type": "boolean",
+            "description": "Filter on Outlook's own online-meeting flag: True keeps events Outlook hosts a meeting for, False keeps the rest. False is not the same as in person: an event run on a link pasted into its body is flagged False. Defaults to no filter."
+          },
+          "start_date_time": {
+            "type": "string",
+            "description": "The start of the time range, in ISO 8601 format. Timezone offset is ignored; the user's calendar timezone is used. If omitted with direction upcoming, the range starts now. Defaults to six months before end_date_time or now, whichever is earlier."
+          },
+          "end_date_time": {
+            "type": "string",
+            "description": "The end of the time range, in ISO 8601 format. Timezone offset is ignored; the user's calendar timezone is used. If omitted with direction past, the range ends now. Defaults to three months after start_date_time or now, whichever is later."
+          },
+          "calendar_scope": {
+            "type": "string",
+            "enum": [
+              "default",
+              "all",
+              "listed"
+            ],
+            "description": "Calendars to search: default (the default calendar), all (every calendar in the calendar list, max 20) or listed (the ids in calendars). Defaults to default."
+          },
+          "calendars": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Calendar ids from the calendar list, max 20; only with calendar_scope listed. Defaults to no ids."
+          },
+          "include_cancelled": {
+            "type": "boolean",
+            "description": "Whether to include cancelled events in the results. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max events per page, up to 200. Defaults to 25, or to the token's page size when continuing."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "pagination_token from a previous result, for its next page; pass it alone or with the same filters and calendars. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_SetWorkLocation",
+      "description": "Set your Outlook work location to office or remote for one day or a range of days, or clear\nit back to no location chosen. It changes only where you work each day, not your hours or your\ncalendar.\n\nOnly working days with a work-plan entry can be set; days without one, such as weekends, are\nleft as they are and reported as not changed. Time off is never changed; a working day that\nhas time off is still set.\n\nReturns each day with its outcome; a failed day can be retried on its own.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "enum": [
+              "office",
+              "remote",
+              "clear"
+            ],
+            "description": "Where you will work; clear removes the chosen place and leaves the day as a working day with no location chosen."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "The first day to set, as YYYY-MM-DD in your calendar timezone. Today or later."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "The last day to set, inclusive, as YYYY-MM-DD. At most 30 days after start_date (31 days in total). Defaults to an empty string, which sets start_date only."
+          }
+        },
+        "required": [
+          "location",
+          "start_date"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_ShareCalendar",
+      "description": "Share one of your calendars with a person. Sending someone your calendar means sharing it.\n\nEvery new share or level change emails them; sharing again at the same level sends nothing.\nOnly for calendars you own. Returns the person's access before and after, so there is no need\nto look it up first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Address of the person to share with."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "freeBusyRead",
+              "limitedRead",
+              "read",
+              "write"
+            ],
+            "description": "Level of access to give; replaces any level they already have. freeBusyRead shows only busy times, limitedRead titles and locations, read all details, and write lets them edit. People outside your organization can get at most read. Use read when the request names no level."
+          },
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar ID, exactly as a calendar listing returned it; your main calendar needs no listing. Defaults to your main calendar."
+          }
+        },
+        "required": [
+          "email",
+          "role"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_UpdateCalendar",
+      "description": "Rename or recolor one of your calendars.\n\nOn a calendar someone else owns, this changes only how it appears in your list; the owner's\ncalendar stays as it is. To change who can see a calendar, share it instead. Returns the\ncalendar after the change.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "description": "Calendar ID, exactly as a calendar listing returned it."
+          },
+          "name": {
+            "type": "string",
+            "description": "New name; must differ from your other calendars' names, ignoring case. Defaults to keeping the name."
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "lightBlue",
+              "lightGreen",
+              "lightOrange",
+              "lightGray",
+              "lightYellow",
+              "lightTeal",
+              "lightPink",
+              "lightBrown",
+              "lightRed"
+            ],
+            "description": "New color. Defaults to keeping the color."
+          }
+        },
+        "required": [
+          "calendar_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_UpdateEvent",
+      "description": "Change one event in the user's calendar, in place.\n\nReturns an UpdateEventResult: the updated event in full, plus changed and\nfields_changed (what was actually written, which is nothing when the event\nalready said what was asked for), change_key, concurrency_checked,\napplied_scope, online_meeting_preserved, attendees_not_found, and the record\nof how the event was resolved.\n\nEveryone invited is mailed an updated invitation for any change this writes. The\nexception is an edit that only changes categories or who is optional or required:\nOutlook applies it without mailing anyone, and notification_note names who was re-typed.\n\nEvery input left out leaves that part of the event alone, so this changes\nonly what is named and never cancels, deletes or re-creates the event.\nEditing the description or location keeps the event's online meeting. When asked\nto remove an online meeting, change nothing and tell the user to remove it in Outlook.\nAdding or dropping a guest is merged over the people already invited rather\nthan replacing them; set_attendee_emails states the whole invitation list and\nreplaces it.\n\nCategories change only this calendar's copy of the event; guests' copies keep their own.\n\nFor a repeating meeting, scope is required; series takes series_master_id. There\nis no scope for this date and later. Changing a series' time, time zone, all-day\nsetting or how often it repeats resets every date changed on its own and brings\nback its cancelled dates, so it is refused while an upcoming date is cancelled;\nchanging only when it ends keeps those dates. recurrence changes only the parts of\nthe repeat rule it names. A meeting that does not repeat takes no scope; there\nrecurrence makes it repeat, keeping its event_id, and needs recurrence.frequency\nand an end.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "Identifier of the event to change, exactly as an earlier read returned it. Give this or event_subject, not both. Defaults to finding the event by event_subject."
+          },
+          "event_subject": {
+            "type": "string",
+            "description": "Text from the subject of the event to change, matched case-insensitively against events in the search window. Only your default calendar is searched, so an event kept on another one is reachable by event_id but not by subject. Use this when the event is known by what it is called rather than by an identifier. Nothing is changed unless exactly one event matches. Give this or event_id, not both. Defaults to using event_id."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "instance",
+              "series"
+            ],
+            "description": "Required for a repeating meeting and refused for one that does not repeat: instance changes the given date, series changes every date including past ones and takes the series' own id. Defaults to no scope, which only works for an event that does not repeat."
+          },
+          "search_start_date_time": {
+            "type": "string",
+            "description": "Start of the window an event_subject lookup scans, in ISO 8601 format. Any timezone offset is ignored and the wall clock is read in the mailbox's timezone. Ignored when event_id is given. Defaults to 7 days ago."
+          },
+          "search_end_date_time": {
+            "type": "string",
+            "description": "End of the window an event_subject lookup scans, in ISO 8601 format. Any timezone offset is ignored and the wall clock is read in the mailbox's timezone. The window may not exceed 90 days. Ignored when event_id is given. Defaults to 30 days from now."
+          },
+          "subject": {
+            "type": "string",
+            "description": "New title for the event. This is what the event is called, not what it says -- the description is body. Pass an empty string to leave the event untitled. Defaults to leaving the title unchanged."
+          },
+          "body": {
+            "type": "string",
+            "description": "New description for the event, replacing the existing one rather than adding to it. To keep the formatting of a description that was read, pass that event's body_html here and set body_format to html: its body field is the same description with every link, list and emphasis stripped out, so passing that instead silently flattens it. Otherwise pass the text to store, with line breaks kept. On a meeting, the block that makes it joinable is carried over and the response says what survived, so an empty string clears the words but leaves that block rather than emptying the description. Defaults to leaving the description unchanged."
+          },
+          "start_date_time": {
+            "type": "string",
+            "description": "New start for the event, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Any timezone offset is ignored: the wall clock given is the wall clock the event lands on, read in time_zone or the mailbox's own timezone. Naming only this keeps the existing end. When event_id is a series itself, only the clock time is used; the series keeps its own first date. Defaults to leaving the start unchanged."
+          },
+          "end_date_time": {
+            "type": "string",
+            "description": "New end for the event, in ISO 8601 format. Any timezone offset is ignored. Naming only this keeps the existing start, which is how a meeting is shortened or extended. When event_id is a series itself, only the clock time is used; the series keeps its own first date. Defaults to leaving the end unchanged."
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "Timezone the new start and end wall clocks should be read in, as a Windows zone name (<Region> Standard Time) or an IANA name (Area/Location). Needs start_date_time or end_date_time beside it, since a zone on its own reaches neither end of the event; whichever of the two is left out keeps the moment it already runs at. Defaults to the mailbox's own timezone."
+          },
+          "location": {
+            "type": "string",
+            "description": "New location for the event, replacing whatever is there. This is where people go, not where an online meeting lives. A room booked through Outlook cannot be written over from here -- Outlook replaces the whole place when a new one is written, which would turn the booking into plain text -- so such a change is refused. Pass an empty string to clear it. Defaults to leaving the location unchanged."
+          },
+          "is_all_day": {
+            "type": "boolean",
+            "description": "Whether the event should occupy whole days rather than a clock time. Changing this needs start_date_time and end_date_time given alongside it, and when true both must fall at midnight, the end being the day after the last day the event covers. Defaults to leaving the all-day setting unchanged."
+          },
+          "show_as": {
+            "type": "string",
+            "enum": [
+              "free",
+              "tentative",
+              "busy",
+              "oof",
+              "workingElsewhere"
+            ],
+            "description": "How the event should show to people checking the organizer's availability. Outlook labels this Show As. Defaults to leaving Show As unchanged."
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "New priority for the event. Defaults to leaving the priority unchanged."
+          },
+          "reminder_minutes_before_start": {
+            "type": "integer",
+            "description": "How many minutes before the start the reminder should fire. Outlook keeps the alert and its lead time as two separate settings, so asking for a reminder here turns the alert on as well -- an event carrying this lead time with its alert off is still changed. Defaults to leaving the reminder unchanged."
+          },
+          "attendee_emails_to_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to invite, added to the people already invited. Everyone else keeps their place and the reply they gave. Someone already invited keeps the kind of invitation they hold. Defaults to adding nobody."
+          },
+          "attendees_to_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "People to uninvite, each given as an email address or as whole words from a person's name -- a first name, a surname, or both, matched against the names the guests are listed under. Part of a word does not match, so Sam does not reach Samantha. A name matching more than one guest is refused rather than guessed, an entry matching nobody is reported back while the rest of the edit still applies, and everyone actually uninvited is named in the response. Defaults to removing nobody."
+          },
+          "set_attendee_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The complete list of email addresses that should be invited, replacing everyone currently on the event. Leaving a booked room off the list is refused, since that would release its booking. Pass an empty list to uninvite everyone. Anyone already invited keeps the kind of invitation they hold unless a mark list changes it. Cannot be combined with attendee_emails_to_add, optional_attendee_emails_to_add or attendees_to_remove. Defaults to leaving the invitation list unchanged."
+          },
+          "expected_change_key": {
+            "type": "string",
+            "description": "The change_key of the event version being edited, from a read taken immediately beforehand. When given, the edit is refused if the event moved on since that read, and nothing is written. Defaults to writing the edit without a version check, over whatever is there."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "The form the body argument is written in. Set html only when the body you are passing actually carries HTML tags, as the body_html of an event that was read does -- declaring html over plain words stores them marked as markup and they render wrong. plain_text stores the body as written, escaping anything that looks like markup. Ignored when body is left out. Defaults to plain_text."
+          },
+          "recurrence": {
+            "type": "object",
+            "properties": {
+              "interval": {
+                "type": "integer",
+                "description": "Repeat every N days, weeks, months or years. Defaults to 1."
+              },
+              "days_of_week": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday",
+                    "sunday"
+                  ]
+                },
+                "description": "Weekdays it falls on; required for weekly, relative_monthly and relative_yearly.\nIn a relative pattern the days count as one set: monday to friday with last is the\nmonth's last weekday."
+              },
+              "day_of_month": {
+                "type": "integer",
+                "description": "Day of the month, 1 to 31; required for absolute_monthly and absolute_yearly.\nA shorter month uses its last day."
+              },
+              "week_index": {
+                "type": "string",
+                "enum": [
+                  "first",
+                  "second",
+                  "third",
+                  "fourth",
+                  "last"
+                ],
+                "description": "Which matching weekday of the month; required for relative_monthly and relative_yearly."
+              },
+              "month": {
+                "type": "string",
+                "enum": [
+                  "january",
+                  "february",
+                  "march",
+                  "april",
+                  "may",
+                  "june",
+                  "july",
+                  "august",
+                  "september",
+                  "october",
+                  "november",
+                  "december"
+                ],
+                "description": "Month; required for absolute_yearly and relative_yearly."
+              },
+              "end_date": {
+                "type": "string",
+                "description": "Last date the series may fall on, as YYYY-MM-DD."
+              },
+              "occurrence_count": {
+                "type": "integer",
+                "description": "How many times the event takes place in total."
+              },
+              "never_ends": {
+                "type": "boolean",
+                "description": "True only when the user asked for no end; never to fill in a missing end."
+              },
+              "frequency": {
+                "type": "string",
+                "enum": [
+                  "daily",
+                  "weekly",
+                  "absolute_monthly",
+                  "relative_monthly",
+                  "absolute_yearly",
+                  "relative_yearly"
+                ],
+                "description": "absolute_ falls on a day number, relative_ on a weekday such as the second Tuesday."
+              }
+            },
+            "description": "The parts of the repeat rule to replace; each field left out keeps its current value. Defaults to leaving the repeat rule unchanged."
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "personal",
+              "private",
+              "confidential"
+            ],
+            "description": "New privacy level. private hides details from people the calendar is shared with, except delegates allowed to see private items. On a repeating meeting it applies to the whole series and is refused for one date. Defaults to leaving it unchanged."
+          },
+          "reminder_on": {
+            "type": "boolean",
+            "description": "Turn the reminder on or off. Turning it on keeps the stored lead time. Cannot be false alongside reminder_minutes_before_start. Defaults to leaving it unchanged."
+          },
+          "hide_attendees": {
+            "type": "boolean",
+            "description": "Whether each invitee sees only the organizer and themselves instead of the whole guest list. Defaults to leaving it unchanged."
+          },
+          "add_online_meeting": {
+            "type": "boolean",
+            "description": "Set to True to add a Teams meeting with a join link. An online meeting already on the event is kept. Defaults to False."
+          },
+          "optional_attendee_emails_to_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to invite as optional. Someone already invited as required becomes optional. Cannot overlap attendee_emails_to_add, attendees_to_remove or attendee_emails_to_mark_required, or be combined with set_attendee_emails. Defaults to adding nobody."
+          },
+          "attendee_emails_to_mark_optional": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to make optional, whether already invited or added in this call. Addresses not on the event are reported in attendees_not_found. Cannot overlap attendee_emails_to_mark_required or attendees_to_remove, or name someone set_attendee_emails leaves out. Defaults to changing nobody."
+          },
+          "attendee_emails_to_mark_required": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to make required, whether already invited or added in this call. Addresses not on the event are reported in attendees_not_found. Cannot overlap attendee_emails_to_mark_optional, optional_attendee_emails_to_add or attendees_to_remove, or name someone set_attendee_emails leaves out. Defaults to changing nobody."
+          },
+          "categories_to_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Outlook categories to add, named as in the category list of the calendar's owner, keeping those the event already has. A name missing from that list is refused, never created. Cannot overlap categories_to_remove. Defaults to adding no category."
+          },
+          "categories_to_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Outlook categories to take off, matched ignoring case and surrounding spaces, keeping the rest. A name the event does not carry changes nothing. Defaults to removing no category."
+          },
+          "set_categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The complete list of Outlook categories the event should carry, replacing its current ones. Pass an empty list to clear them. Names the event already carries are kept as stored; any other must be in the category list of the calendar's owner. Cannot be combined with categories_to_add or categories_to_remove. Defaults to leaving the categories unchanged."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookCalendar_WhoAmI",
+      "description": "Get information about the current user and their Outlook Calendar environment.\n\nmailbox_timezone is the time zone this mailbox's dates are expressed in. It may be a\nWindows zone name (<Region> Standard Time) rather than an IANA identifier. A Windows\nname covers its region's daylight saving too, even though it ends in Standard Time.\nmailbox_timezone_source\nsays where it came from: \"mailbox\" and \"mailbox_utc\" mean the mailbox itself names\nthe zone, whereas \"default_not_configured\" (the mailbox names none) and\n\"default_unreadable\" (the setting could not be read) mean UTC is a fallback this\ntoolkit applied, not a zone the mailbox is set to. On either fallback, do not tell\nthe user their mailbox is configured for that zone.\n\nworking_hours, date_format, time_format and mailbox_language come from the mailbox\nsettings. Each is null when the mailbox has none set or the settings could not be read.\nmailbox_language is the mailbox's locale, which can differ from preferred_language on the\nprofile.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

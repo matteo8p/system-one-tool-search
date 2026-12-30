@@ -1,0 +1,1115 @@
+{
+  "app": "MicrosoftTeams",
+  "version": "2.1.0",
+  "tools": [
+    {
+      "name": "MicrosoftTeams_CancelMeeting",
+      "description": "Cancel a Microsoft Teams meeting the signed-in user organizes, notifying attendees.\n\nOnly the meeting's organizer can cancel it; cancelling a meeting organized by someone else\nfails.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The ID of the meeting to cancel."
+          },
+          "comment": {
+            "type": "string",
+            "description": "An optional message included in the cancellation notice sent to attendees. Defaults to empty (no comment)."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_CreateChat",
+      "description": "Create a Microsoft Teams chat.\n\nFor a 1:1 chat (exactly one other member besides the caller), the MS Graph API deduplicates\nreliably: if a one-on-one chat already exists with that member, this returns the existing\nchat instead of creating a new one.\n\nFor a group chat (two or more other members), the MS Graph API does NOT guarantee dedup: a\nnew group chat may be created even when a group chat with the exact same member set already\nexists. To reuse an existing group chat, look it up first (e.g. by its members or in the\nuser's chat list) rather than relying on this tool to return it.\n\nProvide any combination of user_ids and/or user_names. When available, prefer providing\nuser_ids for optimal performance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users to create a chat with. Defaults to only the users in user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users to create a chat with. Defaults to only the users in user_ids."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_CreateMeeting",
+      "description": "Schedule a new Microsoft Teams online meeting on the signed-in user's calendar.\n\nCreates a calendar event with an attached Teams meeting (join link, dial-in info) and sends\ninvites to any attendees provided. The response's join_url is what attendees use to join.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The meeting's subject/title."
+          },
+          "start_datetime": {
+            "type": "string",
+            "description": "The meeting's start date and time, interpreted in time_zone. Provide a string in the format 'YYYY-MM-DD HH:MM:SS'."
+          },
+          "end_datetime": {
+            "type": "string",
+            "description": "The meeting's end date and time, interpreted in time_zone. Provide a string in the format 'YYYY-MM-DD HH:MM:SS'."
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "The IANA (Area/Location) or Windows (<Region> Standard Time) time zone that start_datetime and end_datetime are expressed in. Defaults to 'UTC'."
+          },
+          "attendee_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses of people to invite to the meeting. Defaults to inviting no one by email."
+          },
+          "attendee_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of people to invite to the meeting; each is resolved to a unique email address. Prefer attendee_emails when the email address is already known, since name resolution adds latency and fails when a name is ambiguous or not found. Defaults to inviting no one by name."
+          },
+          "description": {
+            "type": "string",
+            "description": "Plain-text meeting description/agenda shown in the invite body. Defaults to empty (no description)."
+          }
+        },
+        "required": [
+          "subject",
+          "start_datetime",
+          "end_datetime"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_DeleteChannelMessage",
+      "description": "Delete a previously sent Microsoft Teams channel message.\n\nThis soft-deletes the message: it is marked as deleted and its content is replaced with a\nplaceholder for other members, not permanently erased. Only the original sender's own\nmessage can be deleted.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to delete."
+          },
+          "channel_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the channel the message was sent to."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team the channel belongs to. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": [
+          "message_id",
+          "channel_id_or_name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_DeleteChatMessage",
+      "description": "Delete a previously sent Microsoft Teams chat message.\n\nThis soft-deletes the message: it is marked as deleted and its content is replaced with a\nplaceholder for other members, not permanently erased. Only the original sender's own\nmessage can be deleted.\n\nProvide exactly one of chat_id or user_ids/user_names. When available, prefer providing a\nchat_id or user_ids for optimal performance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to delete."
+          },
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the chat the message was sent to. Defaults to finding the chat by user_ids or user_names."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users in the chat the message was sent to. Defaults to using chat_id or user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users in the chat the message was sent to. Prefer providing user_ids, when available, since the performance is better. Defaults to using chat_id or user_ids."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_GetChannelMetadata",
+      "description": "Retrieve metadata about a Microsoft Teams channel and its members.\n\nProvide exactly one of channel_id, channel_name, or channel_id_or_name. When available,\nprefer providing a channel_id for optimal performance.\n\nThe Microsoft Graph API returns only up to the first 999 members in the channel.\n\nThis tool does not return messages exchanged in the channel.\n\nIt is not necessary to list the user's teams before calling this tool. If the user does not\nprovide a team_id_or_name, the tool will try to find a unique team to use.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The ID of the channel to get. Provide either this or channel_name. Defaults to using channel_name or channel_id_or_name."
+          },
+          "channel_name": {
+            "type": "string",
+            "description": "The name of the channel to get. Provide either this or channel_id. Defaults to using channel_id or channel_id_or_name."
+          },
+          "channel_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the channel to get. Equivalent to providing either channel_id or channel_name; use whichever of the three parameters is convenient. Defaults to using channel_id or channel_name."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team to get the channel of. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_GetChatMessage",
+      "description": "Retrieve a Microsoft Teams chat message.\n\nProvide exactly one of chat_id or user_ids/user_names. When available, prefer providing a\nchat_id or user_ids for optimal performance.\n\nWhen user_names is provided instead of chat_id, this tool also searches the caller's People\n(contacts and interaction history) to resolve the chat.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to get."
+          },
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the chat to get the message from. Defaults to finding the chat by user_ids or user_names."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users in the chat to get the message from. Defaults to using chat_id or user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users in the chat to get the message from. Prefer providing user_ids, when available, since the performance is better. Defaults to using chat_id or user_ids."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_GetChatMetadata",
+      "description": "Retrieve metadata about a Microsoft Teams chat.\n\nProvide exactly one of chat_id or user_ids/user_names. When available, prefer providing a\nchat_id or user_ids for optimal performance.\n\nIf multiple roup chats exist with those exact members, returns the most recently updated one.\n\nMax 20 DIFFERENT users can be provided in user_ids/user_names.\n\nThis tool DOES NOT return messages in a chat.\n\nWhen user_names is provided instead of chat_id, this tool also searches the caller's People\n(contacts and interaction history) to resolve the chat.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the chat to get metadata about. Defaults to finding the chat by user_ids or user_names."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users in the chat to get metadata about. Defaults to using chat_id or user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users in the chat to get messages from. Prefer providing user_ids, when available, since the performance is better. Defaults to using chat_id or user_ids."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_GetMeeting",
+      "description": "Retrieve a Microsoft Teams meeting scheduled on the signed-in user's calendar.\n\nThe meeting_id comes from a meeting listing, or from the id returned after scheduling a new\nmeeting.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The ID of the meeting to retrieve."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_GetMeetingTranscript",
+      "description": "Fetch the text content of a Teams meeting transcript.\n\nPrefers speaker-attributed content; when the signed-in user's role does not permit speaker\nattribution, automatically falls back to unattributed text instead of failing outright. The\nformat field on the response states which one was returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "transcript_id": {
+            "type": "string",
+            "description": "The ID of the transcript to fetch, as returned by a meeting's transcript listing."
+          },
+          "meeting_id": {
+            "type": "string",
+            "description": "The ID of the Teams meeting the transcript belongs to. Provide either this or join_url. Defaults to using join_url."
+          },
+          "join_url": {
+            "type": "string",
+            "description": "The Teams meeting's join URL the transcript belongs to. Provide either this or meeting_id. Defaults to using meeting_id."
+          }
+        },
+        "required": [
+          "transcript_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_GetTeam",
+      "description": "Retrieve metadata about a team in Microsoft Teams.\n\nProvide one of team_id OR team_name, never both. When available, prefer providing a team_id for\noptimal performance.\n\nIf team_id nor team_name are provided: 1) if the user has a single team, the tool will retrieve\nit; 2) if the user has multiple teams, an error will be returned with a list of all teams to\npick from.\n\nRetrieving a team by ID requires access under the signed-in account. A team discovered\nthrough organization-wide search may not be accessible to that account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "description": "The ID of the team to get. Defaults to using team_name, or the user's only team when both are omitted."
+          },
+          "team_name": {
+            "type": "string",
+            "description": "The name of the team to get. Prefer providing a team_id, when available, for optimal performance. Defaults to using team_id, or the user's only team when both are omitted."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListChannelMessageReplies",
+      "description": "Retrieve the replies to a Microsoft Teams channel message.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the channel the message was posted in."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to get the replies of."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team to get the replies of. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": [
+          "channel_id_or_name",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListChannelMessages",
+      "description": "Retrieve the messages in a Microsoft Teams channel, newest first.\n\nThe channel-messages endpoint rejects server-side date filtering outright, so start_datetime\nand end_datetime are applied client-side over the most recent messages this tool walks from\nupstream: it may miss older matches beyond that window, and the response's scanned_count\nfield reports how many messages were inspected before filtering.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The ID of the channel to get the messages of. Defaults to using channel_name or channel_id_or_name."
+          },
+          "channel_name": {
+            "type": "string",
+            "description": "The name of the channel to get the messages of. Defaults to using channel_id or channel_id_or_name."
+          },
+          "channel_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the channel to get the messages of. Equivalent to providing either channel_id or channel_name; use whichever of the three parameters is convenient. Defaults to using channel_id or channel_name."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of messages to return. Each message can carry a large amount of content (body, mentions, embedded replies), so keep this small unless a wide history scan is actually needed. Max is 50. Defaults to 15."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team to get the messages of. Defaults to the user's only team; if there are several, an error lists them."
+          },
+          "start_datetime": {
+            "type": "string",
+            "description": "Only include messages created on or after this moment. Provide a string in the format 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS'. Applied over the most recent messages this tool can fetch in a single call, so an old start_datetime may miss matches if there are more than that many newer messages. Defaults to no start limit."
+          },
+          "end_datetime": {
+            "type": "string",
+            "description": "Only include messages created on or before this moment. Provide a string in the format 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS'. Defaults to no end limit."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListChannels",
+      "description": "List the channels owned by a Microsoft Teams team (standard, private, and shared\nchannels it hosts). Does not include channels shared into this team by another team.\n\nThis tool does not return messages nor members in the channels.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of channels to return. Max is 100. Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The offset to start from. Defaults to 0."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team to list the channels of. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListChatMessages",
+      "description": "Retrieve messages from a Microsoft Teams chat (individual, group, or meeting).\n\nProvide one of chat_id OR any combination of user_ids and/or user_names. When available, prefer\nproviding a chat_id or user_ids for optimal performance.\n\nIf the user provides user name(s), DO NOT SEARCH FOR THE USERS OR PEOPLE first. Instead,\nprovide the user name(s) directly to this tool through the `user_names` argument. It is not\nnecessary to provide the currently signed in user's name/id, so do not look up the signed-in\nuser's profile before calling this tool.\n\nMessages will be sorted in descending order by the messages' `created_datetime` field.\nDate filters use creation time in UTC; editing a message does not change its selected\nperiod. Messages without creation timestamps are excluded when a date bound is provided.\n\nOnly ordinary messages are returned; system events and unknown or missing message types\nare excluded. The tool scans subsequent pages until the message limit is reached or history\nends. If the scan exceeds the pagination timeout, it raises an error rather than returning\nincomplete results. Echo pagination.next_page_token to continue with older messages;\nFor continuation calls, use the previous response's chat.id as chat_id and omit user_ids\nand user_names; participant lookup can select another chat as activity changes.\npagination.is_last_page is true only when the selected history is exhausted. Graph does\nnot provide a snapshot: messages added or removed during pagination can shift results.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the chat to get messages from. Defaults to finding the chat by user_ids or user_names."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users in the chat to get messages from. Defaults to using chat_id or user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users in the chat to get messages from. Prefer providing user_ids, when available, since the performance is better. Defaults to using chat_id or user_ids."
+          },
+          "start_datetime": {
+            "type": "string",
+            "description": "Only include messages created on or after this moment. Provide a string in the format 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS', interpreted in UTC. Includes the specified instant; a date starts at midnight. Defaults to no start limit."
+          },
+          "end_datetime": {
+            "type": "string",
+            "description": "Only include messages created on or before this moment. Provide a string in the format 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS', interpreted in UTC. Includes the specified instant; a date includes its entire day, including fractional seconds. Defaults to no end limit."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of messages to return. Each message can carry a large amount of content (body, mentions, attachments), so keep this small unless a wide history scan is actually needed. Max is 50. Defaults to 15."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The opaque continuation returned by this tool. Echo it unchanged with the same chat and date filters to retrieve older messages. Use the previous response's chat.id as chat_id and omit user_ids and user_names. The limit may change between calls. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListChats",
+      "description": "List the Microsoft Teams chats to which the current user is a member of.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of chats to return. Max is 50. Defaults to 50."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to use to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListMeetingArtifacts",
+      "description": "List one Teams meeting's materials: its recordings and its transcripts, newest first.\n\nHolds only what Microsoft connects to the meeting, not every file or message about it.\nEach artifact type the meeting has none of, or that cannot be read, is listed in\nunavailable with the reason.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "Calendar event ID for the Teams meeting. An occurrence ID narrows a recurring series; the series ID returns all occurrences. If omitted, join_url is required. Defaults to no meeting ID."
+          },
+          "join_url": {
+            "type": "string",
+            "description": "Teams meeting join URL. For recurring meetings, returns all occurrence artifacts. If omitted, meeting_id is required. Defaults to no join URL."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The opaque continuation returned by this tool. Echo it unchanged with the same meeting_id or join_url to read older recordings and transcripts. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListMeetingTranscripts",
+      "description": "List the transcripts Microsoft Graph has generated for a Teams meeting, most recent\nfirst.\n\nWorks for meetings the signed-in user attended without organizing them, not just ones they\norganize. Returns an empty list for a meeting that has not yet occurred or has no generated\ntranscript, rather than an error. Requires the tenant to have transcript access enabled for\nTeams; when it is not, the call fails naming the tenant-level setting an admin must enable.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The ID of a previously scheduled Teams meeting, as returned when scheduling, retrieving, or listing meetings. Provide either this or join_url. Defaults to using join_url."
+          },
+          "join_url": {
+            "type": "string",
+            "description": "The Teams meeting's join URL, as returned in a meeting's join_url field. Provide either this or meeting_id. Defaults to using meeting_id."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListMeetings",
+      "description": "List Microsoft Teams online meetings on the signed-in user's calendar within a date\nrange, oldest first.\n\nOnly returns calendar events that are Teams online meetings; regular (non-meeting) calendar\nevents in the same date range are excluded.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Only include meetings starting on or after this moment. Provide a string in the format 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS'. Defaults to an empty string, which starts from today."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Only include meetings starting on or before this moment. Provide a string in the format 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS'. A bare 'YYYY-MM-DD' date (no time of day) is treated as through the end of that calendar day, so the same value as start_date covers meetings anytime on that day rather than none. Defaults to an empty string, which ends 7 days after start_date."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of meetings to return. Max is 50. Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The offset to start from. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListTeamMembers",
+      "description": "List the members of a team in Microsoft Teams.\n\nProvide one of team_id OR team_name, never both. When available, prefer providing a team_id for\noptimal performance.\n\nIf team_id nor team_name are provided: 1) if the user has a single team, the tool will use it;\n2) if the user has multiple teams, an error will be returned with a list of all teams to pick\nfrom.\n\nThe Microsoft Graph API returns only up to the first 999 members.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "description": "The ID of the team to list the members of. Defaults to using team_name, or the user's only team when both are omitted."
+          },
+          "team_name": {
+            "type": "string",
+            "description": "The name of the team to list the members of. Prefer providing a team_id, when available, for optimal performance. Defaults to using team_id, or the user's only team when both are omitted."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of members to return. Max is 999. Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The number of members to skip. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListTeams",
+      "description": "List the teams the current user is associated with in Microsoft Teams.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "membership_type": {
+            "type": "string",
+            "enum": [
+              "direct_member_of_the_team",
+              "member_of_a_shared_channel_in_another_team"
+            ],
+            "description": "Only include teams the current user is associated with through this type of membership. Defaults to 'direct_member_of_the_team'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ListUsers",
+      "description": "List the users in the Microsoft Teams tenant.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of users to return. Max is 100. Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The offset to start from. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ReactToChannelMessage",
+      "description": "Add or remove an emoji reaction on a Microsoft Teams channel message.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to react to."
+          },
+          "reaction": {
+            "type": "string",
+            "enum": [
+              "like",
+              "heart",
+              "laugh",
+              "surprised",
+              "sad",
+              "angry"
+            ],
+            "description": "The emoji reaction to add or remove."
+          },
+          "channel_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the channel the message was sent to."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "Whether to add or remove the reaction. Defaults to 'add'."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team the channel belongs to. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": [
+          "message_id",
+          "reaction",
+          "channel_id_or_name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ReactToChatMessage",
+      "description": "Add or remove an emoji reaction on a Microsoft Teams chat message.\n\nProvide exactly one of chat_id or user_ids/user_names. When available, prefer providing a\nchat_id or user_ids for optimal performance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to react to."
+          },
+          "reaction": {
+            "type": "string",
+            "enum": [
+              "like",
+              "heart",
+              "laugh",
+              "surprised",
+              "sad",
+              "angry"
+            ],
+            "description": "The emoji reaction to add or remove."
+          },
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the chat the message was sent to. Defaults to finding the chat by user_ids or user_names."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "Whether to add or remove the reaction. Defaults to 'add'."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users in the chat the message was sent to. Defaults to using chat_id or user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users in the chat the message was sent to. Prefer providing user_ids, when available, since the performance is better. Defaults to using chat_id or user_ids."
+          }
+        },
+        "required": [
+          "message_id",
+          "reaction"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ReplyToChannelMessage",
+      "description": "Send a reply to a Microsoft Teams channel message.\n\nWhen available, prefer providing a channel_id for optimal performance.\n\nIt is not necessary to list the user's teams before calling this tool. If the user does not\nprovide a team_id_or_name, the tool will try to find a unique team to use.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "reply_content": {
+            "type": "string",
+            "description": "The content of the reply message."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to reply to."
+          },
+          "channel_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the channel to send the message to."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team to send the message to. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": [
+          "reply_content",
+          "message_id",
+          "channel_id_or_name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_ReplyToChatMessage",
+      "description": "Send a reply to a Microsoft Teams chat message.\n\nKnown limitation: the Microsoft Graph API currently rejects threaded replies in 1:1, group,\nand meeting chats with an \"unsupported item types\" error, regardless of chat, message, or\nreply content. This does not affect channel messages, which support threaded replies. For\n1:1, group, and meeting chats, send a new chat message that quotes the target message\ninstead, which gives reply-with-context without relying on native threading.\n\nProvide exactly one of chat_id or user_ids/user_names. When available, prefer providing a\nchat_id or user_ids for optimal performance.\n\nIf the user provides user name(s), DO NOT SEARCH FOR THE USERS OR PEOPLE first. Instead,\nprovide the user name(s) directly to this tool through the `user_names` argument. It is not\nnecessary to provide the currently signed in user's name/id, so do not look up the signed-in\nuser's profile before calling this tool either.\n\nWhen user_names is provided instead of chat_id, this tool also searches the caller's People\n(contacts and interaction history) to resolve the chat.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "reply_content": {
+            "type": "string",
+            "description": "The content of the reply message."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to reply to."
+          },
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the chat to send the message. Defaults to finding the chat by user_ids or user_names."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users in the chat to send the message. Defaults to using chat_id or user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users in the chat to send the message. Prefer providing user_ids, when available, since the performance is better. Defaults to using chat_id or user_ids."
+          }
+        },
+        "required": [
+          "reply_content",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_SearchChannels",
+      "description": "Search for channels owned by a given Microsoft Teams team (standard, private, and\nshared channels it hosts). Does not include channels shared into this team by another team.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The keywords to search for in channel names."
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "exact_match",
+              "partial_match_all_keywords",
+              "partial_match_any_of_the_keywords"
+            ],
+            "description": "The type of match to use for the search. Defaults to 'partial_match_all_keywords'."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of channels to return. Max of 100. Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The offset to start from. Defaults to 0."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team to search the channels of. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_SearchMessages",
+      "description": "Search for messages across Microsoft Teams chats and channels.\n\nNote: the Microsoft Graph API search is not strongly consistent. Recent messages may not be\nincluded in search results.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "A single search query string to match against messages' content. Unlike the other search tools in this toolkit, this is a single string, not a list — combine multiple terms into one string (e.g. 'budget report')."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of messages to return. Max is 50. Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The offset to start from. Defaults to 0."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_SearchPeople",
+      "description": "Search for, or list, people the user has interacted with in Microsoft Teams and other\n365 products.\n\nThis tool only returns users that the currently signed in user has interacted with. It may also\ninclude people that are part of external tenants/organizations. If you need to retrieve users\nthat may not have interacted with the current user and/or that are exclusively part of the same\ntenant, search the tenant's users instead.\n\nResults, listed or searched, are ranked by an opaque relevance graph, not a plain name match:\na person the caller has genuinely messaged or chatted with can still be absent from the\nresults for a given keyword. Do not conclude \"no such person\" from an empty result; fall back\nto searching the tenant's users or a team's members before reporting that no match was found.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include people whose names match these keywords. Without keywords the tool lists the people the user has interacted with, as one page and no next_page_token; when is_last_page is false, more people exist than were listed, so search by name for anyone not listed before saying they are not there. Defaults to listing."
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "match_all_keywords",
+              "match_any_of_the_keywords"
+            ],
+            "description": "The type of match to use for the keywords. Ignored without keywords. Defaults to match_any_of_the_keywords."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of people to return. Max is 100. Defaults to 50."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The next page token to use for pagination. Ignored without keywords. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftTeams_SearchTeamMembers",
+      "description": "Search for members of a team in Microsoft Teams.\n\nProvide one of team_id OR team_name, never both. When available, prefer providing a team_id for\noptimal performance.\n\nIf team_id nor team_name are provided: 1) if the user has a single team, the tool will use it;\n2) if the user has multiple teams, an error will be raised with a list of available teams to\npick from.\n\nThe Microsoft Graph API returns only up to the first 999 members of a team.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "member_name_starts_with": {
+            "type": "string",
+            "description": "The prefix to match the name of the members."
+          },
+          "team_id": {
+            "type": "string",
+            "description": "The ID of the team to list the members of. Defaults to using team_name, or the user's only team when both are omitted."
+          },
+          "team_name": {
+            "type": "string",
+            "description": "The name of the team to list the members of. Prefer providing a team_id, when available, for optimal performance. Defaults to using team_id, or the user's only team when both are omitted."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of members to return. Max is 100. Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The number of members to skip. Defaults to 0."
+          }
+        },
+        "required": [
+          "member_name_starts_with"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_SearchTeams",
+      "description": "Search for teams by name prefix across the Microsoft Teams organization.\n\nResults include teams the signed-in user has not joined. Discovery does not guarantee\naccess to a team's metadata or channels; those reads depend on the account's access.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_name_starts_with": {
+            "type": "string",
+            "description": "The prefix to match the name of the teams."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of teams to return. Max is 50. Defaults to 10."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to use to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "team_name_starts_with"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_SearchUsers",
+      "description": "Search for users in the Microsoft Teams tenant.\n\nThis tool only return users that are directly linked to the tenant the current signed in user\nis a member of. If you need to retrieve users that have interacted with the current user but\nare from external tenants/organizations, search the people the user has interacted with\ninstead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The keywords to match against users' names."
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "match_all_keywords",
+              "match_any_of_the_keywords"
+            ],
+            "description": "The type of match to use for the keywords. Defaults to match_any_of_the_keywords."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of users to return. Max is 999. Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The offset to start from. Defaults to 0."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_SendMessageToChannel",
+      "description": "Send a message to a Microsoft Teams channel.\n\nWhen available, prefer providing a channel_id for optimal performance.\n\nIt is not necessary to list the user's teams before calling this tool. If the user does not\nprovide a team_id_or_name, the tool will try to find a unique team to use.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "The message to send to the channel."
+          },
+          "channel_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the channel to send the message to."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team to send the message to. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": [
+          "message",
+          "channel_id_or_name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_SendMessageToChat",
+      "description": "Send a message to a Microsoft Teams chat.\n\nProvide exactly one of chat_id or user_ids/user_names. When available, prefer providing a\nchat_id or user_ids for optimal performance.\n\nSet quote_message_id to reply to an earlier message in the chat: Microsoft Graph does not\nsupport true threaded replies in 1:1, group, or meeting chats (only channel messages support\nthat), so this quotes the target message's sender and content at the top of the new message\ninstead of threading under it.\n\nIf the user provides user name(s), DO NOT SEARCH FOR THE USERS OR PEOPLE first. Instead,\nprovide the user name(s) directly to this tool through the `user_names` argument. It is not\nnecessary to provide the currently signed in user's name/id, so do not look up the signed-in\nuser's profile before calling this tool either.\n\nWhen user_names is provided instead of chat_id, this tool also searches the caller's People\n(contacts and interaction history) to resolve the chat.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "The message to send to the chat."
+          },
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the chat to send the message. Defaults to finding the chat by user_ids or user_names."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users in the chat to send the message. Defaults to using chat_id or user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users in the chat to send the message. Prefer providing user_ids, when available, since the performance is better. Defaults to using chat_id or user_ids."
+          },
+          "quote_message_id": {
+            "type": "string",
+            "description": "The ID of an earlier message in this chat to quote at the top of the new message, as a stand-in for a threaded reply. Defaults to a plain message with no quote."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_UpdateChannelMessage",
+      "description": "Edit the text content of a previously sent Microsoft Teams channel message.\n\nOnly the original sender's own message can be edited. This replaces the entire message body\nwith new_content; it does not append a reply or thread a new message under it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to edit."
+          },
+          "new_content": {
+            "type": "string",
+            "description": "The new text content that replaces the message's current body entirely."
+          },
+          "channel_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the channel the message was sent to."
+          },
+          "team_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the team the channel belongs to. Defaults to the user's only team; if there are several, an error lists them."
+          }
+        },
+        "required": [
+          "message_id",
+          "new_content",
+          "channel_id_or_name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_UpdateChatMembers",
+      "description": "Add members to, or remove members from, the roster of an existing Microsoft Teams\ngroup chat.\n\nUnlike creating a chat, which makes a brand-new chat (or reuses one only when the\nrequested member set is an exact match for an existing chat), this tool mutates chat_id's\nroster in place, preserving the chat's id and message history for all members.\n\nOnly group chats support roster changes after creation; oneOnOne chats cannot be modified\nthis way. Provide at least one of user_ids or user_names.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the existing group chat to add members to or remove members from."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "Whether to add or remove the given members. Defaults to 'add'."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users to add or remove. Defaults to only the users in user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users to add or remove. Prefer providing user_ids, when available, since the performance is better. Defaults to only the users in user_ids."
+          }
+        },
+        "required": [
+          "chat_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_UpdateChatMessage",
+      "description": "Edit the text content of a previously sent Microsoft Teams chat message.\n\nOnly the original sender's own message can be edited. This replaces the entire message body\nwith new_content; it does not send a reply or a new message.\n\nProvide exactly one of chat_id or user_ids/user_names. When available, prefer providing a\nchat_id or user_ids for optimal performance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the message to edit."
+          },
+          "new_content": {
+            "type": "string",
+            "description": "The new text content that replaces the message's current body entirely."
+          },
+          "chat_id": {
+            "type": "string",
+            "description": "The ID of the chat the message was sent to. Defaults to finding the chat by user_ids or user_names."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the users in the chat the message was sent to. Defaults to using chat_id or user_names."
+          },
+          "user_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the users in the chat the message was sent to. Prefer providing user_ids, when available, since the performance is better. Defaults to using chat_id or user_ids."
+          }
+        },
+        "required": [
+          "message_id",
+          "new_content"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftTeams_WhoAmI",
+      "description": "Get the signed-in user's identity, profile and Microsoft Teams tenant context.\n\nReturns who the caller is (name, email, job title, tenant domain, Teams access) and, when\nMicrosoft Graph provides them, profile details such as employment, location, birthday and\nother email addresses. It is not necessary to call this before calling other tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

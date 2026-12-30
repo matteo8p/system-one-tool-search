@@ -1,0 +1,896 @@
+{
+  "app": "LumaApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "LumaApi_AddEventGuests",
+      "description": "Add guests to an event with default or custom tickets.\n\nAdd guests to an event with the status \"Going.\" By default, each guest receives one ticket of the default type. Specify custom ticket assignments if needed.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_AddEventHost",
+      "description": "Add a host to an event in Luma.\n\nUse this tool to add a host to an event in Luma. If the host already has a Luma profile, it will automatically be recognized and added.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_AddEventToLumaCalendar",
+      "description": "Add an existing event to the Luma calendar.\n\nUse this tool to add an existing event from Luma or another platform to the Luma calendar without managing it there. Useful for integrating events across platforms.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_AddUserToMembershipTier",
+      "description": "Add a user to a specified free membership tier.\n\nThis tool adds a user to a free membership tier. It should be called whenever there is a need to enroll a user in a free membership program. Note that paid membership tiers are not supported by this tool, as they require a web payment flow.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_ApplyTagToCalendarMembers",
+      "description": "Apply a tag to existing calendar members.\n\nUse this tool to assign a specific tag to already existing members of a calendar. It does not create new members but merely updates the tagging for current members.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_identifier": {
+            "type": "string",
+            "description": "The Tag API ID (e.g., 'tag-123') or tag name to be applied to calendar members."
+          },
+          "email_addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of email addresses to apply the tag to existing calendar members."
+          },
+          "user_api_ids_to_tag": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of user API IDs to apply the tag to. Each ID corresponds to a calendar member."
+          }
+        },
+        "required": [
+          "tag_identifier"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_CheckEventExistence",
+      "description": "Determine if an event exists on the calendar.\n\nUse this tool to find out if an event is already listed on the calendar before deciding to add it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_platform_type": {
+            "type": "string",
+            "description": "Specifies the source platform of the event, either 'external' or 'luma'."
+          },
+          "event_details_url": {
+            "type": "string",
+            "description": "The URL of the event page to check if it exists in the calendar."
+          },
+          "event_identifier": {
+            "type": "string",
+            "description": "A unique string identifier for the event to check its existence on the calendar."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_CreateEvent",
+      "description": "Creates and schedules a new event.\n\nThis tool allows users to create and schedule a new event using the Luma service. Call this tool when you need to set up a new event with specific details.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_CreateEventCoupon",
+      "description": "Create a non-editable coupon for event registration.\n\nUse this tool to create a coupon for guests registering for an event. Once created, the terms of the coupon cannot be edited.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_CreateEventTicketType",
+      "description": "Create a new ticket type for an event.\n\nUse this tool to create a new ticket type for an event. Call this when you need to specify different ticket categories for an event.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_CreatePersonTag",
+      "description": "Create a new person tag in the calendar system.\n\nThis tool is used to create a new person tag within the calendar system, allowing for the organization and tagging of individuals.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_DeletePersonTag",
+      "description": "Deletes a person tag from the calendar.\n\nUse this tool to delete a person tag from a calendar entry when modifications are needed. It confirms the successful removal of the tag.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the person tag to be deleted. It should match the tag's API ID."
+          }
+        },
+        "required": [
+          "tag_identifier"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_GenerateEventCoupon",
+      "description": "Create a coupon for calendar-managed events.\n\nThis tool generates a coupon applicable to any event managed by the calendar. Ensure the coupon code is unique to avoid conflicts between specific events and the calendar.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_GenerateUploadUrl",
+      "description": "Generates a URL for image upload.\n\nUse this tool to generate a URL where images can be uploaded. This is useful when you need to upload images to the Luma service.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_GetEventAdminInfo",
+      "description": "Retrieve admin information for an accessible event.\n\nThis tool is used to get administrative details about an event for which the user has management access. It should be called when detailed event information is required by an admin.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_api_id": {
+            "type": "string",
+            "description": "Event API ID, starting with 'evt-', used to identify the event."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The unique identifier for the event, usually starts with 'evt-'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_GetEventGuest",
+      "description": "Retrieve event guest details using their ID.\n\nUse this tool to get details of an event guest by specifying their ID. It facilitates looking up guests through various parameters.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_api_id": {
+            "type": "string",
+            "description": "Provide the unique API ID for the event to retrieve guest details."
+          },
+          "event_identifier": {
+            "type": "string",
+            "description": "The ID of the event, typically starting with 'evt-'. Used to identify the specific event."
+          },
+          "guest_api_id": {
+            "type": "string",
+            "description": "The unique API ID of the guest, distinct from the user ID. This is used for identifying the guest within the system."
+          },
+          "guest_email": {
+            "type": "string",
+            "description": "The email address of the event guest to look up."
+          },
+          "guest_identifier": {
+            "type": "string",
+            "description": "Identifier for looking up the guest, such as guest ID (gst-), ticket key, guest key (g-), or the user's email."
+          },
+          "proxy_key": {
+            "type": "string",
+            "description": "Value of the `pk` parameter from the check-in QR code used to identify the guest."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_GetEventGuests",
+      "description": "Retrieve registered or invited guests for an event.\n\nUse this tool to obtain a list of guests who have registered or been invited to a specific event.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_api_id": {
+            "type": "string",
+            "description": "The unique ID of the event, typically starting with 'evt-'."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The unique identifier for the event, usually starts with 'evt-'."
+          },
+          "guest_approval_status": {
+            "type": "string",
+            "description": "Filter guests by their approval status. Options: 'approved', 'session', 'pending_approval', 'invited', 'declined', 'waitlist'."
+          },
+          "guest_sort_column": {
+            "type": "string",
+            "description": "The column to sort the guest list by. Options are 'name', 'email', 'created_at', 'registered_at', or 'checked_in_at'."
+          },
+          "items_to_return": {
+            "type": "number",
+            "description": "Specify the number of guest entries to return. The server enforces a maximum limit."
+          },
+          "next_cursor_value": {
+            "type": "string",
+            "description": "Value of `next_cursor` from a previous request to paginate through results."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Specify the order for sorting the list of guests. Acceptable values are 'asc', 'desc', 'asc nulls last', or 'desc nulls last'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_GetTicketTypeById",
+      "description": "Retrieve event ticket type details by ID.\n\nUse this tool to get detailed information about a specific ticket type by providing its ID. Ideal for fetching ticket-related details for events.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_ticket_type_api_id": {
+            "type": "string",
+            "description": "The unique API ID for the event ticket type. It must be provided to retrieve ticket information."
+          },
+          "ticket_type_id": {
+            "type": "string",
+            "description": "The ID of the ticket type to retrieve, typically starts with 'ett-'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_GetUserInfo",
+      "description": "Retrieve the user's personal information and profile details.\n\nThis tool is used to fetch the current user's personal details, including profile information. It can be called when an application needs to access the user's data for personalization or account management purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_ImportPeopleToCalendar",
+      "description": "Import people to your calendar from contact lists.\n\nThis tool is used to import individuals from contact lists into your calendar, making it simple to invite them to events and send newsletters. Use this when you need to manage and communicate with attendees efficiently.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_ListCalendarCoupons",
+      "description": "Retrieve all coupons for a calendar.\n\nUse this tool to obtain a comprehensive list of all coupons that have been created for a specific calendar.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items_to_return": {
+            "type": "number",
+            "description": "The number of coupon items to retrieve. The server enforces a maximum limit."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "Provide the `next_cursor` value obtained from a prior request to paginate through results."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_ListEventCoupons",
+      "description": "Retrieve all coupons created for an event.\n\nUse this tool to obtain a list of all coupons that have been generated for a specific event. This tool is useful for managing and analyzing promotional strategies linked to events.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_api_id": {
+            "type": "string",
+            "description": "The unique identifier for the event, typically starting with 'evt-'. Required to list coupons for the specified event."
+          },
+          "event_identifier": {
+            "type": "string",
+            "description": "Event ID, typically starting with 'evt-'. It identifies the specific event for which to list coupons."
+          },
+          "item_return_limit": {
+            "type": "number",
+            "description": "Specifies the number of items to return in the response, up to the server's maximum allowed."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "Value of `next_cursor` from a previous request to continue pagination."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_ListEventTicketTypes",
+      "description": "Retrieve a list of all ticket types for an event.\n\nUse this tool to get a detailed list of available ticket types for a specific event. It is useful for understanding ticket options and pricing for attendees.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The unique identifier for an event, typically starting with 'evt-'."
+          },
+          "event_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the event, usually starting with evt-."
+          },
+          "include_hidden_ticket_types": {
+            "type": "string",
+            "description": "Set to true to include hidden ticket types in the response list."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_ListLumaCalendarEvents",
+      "description": "Retrieve all events managed by your Luma Calendar.\n\nUse this tool to list all events managed by your Luma Calendar. It does not include events that are listed but not managed by the Calendar.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_sort_direction": {
+            "type": "string",
+            "description": "Defines the order of events. Use 'asc' or 'desc' for ascending or descending. Options 'asc nulls last' and 'desc nulls last' place nulls at the end."
+          },
+          "filter_events_before": {
+            "type": "string",
+            "description": "Filter events to show only those happening before this ISO 8601 Datetime. Example: 2022-10-19T03:27:13.673Z"
+          },
+          "number_of_items_to_return": {
+            "type": "number",
+            "description": "The number of events to return. The server enforces a maximum limit."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "Use the `next_cursor` value from a previous request to continue listing events."
+          },
+          "sort_by_column": {
+            "type": "string",
+            "description": "Specify the column to sort events by. For now, 'start_at' is the available option."
+          },
+          "start_date_after": {
+            "type": "string",
+            "description": "Specify the starting datetime to filter events after this timestamp in ISO 8601 format (e.g., 2022-10-19T03:27:13.673Z)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_ListMembershipTiers",
+      "description": "Retrieve available membership tiers for the calendar.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items_to_return_count": {
+            "type": "number",
+            "description": "Specify the number of membership tiers to return. The server may enforce a maximum limit."
+          },
+          "previous_request_next_cursor": {
+            "type": "string",
+            "description": "The `next_cursor` value from a prior request for fetching subsequent data."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_ListPeople",
+      "description": "Retrieve a list of people from the calendar.\n\nUse this tool to obtain a list of people associated with the calendar.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_membership_status": {
+            "type": "string",
+            "description": "Specify the membership status for filtering calendar members. This is only relevant for calendar memberships."
+          },
+          "calendar_membership_tier_api_id": {
+            "type": "string",
+            "description": "A unique identifier for the calendar membership tier to filter people."
+          },
+          "calendar_tier_id": {
+            "type": "string",
+            "description": "Unique identifier for the calendar membership tier to filter people."
+          },
+          "filter_by_tags": {
+            "type": "string",
+            "description": "Comma-separated list of tag names or IDs to filter people with specified tags."
+          },
+          "items_to_return": {
+            "type": "number",
+            "description": "Specify the number of items to return in the response. The server may enforce a maximum limit."
+          },
+          "pagination_next_cursor": {
+            "type": "string",
+            "description": "Provide the `next_cursor` value from a previous request to continue pagination."
+          },
+          "search_query": {
+            "type": "string",
+            "description": "Search for people using names or emails."
+          },
+          "sort_by_column": {
+            "type": "string",
+            "description": "Sort the list of people by a specified column: created_at, event_checked_in_count, event_approved_count, name, or revenue_usd_cents."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Specifies the order for sorting results: 'asc', 'desc', 'asc nulls last', or 'desc nulls last'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_ListPersonTags",
+      "description": "Retrieve a list of tags associated with persons.\n\nThis tool is used to call the Luma API to get a list of tags that are associated with persons. It should be called when there's a need to retrieve person tags from the Luma service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items_to_return": {
+            "type": "number",
+            "description": "Specify the number of tags to return. The server will impose a maximum limit."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "Use the `next_cursor` value from a previous response to paginate results."
+          },
+          "sort_by_column": {
+            "type": "string",
+            "description": "Specifies the column to sort the tags by. Options are 'name', 'color', or 'created_at'."
+          },
+          "sorting_direction": {
+            "type": "string",
+            "description": "Specifies the order direction of the person tags. Choose from 'asc', 'desc', 'asc nulls last', or 'desc nulls last'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "LumaApi_LumaEntityLookup",
+      "description": "Lookup an entity on Luma by its slug.\n\nUse this tool to fetch detailed information about an entity from Luma using a specific slug identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "entity_slug": {
+            "type": "string",
+            "description": "The unique string identifier for the entity to be looked up in Luma."
+          }
+        },
+        "required": [
+          "entity_slug"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_ModifyCoupon",
+      "description": "Update a coupon's details in the system.\n\nUse this tool to update the details of an existing coupon. It should be called when changes to coupon parameters are needed, such as expiration date or discount value.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_RemoveTagFromCalendarMembers",
+      "description": "Remove a tag from existing calendar members.\n\nUse this tool to remove a specified tag from existing members of a calendar. Intended for managing and updating member tags efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_identifier": {
+            "type": "string",
+            "description": "The ID or name of the tag to remove from calendar members, such as 'tag-123' or 'Birthday'."
+          },
+          "email_addresses_to_remove_tag": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of email addresses to remove the tag from the calendar members."
+          },
+          "user_api_ids_to_remove_tag": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of user API IDs from which to remove the specified tag."
+          }
+        },
+        "required": [
+          "tag_identifier"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_SendGuestEventInvite",
+      "description": "Send event invitations to guests via email and SMS.\n\nThis tool sends an invitation to guests for an event by email and SMS, leveraging the Luma service. It is useful when you need to notify guests about an event quickly and ensure they receive the invitation through multiple channels.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_SoftDeleteTicketType",
+      "description": "Soft delete a ticket type if certain conditions are met.\n\nUse this tool to soft delete a ticket type, provided no tickets have been sold and it's not the last visible type.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_ticket_type_id": {
+            "type": "string",
+            "description": "The ID of the event ticket type to be soft deleted. Ensure no tickets are sold, and it's not the last visible type before deletion."
+          }
+        },
+        "required": [
+          "event_ticket_type_id"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_UpdateCoupon",
+      "description": "Updates a coupon in the calendar.\n\nUse this tool to modify the details of an existing coupon in the Luma calendar system.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_UpdateEvent",
+      "description": "Update event details using Luma's API.\n\nThis tool updates event information using Luma's event update endpoint. It should be called when modifications to event details are required.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_UpdateGuestStatus",
+      "description": "Updates the status of an event guest.\n\nUse this tool to change the status of a guest in an event, such as marking them as confirmed, declined, or pending.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_UpdateMembershipStatus",
+      "description": "Update a member's membership status and handle payments.\n\nUse this tool to approve or decline a member's membership status. Approving a paid tier member will capture their payment, while declining will cancel any active subscription.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "membership_status": {
+            "type": "string",
+            "description": "Set the membership status to either 'approved' to capture payment or 'declined' to cancel the subscription."
+          },
+          "user_identifier": {
+            "type": "string",
+            "description": "User ID (e.g., 'usr-xxx') or email address to identify the member whose status is to be updated."
+          }
+        },
+        "required": [
+          "membership_status",
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_UpdatePersonTag",
+      "description": "Updates a tag for a person in the calendar system.\n\nThis tool is used to update a person's tag within the calendar system. It should be called when there is a need to change or assign a new label to a person in a calendar context.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "person_tag_api_id": {
+            "type": "string",
+            "description": "The unique identifier for the tag to be updated. It is required to identify which tag needs modification."
+          },
+          "tag_color": {
+            "type": "string",
+            "description": "Specify the color to be assigned to the person's tag. Choose from: cranberry, barney, red, green, blue, purple, yellow, orange."
+          },
+          "tag_name": {
+            "type": "string",
+            "description": "The new name for the tag to be updated. It should be descriptive and relevant to the person's role or status."
+          }
+        },
+        "required": [
+          "person_tag_api_id"
+        ]
+      }
+    },
+    {
+      "name": "LumaApi_UpdateTicketTypeConfiguration",
+      "description": "Update an existing ticket type configuration.\n\nUse this tool to modify the settings of a ticket type for an event. It should be called when changes to a ticket type's details or availability are required.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

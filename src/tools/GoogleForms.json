@@ -1,0 +1,2273 @@
+{
+  "app": "GoogleForms",
+  "version": "4.0.2",
+  "tools": [
+    {
+      "name": "GoogleForms_AggregateResponses",
+      "description": "Return aggregate response counts and text-answer distributions for a form.\n\nSamples up to `limit` responses from the first page returned by the Forms\nAPI, which comes back in no guaranteed order. Does not paginate; the counts\nand distributions reflect only that sample and can undercount recent activity\non busy forms, which should rely on the response-listing tool's timestamp\nfilter or the linked response spreadsheet for exhaustive analytics.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum responses to sample for the summary (1-1000). Summaries reflect only the sampled responses, not the full form. Defaults to 500."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_CopyForm",
+      "description": "Duplicate an existing Google Form, optionally renaming and targeting a folder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The source Google Form ID."
+          },
+          "new_title": {
+            "type": "string",
+            "description": "Title for the copied form. Defaults to empty."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "Put the copy in the Drive folder with this ID, where everyone with access to the folder can open it. The ID is the last part of the folder's URL, after /folders/. Defaults to root, the user's My Drive, so the copy does not take on the sharing of the source form's folder or shared drive."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_CreateForm",
+      "description": "Create a new Google Form with a title and return its IDs and URLs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The form title."
+          },
+          "document_title": {
+            "type": "string",
+            "description": "Drive document title. Defaults to empty."
+          },
+          "unpublished": {
+            "type": "boolean",
+            "description": "Create form as unpublished. Defaults to false."
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_CreateWatch",
+      "description": "Create a watch that notifies Pub/Sub when the form has new responses or schema changes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "pubsub_topic": {
+            "type": "string",
+            "description": "Pub/Sub topic in projects/{project}/topics/{topic} format."
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "RESPONSES",
+              "SCHEMA"
+            ],
+            "description": "Watch event type. Defaults to RESPONSES."
+          }
+        },
+        "required": [
+          "form_id",
+          "pubsub_topic"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_DeleteWatch",
+      "description": "Delete a form watch, stopping Pub/Sub notifications for that subscription.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "watch_id": {
+            "type": "string",
+            "description": "The watch ID to delete."
+          }
+        },
+        "required": [
+          "form_id",
+          "watch_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_GenerateGoogleFilePickerUrl",
+      "description": "Generate a Google File Picker URL for user-driven form selection and authorization.\n\nUseful when a prior Forms tool call failed because a form was not found\nor not accessible under the drive.file scope. Once the user completes\nthe picker flow and grants the app access to the desired form, retry\nthe original tool call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleForms_GetForm",
+      "description": "Fetch the normalized form structure including items, settings, and revision info.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_GetFormSummary",
+      "description": "Return a concise summary of a Google Form for quick triage and discovery.\n\nThe Google Forms API does not expose a total response count and returns\nresponses in no guaranteed order, so `sampled_response_count`,\n`latest_sampled_response_at`, and the 24h/7d counts reflect only the sampled\nfirst page and can undercount recent activity on forms larger than the\nsample. For accurate recency or exhaustive analytics, use the response-\nlisting tool's timestamp filter or the linked response spreadsheet.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "sample_limit": {
+            "type": "integer",
+            "description": "Maximum responses to sample for recent-activity counts (1-200). Defaults to 200."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_GetResponse",
+      "description": "Retrieve a single Google Form response by its response ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "response_id": {
+            "type": "string",
+            "description": "The Form response ID."
+          }
+        },
+        "required": [
+          "form_id",
+          "response_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_ListForms",
+      "description": "List Google Forms filtered by a discovery mode such as recent, shared, or in_folder.\n\nReturns results newest-first (by Drive modified time). Each call fetches one\nDrive page of up to `limit` forms and returns a `next_page_token` to continue.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "recent",
+              "shared_with_me",
+              "in_folder",
+              "owned_by_me",
+              "starred",
+              "trashed"
+            ],
+            "description": "Discovery mode. Defaults to recent."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "Folder ID for in_folder mode. Defaults to empty."
+          },
+          "query": {
+            "type": "string",
+            "description": "Search query by form title. Defaults to empty."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return in one call (1-50). Defaults to 20."
+          },
+          "page_token": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_page_token. Defaults to an empty string, which returns the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleForms_ListPermissions",
+      "description": "Return normalized Drive permissions for a Google Form.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_ListResponses",
+      "description": "List submitted responses for a Google Form.\n\nEach call fetches one Forms page of up to `limit` responses and returns a\n`next_page_token` to continue.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "timestamp_filter": {
+            "type": "string",
+            "description": "Only include responses whose submission time satisfies this filter, written as timestamp >= YYYY-MM-DDThh:mm:ssZ. Defaults to an empty string, which applies no filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum responses to return in one call (1-200). Defaults to 50."
+          },
+          "page_token": {
+            "type": "string",
+            "description": "Continuation token from a previous call's next_page_token. Defaults to an empty string, which returns the first page."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_ListWatches",
+      "description": "List the Pub/Sub watches currently registered on a form.\n\nThe Forms watches API returns the full set in a single call with no cursor,\nand a form can hold only a few watches, so all of them are returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_RestoreForm",
+      "description": "Restore a trashed Google Form back into the user's Drive.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The trashed Google Form ID to restore."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_SetFormSettings",
+      "description": "Update form-wide settings (quiz mode, email collection) safely.\n\nWraps `batchUpdate` + `updateSettings` with a correct `updateMask` built\nfrom the parameters the caller supplied. At least one of `is_quiz` or\n`email_collection_type` must be set; otherwise this returns a validation\nerror so callers never accidentally submit an empty update.\n\nForm-wide settings that are NOT available in Forms API v1 and must be\ntoggled in the Forms UI (Settings / gear icon):\n\n- \"Limit to 1 response\"\n- \"Shuffle question order\" per respondent\n- Quiz feedback toggles: when to release the grade, whether respondents\n  see missed questions, correct answers, or point values. Only `isQuiz`\n  is exposed here; per-question `Feedback` + `correctAnswers` +\n  `pointValue` still flows through the batch form-update tool.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "is_quiz": {
+            "type": "boolean",
+            "description": "Set to true to enable quiz mode, false to disable. Disabling quiz mode deletes all question grading data per the Forms API. Defaults to leaving the current value unchanged."
+          },
+          "email_collection_type": {
+            "type": "string",
+            "enum": [
+              "DO_NOT_COLLECT",
+              "VERIFIED",
+              "RESPONDER_INPUT"
+            ],
+            "description": "Email collection mode: DO_NOT_COLLECT, VERIFIED (Google-account email), or RESPONDER_INPUT (typed by respondent). Defaults to leaving the current value unchanged."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_SetPublishSettings",
+      "description": "Update a form's publish/response-accepting state.\n\nThe Forms API `setPublishSettings` endpoint does not accept an update mask,\nso an incomplete body silently unpublishes the form. This wrapper reads the\nform's current publish state and merges in only the fields the caller\nsupplied, so an unset field is preserved rather than reset.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "is_published": {
+            "type": "boolean",
+            "description": "Whether the form is published. Providing true publishes the form; providing false unpublishes a live form. Defaults to leaving the current publish state unchanged."
+          },
+          "is_accepting_responses": {
+            "type": "boolean",
+            "description": "Whether the form accepts new responses. Providing true or false sets that state. A form cannot accept responses while unpublished. Defaults to leaving the current value unchanged."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_TrashForm",
+      "description": "Move a Google Form to the Drive trash (soft delete).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID to move to trash."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_UpdateForm",
+      "description": "Apply a batch of structural updates to a Google Form.\n\nAll structural edits to a form go through this tool. Requests apply\natomically in the given order, so an earlier createItem shifts the indices\nthat later requests address.\n\nupdateItem, updateFormInfo, and updateSettings take an updateMask: only the\nnamed field paths are written, and a field left out of the mask is preserved.\nOmitting the mask makes Google overwrite the entire target object.\n\nForms API v1 limitations to know:\n- `questionGroupItem` (grids) has no per-item `required`; mark each\n  `rowQuestion` required instead.\n- Per-question grading (`pointValue`, `correctAnswers`, `whenRight` /\n  `whenWrong` feedback) IS settable here, but the form-wide quiz release\n  toggles (when grades are released; whether respondents see missed\n  questions, correct answers, or point values) are UI-only.\n- \"Limit to 1 response\" and per-respondent question shuffle are UI-only;\n  `choiceQuestion.shuffle` only shuffles options within one question.\n\nConcurrency: pass `required_revision_id` (the revision id from a prior read\nof the form) to reject writes that would overwrite concurrent edits. The\nreturned `revision_id` is the new post-update revision only when\n`include_form_in_response=True`; otherwise it is empty and must be re-read\nby fetching the form.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "createItem": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "object",
+                      "properties": {
+                        "itemId": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "questionItem": {
+                          "type": "object",
+                          "properties": {
+                            "question": {
+                              "type": "object",
+                              "properties": {
+                                "questionId": {
+                                  "type": "string"
+                                },
+                                "required": {
+                                  "type": "boolean"
+                                },
+                                "grading": {
+                                  "type": "object",
+                                  "properties": {
+                                    "pointValue": {
+                                      "type": "integer"
+                                    },
+                                    "correctAnswers": {
+                                      "type": "object",
+                                      "properties": {
+                                        "answers": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "type": "string"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "whenRight": {
+                                      "type": "object",
+                                      "properties": {
+                                        "text": {
+                                          "type": "string"
+                                        },
+                                        "material": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "link": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "uri": {
+                                                    "type": "string"
+                                                  },
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              },
+                                              "video": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  },
+                                                  "youtubeUri": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "whenWrong": {
+                                      "type": "object",
+                                      "properties": {
+                                        "text": {
+                                          "type": "string"
+                                        },
+                                        "material": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "link": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "uri": {
+                                                    "type": "string"
+                                                  },
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              },
+                                              "video": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  },
+                                                  "youtubeUri": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "generalFeedback": {
+                                      "type": "object",
+                                      "properties": {
+                                        "text": {
+                                          "type": "string"
+                                        },
+                                        "material": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "link": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "uri": {
+                                                    "type": "string"
+                                                  },
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              },
+                                              "video": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  },
+                                                  "youtubeUri": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "choiceQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "RADIO",
+                                        "CHECKBOX",
+                                        "DROP_DOWN"
+                                      ]
+                                    },
+                                    "options": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "value": {
+                                            "type": "string"
+                                          },
+                                          "image": {
+                                            "type": "object",
+                                            "properties": {
+                                              "sourceUri": {
+                                                "type": "string"
+                                              },
+                                              "altText": {
+                                                "type": "string"
+                                              },
+                                              "properties": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "alignment": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "LEFT",
+                                                      "RIGHT",
+                                                      "CENTER"
+                                                    ]
+                                                  },
+                                                  "width": {
+                                                    "type": "integer"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "isOther": {
+                                            "type": "boolean"
+                                          },
+                                          "goToAction": {
+                                            "type": "string",
+                                            "enum": [
+                                              "NEXT_SECTION",
+                                              "RESTART_FORM",
+                                              "SUBMIT_FORM"
+                                            ]
+                                          },
+                                          "goToSectionId": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "shuffle": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "textQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "paragraph": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "scaleQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "low": {
+                                      "type": "integer"
+                                    },
+                                    "high": {
+                                      "type": "integer"
+                                    },
+                                    "lowLabel": {
+                                      "type": "string"
+                                    },
+                                    "highLabel": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "dateQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "includeTime": {
+                                      "type": "boolean"
+                                    },
+                                    "includeYear": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "timeQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "duration": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "fileUploadQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "folderId": {
+                                      "type": "string"
+                                    },
+                                    "types": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "ANY",
+                                          "DOCUMENT",
+                                          "PRESENTATION",
+                                          "SPREADSHEET",
+                                          "DRAWING",
+                                          "PDF",
+                                          "IMAGE",
+                                          "VIDEO",
+                                          "AUDIO"
+                                        ]
+                                      }
+                                    },
+                                    "maxFiles": {
+                                      "type": "integer"
+                                    },
+                                    "maxFileSize": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "rowQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "ratingQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ratingScaleLevel": {
+                                      "type": "integer"
+                                    },
+                                    "iconType": {
+                                      "type": "string",
+                                      "enum": [
+                                        "STAR",
+                                        "HEART",
+                                        "THUMB_UP"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "image": {
+                              "type": "object",
+                              "properties": {
+                                "sourceUri": {
+                                  "type": "string"
+                                },
+                                "altText": {
+                                  "type": "string"
+                                },
+                                "properties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "alignment": {
+                                      "type": "string",
+                                      "enum": [
+                                        "LEFT",
+                                        "RIGHT",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "width": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "questionGroupItem": {
+                          "type": "object",
+                          "properties": {
+                            "questions": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "questionId": {
+                                    "type": "string"
+                                  },
+                                  "required": {
+                                    "type": "boolean"
+                                  },
+                                  "grading": {
+                                    "type": "object",
+                                    "properties": {
+                                      "pointValue": {
+                                        "type": "integer"
+                                      },
+                                      "correctAnswers": {
+                                        "type": "object",
+                                        "properties": {
+                                          "answers": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "value": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "whenRight": {
+                                        "type": "object",
+                                        "properties": {
+                                          "text": {
+                                            "type": "string"
+                                          },
+                                          "material": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "link": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "uri": {
+                                                      "type": "string"
+                                                    },
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                },
+                                                "video": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    },
+                                                    "youtubeUri": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "whenWrong": {
+                                        "type": "object",
+                                        "properties": {
+                                          "text": {
+                                            "type": "string"
+                                          },
+                                          "material": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "link": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "uri": {
+                                                      "type": "string"
+                                                    },
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                },
+                                                "video": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    },
+                                                    "youtubeUri": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "generalFeedback": {
+                                        "type": "object",
+                                        "properties": {
+                                          "text": {
+                                            "type": "string"
+                                          },
+                                          "material": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "link": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "uri": {
+                                                      "type": "string"
+                                                    },
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                },
+                                                "video": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    },
+                                                    "youtubeUri": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "choiceQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "RADIO",
+                                          "CHECKBOX",
+                                          "DROP_DOWN"
+                                        ]
+                                      },
+                                      "options": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "value": {
+                                              "type": "string"
+                                            },
+                                            "image": {
+                                              "type": "object",
+                                              "properties": {
+                                                "sourceUri": {
+                                                  "type": "string"
+                                                },
+                                                "altText": {
+                                                  "type": "string"
+                                                },
+                                                "properties": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "alignment": {
+                                                      "type": "string",
+                                                      "enum": [
+                                                        "LEFT",
+                                                        "RIGHT",
+                                                        "CENTER"
+                                                      ]
+                                                    },
+                                                    "width": {
+                                                      "type": "integer"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "isOther": {
+                                              "type": "boolean"
+                                            },
+                                            "goToAction": {
+                                              "type": "string",
+                                              "enum": [
+                                                "NEXT_SECTION",
+                                                "RESTART_FORM",
+                                                "SUBMIT_FORM"
+                                              ]
+                                            },
+                                            "goToSectionId": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "shuffle": {
+                                        "type": "boolean"
+                                      }
+                                    }
+                                  },
+                                  "textQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "paragraph": {
+                                        "type": "boolean"
+                                      }
+                                    }
+                                  },
+                                  "scaleQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "low": {
+                                        "type": "integer"
+                                      },
+                                      "high": {
+                                        "type": "integer"
+                                      },
+                                      "lowLabel": {
+                                        "type": "string"
+                                      },
+                                      "highLabel": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "dateQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "includeTime": {
+                                        "type": "boolean"
+                                      },
+                                      "includeYear": {
+                                        "type": "boolean"
+                                      }
+                                    }
+                                  },
+                                  "timeQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "duration": {
+                                        "type": "boolean"
+                                      }
+                                    }
+                                  },
+                                  "fileUploadQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "folderId": {
+                                        "type": "string"
+                                      },
+                                      "types": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "enum": [
+                                            "ANY",
+                                            "DOCUMENT",
+                                            "PRESENTATION",
+                                            "SPREADSHEET",
+                                            "DRAWING",
+                                            "PDF",
+                                            "IMAGE",
+                                            "VIDEO",
+                                            "AUDIO"
+                                          ]
+                                        }
+                                      },
+                                      "maxFiles": {
+                                        "type": "integer"
+                                      },
+                                      "maxFileSize": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "rowQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "title": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "ratingQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "ratingScaleLevel": {
+                                        "type": "integer"
+                                      },
+                                      "iconType": {
+                                        "type": "string",
+                                        "enum": [
+                                          "STAR",
+                                          "HEART",
+                                          "THUMB_UP"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "image": {
+                              "type": "object",
+                              "properties": {
+                                "sourceUri": {
+                                  "type": "string"
+                                },
+                                "altText": {
+                                  "type": "string"
+                                },
+                                "properties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "alignment": {
+                                      "type": "string",
+                                      "enum": [
+                                        "LEFT",
+                                        "RIGHT",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "width": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "grid": {
+                              "type": "object",
+                              "properties": {
+                                "columns": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "RADIO",
+                                        "CHECKBOX",
+                                        "DROP_DOWN"
+                                      ]
+                                    },
+                                    "options": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "value": {
+                                            "type": "string"
+                                          },
+                                          "image": {
+                                            "type": "object",
+                                            "properties": {
+                                              "sourceUri": {
+                                                "type": "string"
+                                              },
+                                              "altText": {
+                                                "type": "string"
+                                              },
+                                              "properties": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "alignment": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "LEFT",
+                                                      "RIGHT",
+                                                      "CENTER"
+                                                    ]
+                                                  },
+                                                  "width": {
+                                                    "type": "integer"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "isOther": {
+                                            "type": "boolean"
+                                          },
+                                          "goToAction": {
+                                            "type": "string",
+                                            "enum": [
+                                              "NEXT_SECTION",
+                                              "RESTART_FORM",
+                                              "SUBMIT_FORM"
+                                            ]
+                                          },
+                                          "goToSectionId": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "shuffle": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "shuffleQuestions": {
+                                  "type": "boolean"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "pageBreakItem": {
+                          "type": "object"
+                        },
+                        "textItem": {
+                          "type": "object"
+                        },
+                        "imageItem": {
+                          "type": "object",
+                          "properties": {
+                            "image": {
+                              "type": "object",
+                              "properties": {
+                                "sourceUri": {
+                                  "type": "string"
+                                },
+                                "altText": {
+                                  "type": "string"
+                                },
+                                "properties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "alignment": {
+                                      "type": "string",
+                                      "enum": [
+                                        "LEFT",
+                                        "RIGHT",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "width": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "videoItem": {
+                          "type": "object",
+                          "properties": {
+                            "video": {
+                              "type": "object",
+                              "properties": {
+                                "youtubeUri": {
+                                  "type": "string"
+                                },
+                                "properties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "alignment": {
+                                      "type": "string",
+                                      "enum": [
+                                        "LEFT",
+                                        "RIGHT",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "width": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "caption": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "deleteItem": {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "moveItem": {
+                  "type": "object",
+                  "properties": {
+                    "originalLocation": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "newLocation": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "updateItem": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "object",
+                      "properties": {
+                        "itemId": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "questionItem": {
+                          "type": "object",
+                          "properties": {
+                            "question": {
+                              "type": "object",
+                              "properties": {
+                                "questionId": {
+                                  "type": "string"
+                                },
+                                "required": {
+                                  "type": "boolean"
+                                },
+                                "grading": {
+                                  "type": "object",
+                                  "properties": {
+                                    "pointValue": {
+                                      "type": "integer"
+                                    },
+                                    "correctAnswers": {
+                                      "type": "object",
+                                      "properties": {
+                                        "answers": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "type": "string"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "whenRight": {
+                                      "type": "object",
+                                      "properties": {
+                                        "text": {
+                                          "type": "string"
+                                        },
+                                        "material": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "link": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "uri": {
+                                                    "type": "string"
+                                                  },
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              },
+                                              "video": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  },
+                                                  "youtubeUri": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "whenWrong": {
+                                      "type": "object",
+                                      "properties": {
+                                        "text": {
+                                          "type": "string"
+                                        },
+                                        "material": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "link": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "uri": {
+                                                    "type": "string"
+                                                  },
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              },
+                                              "video": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  },
+                                                  "youtubeUri": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "generalFeedback": {
+                                      "type": "object",
+                                      "properties": {
+                                        "text": {
+                                          "type": "string"
+                                        },
+                                        "material": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "link": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "uri": {
+                                                    "type": "string"
+                                                  },
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              },
+                                              "video": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "displayText": {
+                                                    "type": "string"
+                                                  },
+                                                  "youtubeUri": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "choiceQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "RADIO",
+                                        "CHECKBOX",
+                                        "DROP_DOWN"
+                                      ]
+                                    },
+                                    "options": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "value": {
+                                            "type": "string"
+                                          },
+                                          "image": {
+                                            "type": "object",
+                                            "properties": {
+                                              "sourceUri": {
+                                                "type": "string"
+                                              },
+                                              "altText": {
+                                                "type": "string"
+                                              },
+                                              "properties": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "alignment": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "LEFT",
+                                                      "RIGHT",
+                                                      "CENTER"
+                                                    ]
+                                                  },
+                                                  "width": {
+                                                    "type": "integer"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "isOther": {
+                                            "type": "boolean"
+                                          },
+                                          "goToAction": {
+                                            "type": "string",
+                                            "enum": [
+                                              "NEXT_SECTION",
+                                              "RESTART_FORM",
+                                              "SUBMIT_FORM"
+                                            ]
+                                          },
+                                          "goToSectionId": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "shuffle": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "textQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "paragraph": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "scaleQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "low": {
+                                      "type": "integer"
+                                    },
+                                    "high": {
+                                      "type": "integer"
+                                    },
+                                    "lowLabel": {
+                                      "type": "string"
+                                    },
+                                    "highLabel": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "dateQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "includeTime": {
+                                      "type": "boolean"
+                                    },
+                                    "includeYear": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "timeQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "duration": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "fileUploadQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "folderId": {
+                                      "type": "string"
+                                    },
+                                    "types": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "ANY",
+                                          "DOCUMENT",
+                                          "PRESENTATION",
+                                          "SPREADSHEET",
+                                          "DRAWING",
+                                          "PDF",
+                                          "IMAGE",
+                                          "VIDEO",
+                                          "AUDIO"
+                                        ]
+                                      }
+                                    },
+                                    "maxFiles": {
+                                      "type": "integer"
+                                    },
+                                    "maxFileSize": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "rowQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "ratingQuestion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ratingScaleLevel": {
+                                      "type": "integer"
+                                    },
+                                    "iconType": {
+                                      "type": "string",
+                                      "enum": [
+                                        "STAR",
+                                        "HEART",
+                                        "THUMB_UP"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "image": {
+                              "type": "object",
+                              "properties": {
+                                "sourceUri": {
+                                  "type": "string"
+                                },
+                                "altText": {
+                                  "type": "string"
+                                },
+                                "properties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "alignment": {
+                                      "type": "string",
+                                      "enum": [
+                                        "LEFT",
+                                        "RIGHT",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "width": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "questionGroupItem": {
+                          "type": "object",
+                          "properties": {
+                            "questions": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "questionId": {
+                                    "type": "string"
+                                  },
+                                  "required": {
+                                    "type": "boolean"
+                                  },
+                                  "grading": {
+                                    "type": "object",
+                                    "properties": {
+                                      "pointValue": {
+                                        "type": "integer"
+                                      },
+                                      "correctAnswers": {
+                                        "type": "object",
+                                        "properties": {
+                                          "answers": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "value": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "whenRight": {
+                                        "type": "object",
+                                        "properties": {
+                                          "text": {
+                                            "type": "string"
+                                          },
+                                          "material": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "link": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "uri": {
+                                                      "type": "string"
+                                                    },
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                },
+                                                "video": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    },
+                                                    "youtubeUri": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "whenWrong": {
+                                        "type": "object",
+                                        "properties": {
+                                          "text": {
+                                            "type": "string"
+                                          },
+                                          "material": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "link": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "uri": {
+                                                      "type": "string"
+                                                    },
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                },
+                                                "video": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    },
+                                                    "youtubeUri": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "generalFeedback": {
+                                        "type": "object",
+                                        "properties": {
+                                          "text": {
+                                            "type": "string"
+                                          },
+                                          "material": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "link": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "uri": {
+                                                      "type": "string"
+                                                    },
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                },
+                                                "video": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "displayText": {
+                                                      "type": "string"
+                                                    },
+                                                    "youtubeUri": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "choiceQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "RADIO",
+                                          "CHECKBOX",
+                                          "DROP_DOWN"
+                                        ]
+                                      },
+                                      "options": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "value": {
+                                              "type": "string"
+                                            },
+                                            "image": {
+                                              "type": "object",
+                                              "properties": {
+                                                "sourceUri": {
+                                                  "type": "string"
+                                                },
+                                                "altText": {
+                                                  "type": "string"
+                                                },
+                                                "properties": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "alignment": {
+                                                      "type": "string",
+                                                      "enum": [
+                                                        "LEFT",
+                                                        "RIGHT",
+                                                        "CENTER"
+                                                      ]
+                                                    },
+                                                    "width": {
+                                                      "type": "integer"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "isOther": {
+                                              "type": "boolean"
+                                            },
+                                            "goToAction": {
+                                              "type": "string",
+                                              "enum": [
+                                                "NEXT_SECTION",
+                                                "RESTART_FORM",
+                                                "SUBMIT_FORM"
+                                              ]
+                                            },
+                                            "goToSectionId": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "shuffle": {
+                                        "type": "boolean"
+                                      }
+                                    }
+                                  },
+                                  "textQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "paragraph": {
+                                        "type": "boolean"
+                                      }
+                                    }
+                                  },
+                                  "scaleQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "low": {
+                                        "type": "integer"
+                                      },
+                                      "high": {
+                                        "type": "integer"
+                                      },
+                                      "lowLabel": {
+                                        "type": "string"
+                                      },
+                                      "highLabel": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "dateQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "includeTime": {
+                                        "type": "boolean"
+                                      },
+                                      "includeYear": {
+                                        "type": "boolean"
+                                      }
+                                    }
+                                  },
+                                  "timeQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "duration": {
+                                        "type": "boolean"
+                                      }
+                                    }
+                                  },
+                                  "fileUploadQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "folderId": {
+                                        "type": "string"
+                                      },
+                                      "types": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "enum": [
+                                            "ANY",
+                                            "DOCUMENT",
+                                            "PRESENTATION",
+                                            "SPREADSHEET",
+                                            "DRAWING",
+                                            "PDF",
+                                            "IMAGE",
+                                            "VIDEO",
+                                            "AUDIO"
+                                          ]
+                                        }
+                                      },
+                                      "maxFiles": {
+                                        "type": "integer"
+                                      },
+                                      "maxFileSize": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "rowQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "title": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "ratingQuestion": {
+                                    "type": "object",
+                                    "properties": {
+                                      "ratingScaleLevel": {
+                                        "type": "integer"
+                                      },
+                                      "iconType": {
+                                        "type": "string",
+                                        "enum": [
+                                          "STAR",
+                                          "HEART",
+                                          "THUMB_UP"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "image": {
+                              "type": "object",
+                              "properties": {
+                                "sourceUri": {
+                                  "type": "string"
+                                },
+                                "altText": {
+                                  "type": "string"
+                                },
+                                "properties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "alignment": {
+                                      "type": "string",
+                                      "enum": [
+                                        "LEFT",
+                                        "RIGHT",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "width": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "grid": {
+                              "type": "object",
+                              "properties": {
+                                "columns": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "RADIO",
+                                        "CHECKBOX",
+                                        "DROP_DOWN"
+                                      ]
+                                    },
+                                    "options": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "value": {
+                                            "type": "string"
+                                          },
+                                          "image": {
+                                            "type": "object",
+                                            "properties": {
+                                              "sourceUri": {
+                                                "type": "string"
+                                              },
+                                              "altText": {
+                                                "type": "string"
+                                              },
+                                              "properties": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "alignment": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "LEFT",
+                                                      "RIGHT",
+                                                      "CENTER"
+                                                    ]
+                                                  },
+                                                  "width": {
+                                                    "type": "integer"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "isOther": {
+                                            "type": "boolean"
+                                          },
+                                          "goToAction": {
+                                            "type": "string",
+                                            "enum": [
+                                              "NEXT_SECTION",
+                                              "RESTART_FORM",
+                                              "SUBMIT_FORM"
+                                            ]
+                                          },
+                                          "goToSectionId": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "shuffle": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "shuffleQuestions": {
+                                  "type": "boolean"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "pageBreakItem": {
+                          "type": "object"
+                        },
+                        "textItem": {
+                          "type": "object"
+                        },
+                        "imageItem": {
+                          "type": "object",
+                          "properties": {
+                            "image": {
+                              "type": "object",
+                              "properties": {
+                                "sourceUri": {
+                                  "type": "string"
+                                },
+                                "altText": {
+                                  "type": "string"
+                                },
+                                "properties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "alignment": {
+                                      "type": "string",
+                                      "enum": [
+                                        "LEFT",
+                                        "RIGHT",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "width": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "videoItem": {
+                          "type": "object",
+                          "properties": {
+                            "video": {
+                              "type": "object",
+                              "properties": {
+                                "youtubeUri": {
+                                  "type": "string"
+                                },
+                                "properties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "alignment": {
+                                      "type": "string",
+                                      "enum": [
+                                        "LEFT",
+                                        "RIGHT",
+                                        "CENTER"
+                                      ]
+                                    },
+                                    "width": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "caption": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "updateMask": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "updateFormInfo": {
+                  "type": "object",
+                  "properties": {
+                    "info": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "documentTitle": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "updateMask": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "updateSettings": {
+                  "type": "object",
+                  "properties": {
+                    "settings": {
+                      "type": "object",
+                      "properties": {
+                        "quizSettings": {
+                          "type": "object",
+                          "properties": {
+                            "isQuiz": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "emailCollectionType": {
+                          "type": "string",
+                          "enum": [
+                            "DO_NOT_COLLECT",
+                            "VERIFIED",
+                            "RESPONDER_INPUT"
+                          ]
+                        }
+                      }
+                    },
+                    "updateMask": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Ordered batchUpdate requests, each object setting exactly one request key. updateItem, updateFormInfo, and updateSettings MUST include an updateMask naming the field paths to change; omitting it makes Google overwrite the entire target object."
+          },
+          "required_revision_id": {
+            "type": "string",
+            "description": "Strict revision precondition. Defaults to empty."
+          },
+          "target_revision_id": {
+            "type": "string",
+            "description": "Transform target revision. Defaults to empty."
+          },
+          "include_form_in_response": {
+            "type": "boolean",
+            "description": "Include updated form in API response. Defaults to false."
+          }
+        },
+        "required": [
+          "form_id",
+          "operations"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_UpdateWatch",
+      "description": "Renew a form watch before it expires (watches last up to 7 days).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The Google Form ID."
+          },
+          "watch_id": {
+            "type": "string",
+            "description": "The watch ID to renew."
+          }
+        },
+        "required": [
+          "form_id",
+          "watch_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleForms_WhoAmI",
+      "description": "Return the authenticated Google identity (email and display name).",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

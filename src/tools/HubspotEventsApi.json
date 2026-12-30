@@ -1,0 +1,122 @@
+{
+  "app": "HubspotEventsApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "HubspotEventsApi_DeleteCustomEventDefinition",
+      "description": "Delete a custom event definition by name.\n\nUse this tool to delete a specified custom event definition in HubSpot by providing the event name. It is useful for managing and organizing event definitions that are no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_name": {
+            "type": "string",
+            "description": "The name of the custom event definition to delete."
+          }
+        },
+        "required": [
+          "event_name"
+        ]
+      }
+    },
+    {
+      "name": "HubspotEventsApi_DeleteCustomEventProperty",
+      "description": "Delete a property from a custom event definition.\n\nUse this tool to remove an existing property from a specific custom event definition in Hubspot.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "custom_event_internal_name": {
+            "type": "string",
+            "description": "The internal name of the custom event from which the property will be deleted."
+          },
+          "property_internal_name": {
+            "type": "string",
+            "description": "The internal name of the property to delete from the custom event."
+          }
+        },
+        "required": [
+          "custom_event_internal_name",
+          "property_internal_name"
+        ]
+      }
+    },
+    {
+      "name": "HubspotEventsApi_FetchEventDefinitionByName",
+      "description": "Fetch details of a custom event definition by name.\n\nUse this tool to retrieve the definition and details of a specific custom event by providing its name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_name": {
+            "type": "string",
+            "description": "The internal name of the custom event to fetch its definition."
+          }
+        },
+        "required": [
+          "event_name"
+        ]
+      }
+    },
+    {
+      "name": "HubspotEventsApi_ListEventTypes",
+      "description": "Retrieve a list of visible event type names.\n\nThis tool retrieves a list of event type names that are visible to the user, which can be used to query specific event instances.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotEventsApi_RetrieveCustomEventDefinitions",
+      "description": "Retrieve existing custom event definitions from Hubspot.\n\nUse this tool to obtain the current list of custom event definitions stored in Hubspot. It helps in understanding or displaying existing events configured within your system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_name_search_string": {
+            "type": "string",
+            "description": "String of characters to search for in event names. This is a simple 'contains' search without fuzzy matching."
+          },
+          "include_event_properties": {
+            "type": "boolean",
+            "description": "Include event properties in the response. Set to true to include all properties."
+          },
+          "paging_cursor_token": {
+            "type": "string",
+            "description": "The token indicating the position after the last successfully read resource for continued paged results."
+          },
+          "results_per_page_limit": {
+            "type": "integer",
+            "description": "The maximum number of event definitions to retrieve per page."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Specify the order to sort results. Use 'ASC' for ascending or 'DESC' for descending."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotEventsApi_UpdateCustomEventDefinition",
+      "description": "Update a specific custom event definition by name.\n\nUse this tool to update the definition of a specific custom event in Hubspot by specifying the event name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "internal_event_name": {
+            "type": "string",
+            "description": "The internal name of the custom event to be updated in Hubspot."
+          },
+          "event_description": {
+            "type": "string",
+            "description": "Provide a description for the custom event to be displayed as help text in HubSpot."
+          },
+          "event_label": {
+            "type": "string",
+            "description": "The human-readable label for the event, used in the HubSpot UI."
+          }
+        },
+        "required": [
+          "internal_event_name"
+        ]
+      }
+    }
+  ]
+}

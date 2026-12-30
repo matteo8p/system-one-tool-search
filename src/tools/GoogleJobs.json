@@ -1,0 +1,38 @@
+{
+  "app": "GoogleJobs",
+  "version": "3.3.4",
+  "tools": [
+    {
+      "name": "GoogleJobs_SearchJobs",
+      "description": "Search Google Jobs using SerpAPI.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query. Provide a job title, company name, and/or any keywords in general representing what kind of jobs the user is looking for. E.g. 'software engineer' or 'data analyst at Apple'."
+          },
+          "location": {
+            "type": "string",
+            "description": "Location to search for jobs. E.g. 'United States' or 'New York, NY'. Defaults to any location."
+          },
+          "language": {
+            "type": "string",
+            "description": "2-character language code to use in the Google Jobs search. E.g. 'en' for English. Defaults to 'en'."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to retrieve. Defaults to 10 (max supported by the API)."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Next page token to paginate results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "app": "DiscordBot",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "DiscordBot_DeleteMessage",
+      "description": "Delete a message from a Discord channel. This cannot be undone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id the message is in."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The id of the message to delete."
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_GetChannel",
+      "description": "Get a single Discord channel's name, type, and topic.\n\nA missing channel (e.g. one that was deleted) is not an error: the result's ``status``\nis ``not_found`` so the caller can branch without a try/catch. A genuine permission\nproblem is still raised.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel or thread id to fetch."
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_GetMessage",
+      "description": "Fetch a single Discord message by id.\n\nA missing message (e.g. one that was deleted) is not an error: the result's ``status``\nis ``not_found`` so the caller can branch without a try/catch. A genuine permission\nproblem is still raised.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel or thread id the message is in."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The message id to fetch."
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_GetServer",
+      "description": "Get a single Discord server's name, owner, and member count.\n\nA server the bot cannot resolve (it is not a member, or the id is wrong) is not an\nerror: the result's ``status`` is ``not_found`` so the caller can branch without a\ntry/catch. A genuine permission problem is still raised.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "server_id": {
+            "type": "string",
+            "description": "The server (guild) id to fetch."
+          }
+        },
+        "required": [
+          "server_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_GetUser",
+      "description": "Resolve a user id (such as a message author_id) into a human-readable name.\n\nPass server_id to fold in the user's nickname in that server. Use this to turn the opaque\nauthor_id on messages into a name without leaving the agent. A user id that resolves to no\naccount is not an error: the result's ``status`` is ``not_found`` so the caller can branch.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The user id to resolve, such as a message author_id."
+          },
+          "server_id": {
+            "type": "string",
+            "description": "Resolve the user's nickname within this server (guild). Defaults to an empty string, which returns only the account-level profile."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_ListActiveThreads",
+      "description": "List a Discord server's currently active (non-archived) threads.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "server_id": {
+            "type": "string",
+            "description": "The server (guild) id whose active threads to list."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum threads to return (1-100). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position into the thread list. Defaults to 0."
+          }
+        },
+        "required": [
+          "server_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_ListChannels",
+      "description": "List the channels in a Discord server, optionally filtered by type.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "server_id": {
+            "type": "string",
+            "description": "The server (guild) id whose channels to list."
+          },
+          "channel_type": {
+            "type": "string",
+            "enum": [
+              "all",
+              "text",
+              "voice",
+              "category",
+              "announcement",
+              "forum"
+            ],
+            "description": "Restrict results to one channel type. Defaults to ALL (no filter)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum channels to return (1-100). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position into the filtered list. Defaults to 0."
+          }
+        },
+        "required": [
+          "server_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_ListMessages",
+      "description": "Read a channel's or thread's recent messages, newest first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel or thread id to read. A thread is a channel, so this reads threads too."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum messages to return (1-100). Defaults to 20."
+          },
+          "before": {
+            "type": "string",
+            "description": "Return only messages older than this message id. Defaults to an empty string, which applies no older-than filter."
+          },
+          "after": {
+            "type": "string",
+            "description": "Return only messages newer than this message id. Defaults to an empty string, which applies no newer-than filter."
+          },
+          "around": {
+            "type": "string",
+            "description": "Return messages centered on this message id. Defaults to an empty string, which centers on no message."
+          },
+          "include_system": {
+            "type": "boolean",
+            "description": "Include Discord's auto-generated system notices (thread-created, pin, join messages). Defaults to false, which keeps a catch-up read free of blank non-conversational rows."
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_ListPinnedMessages",
+      "description": "List the pinned messages in a Discord channel.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id whose pinned messages to list."
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_ListServers",
+      "description": "List the Discord servers the bot is a member of and can act in.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum servers to return (1-200). Defaults to 200."
+          },
+          "before": {
+            "type": "string",
+            "description": "Return servers before this server id (for paging backward). Defaults to an empty string, which does not page backward."
+          },
+          "after": {
+            "type": "string",
+            "description": "Return servers after this server id; pass next_cursor to get the next page. Defaults to an empty string, which starts at the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "DiscordBot_PinMessage",
+      "description": "Pin a message in a Discord channel so the team can find it later.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id the message is in."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The id of the message to pin."
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_ReactToMessage",
+      "description": "Add an emoji reaction to a Discord message as the bot, or remove the bot's own reaction.\nRemoving affects only the bot's reaction; other users' reactions with the same emoji are\nunaffected. Removing a reaction the bot never added is a no-op that returns ``removed``\nFalse, so the caller can tell that case apart from a real removal.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id the message is in."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The id of the message to react to."
+          },
+          "emoji": {
+            "type": "string",
+            "description": "The emoji: a unicode emoji character, or a custom emoji as name:id."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "Whether to add the bot's reaction or remove it. Defaults to 'add'."
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id",
+          "emoji"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_ReplyToMessage",
+      "description": "Reply to an existing Discord message so the answer stays tied to the question.\n\nTo reply inside a thread, pass the thread id as channel_id and a message id from\ninside the thread as message_id. A thread's own id is its starter message, which lives\nin the parent channel, not inside the thread.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id the original message is in."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The id of the message to reply to."
+          },
+          "content": {
+            "type": "string",
+            "description": "The reply text (1-2000 characters)."
+          },
+          "mention_author": {
+            "type": "boolean",
+            "description": "Whether to ping the author of the message being replied to. Defaults to false."
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_SearchMessages",
+      "description": "Find messages by text and/or author in one channel or across a whole server.\n\nUse a single call with server_id to answer \"I remember a message but not where\" without\nlooping channels yourself; a server-wide search covers text and announcement channels plus\nactive threads and forum posts. Discord's bot API has no server-side message search, so\nthis scans recent messages locally and covers the most recent ``max_scan`` messages, not\nfull history. Matching reads ``content``, which is empty for messages the bot cannot see\nin full without the Message Content intent.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel or thread id to search (a thread is a channel, so this searches threads too). Provide exactly one of channel_id or server_id. Defaults to an empty string, which searches a whole server instead via server_id."
+          },
+          "server_id": {
+            "type": "string",
+            "description": "The server (guild) id to search across all of its text and announcement channels. Provide exactly one of channel_id or server_id. Defaults to an empty string, which searches a single channel via channel_id."
+          },
+          "query": {
+            "type": "string",
+            "description": "Text to find in message content (case-insensitive). Defaults to an empty string, which matches any content and is useful when filtering only by author_id."
+          },
+          "author_id": {
+            "type": "string",
+            "description": "Only return messages posted by this author id. Combine with an empty query to list a user's recent messages. Defaults to an empty string, which matches any author."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum matching messages to return (1-50). Defaults to 20."
+          },
+          "max_scan": {
+            "type": "integer",
+            "description": "Maximum recent messages to scan while searching (50-1000). In a server-wide search this is the total budget shared across channels. Raise to look further back at the cost of more API calls. Defaults to 300."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "DiscordBot_SendMessage",
+      "description": "Post a new message to a Discord channel as the bot.\n\nPosts with @everyone, @here, and role mentions suppressed so a routine update never\npings the whole server.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id to post to."
+          },
+          "content": {
+            "type": "string",
+            "description": "The message text to post (1-2000 characters)."
+          }
+        },
+        "required": [
+          "channel_id",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_StartThread",
+      "description": "Start a thread from a message, standalone in a text channel, or as a forum/media post.\n\nDiscord seeds forum and media posts from the create call but does not accept an opening\nbody for text-channel threads, so for those this posts ``content`` as a follow-up opening\nmessage in one call. Mentions in ``content`` are suppressed so seeding never pings the\nserver.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id to start the thread in."
+          },
+          "name": {
+            "type": "string",
+            "description": "The thread name (1-100 characters)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "Start the thread attached to this existing message. Defaults to an empty string, which starts a standalone thread in the channel."
+          },
+          "content": {
+            "type": "string",
+            "description": "Body that seeds the thread (1-2000 characters). For a forum or media channel this opens the post and is required. For a standalone text-channel thread it is posted as the thread's opening message. Ignored when starting the thread from an existing message. Defaults to an empty string, which opens an unseeded text-channel thread."
+          },
+          "auto_archive_after": {
+            "type": "string",
+            "enum": [
+              "one_hour",
+              "one_day",
+              "three_days",
+              "one_week"
+            ],
+            "description": "Inactivity period before Discord auto-archives the thread. Defaults to one_day."
+          }
+        },
+        "required": [
+          "channel_id",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_UnpinMessage",
+      "description": "Unpin a previously pinned message in a Discord channel.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id the message is in."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The id of the message to unpin."
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_UpdateMessage",
+      "description": "Edit a message the bot posted. The bot can only edit its own messages.\n\nEdits suppress @everyone, @here, and role mentions, so correcting an earlier post never\npings the whole server (Discord re-parses mentions in edited content by default).\n\nEditing a message authored by someone else is not an error: it returns a result whose\n``status`` is ``not_author`` so the caller can pivot (e.g. post a new message) without\nits tool chain aborting.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The channel id the message is in."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The id of the bot's message to edit."
+          },
+          "content": {
+            "type": "string",
+            "description": "The new message text (1-2000 characters)."
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "DiscordBot_WhoAmI",
+      "description": "Return the authenticated Discord bot's own user identity.\n\nUse this to verify the configured bot token and confirm which bot account the tools\nact as. It is a verification helper, not a required preamble to the other tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

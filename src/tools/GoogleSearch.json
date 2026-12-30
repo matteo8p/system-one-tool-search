@@ -1,0 +1,26 @@
+{
+  "app": "GoogleSearch",
+  "version": "4.0.1",
+  "tools": [
+    {
+      "name": "GoogleSearch_SearchWebPages",
+      "description": "Search Google and return the organic results, each with its title, link and snippet.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query"
+          },
+          "n_results": {
+            "type": "integer",
+            "description": "Number of results to retrieve. Defaults to 5."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

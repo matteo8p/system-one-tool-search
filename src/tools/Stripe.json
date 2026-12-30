@@ -1,0 +1,290 @@
+{
+  "app": "Stripe",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Stripe_CreateBillingPortalSession",
+      "description": "This tool will create a billing portal session.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "string",
+            "description": "The ID of the customer to create the billing portal session for."
+          },
+          "return_url": {
+            "type": "string",
+            "description": "The URL to return to afterwards. Defaults to the return URL set in the portal configuration."
+          }
+        },
+        "required": [
+          "customer"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_CreateCustomer",
+      "description": "This tool will create a customer in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the customer."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email of the customer. Defaults to no email."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_CreateInvoice",
+      "description": "This tool will create an invoice in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "string",
+            "description": "The ID of the customer to create the invoice for."
+          },
+          "days_until_due": {
+            "type": "integer",
+            "description": "The number of days until the invoice is due. Defaults to 30."
+          }
+        },
+        "required": [
+          "customer"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_CreateInvoiceItem",
+      "description": "This tool will create an invoice item in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "string",
+            "description": "The ID of the customer to create the invoice item for."
+          },
+          "price": {
+            "type": "string",
+            "description": "The ID of the price for the item."
+          },
+          "invoice": {
+            "type": "string",
+            "description": "The ID of the invoice to create the item for."
+          }
+        },
+        "required": [
+          "customer",
+          "price",
+          "invoice"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_CreatePaymentLink",
+      "description": "This tool will create a payment link in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": "string",
+            "description": "The ID of the price to create the payment link for."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "The quantity of the product to include."
+          }
+        },
+        "required": [
+          "price",
+          "quantity"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_CreatePrice",
+      "description": "This tool will create a price in Stripe. If a product has not already been",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "The ID of the product to create the price for."
+          },
+          "unit_amount": {
+            "type": "integer",
+            "description": "The unit amount of the price in cents."
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of the price."
+          }
+        },
+        "required": [
+          "product",
+          "unit_amount",
+          "currency"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_CreateProduct",
+      "description": "This tool will create a product in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the product."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the product. Defaults to no description."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_CreateRefund",
+      "description": "This tool will refund a payment intent in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "payment_intent": {
+            "type": "string",
+            "description": "The ID of the PaymentIntent to refund."
+          },
+          "amount": {
+            "type": "integer",
+            "description": "The amount to refund in cents. Defaults to the full amount."
+          }
+        },
+        "required": [
+          "payment_intent"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_FinalizeInvoice",
+      "description": "This tool will finalize an invoice in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invoice": {
+            "type": "string",
+            "description": "The ID of the invoice to finalize."
+          }
+        },
+        "required": [
+          "invoice"
+        ]
+      }
+    },
+    {
+      "name": "Stripe_GetBalance",
+      "description": "This tool will get the balance from Stripe. It takes no input.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Stripe_ListCustomers",
+      "description": "This tool will fetch a list of Customers from Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "A limit on the number of objects to be returned. Limit can range between 1 and 100. Defaults to 10."
+          },
+          "email": {
+            "type": "string",
+            "description": "Only include customers whose email exactly matches this address, case-sensitively. The value must be a string. Defaults to any email."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Stripe_ListInvoices",
+      "description": "This tool will list invoices in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "string",
+            "description": "The ID of the customer to list invoices for. Defaults to all customers."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "A limit on the number of objects to be returned. Limit can range between 1 and 100. Defaults to 10."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Stripe_ListPaymentIntents",
+      "description": "This tool will list payment intents in Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "string",
+            "description": "The ID of the customer to list payment intents for. Defaults to all customers."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "A limit on the number of objects to be returned. Limit can range between 1 and 100. Defaults to 10."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Stripe_ListPrices",
+      "description": "This tool will fetch a list of Prices from Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "The ID of the product to list prices for. Defaults to all products."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "A limit on the number of objects to be returned. Limit can range between 1 and 100. Defaults to 10."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Stripe_ListProducts",
+      "description": "This tool will fetch a list of Products from Stripe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "A limit on the number of objects to be returned. Limit can range between 1 and 100. Defaults to 10."
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

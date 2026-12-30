@@ -1,0 +1,741 @@
+{
+  "app": "Postman",
+  "version": "1.0.7",
+  "tools": [
+    {
+      "name": "Postman_CreateCollectionFolder",
+      "description": "Add a folder to a collection, optionally nested inside an existing folder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The collection id or uid to add the folder to."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name for the new folder."
+          },
+          "description": {
+            "type": "string",
+            "description": "Description for the folder. Defaults to an empty string, which omits it."
+          },
+          "parent_folder_id": {
+            "type": "string",
+            "description": "Id of a folder to nest this folder inside. Defaults to an empty string, which adds it at the top level."
+          }
+        },
+        "required": [
+          "collection_id",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Postman_CreateCollectionRequest",
+      "description": "Add a request to a collection, optionally inside a folder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The collection id or uid to add the request to."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name for the new request."
+          },
+          "http_method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE",
+              "HEAD",
+              "OPTIONS"
+            ],
+            "description": "HTTP method for the request."
+          },
+          "url": {
+            "type": "string",
+            "description": "Request URL."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "Id of a folder to place the request in. Defaults to an empty string, which adds it at the top level."
+          }
+        },
+        "required": [
+          "collection_id",
+          "name",
+          "http_method",
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "Postman_CreateMock",
+      "description": "Create a mock server from a collection so a client can call its simulated endpoints.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "Id or uid of the collection the mock server simulates. Prefer the uid: it avoids a resolving lookup (useful in batches) and reliably addresses a teammate-shared collection, whose bare id can be rejected."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name for the mock server. Defaults to an empty string, which lets Postman name it."
+          },
+          "environment_id": {
+            "type": "string",
+            "description": "Id or uid of an environment to bind to the mock. Prefer the uid for a teammate-shared environment, whose bare id can be rejected. Defaults to an empty string, which binds no environment."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "Workspace to create the mock in. Passing it avoids a default-workspace lookup, useful when creating many in a batch. Defaults to an empty string, which uses your personal (default) workspace."
+          },
+          "private": {
+            "type": "boolean",
+            "description": "Create the mock as private (true), so only requests carrying a valid Postman API key reach it, or public (false), reachable by anyone with the URL. Defaults to true; a public mock exposes the collection's saved example responses to anyone with the URL."
+          }
+        },
+        "required": [
+          "collection_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_CreateMonitor",
+      "description": "Create a monitor that runs a collection on a schedule to watch an API's health.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "Id or uid of the collection the monitor runs. Prefer the uid: it avoids a resolving lookup (useful in batches) and reliably addresses a teammate-shared collection, whose bare id can be rejected."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name for the monitor."
+          },
+          "cron": {
+            "type": "string",
+            "description": "Cron expression for the run schedule (standard 5-field cron). Defaults to '0 0 * * *' (daily at midnight)."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA timezone name for the schedule (Area/Location). Defaults to Etc/UTC."
+          },
+          "environment_id": {
+            "type": "string",
+            "description": "Id or uid of an environment to run the monitor against. Prefer the uid for a teammate-shared environment, whose bare id can be rejected. Defaults to an empty string, which runs the monitor without an environment."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "Workspace to create the monitor in. Passing it avoids a default-workspace lookup, useful when creating many in a batch. Defaults to an empty string, which uses your personal (default) workspace."
+          }
+        },
+        "required": [
+          "collection_id",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Postman_DeleteCollection",
+      "description": "Permanently delete a collection. This cannot be undone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The collection id or uid to delete."
+          }
+        },
+        "required": [
+          "collection_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_DeleteCollectionItem",
+      "description": "Delete a folder or request from a collection. This cannot be undone.\n\nDeleting a folder also removes the requests it contains.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The collection id or uid containing the item."
+          },
+          "item_id": {
+            "type": "string",
+            "description": "Id of the folder or request to delete."
+          },
+          "item_type": {
+            "type": "string",
+            "enum": [
+              "folder",
+              "request"
+            ],
+            "description": "Whether the item is a folder or a request."
+          }
+        },
+        "required": [
+          "collection_id",
+          "item_id",
+          "item_type"
+        ]
+      }
+    },
+    {
+      "name": "Postman_DeleteEnvironment",
+      "description": "Permanently delete an environment. This cannot be undone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment_id": {
+            "type": "string",
+            "description": "The environment id or uid to delete."
+          }
+        },
+        "required": [
+          "environment_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_DeleteMock",
+      "description": "Permanently delete a mock server. This cannot be undone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mock_id": {
+            "type": "string",
+            "description": "The mock server id to delete."
+          }
+        },
+        "required": [
+          "mock_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_DeleteMonitor",
+      "description": "Permanently delete a monitor. This cannot be undone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "monitor_id": {
+            "type": "string",
+            "description": "The monitor id or uid to delete."
+          }
+        },
+        "required": [
+          "monitor_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_ForkCollection",
+      "description": "Fork a collection into a workspace as an independent, editable copy.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The collection id or uid to fork."
+          },
+          "label": {
+            "type": "string",
+            "description": "Label for the fork."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "Workspace to create the fork in. Passing it avoids a default-workspace lookup, useful when creating many in a batch. Defaults to an empty string, which uses your personal (default) workspace."
+          }
+        },
+        "required": [
+          "collection_id",
+          "label"
+        ]
+      }
+    },
+    {
+      "name": "Postman_GetApi",
+      "description": "Inspect an API definition, including its name, summary, and attached schemas.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "api_id": {
+            "type": "string",
+            "description": "The API definition id."
+          }
+        },
+        "required": [
+          "api_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_GetApiSchema",
+      "description": "Read an API schema's files and their definition content.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "api_id": {
+            "type": "string",
+            "description": "The API definition id."
+          },
+          "schema_id": {
+            "type": "string",
+            "description": "The id of the schema to read."
+          }
+        },
+        "required": [
+          "api_id",
+          "schema_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_GetCollection",
+      "description": "Inspect a collection and return its variables and a flat tree of its folders and requests.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The collection id or uid. Prefer the uid for a collection shared by a teammate, whose bare id can be rejected."
+          }
+        },
+        "required": [
+          "collection_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_GetCollectionOpenapi",
+      "description": "Export a collection as an OpenAPI definition.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The collection id or uid to export."
+          }
+        },
+        "required": [
+          "collection_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_GetEnvironment",
+      "description": "Inspect an environment and return its variables.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment_id": {
+            "type": "string",
+            "description": "The environment id or uid. Prefer the uid for an environment shared by a teammate, whose bare id can be rejected."
+          }
+        },
+        "required": [
+          "environment_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_GetMock",
+      "description": "Inspect a mock server, including its public URL and the collection it is based on.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mock_id": {
+            "type": "string",
+            "description": "The mock server id."
+          }
+        },
+        "required": [
+          "mock_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_GetMonitor",
+      "description": "Inspect a monitor, including its run schedule and most recent run result.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "monitor_id": {
+            "type": "string",
+            "description": "The monitor id or uid."
+          }
+        },
+        "required": [
+          "monitor_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_GetWorkspace",
+      "description": "Inspect a workspace and list the collections, environments, mocks, and monitors in it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The unique workspace identifier."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_ListApis",
+      "description": "List the API definitions in a workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace whose API definitions to list."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Paging to a deep offset re-scans the preceding results on this endpoint, so prefer a modest limit over paging far. Defaults to 0."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_ListCollections",
+      "description": "List collections, optionally scoped to a workspace and filtered by name.\n\nWithout a workspace this returns the collections the API key can access: those you own or\nhave subscribed to. A collection another team member created in a shared workspace may not\nappear here until it is subscribed to; the workspace's details list everything it holds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "Scope results to this workspace. Defaults to an empty string, which spans all accessible workspaces."
+          },
+          "name": {
+            "type": "string",
+            "description": "Filter to collections whose name contains this text. Defaults to an empty string, which applies no filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Postman_ListEnvironments",
+      "description": "List environments, optionally scoped to a workspace and filtered by name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "Scope results to this workspace. Defaults to an empty string, which spans all accessible workspaces."
+          },
+          "name": {
+            "type": "string",
+            "description": "Filter to environments whose name contains this text. Defaults to an empty string, which applies no filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Postman_ListMocks",
+      "description": "List mock servers, optionally scoped to a workspace and filtered by name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "Scope results to this workspace. Defaults to an empty string, which spans all accessible workspaces."
+          },
+          "name": {
+            "type": "string",
+            "description": "Filter to mock servers whose name contains this text. Defaults to an empty string, which applies no filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Postman_ListMonitors",
+      "description": "List monitors, optionally scoped to a workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "Scope results to this workspace. Defaults to an empty string, which spans all accessible workspaces."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Postman_ListWorkspaces",
+      "description": "List the workspaces the API key can access, optionally filtered by type.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_type": {
+            "type": "string",
+            "enum": [
+              "all",
+              "personal",
+              "team",
+              "private",
+              "public",
+              "partner"
+            ],
+            "description": "Filter to one workspace type. Defaults to ALL (no filter)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Postman_RunMonitor",
+      "description": "Trigger a monitor to run now and return its pass/fail results.\n\nThe run is synchronous: Postman holds the connection until the collection finishes. A run\nthat outlasts the tool's bounded wait returns ``timed_out=true`` while still executing\nupstream; read the outcome from the monitor's last-run fields rather than retrying.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "monitor_id": {
+            "type": "string",
+            "description": "The monitor id or uid to run."
+          }
+        },
+        "required": [
+          "monitor_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_SaveCollection",
+      "description": "Create a new collection, or update an existing one when collection_id is provided.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "Id or uid of the collection to update. Defaults to creating a new collection."
+          },
+          "name": {
+            "type": "string",
+            "description": "When creating (no collection_id), the new collection's name. When updating, providing this renames the collection. Defaults to leaving the name unchanged."
+          },
+          "description": {
+            "type": "string",
+            "description": "When creating, sets the description. When updating, providing this changes it. Defaults to no description on create and to leaving it unchanged on update."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "When creating, the workspace to create the collection in; passing it avoids a default-workspace lookup, which matters when creating many in a batch. Ignored when updating an existing collection. Defaults to an empty string, which uses your personal (default) workspace."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Postman_SaveEnvironment",
+      "description": "Create a new environment, or update an existing one when environment_id is provided.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment_id": {
+            "type": "string",
+            "description": "Id or uid of the environment to update. Defaults to creating a new environment."
+          },
+          "name": {
+            "type": "string",
+            "description": "When creating (no environment_id), the new environment's name. When updating, providing this renames it. Defaults to leaving the name unchanged."
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "enabled": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "The environment's variables. When creating, seeds them. When updating, providing this replaces the full set. Defaults to no variables on create and to leaving the existing variables unchanged on update."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "When creating, the workspace to create the environment in; passing it avoids a default-workspace lookup, which matters when creating many in a batch. Ignored when updating an existing environment. Defaults to an empty string, which uses your personal (default) workspace."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Postman_UpdateCollectionItem",
+      "description": "Rename a folder or request, or change a request's method or URL.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The collection id or uid containing the item."
+          },
+          "item_id": {
+            "type": "string",
+            "description": "Id of the folder or request to update."
+          },
+          "item_type": {
+            "type": "string",
+            "enum": [
+              "folder",
+              "request"
+            ],
+            "description": "Whether the item is a folder or a request."
+          },
+          "name": {
+            "type": "string",
+            "description": "New name. Providing this renames the item. Defaults to leaving the name unchanged."
+          },
+          "description": {
+            "type": "string",
+            "description": "New description. Defaults to leaving the description unchanged."
+          },
+          "http_method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE",
+              "HEAD",
+              "OPTIONS"
+            ],
+            "description": "New HTTP method (requests only). Defaults to leaving the method unchanged."
+          },
+          "url": {
+            "type": "string",
+            "description": "New request URL (requests only). Defaults to leaving the URL unchanged."
+          }
+        },
+        "required": [
+          "collection_id",
+          "item_id",
+          "item_type"
+        ]
+      }
+    },
+    {
+      "name": "Postman_UpdateEnvironmentVariables",
+      "description": "Set or remove individual environment variables without resending the whole variable set.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment_id": {
+            "type": "string",
+            "description": "Id or uid of the environment to edit."
+          },
+          "set_variables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "enabled": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "Variables to add or change; each one upserts by key, replacing that variable's value while leaving every other variable untouched. Defaults to no additions or changes."
+          },
+          "unset_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keys of variables to remove. Keys that are not present are ignored. Defaults to removing nothing."
+          }
+        },
+        "required": [
+          "environment_id"
+        ]
+      }
+    },
+    {
+      "name": "Postman_WhoAmI",
+      "description": "Identify the Postman account the configured API key belongs to and its plan usage.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "app": "Snowflake",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Snowflake_ListColumns",
+      "description": "Get a table or view's columns, so you can select exact fields.\n\nLoad this before running a query, and select named columns rather than\neverything. Works on views as well as tables. A not-found error usually\nmeans the object is not granted to your role; re-check the table listing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "database": {
+            "type": "string",
+            "description": "The database the table lives in."
+          },
+          "schema_name": {
+            "type": "string",
+            "description": "The schema the table lives in."
+          },
+          "table": {
+            "type": "string",
+            "description": "The table or view to describe."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum columns to return (1-500). Defaults to 200."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": [
+          "database",
+          "schema_name",
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "Snowflake_ListDatabases",
+      "description": "List the databases your role can access, newest-created first.\n\nSnowflake returns only databases your current role is granted, so this is\nalready a per-user answer. Take a `name` and use it to list that database's\nschemas. Use `name_pattern` to filter server-side rather than paging the\nwhole list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name_pattern": {
+            "type": "string",
+            "description": "Only include databases whose names match this case-insensitive SQL LIKE pattern, for example SALES% or %_RAW. Defaults to empty, which returns all of them."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum databases to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Snowflake_ListSchemas",
+      "description": "List the schemas in a database that your role can access.\n\nList the databases first to get a valid `database`. Then take a schema\n`name` and list that schema's tables.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "database": {
+            "type": "string",
+            "description": "The database to list schemas in."
+          },
+          "name_pattern": {
+            "type": "string",
+            "description": "Only include schemas whose names match this case-insensitive SQL LIKE pattern, for example PUBLIC or %_STAGING. Defaults to empty, which returns all of them."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum schemas to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": [
+          "database"
+        ]
+      }
+    },
+    {
+      "name": "Snowflake_ListTables",
+      "description": "List the tables and views in a schema that your role can query.\n\nList the schemas first to get a valid `database` and `schema_name`, then\nload a table's columns before querying it.\n\nEach row's `kind` is TABLE, VIEW, MATERIALIZED VIEW, or SEMANTIC VIEW. A\nSEMANTIC VIEW cannot be read with an ordinary SELECT: it needs Snowflake's\nSEMANTIC_VIEW(...) syntax, which this toolkit does not support, so skip\nthose when choosing something to query.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "database": {
+            "type": "string",
+            "description": "The database the schema lives in."
+          },
+          "schema_name": {
+            "type": "string",
+            "description": "The schema to list tables and views in."
+          },
+          "name_pattern": {
+            "type": "string",
+            "description": "Only include tables and views whose names match this case-insensitive SQL LIKE pattern, for example ORDER% or %_FACT. Defaults to empty, which returns all of them."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum objects to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": [
+          "database",
+          "schema_name"
+        ]
+      }
+    },
+    {
+      "name": "Snowflake_ListWarehouses",
+      "description": "List the warehouses your role can run queries on.\n\nAn account usually has several, and Snowflake returns only the ones your\ncurrent role is granted, so this is already a per-user answer.\n\nYou only need this when a query has no warehouse to run on, either because\nyou have no default or because you want a different one. `size` is the cost\nsignal: prefer the smallest warehouse that fits the query. A SUSPENDED\nwarehouse is still usable, since Snowflake resumes it on use by default.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name_pattern": {
+            "type": "string",
+            "description": "Only include warehouses whose names match this case-insensitive SQL LIKE pattern, for example ANALYTICS% or %_WH. Defaults to empty, which returns all of them."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum warehouses to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Snowflake_QueryRows",
+      "description": "Run a read-only SELECT query and return the rows.\n\nOnly SELECT is allowed. Writes, DDL, role changes, and data movement are\nrejected before the query reaches Snowflake, so this tool cannot modify\nanything even if your Snowflake role would permit it.\n\nThe query runs under your own Snowflake identity, so your role and\nSnowflake's row-access and masking policies decide what you can read. Two\nusers running identical SQL can legitimately get different results.\n\nLoad the table's columns before calling this, and name the columns you want\nrather than selecting everything. `rows` is positional and\naligned to `columns`. `truncated` is true when more rows were available than\nwere returned.\n\nDo not put LIMIT, OFFSET, or SQL comments in any clause; use the `limit` and\n`offset` parameters, which are applied for you.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "select_clause": {
+            "type": "string",
+            "description": "The comma-separated columns to return, without the SELECT keyword."
+          },
+          "from_clause": {
+            "type": "string",
+            "description": "The table to read, without the FROM keyword. Fully qualify it as database.schema.table, or quote it as \"DB\".\"SCHEMA\".\"TABLE\"."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum rows to return (1-1000). Defaults to 100."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting row. Defaults to 0."
+          },
+          "join_clause": {
+            "type": "string",
+            "description": "A join. Omit the JOIN keyword for an inner join, for example orders o ON o.id = c.order_id. Include it for any other type, for example LEFT JOIN orders o ON o.id = c.order_id. Chain additional joins inside this one value. Defaults to empty, meaning no join."
+          },
+          "where_clause": {
+            "type": "string",
+            "description": "A filter, without the WHERE keyword. Defaults to empty, meaning no filter."
+          },
+          "group_by_clause": {
+            "type": "string",
+            "description": "Grouping columns, without the GROUP BY keyword. Defaults to empty."
+          },
+          "having_clause": {
+            "type": "string",
+            "description": "A post-aggregation filter, without the HAVING keyword. Defaults to empty."
+          },
+          "qualify_clause": {
+            "type": "string",
+            "description": "A filter over window-function results, without the QUALIFY keyword, for example ROW_NUMBER() OVER (PARTITION BY id ORDER BY ts DESC) = 1. Defaults to empty."
+          },
+          "order_by_clause": {
+            "type": "string",
+            "description": "Sort columns, without the ORDER BY keyword. Always sort when paging, otherwise row order is not stable between calls. Defaults to empty."
+          },
+          "with_clause": {
+            "type": "string",
+            "description": "One or more CTEs, without the WITH keyword, for example recent AS (SELECT ...). Defaults to empty."
+          },
+          "database": {
+            "type": "string",
+            "description": "Session database so unqualified names resolve. Defaults to empty, meaning your own default database."
+          },
+          "schema_name": {
+            "type": "string",
+            "description": "Session schema so unqualified names resolve. Defaults to empty, meaning your own default schema."
+          },
+          "warehouse": {
+            "type": "string",
+            "description": "Warehouse to run on. Defaults to empty, meaning your own default warehouse."
+          }
+        },
+        "required": [
+          "select_clause",
+          "from_clause"
+        ]
+      }
+    },
+    {
+      "name": "Snowflake_WhoAmI",
+      "description": "Return the Snowflake identity every other tool uses, and the warehouse.\n\nThe role is the important field. It is what decides which objects the other\ntools can see and which rows and cells come back, so two people calling the\nsame tool with the same arguments can legitimately get different data.\n\nPass `current_warehouse` straight through as the warehouse argument when\nrunning a query. If it comes back empty this user has no default warehouse,\nand a query must name one. The warehouse discovery tool lists the ones this\nrole may use, cheapest first by `size`.\n\nThis is the only place identity is reported. It runs no caller-supplied SQL,\nso what it returns is always the identity the other tools will run under.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

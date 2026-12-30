@@ -1,0 +1,2158 @@
+{
+  "app": "IntercomApi",
+  "version": "0.1.1",
+  "tools": [
+    {
+      "name": "IntercomApi_AddNoteToContact",
+      "description": "Add a note to a contact in Intercom.\n\n    Use this tool to add a note to a specific contact in Intercom by specifying the contact's ID.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "contact_id": {
+            "type": "integer",
+            "description": "The unique identifier for the contact to whom the note will be added.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ArchiveContact",
+      "description": "Archive a single contact in Intercom.\n\nUse this tool to archive a contact in Intercom by providing the contact's ID. This is helpful when managing contact lists and decluttering inactive contacts.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact to be archived in Intercom."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_AttachCompanyToContact",
+      "description": "Attach a company to a single contact in Intercom.\n\n    Use this tool to associate a specific company with a contact in the Intercom platform. It should be called when you need to link a contact to a company, enabling better organization and tracking within the system.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "contact_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the contact as provided by Intercom. This is required to attach a company to the specified contact.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_AttachContactToConversation",
+      "description": "Attach a contact to a conversation in Intercom.\n\n    Use this tool to add a contact as a participant to an Intercom conversation. If a contact is added via email and does not exist, a new contact with the role of 'lead' will be created. This is useful for managing participants in ongoing discussions.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The unique identifier for the conversation in Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_AutoAssignIntercomConversation",
+      "description": "Auto-assign a conversation in Intercom.\n\nUse this tool to automatically assign a conversation based on assignment rules in Intercom. Note that this functionality is deprecated in version 2.12 and later, and will be removed by December 31, 2026. This tool should not be used with Workflows.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "description": "The unique identifier for the conversation provided by Intercom."
+          }
+        },
+        "required": [
+          "conversation_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CancelDataExportJob",
+      "description": "Cancels an active data export job on Intercom.\n\nUse this tool to cancel an ongoing data export job on Intercom by providing the job identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the data export job to be canceled. This is required to specify which job to stop."
+          }
+        },
+        "required": [
+          "job_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CheckExportJobStatus",
+      "description": "Check the status of your Intercom data export job.\n\nUse this tool to view the status of an export job in Intercom. It retrieves details about whether the job is still processing or completed, and notes the expiry of completed jobs, which is two days after completion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the export job you want to check. This ID is provided when the export job is created."
+          }
+        },
+        "required": [
+          "job_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ConvertVisitorToUser",
+      "description": "Convert a Visitor into a User or merge with an existing User.\n\nUse this tool to convert a Visitor to a Contact of role type `lead` or `user`. If the User already exists, the Visitor will be merged into it and the User details will be returned. If the User does not exist, the Visitor will become a User, with their identifiers updated.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateAdminInitiatedMessage",
+      "description": "Create a message initiated by an admin via Intercom.\n\nThis tool allows you to create a message initiated by an admin, either as an in-app message or an email, using Intercom. Note that there might be a delay before a new contact can be messaged. The created message model is returned.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateContactConversation",
+      "description": "Create a conversation initiated by a contact.\n\nThis tool creates a conversation that has been initiated by a contact, which can be a user or a lead. It supports in-app messages and can handle visitors by converting them to contacts with a lead role. Use this tool to initiate communication with contacts effectively.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateDataAttribute",
+      "description": "Create a data attribute for a contact or company.\n\nThis tool allows you to create a data attribute for a contact or company using the Intercom API. Use this when you need to add a new attribute to store additional information.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateEventSummaries",
+      "description": "Create event summaries for tracking user events.\n\nThis tool creates event summaries for a user, tracking the number of times an event has occurred along with the first and last occurrence.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_last_occurrence": {
+            "type": "integer",
+            "description": "The timestamp representing the last occurrence of the event."
+          },
+          "event_name_for_summaries": {
+            "type": "string",
+            "description": "The name of the event, typically a past-tense verb-noun combination like 'updated-plan'."
+          },
+          "event_occurrence_count": {
+            "type": "integer",
+            "description": "The number of times the event occurred for the specified user."
+          },
+          "first_event_timestamp": {
+            "type": "integer",
+            "description": "Timestamp for when the event first occurred. Use an integer representing Unix time."
+          },
+          "user_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the user to create event summaries for."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_CreateHelpCenterCollection",
+      "description": "Create a new collection in the Intercom Help Center.\n\nThis tool allows you to create a new collection in the Intercom Help Center by sending a POST request. Use it when you need to organize content into a new collection.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateHelpCenterSection",
+      "description": "Create a new section in the help center.\n\nThis tool calls the Intercom API to create a new section in the help center by making a POST request. Use this when you need to organize help center content into a new section.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateIntercomArticle",
+      "description": "Create a new article in Intercom.\n\nUse this tool to create a new article within the Intercom platform. It should be called when a new knowledge base article is needed.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateIntercomTicket",
+      "description": "Create a new support ticket in Intercom.\n\nUse this tool to generate a new support ticket via Intercom. Ideal for handling customer queries or issues by automatically logging them into the ticketing system.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateMessageDataExport",
+      "description": "Create a data export job for Intercom messages.\n\nThis tool creates a data export job for message content within specified date ranges in Intercom. Only one active export job is permitted per workspace. Dates include all data from the specified start to end dates.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateNewContact",
+      "description": "Create a new contact in the Intercom system.\n\nUse this tool to add a new contact, either a user or a lead, to the Intercom database.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateNewsItem",
+      "description": "Create a news item using Intercom.\n\nThis tool allows the creation of a news item via Intercom's API. Use it when you need to publish or distribute a new piece of news.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateOrUpdateCompany",
+      "description": "Create or update a company in Intercom.\n\nThis tool is used to create or update a company in Intercom. The company is identified by a unique `company_id`. If a company with the given `company_id` exists, it will be updated; otherwise, a new company will be created. Note that a company will only be visible when associated with at least one user.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateTicketAttribute",
+      "description": "Create a new attribute for a ticket type.\n\n    Use this tool to add a custom attribute to a specified ticket type within the Intercom service. Ideal for augmenting ticket types with additional metadata.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "ticket_type_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the ticket type provided by Intercom, required to specify which ticket type the new attribute will be added to.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_CreateTicketType",
+      "description": "Create a new ticket type with default attributes.\n\nThis tool allows creating a new ticket type in Intercom, including default title and description attributes. An emoji icon can be added using the Twemoji Cheatsheet.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DeflectPhoneCallsToMessenger",
+      "description": "Deflect phone calls to Intercom Messenger via SMS link.\n\nUse this tool to send an SMS with a link to the Intercom Messenger, redirecting phone calls to the Messenger. If custom attributes are provided, they will be added to the user or lead's custom data.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DeleteCollection",
+      "description": "Delete a specified collection in Intercom.\n\nUse this tool to delete a specific collection from Intercom by providing the collection ID. This action is irreversible, so ensure you want to permanently remove the collection.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "integer",
+            "description": "The unique identifier for the collection provided by Intercom, required to delete it."
+          }
+        },
+        "required": [
+          "collection_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DeleteCompany",
+      "description": "Deletes a single company by its ID.\n\nUse this tool to remove a company from the Intercom system. It should be called when you need to delete a company identified by a specific ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "description": "The unique identifier for the company to be deleted in Intercom."
+          }
+        },
+        "required": [
+          "company_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DeleteContact",
+      "description": "Deletes a specified contact from the system.\n\nUse this tool to permanently delete a contact when you no longer need their information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact to be deleted."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DeleteIntercomArticle",
+      "description": "Deletes a specified article in Intercom.\n\nUse this tool to delete an article by providing its unique ID on Intercom. It's useful for managing and removing outdated or incorrect articles from the Intercom system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "article_id": {
+            "type": "integer",
+            "description": "The unique identifier for the article to be deleted, provided by Intercom."
+          }
+        },
+        "required": [
+          "article_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DeleteIntercomSection",
+      "description": "Delete a section from Intercom Help Center.\n\nUse this tool to delete a specific section from the Intercom Help Center by providing the section ID. It is helpful when managing help center content and removing sections that are no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "integer",
+            "description": "The unique identifier for the section to be deleted from Intercom. Provided by Intercom."
+          }
+        },
+        "required": [
+          "section_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DeleteNewsItem",
+      "description": "Delete a specific news item from the platform.\n\nUse this tool to delete a specific news item by its ID. This helps in managing content by removing outdated or incorrect news items.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "news_item_id": {
+            "type": "integer",
+            "description": "The unique identifier for the news item to be deleted."
+          }
+        },
+        "required": [
+          "news_item_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DetachCompanyFromContact",
+      "description": "Detach a company from a specified contact in Intercom.\n\nThis tool is used to remove the association between a contact and a company within the Intercom platform. Call this tool when a contact needs to be unlinked from a company.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "description": "The unique identifier for the company provided by Intercom."
+          },
+          "contact_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the contact provided by Intercom."
+          }
+        },
+        "required": [
+          "company_id",
+          "contact_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DetachContactFromConversation",
+      "description": "Detach a contact from a conversation in Intercom.\n\nUse this tool to remove a participant who is a contact from a specific conversation within Intercom. The tool should be called when you need to unlink contacts from conversations on Intercom, using their conversation and contact IDs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the contact provided by Intercom. Use this to specify which contact to detach from the conversation."
+          },
+          "conversation_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the conversation in Intercom. This is required to detach the contact from the specified conversation."
+          },
+          "admin_id": {
+            "type": "object",
+            "description": "The ID of the admin performing the detachment action."
+          }
+        },
+        "required": [
+          "contact_identifier",
+          "conversation_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_DownloadIntercomDataExport",
+      "description": "Download completed data exports from Intercom.\n\nThis tool downloads your exported message data from Intercom when the export job is complete and a download URL is available. The data is returned in a gzipped CSV format.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the completed data export job. Required to download the data."
+          }
+        },
+        "required": [
+          "job_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchAllContacts",
+      "description": "Fetch a list of all contacts in your workspace.\n\nThis tool retrieves a list of all contacts, including users or leads, in your Intercom workspace. It supports pagination to manage large datasets, defaulting to 50 results per page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_FetchAllNewsfeeds",
+      "description": "Fetch a list of all available newsfeeds.\n\nUse this tool to retrieve a complete list of newsfeeds from the service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_FetchCompanyContacts",
+      "description": "Fetch a list of contacts for a specific company.\n\nCall this tool to retrieve all contacts associated with a specific company using the company ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "description": "The unique identifier for the company, provided by Intercom, to fetch associated contacts."
+          }
+        },
+        "required": [
+          "company_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchCompanyDetails",
+      "description": "Fetch detailed information about a single company.\n\nUse this tool to retrieve information about a company by providing its `company_id` or `name`. Additionally, it can fetch all companies filtered by `segment_id` or `tag_id`. Ideal for obtaining comprehensive company data.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "description": "The unique identifier for the company to retrieve details for."
+          },
+          "company_name": {
+            "type": "string",
+            "description": "The exact name of the company to filter and retrieve details for."
+          },
+          "company_segment_id": {
+            "type": "string",
+            "description": "The segment ID to filter companies by. Use this to retrieve companies associated with a specific segment."
+          },
+          "company_tag_id": {
+            "type": "string",
+            "description": "The tag ID used to filter and retrieve specific companies by their associated tag."
+          },
+          "result_page_number": {
+            "type": "integer",
+            "description": "The page number of results to fetch. Defaults to the first page."
+          },
+          "results_per_page": {
+            "type": "integer",
+            "description": "Number of results to display per page. Defaults to 15."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_FetchContactCompanies",
+      "description": "Fetches a list of companies associated with a contact.\n\nUse this tool to retrieve a list of companies linked to a specific contact. It's useful for understanding the companies that a particular contact is associated with.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the contact provided by Intercom, required to fetch associated companies."
+          }
+        },
+        "required": [
+          "contact_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchContactDetails",
+      "description": "Fetch the details of a specific contact.\n\nUse this tool to obtain detailed information about a contact by providing their unique ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact you want to fetch details for."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchContactNotes",
+      "description": "Fetches notes associated with a specific contact.\n\nUse this tool to retrieve all notes linked to a particular contact identified by their ID. It is useful for accessing and reviewing notes related to specific contacts.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer",
+            "description": "The unique ID of the contact whose notes you want to fetch."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchConversationList",
+      "description": "Retrieve a list of conversations with optional pagination options.\n\nUse this tool to fetch a list of all conversations. It supports optional pagination by allowing you to specify the page size and a starting cursor.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_starting_cursor": {
+            "type": "string",
+            "description": "Cursor string to fetch the next page of conversations for pagination."
+          },
+          "results_per_page": {
+            "type": "integer",
+            "description": "Number of conversation results to display per page. Default is 20 if not specified."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_FetchIntercomArticle",
+      "description": "Fetch details of a specific Intercom article by ID.\n\nUse this tool to retrieve information about a single article from Intercom by providing the article ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "article_id": {
+            "type": "integer",
+            "description": "The unique identifier for the article provided by Intercom. Use this to fetch article details."
+          }
+        },
+        "required": [
+          "article_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchIntercomCollectionDetails",
+      "description": "Fetches details of a specific Intercom collection.\n\nUse this tool to fetch and retrieve details about a specific collection from Intercom by providing the collection ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "integer",
+            "description": "The unique identifier for the collection provided by Intercom. It is required to fetch a specific collection's details."
+          }
+        },
+        "required": [
+          "collection_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchLiveNewsfeedItems",
+      "description": "Retrieve all live news items from a specific newsfeed.\n\nThis tool fetches a list of all current live news items from a specified newsfeed using the newsfeed's unique ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "newsfeed_id": {
+            "type": "string",
+            "description": "The unique identifier for the newsfeed, provided by Intercom, to retrieve live news items."
+          }
+        },
+        "required": [
+          "newsfeed_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchNewsItems",
+      "description": "Retrieve a list of news items from Intercom.\n\nUse this tool to fetch the latest news articles available through the Intercom service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_FetchNewsfeedDetails",
+      "description": "Fetch details of a specific newsfeed using its ID.\n\nUse this tool to retrieve comprehensive details about a particular newsfeed by providing its unique ID. This can be called when you need to access information about a single newsfeed item.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "newsfeed_id": {
+            "type": "string",
+            "description": "The unique identifier for the newsfeed item provided by Intercom. Use this to retrieve specific newsfeed details."
+          }
+        },
+        "required": [
+          "newsfeed_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchNoteDetails",
+      "description": "Fetches details of a specific note.\n\nUse this tool to retrieve the details of a single note based on its ID. It should be called when detailed information about a specific note is needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "integer",
+            "description": "The unique identifier for the note you want to retrieve details for."
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchTagDetails",
+      "description": "Fetch details of a tag using its ID from the workspace.\n\nUse this tool to obtain information about specific tags in your workspace by providing the tag ID. It retrieves a tag object with relevant details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_id": {
+            "type": "string",
+            "description": "The unique identifier for a specific tag to fetch its details from the workspace."
+          }
+        },
+        "required": [
+          "tag_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchTicketDetails",
+      "description": "Fetch details of a specific ticket from Intercom.\n\nUse this tool to retrieve comprehensive information about a specific Intercom ticket by providing its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the ticket, as provided by Intercom."
+          }
+        },
+        "required": [
+          "ticket_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchTicketTypeDetails",
+      "description": "Fetches details of a specific ticket type in Intercom.\n\nUse this tool to retrieve information about a particular ticket type by its ID from the Intercom service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_type_id": {
+            "type": "string",
+            "description": "The unique identifier for the ticket type assigned by Intercom. Used to fetch specific ticket type details."
+          }
+        },
+        "required": [
+          "ticket_type_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchVisitorDetails",
+      "description": "Fetch details of a single visitor using their user ID.\n\nUse this tool to retrieve information about a visitor based on their user ID from Intercom.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "visitor_user_id": {
+            "type": "string",
+            "description": "The user ID of the visitor you want to retrieve details for."
+          }
+        },
+        "required": [
+          "visitor_user_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_FetchWorkspaceAdmins",
+      "description": "Retrieve a list of admins in a workspace.\n\nUse this tool to fetch and list all administrators associated with a specific workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_FetchWorkspaceTags",
+      "description": "Retrieve all tags from a workspace in Intercom.\n\nThis tool fetches a list of all tags associated with a given workspace in Intercom. Use it to manage or organize content by accessing the available tags.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_GetAdminActivityLogs",
+      "description": "Retrieve a log of activities by all admins in an app.\n\nUse this tool to get detailed logs of all activities performed by admins within the application. It provides insights into the actions and events conducted by administrative users.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_date_unix_timestamp": {
+            "type": "string",
+            "description": "The start date for requested data, formatted as a UNIX timestamp."
+          },
+          "end_date_unix_timestamp": {
+            "type": "string",
+            "description": "The end date for data retrieval in UNIX timestamp format. Determines the latest logs to include."
+          }
+        },
+        "required": [
+          "start_date_unix_timestamp"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetAllSegments",
+      "description": "Retrieve a list of all segments.\n\nUse this tool to fetch and display all segments in Intercom, allowing you to view and manage customer groupings efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_contact_count": {
+            "type": "boolean",
+            "description": "Set to true to include the number of contacts in each segment."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_GetCompanyDetails",
+      "description": "Retrieve detailed information about a specific company.\n\nThis tool fetches details for a single company using its unique ID. Use it to obtain comprehensive information about a specific company, including any related data available.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "description": "The unique identifier for the company provided by Intercom."
+          }
+        },
+        "required": [
+          "company_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetContactSegments",
+      "description": "Fetch segments associated with a contact.\n\nUse this tool to retrieve a list of segments linked to a specific contact in Intercom. Call this when you need to understand segment associations for a given contact ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the contact provided by Intercom. This is required to fetch associated segments."
+          }
+        },
+        "required": [
+          "contact_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetContactTags",
+      "description": "Fetches tags attached to a specific contact.\n\nUse this tool to retrieve a list of all tags associated with a given contact in the Intercom system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the contact, provided by Intercom, used to fetch associated tags."
+          }
+        },
+        "required": [
+          "contact_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetConversationDetails",
+      "description": "Fetch details of a specific conversation from Intercom.\n\nUse this tool to retrieve detailed information about a single conversation on Intercom, including up to 500 recent parts. Suitable for accessing conversation metadata, especially when the AI agent is enabled in your workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "integer",
+            "description": "The ID of the conversation to retrieve details for. This is required to fetch the specific conversation data."
+          },
+          "retrieve_plaintext_conversation": {
+            "type": "string",
+            "description": "Set to 'plaintext' to retrieve conversation messages in plain text format."
+          }
+        },
+        "required": [
+          "conversation_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetCurrentAdminInfo",
+      "description": "Retrieve details of the currently authorized Intercom admin.\n\nCall this tool to obtain information about the currently authorized admin along with the workspace details. Useful for understanding who is logged in and their associated workspace. Ensure email addresses of users in custom SSO flows are verified to avoid impersonation risks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_GetHelpCenterDetails",
+      "description": "Retrieve detailed information about a specific Help Center.\n\nThis tool fetches details of a single Help Center using its ID, making it useful for obtaining specific information about the Help Center structure and contents.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "help_center_id": {
+            "type": "integer",
+            "description": "The unique identifier for the Help Center collection provided by Intercom."
+          }
+        },
+        "required": [
+          "help_center_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetNewsItemDetails",
+      "description": "Fetches details of a specific news item.\n\nUse this tool to retrieve full information about a particular news item using its unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "news_item_id": {
+            "type": "integer",
+            "description": "The unique identifier for the news item provided by Intercom."
+          }
+        },
+        "required": [
+          "news_item_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetRecentHelpCenterSections",
+      "description": "Fetches a list of all help center sections sorted by recent updates.\n\nThis tool retrieves all help center sections from Intercom, sorted in descending order by their last update. It is useful for accessing the most recently updated sections first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_GetSectionDetails",
+      "description": "Fetch details of a specific help center section by ID.\n\nUse this tool to obtain information about a particular section within the help center. Provide the specific section ID to retrieve its details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "integer",
+            "description": "The unique identifier for the help center section provided by Intercom."
+          }
+        },
+        "required": [
+          "section_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetSegmentDetails",
+      "description": "Fetch details of a single segment from Intercom.\n\nThis tool retrieves detailed information about a specific segment in Intercom. It should be called when you need to access or display segment details. Useful for understanding user groups within Intercom.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": "string",
+            "description": "The unique identifier of a specific segment to retrieve details for."
+          }
+        },
+        "required": [
+          "segment_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetTeamDetails",
+      "description": "Fetch details of a team and its admins.\n\nUse this tool to fetch comprehensive details about a specific team, including the list of admins associated with it. It's useful for scenarios where you need to understand the team composition within Intercom.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier of a specific team to retrieve details."
+          }
+        },
+        "required": [
+          "team_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_GetTicketTypes",
+      "description": "Retrieve a list of all ticket types for a workspace.\n\nThis tool fetches a list of all available ticket types within a workspace, useful for understanding support categories.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_ListAppTeams",
+      "description": "Retrieve a list of teams for the application.\n\nThis tool is used to fetch all team objects associated with the application. It should be called when you need detailed information about the teams configured in the app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_ListCollections",
+      "description": "Retrieve a list of all collections sorted by update date.\n\nFetches all collections from Intercom's help center, ordered by the most recent update. Useful for accessing the latest changes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_ListCompaniesIntercom",
+      "description": "Retrieve a sorted list of companies from Intercom.\n\nThis tool retrieves a list of companies from Intercom, sorted by the most recent request date. Use this to access companies associated with users. Supports pagination for result control.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_number": {
+            "type": "integer",
+            "description": "The page number of results to retrieve, starting from the first page by default."
+          },
+          "results_per_page": {
+            "type": "integer",
+            "description": "Number of results to return per page. The default is 15."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Specify 'asc' for ascending or 'desc' for descending order when listing companies. Defaults to 'desc'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_ListCompanySegments",
+      "description": "Fetch segments belonging to a specific company.\n\nUse this tool to retrieve a list of all segments attached to a specific company in Intercom. This is useful for understanding how a company is categorized or segmented within Intercom.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "description": "The unique identifier for the company provided by Intercom."
+          }
+        },
+        "required": [
+          "company_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ListContactSubscriptions",
+      "description": "Retrieve subscription types associated with a contact.\n\nFetch a list of subscription types associated with a contact, including both opt-in and opt-out types.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_identifier": {
+            "type": "string",
+            "description": "The unique identifier provided by Intercom for the contact."
+          }
+        },
+        "required": [
+          "contact_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ListHelpCenters",
+      "description": "Retrieve a list of all Help Centers from Intercom.\n\nUse this tool to access and retrieve all available Help Centers from Intercom's API. This can be useful for users needing to manage or review the Help Centers associated with their Intercom account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_ListRecentArticles",
+      "description": "Fetches a list of all articles from Intercom.\n\nUse this tool to obtain a list of articles from Intercom, sorted by the most recently updated. Ideal for retrieving the latest content updates.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_ListSubscriptionTypes",
+      "description": "Retrieve all subscription types from Intercom.\n\nUse this tool to obtain a list of all available subscription types in Intercom, which can be useful for managing or displaying subscription options.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_ListWorkspaceDataAttributes",
+      "description": "Fetch data attributes for contacts, companies, or conversations.\n\nUse this tool to retrieve a comprehensive list of all data attributes associated with a workspace, specifically for contacts, companies, or conversations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "data_attribute_model": {
+            "type": "string",
+            "description": "Specify the model type: 'contact', 'company', or 'conversation'."
+          },
+          "include_archived_attributes": {
+            "type": "boolean",
+            "description": "Set to true to include archived attributes in the list. By default, archived attributes are excluded."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_ManageContactSubscription",
+      "description": "Manage a contact's subscription preferences in Intercom.\n\n    Use this tool to add a subscription type to a contact in Intercom. You can opt the contact in or out based on the subscription type selected. It returns the updated subscription type for the contact.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "contact_identifier": {
+            "type": "string",
+            "description": "The unique identifier assigned to the contact by Intercom. This is required to specify which contact you want to manage the subscription for.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ManageConversation",
+      "description": "Manage and update conversation statuses or assignments.\n\n    Use this tool to close, snooze, open, or assign conversations to an admin or team. It helps in efficiently managing conversation workflows and statuses.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The unique identifier for the conversation in Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ManageTagOperations",
+      "description": "Create, update, or manage tags for companies and users.\n\nThis tool allows you to create or update tags, and manage tagging or untagging companies and users. It automatically creates new tags if they don't exist, while executing the tagging operations.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_MergeContactIntercom",
+      "description": "Merge a lead contact into a user contact in Intercom.\n\nUse this tool to merge a contact with a role of 'lead' into another contact with a role of 'user' on the Intercom platform. This is useful for unifying contact information and maintaining a clean contact database.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lead_contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact to merge away from. It must be a lead."
+          },
+          "merge_into_user_id": {
+            "type": "string",
+            "description": "Unique identifier for the contact to merge into. Must be a user contact ID."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_RedactConversationPartOrMessage",
+      "description": "Redact specific parts or messages within a conversation.\n\nUse this tool to redact a specific part of a conversation or the original message source. Ensure the targeted part has a body if a conversation part is being redacted. For source messages, they must originate from a contact. If criteria are not met, an error will be returned.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_RemoveSubscriptionFromContact",
+      "description": "Remove a specific subscription from a contact.\n\nUse this tool to remove a subscription type from a specific contact in Intercom. It returns details about the subscription type that was removed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the contact in Intercom. Required to specify which contact's subscription should be removed."
+          },
+          "subscription_type_id": {
+            "type": "string",
+            "description": "The unique identifier for the subscription type to remove from a contact in Intercom."
+          }
+        },
+        "required": [
+          "contact_identifier",
+          "subscription_type_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_RemoveTag",
+      "description": "Delete a tag from the Intercom workspace using its ID.\n\nThis tool deletes a tag from your Intercom workspace by using the tag's unique ID. Use it to manage and organize your workspace efficiently by removing unnecessary or outdated tags.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_id": {
+            "type": "string",
+            "description": "The unique identifier of the tag to be deleted from the workspace."
+          }
+        },
+        "required": [
+          "tag_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_RemoveTagFromContact",
+      "description": "Remove a tag from a specific contact.\n\nThis tool removes a specified tag from a given contact in Intercom, returning the details of the tag that was removed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier for the contact in Intercom. This ID is necessary to specify which contact to remove the tag from."
+          },
+          "tag_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the tag assigned by Intercom. Used to specify which tag to remove from a contact."
+          }
+        },
+        "required": [
+          "contact_id",
+          "tag_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_RemoveTagFromConversation",
+      "description": "Remove a tag from a specific conversation.\n\n    Use this tool to remove a tag from a conversation on Intercom. It detaches the specified tag from the given conversation and returns information about the tag that was removed.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The unique identifier of the conversation from which the tag will be removed.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "tag_id": {
+            "type": "string",
+            "description": "The unique identifier of the tag to be removed from the conversation.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ReplyToIntercomConversation",
+      "description": "Reply to a conversation in Intercom with a message or note.\n\n    Use this tool to send a reply to an ongoing conversation in Intercom. It can be used to send messages from an admin, on behalf of a contact, or as a note for other admins.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "conversation_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the conversation or 'last' to reply to the most recent conversation.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ReplyToTicket",
+      "description": "Reply to a ticket with an admin note.\n\n    Use this tool to add a reply note to a specific ticket from an admin. Ideal for cases where you need to provide information or updates about a ticket directly from an admin's perspective.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "ticket_id": {
+            "type": "string",
+            "description": "The unique identifier of the ticket to reply to. This must be provided to specify which ticket the admin note is for.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_RetrieveAdminDetails",
+      "description": "Retrieve details of a specific admin from Intercom.\n\nUse this tool to get information about a specific admin in your Intercom system by providing the admin ID. It returns relevant data about the admin.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "admin_id": {
+            "type": "integer",
+            "description": "The unique identifier for the admin. Provide an integer value to retrieve the admin's details."
+          }
+        },
+        "required": [
+          "admin_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_ScrollThroughAllCompanies",
+      "description": "Efficiently iterate over all companies using the scroll API.\n\nThis tool should be used when you need to retrieve a large dataset of companies without encountering errors or performance issues. It utilizes the Scroll API to efficiently fetch companies in a dataset. The tool handles the scroll parameter to continue fetching data sequentially. Beware of scroll expirations and network timeouts, which require restarting the scroll operation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "scroll_page_identifier": {
+            "type": "string",
+            "description": "The paging identifier returned in the response to continue fetching the next set of companies. Use the initial API response for the first request and subsequent responses for the next requests."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "IntercomApi_SearchConversations",
+      "description": "Search conversations by specific attributes.\n\nThis tool allows users to search for conversations in Intercom by defining specific attributes and filters. Use operators like AND/OR to refine your search, controlling the number of results with pagination. Call this tool when you need specific conversation details filtered by attributes such as id, created date, or author info.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_SearchIntercomContacts",
+      "description": "Search for contacts by their attributes.\n\nAllows searching for multiple Intercom contacts using attribute-based filters. Supports combining filters with AND/OR operators to refine search results. Useful for retrieving specific contact data based on defined criteria.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_SendIntercomEvent",
+      "description": "Submit events to Intercom for user activity tracking.\n\nThis tool is used to send events to Intercom, associating them with a user, lead, or visitor. It captures activities and actions taken by users in your application. Useful for tracking user interactions and behaviors, including metadata. Requires an Access Token with write permissions.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_SetAdminAway",
+      "description": "Mark an admin as away in the Intercom Inbox.\n\n    This tool is used to set an admin's status to away in the Intercom Inbox. It should be called when there is a need to update an admin's availability status to unavailable or offline.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "admin_id": {
+            "type": "integer",
+            "description": "The unique identifier for the admin to set as away in the Intercom Inbox.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_TagContact",
+      "description": "Attach a tag to a specific contact.\n\n    Use this tool to tag a specific contact in your Intercom system. It helps organize and categorize contacts by attaching a tag, returning information about the tag added.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier for the contact in Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_TagConversation",
+      "description": "Attach a tag to a specific conversation.\n\n    Use this tool to add a tag to a particular conversation. It returns a confirmation along with details about the tag added.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The unique identifier of the conversation to which a tag will be attached.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UnarchiveContact",
+      "description": "Unarchive a single contact in Intercom.\n\nUse this tool to unarchive a contact in Intercom by providing the contact ID. It allows reactivation of previously archived contacts.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact to unarchive in Intercom."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateArticleDetails",
+      "description": "Update details of a specific article on Intercom.\n\n    This tool updates the details of a specific article on Intercom. It should be called when you need to modify an existing article's information.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "article_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the article on Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateCollectionDetails",
+      "description": "Update the details of a single collection.\n\n    This tool updates the details of a specified collection in Intercom's database by making a PUT request. It should be called when you need to modify existing collection information.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "collection_id": {
+            "type": "integer",
+            "description": "The unique identifier for the collection in Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateCompanyInfo",
+      "description": "Update company information by ID in Intercom.\n\nThis tool updates a company's information using the Intercom provisioned ID. Note that the `company_id` cannot be changed after creation. Use this tool when you need to modify details of an existing company in Intercom.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_identifier": {
+            "type": "string",
+            "description": "The unique identifier assigned by Intercom for the company. Required to update company details."
+          }
+        },
+        "required": [
+          "company_identifier"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateConversation",
+      "description": "Update an existing conversation.\n\n    Use this tool to update details of an existing conversation without performing actions like replying or assigning.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "conversation_id": {
+            "type": "integer",
+            "description": "The ID of the conversation to update. It should be an integer representing the conversation you want to modify.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "retrieve_messages_as_plaintext": {
+            "type": "string",
+            "description": "Specify 'plaintext' to retrieve conversation messages in plain text format.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateDataAttribute",
+      "description": "Update a data attribute's value via the API.\n\nUse this tool to update a data attribute's value on Intercom. Note that changing the data type via the API is not supported; it must be done through the UI.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "data_attribute_id": {
+            "type": "integer",
+            "description": "The unique identifier for the data attribute to be updated."
+          },
+          "allow_messenger_updates": {
+            "type": "boolean",
+            "description": "Specify if the data attribute can be updated by the Messenger. Use 'true' to allow updates and 'false' to prevent them."
+          },
+          "archive_attribute": {
+            "type": "boolean",
+            "description": "Indicate if the attribute should be archived. `True` to archive, `False` to keep unarchived."
+          },
+          "attribute_description": {
+            "type": "string",
+            "description": "The readable description for the attribute as seen in the UI. Provides context or additional information about the attribute."
+          },
+          "list_attribute_options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of strings representing options for list attributes. Each option should be provided as a hash with `value` as the key and the data type must be `string`."
+          }
+        },
+        "required": [
+          "data_attribute_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateHelpCenterSection",
+      "description": "Update the details of a help center section.\n\n    Use this tool to update the information of a specific section in the help center by specifying the section ID.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "section_id": {
+            "type": "integer",
+            "description": "The unique identifier for the section assigned by Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateIntercomContact",
+      "description": "Update an existing Intercom contact's details.\n\n    Use this tool to update information for a user or lead in Intercom. Call this tool when you need to modify existing contact details.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact to update in Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateNewsItem",
+      "description": "Updates information for a specific news item.\n\n    Call this tool to modify the details of an existing news item by its ID. Use it when you need to change or correct the content of a news article. The tool confirms whether the update was successful or not.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "news_item_id": {
+            "type": "integer",
+            "description": "The unique identifier for the news item provided by Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateSupportTicket",
+      "description": "Modify an existing support ticket in Intercom.\n\nUse this tool to update the details of a support ticket in Intercom, such as status, priority, or assigned agent. This is helpful for managing customer support requests efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "The unique identifier for the ticket as provided by Intercom."
+          },
+          "admin_id": {
+            "type": "string",
+            "description": "The ID of the admin performing the action on the ticket."
+          },
+          "assignee_id": {
+            "type": "string",
+            "description": "The ID of the admin or team to which the ticket is assigned. Use '0' to unassign."
+          },
+          "ticket_details": {
+            "type": "object",
+            "description": "A JSON object containing key-value pairs of the ticket attributes to be updated, such as subject, priority, or tags."
+          },
+          "ticket_state": {
+            "type": "string",
+            "description": "The current state of the ticket. Must be one of: 'in_progress', 'waiting_on_customer', or 'resolved'."
+          },
+          "ticket_visible_to_users": {
+            "type": "boolean",
+            "description": "Set to true to make the ticket visible to users; false to keep it hidden."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateTicketType",
+      "description": "Update a ticket type with a new icon or details.\n\nUse this tool to update a ticket type in the system. You can modify attributes such as icon and other details. Ensure the icon is an emoji from the Twemoji Cheatsheet.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_type_id": {
+            "type": "string",
+            "description": "The unique identifier for the ticket type as given by Intercom."
+          },
+          "internal_use": {
+            "type": "boolean",
+            "description": "Set to true if tickets are intended for internal use only; false for customer sharing."
+          },
+          "is_ticket_type_archived": {
+            "type": "boolean",
+            "description": "Set to true to archive the ticket type, or false to keep it active."
+          },
+          "ticket_type_description": {
+            "type": "string",
+            "description": "Describe the ticket type. This should provide an overview or details about the ticket type."
+          },
+          "ticket_type_icon": {
+            "type": "string",
+            "description": "Specify an emoji for the ticket type icon using Twemoji Cheatsheet."
+          },
+          "ticket_type_name": {
+            "type": "string",
+            "description": "The name of the ticket type you want to update."
+          }
+        },
+        "required": [
+          "ticket_type_id"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateTicketTypeAttribute",
+      "description": "Updates an existing attribute for a ticket type.\n\n    Use this tool to modify the attributes of a specific ticket type in Intercom by providing the ticket type and attribute IDs.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "ticket_type_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the ticket type provided by Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "ticket_attribute_id": {
+            "type": "string",
+            "description": "The unique identifier for the ticket type attribute given by Intercom.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "IntercomApi_UpdateVisitorInfo",
+      "description": "Update an existing visitor's information in Intercom.\n\nUse this tool to update a visitor's information by providing their `user_id` or `id`. It sends a PUT request to modify the visitor's details in Intercom's system.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

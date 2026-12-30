@@ -1,0 +1,256 @@
+{
+  "app": "Snipeit",
+  "version": "1.0.0",
+  "tools": [
+    {
+      "name": "Snipeit_AssignAsset",
+      "description": "Assign a hardware asset to an employee by checking it out to them in Snipe-IT.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "asset_tag": {
+            "type": "string",
+            "description": "The tag of the asset to check out."
+          },
+          "user_email": {
+            "type": "string",
+            "description": "Check the asset out to the user with this email address."
+          },
+          "note": {
+            "type": "string",
+            "description": "Record this note on the checkout. Defaults to an empty string, which records no note."
+          },
+          "expected_checkin": {
+            "type": "string",
+            "description": "The date the asset is due back, as YYYY-MM-DD. Defaults to an empty string, which sets no due date."
+          }
+        },
+        "required": [
+          "asset_tag",
+          "user_email"
+        ]
+      }
+    },
+    {
+      "name": "Snipeit_GetAsset",
+      "description": "Get one hardware asset from Snipe-IT by asset tag, serial number or id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "asset_identifier": {
+            "type": "string",
+            "description": "The asset's tag, serial number or numeric id."
+          },
+          "lookup_by": {
+            "type": "string",
+            "enum": [
+              "asset_tag",
+              "serial",
+              "id"
+            ],
+            "description": "Which field the identifier refers to. Defaults to asset_tag."
+          }
+        },
+        "required": [
+          "asset_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Snipeit_GetAssetHistory",
+      "description": "Get the checkout, checkin, audit and update history of one asset. Returns newest first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "asset_tag": {
+            "type": "string",
+            "description": "The asset's tag."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum entries to return (1 to 100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position of the first entry to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "asset_tag"
+        ]
+      }
+    },
+    {
+      "name": "Snipeit_GetLicense",
+      "description": "Get one software license and its seat assignments. Returns up to 100 seats.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "license_id": {
+            "type": "integer",
+            "description": "The license's numeric id."
+          }
+        },
+        "required": [
+          "license_id"
+        ]
+      }
+    },
+    {
+      "name": "Snipeit_ListAccessories",
+      "description": "List accessories in Snipe-IT with stock and remaining quantities. Sorted by name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Only include accessories whose name, category, manufacturer or model number contain these words. Defaults to an empty string, which includes every accessory."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum accessories to return (1 to 100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position of the first accessory to return. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Snipeit_ListLicenses",
+      "description": "List software licenses in Snipe-IT with their total and free seats. Sorted by name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Only include licenses whose name, manufacturer or notes contain these words. Defaults to an empty string, which includes every license."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum licenses to return (1 to 100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position of the first license to return. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Snipeit_ListMyAssets",
+      "description": "List the hardware assets checked out to the signed-in user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Snipeit_ListUserAssets",
+      "description": "List the hardware assets checked out to one user, found by email address.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_email": {
+            "type": "string",
+            "description": "The email address of the user whose assets to list."
+          }
+        },
+        "required": [
+          "user_email"
+        ]
+      }
+    },
+    {
+      "name": "Snipeit_SearchAssets",
+      "description": "Search hardware assets in Snipe-IT by words and deployment state. Returns newest first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Only include assets whose tag, serial, name, model, manufacturer, category, location or assignee contains these words. Defaults to an empty string, which includes every asset."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "deployed",
+              "ready_to_deploy",
+              "pending",
+              "undeployable",
+              "archived",
+              "requestable"
+            ],
+            "description": "Only include assets in this deployment state. Defaults to every state."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum assets to return (1 to 100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position of the first asset to return. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Snipeit_SearchUsers",
+      "description": "Search Snipe-IT users (employees) by name, username or email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to match against users' names, usernames and emails."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum users to return (1 to 100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position of the first user to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Snipeit_UnassignAsset",
+      "description": "Unassign a hardware asset from its current holder by checking it in to Snipe-IT.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "asset_tag": {
+            "type": "string",
+            "description": "The tag of the asset to check in."
+          },
+          "note": {
+            "type": "string",
+            "description": "Record this note on the checkin. Defaults to an empty string, which records no note."
+          }
+        },
+        "required": [
+          "asset_tag"
+        ]
+      }
+    },
+    {
+      "name": "Snipeit_WhoAmI",
+      "description": "Get the Snipe-IT user record that matches the signed-in user's email or username.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

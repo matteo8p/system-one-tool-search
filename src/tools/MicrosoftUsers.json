@@ -1,0 +1,74 @@
+{
+  "app": "MicrosoftUsers",
+  "version": "2.0.3",
+  "tools": [
+    {
+      "name": "MicrosoftUsers_GetManager",
+      "description": "Get a user's direct manager from the organizational hierarchy.\n\nReturns the manager's profile data. If the user has no manager (e.g.,\ntop-level executives), returns a response indicating no manager was found.\n\nRequires a Microsoft 365 work or school account. Not available for\npersonal Microsoft accounts (outlook.com, hotmail.com, live.com).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "The user's email address, UPN, or Microsoft user ID. Use the email address from a calendar attendee or email participant."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftUsers_ListDirectReports",
+      "description": "Get a user's direct reports from the organizational hierarchy.\n\nReturns a paginated list of users and organizational contacts who report\ndirectly to the specified user.\n\nRequires a Microsoft 365 work or school account. Not available for\npersonal Microsoft accounts (outlook.com, hotmail.com, live.com).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "The user's email address, UPN, or Microsoft user ID."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of direct reports to return per page. Defaults to 100."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token from a previous response to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftUsers_ListUsers",
+      "description": "Look up one or more users by email address, UPN, or user ID.\n\nAccepts a list of identifiers and automatically optimizes between single\nand batch Graph API calls. Use this to enrich calendar attendees or email\nparticipants with job titles, departments, and org data.\n\nRequires a Microsoft 365 work or school account. Not available for\npersonal Microsoft accounts (outlook.com, hotmail.com, live.com).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One or more email addresses, user principal names (UPNs), or Microsoft user IDs to look up. Email address is the most common identifier — use it when enriching calendar attendees or email participants. Max 20 per call."
+          }
+        },
+        "required": [
+          "user_identifiers"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftUsers_WhoAmI",
+      "description": "Get information about the current user including name, email, job title,\ndepartment, office location, and tenant domain.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

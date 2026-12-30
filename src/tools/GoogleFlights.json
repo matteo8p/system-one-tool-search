@@ -1,0 +1,309 @@
+{
+  "app": "GoogleFlights",
+  "version": "5.0.1",
+  "tools": [
+    {
+      "name": "GoogleFlights_ListBookingOptions",
+      "description": "Resolve a ``booking_token`` to the airlines and OTAs selling that itinerary.\n\nPass a ``booking_token`` from a one-way, round-trip, or multi-city\nflight search result to get the vendors selling that specific\nflight. The token encodes the route, dates, cabin class,\nand passenger counts (every segment for multi-city), so there are\nno ``travel_class``, ``num_adults``, or ``num_children`` parameters;\nsupplying a cabin or party size would silently disagree with the\nitinerary the token was issued for.\n\nLeave ``include_booking_post_data`` off (the default) when an LLM\nis comparing prices; turn it on only when a backend needs to\nrebuild the vendor hand-off, since the POST body is multiple\nkilobytes per option.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "booking_token": {
+            "type": "string",
+            "description": "An opaque booking_token from a previously-returned itinerary. The token already encodes the originating route, dates, cabin class, passenger counts, and (for multi-city) every segment, so no other search inputs are needed to identify or price the itinerary."
+          },
+          "currency_code": {
+            "type": "string",
+            "description": "ISO 4217 currency code for prices in the response. Defaults to 'USD'."
+          },
+          "include_booking_post_data": {
+            "type": "boolean",
+            "description": "Surface the raw per-vendor POST hand-off (booking_request_post_url and booking_request_post_data) on POST-method options. The POST body Google would send to the vendor is multiple kilobytes per option, and an LLM comparing vendors does not need it. Backends that need to replay the vendor hand-off can opt in. The clickable booking_request_url and booking_request_method are always surfaced regardless. Defaults to false."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum vendor offers to return in this response (1-30). A popular round-trip can easily return 30+ vendors; the default keeps the response compact, and the caller can page through for the long tail. Defaults to 10."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for pagination. Increment to fetch the next slice when has_more is true. Defaults to 1 (first page)."
+          }
+        },
+        "required": [
+          "booking_token"
+        ]
+      }
+    },
+    {
+      "name": "GoogleFlights_SearchAirports",
+      "description": "Find IATA airport codes for a city, country, or airport name.\n\nMetropolitan codes (NYC, LON, TYO, PAR, ...) are accepted as a\n``departure_airport_code`` or ``arrival_airport_code`` in flight\nsearches and mean \"any airport in this city\".",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A city name, country name, airport name, or IATA code to search for. Case-insensitive substring match (e.g. 'paris', 'london', 'JFK', 'tokyo')."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of airports and cities to return in each list (1-25). Defaults to 10."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for pagination. Increment to fetch the next slice when has_more is true. Defaults to 1 (first page)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "GoogleFlights_SearchFlights",
+      "description": "Search Google Flights for one-way or round-trip itineraries.\n\nFor a trip where the traveler returns to their origin, issue a\nsingle call with both ``outbound_date`` and ``return_date`` set.\nDo NOT issue two separate one-way searches in opposite directions\nand sum the prices: airlines price round-trip fares independently\nfrom one-way fares, so the sum of two cheapest one-ways is rarely\nequal to the cheapest round-trip and is typically more expensive.\n\nEach returned itinerary carries a ``google_flights_url`` that opens\nthat specific pre-selected flight on Google Flights, so you can hand\nthe user a booking link straight from these results without a\nseparate booking-options lookup.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "departure_airport_code": {
+            "type": "string",
+            "description": "IATA code of the origin airport or metro city (e.g. SFO, JFK, LHR, NYC, PAR). Three uppercase letters. Metro codes are expanded to all their member airports before search."
+          },
+          "arrival_airport_code": {
+            "type": "string",
+            "description": "IATA code of the destination airport or metro city. Three uppercase letters. Metro codes are expanded to all their member airports before search."
+          },
+          "outbound_date": {
+            "type": "string",
+            "description": "Outbound departure date in YYYY-MM-DD format. Past dates return an empty flights list with a structured `past_date` warning rather than an error."
+          },
+          "return_date": {
+            "type": "string",
+            "description": "Return date in YYYY-MM-DD format for a round-trip search. When set and earlier than outbound_date, the response returns an empty flights list with a structured `return_before_outbound` warning rather than raising. Defaults to a one-way search."
+          },
+          "currency_code": {
+            "type": "string",
+            "description": "ISO 4217 currency code for prices in the response. Defaults to 'USD'."
+          },
+          "travel_class": {
+            "type": "string",
+            "enum": [
+              "ECONOMY",
+              "PREMIUM_ECONOMY",
+              "BUSINESS",
+              "FIRST"
+            ],
+            "description": "Cabin class to search. Defaults to ECONOMY."
+          },
+          "num_adults": {
+            "type": "integer",
+            "description": "Number of adult passengers (12+). Must be >= 1 when num_children > 0. Defaults to 1."
+          },
+          "num_children": {
+            "type": "integer",
+            "description": "Number of child passengers (under 12). Defaults to 0."
+          },
+          "max_stops": {
+            "type": "string",
+            "enum": [
+              "ANY",
+              "NONSTOP",
+              "ONE",
+              "TWO"
+            ],
+            "description": "Maximum allowed number of layovers. Defaults to ANY."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "TOP_FLIGHTS",
+              "PRICE",
+              "DEPARTURE_TIME",
+              "ARRIVAL_TIME",
+              "DURATION",
+              "EMISSIONS"
+            ],
+            "description": "Sort order for the results. Defaults to TOP_FLIGHTS (Google's blended rank)."
+          },
+          "include_airlines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Restrict results to these 2-letter IATA airline codes (e.g. ['DL', 'AA']). Cannot be combined with exclude_airlines. Defaults to all airlines."
+          },
+          "exclude_airlines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Exclude these 2-letter IATA airline codes from results. Cannot be combined with include_airlines. Defaults to excluding no airlines."
+          },
+          "outbound_departure_window": {
+            "type": "string",
+            "enum": [
+              "ANY",
+              "EARLY_MORNING",
+              "MORNING",
+              "AFTERNOON",
+              "EVENING"
+            ],
+            "description": "Time-of-day window for the outbound departure. Defaults to ANY."
+          },
+          "outbound_arrival_window": {
+            "type": "string",
+            "enum": [
+              "ANY",
+              "EARLY_MORNING",
+              "MORNING",
+              "AFTERNOON",
+              "EVENING"
+            ],
+            "description": "Time-of-day window for the outbound arrival. Defaults to ANY."
+          },
+          "return_departure_window": {
+            "type": "string",
+            "enum": [
+              "ANY",
+              "EARLY_MORNING",
+              "MORNING",
+              "AFTERNOON",
+              "EVENING"
+            ],
+            "description": "Time-of-day window for the return-leg departure. Only takes effect when return_date is set; otherwise a `return_param_ignored_one_way` warning is emitted and the value is dropped. Defaults to ANY."
+          },
+          "return_arrival_window": {
+            "type": "string",
+            "enum": [
+              "ANY",
+              "EARLY_MORNING",
+              "MORNING",
+              "AFTERNOON",
+              "EVENING"
+            ],
+            "description": "Time-of-day window for the return-leg arrival. Only takes effect when return_date is set; otherwise a `return_param_ignored_one_way` warning is emitted and the value is dropped. Defaults to ANY."
+          },
+          "max_total_duration_minutes": {
+            "type": "integer",
+            "description": "Maximum end-to-end itinerary duration in minutes (each direction). Defaults to no limit."
+          },
+          "connection_airport_code": {
+            "type": "string",
+            "description": "Require itineraries to connect through this 3-letter IATA airport. Filters results client-side after the search, so nonstop itineraries are dropped and the response may shrink. Defaults to no connection filter."
+          },
+          "avoid_overnight_layovers": {
+            "type": "boolean",
+            "description": "Drop itineraries with any layover that requires sleeping at the connecting airport. The decision is exposed on each layover as layovers[].requires_airport_sleep, derived from upstream's overnight flag OR a six-hour duration threshold (catches airport-sleep cases Google does not always tag). Filtered client-side, so the response may shrink. Defaults to false."
+          },
+          "include_price_history": {
+            "type": "boolean",
+            "description": "Include the ~60-row daily price_history series under price_insights. The rolling history dwarfs the rest of the response for an LLM that only needs typical_lowest_for_route, price_level, and typical_price_range. Set true when the caller is specifically visualising the price trend over time. Defaults to false."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum itineraries to return in this response (1-50). A popular route can easily return 50+ itineraries; trim down to keep the response compact, or page through to see more. Defaults to 20."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for pagination. Increment to fetch the next slice when has_more is true. Defaults to 1 (first page)."
+          }
+        },
+        "required": [
+          "departure_airport_code",
+          "arrival_airport_code",
+          "outbound_date"
+        ]
+      }
+    },
+    {
+      "name": "GoogleFlights_SearchMultiCityFlights",
+      "description": "Search Google Flights for a multi-city (open-jaw) itinerary.\n\nUse this for trips that are neither a simple one-way nor a round-trip\n(e.g. an open-jaw three-leg trip that ends back at the origin).\nThe open-jaw bundle is typically cheaper than the equivalent set\nof one-way searches summed; never substitute several one-way\nsearches for a single multi-city query.\n\nEach returned itinerary carries a ``google_flights_url`` that opens\nthat specific pre-selected itinerary on Google Flights, so you can\nhand the user a booking link straight from these results without a\nseparate booking-options lookup.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "departure_airport_code": {
+                  "type": "string"
+                },
+                "arrival_airport_code": {
+                  "type": "string"
+                },
+                "outbound_date": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "arrival_airport_code",
+                "departure_airport_code",
+                "outbound_date"
+              ]
+            },
+            "description": "Ordered list of itinerary segments. Each segment has departure_airport_code (IATA), arrival_airport_code (IATA), and outbound_date (YYYY-MM-DD). Between 2 and 6 segments. Dates must be non-decreasing and all today or later. Metro codes are expanded to their member airports before search."
+          },
+          "currency_code": {
+            "type": "string",
+            "description": "ISO 4217 currency code for prices in the response. Defaults to 'USD'."
+          },
+          "travel_class": {
+            "type": "string",
+            "enum": [
+              "ECONOMY",
+              "PREMIUM_ECONOMY",
+              "BUSINESS",
+              "FIRST"
+            ],
+            "description": "Cabin class to search across every segment. Defaults to ECONOMY."
+          },
+          "num_adults": {
+            "type": "integer",
+            "description": "Number of adult passengers. Must be >= 1 when num_children > 0. Defaults to 1."
+          },
+          "num_children": {
+            "type": "integer",
+            "description": "Number of child passengers. Defaults to 0."
+          },
+          "max_stops": {
+            "type": "string",
+            "enum": [
+              "ANY",
+              "NONSTOP",
+              "ONE",
+              "TWO"
+            ],
+            "description": "Maximum allowed number of layovers per segment. Defaults to ANY."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "TOP_FLIGHTS",
+              "PRICE",
+              "DEPARTURE_TIME",
+              "ARRIVAL_TIME",
+              "DURATION",
+              "EMISSIONS"
+            ],
+            "description": "Sort order for the results. Defaults to TOP_FLIGHTS."
+          },
+          "avoid_overnight_layovers": {
+            "type": "boolean",
+            "description": "Drop itineraries with any layover that requires sleeping at the connecting airport, on any segment. The decision is exposed on each layover as layovers[].requires_airport_sleep, derived from upstream's overnight flag OR a six-hour duration threshold (catches multi-leg airport-sleep cases Google does not always tag). Filtered client-side, so the response may shrink. Defaults to false."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum itineraries to return in this response (1-50). Defaults to 20."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for pagination. Increment to fetch the next slice when has_more is true. Defaults to 1 (first page)."
+          }
+        },
+        "required": [
+          "segments"
+        ]
+      }
+    }
+  ]
+}

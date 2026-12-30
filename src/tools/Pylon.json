@@ -1,0 +1,348 @@
+{
+  "app": "Pylon",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "Pylon_AssignIssue",
+      "description": "Assign a Pylon issue to a user.\n\nFor issue search: uses BM25 ranking. Use word stems ('auth', 'config') and AND/OR/NOT.\nFor user search: uses fuzzy name matching.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_lookup_by": {
+            "type": "string",
+            "enum": [
+              "id",
+              "search"
+            ],
+            "description": "How to find the issue: 'id' for direct lookup, 'search' for keyword search."
+          },
+          "issue_value": {
+            "type": "string",
+            "description": "Issue ID/number (if issue_lookup_by=id) or search keywords (if issue_lookup_by=search)."
+          },
+          "user_lookup_by": {
+            "type": "string",
+            "enum": [
+              "id",
+              "name"
+            ],
+            "description": "How to find the user: 'id' for direct lookup, 'name' for fuzzy name search."
+          },
+          "user_value": {
+            "type": "string",
+            "description": "User ID (if user_lookup_by=id) or user name (if user_lookup_by=name)."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy/BM25 matches above 90% confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "issue_lookup_by",
+          "issue_value",
+          "user_lookup_by",
+          "user_value"
+        ]
+      }
+    },
+    {
+      "name": "Pylon_CreateInternalNote",
+      "description": "Add an internal note to a Pylon issue.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The issue ID (UUID) or issue number to add message to."
+          },
+          "body": {
+            "type": "string",
+            "description": "The message content to add."
+          },
+          "as_html": {
+            "type": "boolean",
+            "description": "Whether body is already HTML formatted, as opposed to plain text. Defaults to False."
+          }
+        },
+        "required": [
+          "issue_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "Pylon_GetIssue",
+      "description": "Get detailed information about a Pylon issue.\n\nFor search: uses BM25 ranking. Use word stems ('auth', 'config') and AND/OR/NOT operators.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lookup_by": {
+            "type": "string",
+            "enum": [
+              "id",
+              "search"
+            ],
+            "description": "How to find the issue: 'id' for direct lookup, 'search' for keyword search."
+          },
+          "value": {
+            "type": "string",
+            "description": "Issue ID/number (if lookup_by=id) or search keywords (if lookup_by=search). For search: use word stems like 'auth' or 'config' for broader matches."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept search matches above 85% confidence gap. Only used with lookup_by=search. Defaults to False."
+          }
+        },
+        "required": [
+          "lookup_by",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "Pylon_GetTeam",
+      "description": "Get detailed information about a Pylon team including members.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lookup_by": {
+            "type": "string",
+            "enum": [
+              "id",
+              "name"
+            ],
+            "description": "How to find the team: 'id' for direct lookup, 'name' for fuzzy name search."
+          },
+          "value": {
+            "type": "string",
+            "description": "Team ID (if lookup_by=id) or team name (if lookup_by=name)."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 90% confidence. Only used when lookup_by=name. Defaults to False."
+          }
+        },
+        "required": [
+          "lookup_by",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "Pylon_ListContacts",
+      "description": "List contacts in Pylon.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from previous response. Defaults to the first page."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of contacts to return per page. Defaults to 20."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pylon_ListIssues",
+      "description": "List Pylon issues with optional filtering by state, assignee, team, and tags.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "new",
+              "open",
+              "waiting_on_customer",
+              "waiting_on_you",
+              "on_hold",
+              "closed",
+              "snoozed"
+            ],
+            "description": "Only include issues in this state. Defaults to all states."
+          },
+          "assignee_id": {
+            "type": "string",
+            "description": "Only include issues assigned to the user with this ID. Defaults to all assignees."
+          },
+          "team_id": {
+            "type": "string",
+            "description": "Only include issues of the team with this ID. Defaults to all teams."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include issues that carry every one of these tags. Defaults to any tags."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start of date range in RFC3339 format (YYYY-MM-DDTHH:MM:SSZ). Defaults to 7 days ago."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of date range in RFC3339 format (YYYY-MM-DDTHH:MM:SSZ). Defaults to now."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from previous response. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pylon_ListTeams",
+      "description": "List all teams in the Pylon workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from previous response. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pylon_ListUsers",
+      "description": "List all users/team members in the Pylon workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from previous response. Defaults to the first page."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of users to return. Defaults to 20."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pylon_SearchContacts",
+      "description": "Search for contacts by name or email using fuzzy matching.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Name or email to search for."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          },
+          "max_pages": {
+            "type": "integer",
+            "description": "Maximum pages to scan when searching contacts. Defaults to 10."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Pylon_SearchIssues",
+      "description": "Search issues recently created by keywords in title and description.\n\nNote: This indexes up to 400 issues from the last 30 days.\n\nUses BM25 ranking. Use word stems ('auth', 'config') and AND/OR/NOT operators.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords to search in issue titles and descriptions. Use word stems like 'auth' or 'config' for broader matches. Supports AND, OR, NOT operators."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept high-confidence matches above 85% score gap. Defaults to False."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Pylon_SearchUsers",
+      "description": "Search for users by name using fuzzy matching.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The name or partial name to search for."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 90% confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Pylon_UpdateIssueStatus",
+      "description": "Change the state of a Pylon issue.\n\nFor search: uses BM25 ranking. Use word stems ('auth', 'config') and AND/OR/NOT operators.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "new",
+              "open",
+              "waiting_on_customer",
+              "waiting_on_you",
+              "on_hold",
+              "closed",
+              "snoozed"
+            ],
+            "description": "The new state for the issue."
+          },
+          "lookup_by": {
+            "type": "string",
+            "enum": [
+              "id",
+              "search"
+            ],
+            "description": "How to find the issue: 'id' for direct lookup, 'search' for keyword search."
+          },
+          "value": {
+            "type": "string",
+            "description": "Issue ID/number (if lookup_by=id) or search keywords (if lookup_by=search)."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept BM25 search matches above 85% confidence gap. Defaults to False."
+          }
+        },
+        "required": [
+          "state",
+          "lookup_by",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "Pylon_WhoAmI",
+      "description": "Get the authenticated user's profile.\n\nNOTE: This returns the API token owner (service account), not the human user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

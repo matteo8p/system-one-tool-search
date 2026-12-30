@@ -1,0 +1,56 @@
+{
+  "app": "GoogleMaps",
+  "version": "5.0.1",
+  "tools": [
+    {
+      "name": "GoogleMaps_GetDirections",
+      "description": "Get directions between two places from Google Maps.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Start the trip at this place: a street address, or a latitude and longitude written as 'LATITUDE,LONGITUDE'."
+          },
+          "destination": {
+            "type": "string",
+            "description": "End the trip at this place, written the same way as origin: a street address when origin is an address, or 'LATITUDE,LONGITUDE' when origin is coordinates."
+          },
+          "language": {
+            "type": "string",
+            "description": "2-character language code to use in the Google Maps search. Defaults to 'en'."
+          },
+          "country": {
+            "type": "string",
+            "description": "2-character country code to use in the Google Maps search. Defaults to no country, which leaves the region to Google Maps."
+          },
+          "distance_unit": {
+            "type": "string",
+            "enum": [
+              "km",
+              "mi"
+            ],
+            "description": "Distance unit to use in the Google Maps search. Defaults to 'GoogleMapsDistanceUnit.KM'."
+          },
+          "travel_mode": {
+            "type": "string",
+            "enum": [
+              "best",
+              "driving",
+              "motorcycle",
+              "public_transportation",
+              "walking",
+              "bicycle",
+              "flight"
+            ],
+            "description": "Travel mode to use in the Google Maps search. Defaults to 'GoogleMapsTravelMode.BEST'."
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ]
+      }
+    }
+  ]
+}

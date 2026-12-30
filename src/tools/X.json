@@ -1,0 +1,876 @@
+{
+  "app": "X",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "X_AddMembersToList",
+      "description": "Add one or more users to an X List owned by the authenticated user.\n\nProvide ``user_ids``, ``usernames``, or both. Adding a user who is already\na member is treated as success.\n\nOn a mid-loop rate-limit, the run short-circuits and remaining targets\nare marked as not attempted. On retry, drop the targets that already\nsucceeded; otherwise polling re-arms X's bucket and extends the lockout.\n\nX is eventually consistent on list membership: a success status here\ndoes not mean a subsequent read of the list's members will immediately\nreturn the new member. Allow a few seconds before relying on the read\nendpoint to reflect the mutation.\n\nSerialize dependent list mutations: do not add members in parallel with\ndeleting the list, removing its members, or updating it against the\nsame ``list_id``. Concurrent dependent mutations race and surface\nspurious ``not_found`` errors when the member call lands after the list\nis gone. Await each mutation before issuing the next one on the same\nlist.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ID of the list to add members to."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Numeric X user ids (snowflake ids, 1-19 digits) of the members to add. Up to 100 targets per call (combined with ``usernames``). Prefer this over ``usernames`` when you already have stable ids — the toolkit skips the username-resolution hop, which is rate-limited by X. Defaults to no ids."
+          },
+          "usernames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Handles of the members to add. Leading '@' is optional and stripped automatically. Up to 100 targets per call (combined with ``user_ids``). Handles are resolved to ids in batched ``/2/users/by`` calls (one round-trip per 100 handles) instead of one resolve-per-target. Defaults to no handles."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "X_CreateList",
+      "description": "Create a new X List owned by the authenticated user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The display name of the list. Must be non-empty and at most 25 characters (X API limit)."
+          },
+          "description": {
+            "type": "string",
+            "description": "A short description of the list. Leave empty for no description. Defaults to empty."
+          },
+          "private": {
+            "type": "boolean",
+            "description": "Whether the list is private (only visible to its owner) or public. Defaults to false."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "X_CreateThread",
+      "description": "Post a multi-tweet thread as the authenticated user.\n\nPosts the first tweet, then chains every subsequent entry as a reply to\nthe prior tweet's id. ``tweets`` must contain 2-25 entries when posting a\nnew thread, or 1-25 entries when resuming an existing thread via\n``parent_tweet_id`` (the 1-entry case lets a caller append one more reply\nto the tail of a prior thread).\n``poll_options`` / ``poll_duration_minutes`` / ``quote_tweet_id`` /\n``reply_settings`` apply to the head tweet only.\n\nPre-flight validation runs on every entry before any post is created. If\nany entry fails validation, the call posts nothing.\n\nOn a mid-thread interruption, ``posted`` carries the rows that landed\nand ``next_position`` is the 1-based index of the first non-posted\nentry (0 when every entry posted). Resume the chain with::\n\n    tweets = (tweets[next_position - 1 :],)\n    parent_tweet_id = posted[-1][\"tweet_id\"]  # from the prior call\n\nWithout ``parent_tweet_id``, a resume call would re-create a fresh head\ntweet and silently split the thread into two disconnected chains.\n\nX also rejects mid-thread entries with ``status='invalid_input'`` when\nthe text passes local validation but contains codepoints that X counts\nas multiple weighted characters (emoji, many CJK glyphs) pushing the\nweighted total above 280, or when the text contains control characters\nX disallows. Simplify the entry at ``tweets[next_position - 1]`` (plain\nASCII is the safest reset) and resume.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Ordered list of tweets to post as a thread. Allowed length is 2-25 entries when posting a new thread; 1-25 entries when resuming an existing thread via ``parent_tweet_id`` (the single-entry case lets a caller append one more reply to the prior thread tail). Each entry is an object with required ``text`` (1-280 chars). The first entry is the head tweet (or the resume entry when ``parent_tweet_id`` is set); each subsequent entry is posted as a reply to the prior entry's id. Empty/whitespace-only text fails validation per-entry and aborts the thread before any post is created."
+          },
+          "quote_tweet_id": {
+            "type": "string",
+            "description": "Tweet id quoted by the head tweet only (subsequent thread entries cannot quote). Defaults to no quote."
+          },
+          "reply_settings": {
+            "type": "string",
+            "enum": [
+              "everyone",
+              "mentionedUsers",
+              "following",
+              "subscribers"
+            ],
+            "description": "Reply restriction applied to the head tweet only (X applies the head's setting to the entire thread). Defaults to no reply restriction."
+          },
+          "poll_options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Attach a poll to the head tweet only (subsequent thread entries cannot include a poll). When set, must be 2-4 short answer options (each <=25 chars) and ``poll_duration_minutes`` must also be set. Polls are incompatible with ``quote_tweet_id`` (X rejects the combination). Defaults to no poll."
+          },
+          "poll_duration_minutes": {
+            "type": "integer",
+            "description": "How long the head poll stays open, in minutes (5-10080). Required when ``poll_options`` is set; ignored otherwise. Defaults to no poll duration."
+          },
+          "parent_tweet_id": {
+            "type": "string",
+            "description": "Numeric tweet id to chain the first ``tweets`` entry under as a reply (snowflake id, 1-19 digits). Use this to resume an interrupted thread: pass the ``tweet_id`` of the last entry that successfully posted (i.e. ``posted[-1].tweet_id`` from the prior call). When set, every entry chains as a reply (no head tweet is created), so head-only options (``quote_tweet_id``, ``poll_options`` / ``poll_duration_minutes``, ``reply_settings``) cannot be combined with this parameter. Defaults to starting a new thread."
+          }
+        },
+        "required": [
+          "tweets"
+        ]
+      }
+    },
+    {
+      "name": "X_CreateTweet",
+      "description": "Post a new tweet as the authenticated user.\n\nThe same tool covers top-level posts, replies, and quote tweets. Supply\n``reply_to_tweet_id`` to post the new tweet as a reply; supply\n``quote_tweet_id`` to quote another tweet; supply both to post a reply\nthat also quotes a tweet. Pass ``reply_settings`` to restrict who can\nreply. Pass ``poll_options`` plus ``poll_duration_minutes`` to attach a\npoll (polls cannot be combined with ``quote_tweet_id``).\n\nFor multi-tweet threads, use the post-thread tool.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_text": {
+            "type": "string",
+            "description": "The text content of the tweet you want to post. Must be non-empty. Standard X accounts have a 280 character limit, which this toolkit enforces; Premium accounts can post longer text but the toolkit conservatively rejects anything over 280 characters."
+          },
+          "reply_to_tweet_id": {
+            "type": "string",
+            "description": "The id of an existing tweet to reply to. When set, the new tweet is posted as a reply in that conversation. Defaults to posting a top-level tweet."
+          },
+          "quote_tweet_id": {
+            "type": "string",
+            "description": "The ID of the tweet you want to quote. It must be a valid integer as a string. Defaults to no quote."
+          },
+          "reply_settings": {
+            "type": "string",
+            "enum": [
+              "everyone",
+              "mentionedUsers",
+              "following",
+              "subscribers"
+            ],
+            "description": "Restrict who can reply to the new tweet. Defaults to no reply restriction."
+          },
+          "poll_options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Attach a poll to the new tweet. When provided, must be a list of 2-4 short answer options; each option is at most 25 characters (X API limit). When set, ``poll_duration_minutes`` must also be set. Polls are incompatible with ``quote_tweet_id`` (X rejects the combination). Defaults to no poll."
+          },
+          "poll_duration_minutes": {
+            "type": "integer",
+            "description": "How long the poll stays open, in minutes. Required when ``poll_options`` is set; ignored otherwise. Must be between 5 and 10080 (7 days), per X's API limits. Defaults to no poll duration."
+          }
+        },
+        "required": [
+          "tweet_text"
+        ]
+      }
+    },
+    {
+      "name": "X_DeleteList",
+      "description": "Delete an X List owned by the authenticated user.\n\nThe list and its memberships are removed. The tool distinguishes \"I just\ndeleted it\" from \"it was already gone\" rather than collapsing both into\nthe same idempotent-success envelope.\n\nSerialize dependent list mutations: do not delete a list in parallel\nwith adding or removing its members, updating it, or pinning it. The\nlist-membership endpoints will race against the delete and surface a\nspurious ``not_found`` when the member call lands after the list is\ngone. Await each mutation before issuing the next one on the same list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ID of the list to delete."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "X_DeleteTweet",
+      "description": "Delete one of the authenticated user's tweets.\n\nThe tool distinguishes \"I just deleted it\" from \"it was already gone\"\nrather than collapsing both into the same idempotent-success envelope.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of the tweet you want to delete"
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_GetConversation",
+      "description": "Fetch the conversation thread containing ``tweet_id``.\n\nReturns every tweet that shares the same ``conversation_id`` as the\ngiven tweet, ordered oldest-first so a caller can render the thread top\nto bottom. The conversation root sits at position 0 whenever accessible.\n\nReplies are pulled from the recent-search index (~7-day window) which\ncan lag real time by several minutes. To verify a specific reply, look\nit up by id instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of any tweet in the conversation. The conversation_id will be resolved from this tweet (the conversation root is the original tweet)."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of conversation tweets to return (1-100). Values above 100 are lowered to 100. Defaults to 50."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_GetHomeTimeline",
+      "description": "Fetch the authenticated user's reverse-chronological home timeline.\n\nReturns recent tweets from accounts the user follows.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of tweets to return (1-100). Values above 100 are lowered to 100. Defaults to 20."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "X_GetSpace",
+      "description": "Look up a single X Space by its id.\n\nReturns the Space's lifecycle state, title, creator, host and speaker\nids, language, and participant and subscriber counts.\n\nX gates several Space metadata fields behind ownership: most non-host\ncallers cannot read a Space's full metadata, even when the Space surfaces\nin a search or by-creator listing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "description": "The id of the X Space to look up. X Space ids are 13-character alphanumeric strings (e.g. '1OdJrBZNNOPGB')."
+          }
+        },
+        "required": [
+          "space_id"
+        ]
+      }
+    },
+    {
+      "name": "X_LikeTweet",
+      "description": "Like a tweet as the authenticated user.\n\nIdempotent: liking an already-liked tweet succeeds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of the tweet to like."
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_ListEngagers",
+      "description": "List the users who liked or retweeted a tweet.\n\nEach user record carries the standard handle, name, and profile metadata so\ncallers can render an engager row without a follow-up lookup.\n\nWhen the tweet shows non-zero engagement in ``public_metrics`` but X's\nengagers endpoint returns zero users on the first page, the call returns\nan ``errors[0].type = \"data_unavailable\"`` envelope. This signals that\nthe account's X access tier does not expose engager lists for this\ntweet; treat ``public_metrics.like_count`` / ``retweet_count`` from\n``LookupTweetById`` as the authoritative engagement total in that case.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of the tweet whose engagers you want to list."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "liking",
+              "retweeting"
+            ],
+            "description": "Which engagement audience to fetch — users who liked vs. retweeted the tweet. Defaults to liking."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of engagers to return per page (1-100). Values above 100 are lowered to 100. Defaults to 50."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_ListLikedTweets",
+      "description": "List tweets a user has liked, newest-liked first.\n\nOmitting both ``user_id`` and ``username`` defaults to the authenticated\nuser. Each tweet carries ``tweet_url``, ``author_username``,\n``author_name``, and any media or poll enrichment.\n\nWhen the target user's likes are private, the response is an empty page\nindistinguishable from \"no liked tweets.\"",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Numeric X user id whose liked-tweets you want to list (snowflake id, 1-19 digits). Provide at most one of ``user_id`` or ``username``. Defaults to the authenticated user."
+          },
+          "username": {
+            "type": "string",
+            "description": "Handle of the user whose liked-tweets you want to list. Leading '@' is optional and stripped automatically. Provide at most one of ``user_id`` or ``username``. Defaults to the authenticated user."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of liked tweets to return per page (1-100). Values above 100 are lowered to 100. Defaults to 20."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "X_ListListTweets",
+      "description": "List recent tweets from members of an X List, newest first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ID of the list whose tweets you want to fetch."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of tweets to return per page. The X API enforces a minimum of 1 and a maximum of 100; values below 1 are silently raised to 1 and values above 100 are silently lowered to 100. Defaults to 50."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "X_ListMembers",
+      "description": "List members of an X List.\n\nThe members endpoint is eventually consistent: after members are added\nto or removed from a list, the membership read endpoints (this list's\nmembers and a user's list memberships) can take several seconds to\nsurface the change. The list-tweets endpoint is typically refreshed\nfaster than the members endpoint, so an empty page immediately after an\nadd is more likely a consistency window than a genuine empty list.\nRe-query after a brief wait when verifying a just-applied mutation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ID of the list whose members you want to fetch."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of members to return per page. The X API enforces a minimum of 1 and a maximum of 100; values below 1 are silently raised to 1 and values above 100 are silently lowered to 100. Defaults to 100."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "X_ListMemberships",
+      "description": "List the X Lists the target user is a member of.\n\nPass ``user_id`` or ``username`` (exactly one). With ``username``, the\nhandle is resolved to a numeric id first; passing ``user_id`` skips\nthat hop.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "The username (handle) whose list memberships to fetch. Leading '@' is optional and stripped automatically. Provide exactly one of ``user_id`` or ``username``. Defaults to looking up by ``user_id``."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The numeric X user id (snowflake id, 1-19 digits) whose list memberships to fetch. Provide exactly one of ``user_id`` or ``username``. Prefer this when you already have a stable id — it avoids a username-to-id lookup hop, which is rate-limited by X. Defaults to looking up by ``username``."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of memberships to return per page. The X API enforces a minimum of 1 and a maximum of 100; values below 1 are silently raised to 1 and values above 100 are silently lowered to 100. Defaults to 100."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "X_ListMyMentions",
+      "description": "Fetch recent @-mentions of the authenticated user, newest first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of mentions to return (1-100). Values above 100 are lowered to 100. Defaults to 10."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "X_ListOwnedLists",
+      "description": "List the X Lists a user owns.\n\nOmitting both ``user_id`` and ``username`` defaults to the authenticated\nuser (the common \"show me my lists\" workflow after creating a list).\nEach list record carries ``id``, ``name``, ``private``, ``description``,\n``member_count``, ``follower_count``, ``owner_id``, and ``created_at``.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Numeric X user id whose owned lists to fetch (snowflake id, 1-19 digits). Provide at most one of ``user_id`` or ``username``. Defaults to the authenticated user."
+          },
+          "username": {
+            "type": "string",
+            "description": "Handle whose owned lists to fetch. Leading '@' is optional and stripped automatically. Provide at most one of ``user_id`` or ``username``. Defaults to the authenticated user."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of lists to return per page. The X API enforces a minimum of 1 and a maximum of 100; values outside that range are silently clamped. Defaults to 100."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "X_ListQuotes",
+      "description": "Fetch public quote tweets of the given tweet.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of the tweet whose quote tweets you want to fetch."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of quote tweets to return (1-100). Values above 100 are lowered to 100. Defaults to 20."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_ListReplies",
+      "description": "Fetch public DIRECT replies to a given tweet (last ~7 days).\n\nReturns only tweets whose ``referenced_tweets`` carry a ``replied_to``\nedge pointing at ``tweet_id`` -- not the whole conversation thread.\nSibling replies and nested replies further down the tree are filtered\nout so the result reflects what a reader would see when expanding\n\"replies to this tweet\" in the X UI. Use the conversation tool to get\nthe full thread surrounding a tweet instead.\n\nThe recent-search index can lag real time by several minutes, so a\njust-posted reply may not appear yet. To verify a reply you just\nposted, look it up by id instead.\n\nPagination note: each page is fetched as ``max_results`` from X's\nrecent-search index, then locally filtered down to direct replies.\nPages where every tweet is an indirect reply (sibling or nested) come\nback with ``data=[]`` plus a ``next_token`` -- continue paginating to\nsurface the direct replies further into the conversation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of the tweet whose direct replies you want to fetch."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Upper bound on the upstream search page size (1-100; values above 100 are lowered to 100). The X recent-search endpoint enforces a per-page minimum of 10, so values below 10 are raised to 10 for the upstream call. Each page is filtered locally to direct replies, so the actual returned count can be lower than this bound (some tweets on the page may be sibling or nested replies) or, for sub-10 values, slightly higher when the filter happens to surface more direct replies on the page. Defaults to 20."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_ListSpaces",
+      "description": "List the live or scheduled X Spaces created by a set of users.\n\nUseful for monitoring whether a set of accounts has any Space currently\nairing or queued. Ended Spaces are not returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Numeric X user ids (snowflake ids) whose live or scheduled Spaces to list. Up to 100 ids per call. Ids that don't match X's snowflake format are reported per-id in ``errors`` rather than aborting the call."
+          }
+        },
+        "required": [
+          "user_ids"
+        ]
+      }
+    },
+    {
+      "name": "X_ListTweets",
+      "description": "Look up tweets by id (single or batched) on X.\n\nPass one id or up to 100 ids; the response is always a list. Each entry\ncarries ``referenced_tweets`` (``type`` of ``replied_to``, ``quoted``, or\n``retweeted`` plus the parent ``id``), ``conversation_id``, and the\nconvenience fields ``tweet_url`` / ``author_username`` / ``author_name``.\n\nSet ``include_author_only_metrics=True`` to retrieve ``non_public_metrics``\n(impressions, user_profile_clicks, url_link_clicks) and ``organic_metrics``\nfor tweets the authenticated caller authored. X drops third-party tweets\nfrom ``data`` when those fields are requested, so leave the flag false\nunless every id in the batch is known to be authored by the caller.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tweet ids to look up. One or many, up to 100 per call. Each id must be a numeric snowflake id: a string of up to 19 digits whose value fits in a signed 64-bit integer (at most 9223372036854775807). Ids that don't match X's syntax are reported per-id in ``errors`` rather than aborting the call. Empty entries are ignored."
+          },
+          "include_author_only_metrics": {
+            "type": "boolean",
+            "description": "When true, request X's author-only analytics fields (``non_public_metrics`` and ``organic_metrics`` — impression counts, profile clicks, url-link clicks, etc.) alongside ``public_metrics``. These fields are only returned for tweets the authenticated caller authored; for any other tweet, X drops it from ``data`` and emits a Field Authorization Error which the toolkit filters out of ``errors``. Leave false to fetch the same public fields for every tweet uniformly regardless of authorship. Defaults to false."
+          }
+        },
+        "required": [
+          "tweet_ids"
+        ]
+      }
+    },
+    {
+      "name": "X_ListUserTweets",
+      "description": "Fetch tweets authored by a specific X user, newest first.\n\nPaginates through the author's full tweet history (no 7-day window).\nResults include original tweets, replies (unless ``exclude_replies=True``),\nretweets (unless ``exclude_retweets=True``), and quote tweets. Author\nhandle, name, and media or poll details are flattened onto each tweet.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Numeric X user id of the author whose tweets you want to fetch (snowflake id, 1-19 digits). Provide exactly one of ``user_id`` or ``username``. Defaults to looking up by ``username``."
+          },
+          "username": {
+            "type": "string",
+            "description": "Handle of the author whose tweets you want to fetch. Leading '@' is optional and stripped automatically. Provide exactly one of ``user_id`` or ``username``. Defaults to looking up by ``user_id``."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of tweets to return per page (1-100). Values above 100 are lowered to 100. Defaults to 20."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          },
+          "exclude_replies": {
+            "type": "boolean",
+            "description": "When true, excludes tweets the author posted as replies to other tweets. Defaults to false."
+          },
+          "exclude_retweets": {
+            "type": "boolean",
+            "description": "When true, excludes retweets the author has performed (only original tweets and quote tweets remain). Defaults to false."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Lower bound (inclusive) on tweet creation time, in ISO-8601 / RFC-3339 UTC format (YYYY-MM-DDTHH:MM:SSZ). Defaults to no lower bound."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "Upper bound (exclusive) on tweet creation time, in ISO-8601 / RFC-3339 UTC format (YYYY-MM-DDTHH:MM:SSZ). Defaults to no upper bound."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "X_ListUsers",
+      "description": "Look up X (Twitter) users by handle and/or numeric user id.\n\nProvide ``usernames``, ``user_ids``, or both. Up to 100 of each per call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "usernames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "X (Twitter) handles to look up. Leading '@' is optional and stripped automatically. Empty entries are ignored. Handles that don't match X's syntax (1-15 letters, digits, or underscores) are reported per-handle in ``errors`` rather than aborting the call. Up to 100 handles per call (combined with ``user_ids``). Defaults to no handles."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Numeric X user ids (snowflake ids) to look up. Empty entries are ignored. Ids that don't match X's snowflake format are reported per-id in ``errors`` rather than aborting the call. Up to 100 ids per call (combined with ``usernames``). Defaults to no ids."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "X_PinList",
+      "description": "Pin an X List to the authenticated user's profile.\n\nIdempotent: pinning an already-pinned list succeeds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ID of the list to pin to the authenticated user's profile."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "X_RemoveMembersFromList",
+      "description": "Remove one or more users from an X List owned by the authenticated user.\n\nProvide ``user_ids``, ``usernames``, or both. Removing a user who is not\na member is treated as success.\n\nOn a mid-loop rate-limit, the run short-circuits and remaining targets\nare marked as not attempted. On retry, drop the targets that already\nsucceeded; otherwise polling re-arms X's bucket and extends the lockout.\n\nX is eventually consistent on list membership: a success status here\ndoes not mean a subsequent read of the list's members will immediately\nstop returning the removed member. Allow a few seconds before relying\non the read endpoint to reflect the mutation.\n\nSerialize dependent list mutations: do not remove members in parallel\nwith deleting the same ``list_id`` (a known race that produces spurious\n``not_found`` when the remove lands after the delete). Await each\nmutation before issuing the next one on the same list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ID of the list to remove members from."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Numeric X user ids (snowflake ids, 1-19 digits) of the members to remove. Up to 100 targets per call (combined with ``usernames``). Prefer this over ``usernames`` when you already have stable ids — the toolkit skips the username-resolution hop, which is rate-limited by X. Defaults to no ids."
+          },
+          "usernames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Handles of the members to remove. Leading '@' is optional and stripped automatically. Up to 100 targets per call (combined with ``user_ids``). Handles are resolved to ids in batched ``/2/users/by`` calls (one round-trip per 100 handles) instead of one resolve-per-target. Defaults to no handles."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "X_RepostTweet",
+      "description": "Retweet a tweet as the authenticated user.\n\nIdempotent: retweeting an already-retweeted tweet succeeds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of the tweet to retweet."
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_SearchSpaces",
+      "description": "Search live and scheduled X Spaces by title.\n\nMatches the query against Space titles only (not transcripts). Filter\n``state`` controls whether to return live, scheduled, or both.\n\nThis endpoint does not paginate; ``max_results`` is the maximum page\nsize.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free-text search query to match against Space titles. Required and non-empty."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "live",
+              "scheduled",
+              "all"
+            ],
+            "description": "Only include Spaces in this lifecycle state: live (happening now), scheduled (upcoming), or all for both. Defaults to all."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of Spaces to return. The X API allows 1-100; values outside that range are silently clamped. Defaults to 20."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "X_SearchTweets",
+      "description": "Search tweets on X by structured filters across X's recent ~7-day index.\n\nSearches the last ~7 days of public tweets. For deeper historical\nwindows, X gates the full-archive search endpoint behind a paid plan;\nthis toolkit only offers the recent variant.\n\nAll supplied filters are ANDed together. At least one positive filter\nis required: a non-empty keyword or phrase, a non-empty\n``from_username`` / ``to_username``, or a ``has_*`` / ``is_*`` flag set\nto True. ``lang``, ``exclude_replies``, ``sort_order``, ``start_time`` /\n``end_time``, and False-valued flags are qualifiers, not positive filters.\n\nPagination: X's cursor is inclusive at the boundary, so consecutive\npages may overlap by one tweet. De-duplicate by tweet id when merging\npages. X's sharded search backend sometimes returns ``data=[]`` with a\nnon-null ``next_token`` when the slice it scanned produced no hits;\n``auto_follow_empty_pages`` controls how many such empty pages the tool\nfollows internally before returning, and ``pages_scanned`` in the\nresponse reports how far it scanned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Single keywords that must ALL be present in matching tweets (AND semantics). Example: ['anthropic', 'claude'] matches tweets containing both words. Defaults to no keywords."
+          },
+          "phrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Multi-word phrases that must ALL be present in matching tweets (AND semantics). Each phrase is matched as a contiguous quoted string. Defaults to no phrases."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "The maximum number of results to return (1-100). Values above 100 are lowered to 100. Defaults to 10."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Pagination token from a prior response's ``next_token``. Defaults to the first page."
+          },
+          "auto_follow_empty_pages": {
+            "type": "integer",
+            "description": "When X returns ``data=[]`` with a non-null ``next_token`` (its sharded recent-search index produced no hits in the slice it scanned), the toolkit will automatically follow the cursor up to this many additional pages and return the first non-empty page (or the final empty page when the cap is hit). Helpful because high-volume keywords often need 3-5 follow-ups before a slice yields hits. Set 0 to disable auto-follow and return the first response verbatim — caller-managed paging. Clamped to [0, 10]. Defaults to 5."
+          },
+          "lang": {
+            "type": "string",
+            "description": "BCP-47 language code (e.g. 'en', 'ja', 'es') to restrict matches to tweets X classified as that language. Defaults to any language."
+          },
+          "exclude_replies": {
+            "type": "boolean",
+            "description": "When true, excludes replies (tweets that reply to another tweet) from the results. Defaults to false."
+          },
+          "from_username": {
+            "type": "string",
+            "description": "Restrict to tweets authored by this handle. Leading '@' is optional and stripped automatically. Defaults to any author."
+          },
+          "to_username": {
+            "type": "string",
+            "description": "Restrict to tweets that reply to this handle. Leading '@' is optional and stripped automatically. Defaults to any recipient."
+          },
+          "has_media": {
+            "type": "boolean",
+            "description": "Only include tweets with any media attachment when true, or without one when false. Defaults to not filtering on it."
+          },
+          "has_images": {
+            "type": "boolean",
+            "description": "Only include tweets with image attachments when true, or without them when false. Defaults to not filtering on it."
+          },
+          "has_videos": {
+            "type": "boolean",
+            "description": "Only include tweets with native (non-GIF) videos when true, or without them when false. Defaults to not filtering on it."
+          },
+          "has_links": {
+            "type": "boolean",
+            "description": "Only include tweets with links/URLs when true, or without them when false. Defaults to not filtering on it."
+          },
+          "has_mentions": {
+            "type": "boolean",
+            "description": "Only include tweets that mention at least one user when true, or that mention no one when false. Defaults to not filtering on it."
+          },
+          "has_hashtags": {
+            "type": "boolean",
+            "description": "Only include tweets with at least one hashtag when true, or with none when false. Defaults to not filtering on it."
+          },
+          "is_verified": {
+            "type": "boolean",
+            "description": "Only include tweets from verified authors when true, or from unverified authors when false. Defaults to not filtering on it."
+          },
+          "is_retweet": {
+            "type": "boolean",
+            "description": "Only include retweets when true, or tweets that are not retweets when false. Defaults to not filtering on it."
+          },
+          "is_quote": {
+            "type": "boolean",
+            "description": "Only include quote tweets when true, or tweets that are not quote tweets when false. Defaults to not filtering on it."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Lower bound (inclusive) on tweet creation time, in ISO-8601 / RFC-3339 UTC format (YYYY-MM-DDTHH:MM:SSZ). Must fall within X's ~7-day recent index window; values older than 7 days surface as ``invalid_input``. Defaults to no lower bound."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "Upper bound (exclusive) on tweet creation time, in ISO-8601 / RFC-3339 UTC format (YYYY-MM-DDTHH:MM:SSZ). Must fall within X's ~7-day recent index window. Defaults to no upper bound."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "recency",
+              "relevancy"
+            ],
+            "description": "Order in which X returns matching tweets — newest-first or by X's relevance score. Use relevance for keyword/topic discovery where the freshest match isn't necessarily the most useful one. Defaults to recency."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "X_UnlikeTweet",
+      "description": "Remove the authenticated user's like from a tweet.\n\nThe tweet itself is unaffected; only the like relationship is removed.\nIdempotent: unliking a tweet that isn't liked succeeds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of the tweet to unlike."
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_UnpinList",
+      "description": "Unpin an X List from the authenticated user's profile.\n\nIdempotent: unpinning a list that isn't pinned succeeds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ID of the list to unpin from the authenticated user's profile."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "X_UnrepostTweet",
+      "description": "Undo a previous retweet by the authenticated user.\n\nIdempotent: undoing a retweet that doesn't exist succeeds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tweet_id": {
+            "type": "string",
+            "description": "The ID of the original tweet whose retweet you want to undo."
+          }
+        },
+        "required": [
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "X_UpdateList",
+      "description": "Rename a list, edit its description, or toggle its visibility.\n\nAt least one of ``name``, ``description``, or ``private`` must be\nprovided. Unchanged fields keep their pre-existing values.\n\nSerialize dependent list mutations: do not update a list in parallel\nwith deleting it, adding or removing its members, or another update to\nthe same ``list_id``. Concurrent dependent mutations race against X's\ndistributed state and surface spurious ``not_found`` errors. Await each\nmutation before issuing the next one on the same list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ID of the list to update."
+          },
+          "name": {
+            "type": "string",
+            "description": "New display name for the list. Provide a non-empty string of at most 25 characters to rename. Defaults to leaving the name unchanged."
+          },
+          "description": {
+            "type": "string",
+            "description": "New description for the list. Provide any string (including empty) to overwrite the existing description; an empty string clears it. Defaults to leaving the description unchanged."
+          },
+          "private": {
+            "type": "boolean",
+            "description": "Make the list private (only visible to its owner) when true, or public when false. Defaults to leaving the visibility unchanged."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "X_WhoAmI",
+      "description": "Get the authenticated X (Twitter) user's profile.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

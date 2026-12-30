@@ -1,0 +1,70 @@
+{
+  "app": "GoogleHotels",
+  "version": "3.3.4",
+  "tools": [
+    {
+      "name": "GoogleHotels_SearchHotels",
+      "description": "Retrieve hotel search results using the Google Hotels API.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Location to search for hotels, e.g., a city name, a state, etc."
+          },
+          "check_in_date": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format"
+          },
+          "check_out_date": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format"
+          },
+          "query": {
+            "type": "string",
+            "description": "Anything that would be used in a regular Google Hotels search. Defaults to searching by location only."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code for prices. Defaults to 'USD'"
+          },
+          "min_price": {
+            "type": "integer",
+            "description": "Minimum price per night. Defaults to no minimum"
+          },
+          "max_price": {
+            "type": "integer",
+            "description": "Maximum price per night. Defaults to no maximum"
+          },
+          "num_adults": {
+            "type": "integer",
+            "description": "Number of adults per room. Defaults to 2"
+          },
+          "num_children": {
+            "type": "integer",
+            "description": "Number of children per room. Defaults to 0"
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "RELEVANCE",
+              "LOWEST_PRICE",
+              "HIGHEST_RATING",
+              "MOST_REVIEWED"
+            ],
+            "description": "The sorting order of the results. Defaults to RELEVANCE"
+          },
+          "num_results": {
+            "type": "integer",
+            "description": "Maximum number of results to return. Max 20. Defaults to 5."
+          }
+        },
+        "required": [
+          "location",
+          "check_in_date",
+          "check_out_date"
+        ]
+      }
+    }
+  ]
+}

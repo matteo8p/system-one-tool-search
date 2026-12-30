@@ -1,0 +1,158 @@
+{
+  "app": "Mongodb",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Mongodb_AggregateDocuments",
+      "description": "Execute a MongoDB aggregation pipeline on a collection.\n\nONLY use this tool if you have already loaded the schema of the collection you need to query.\nLoad the collection's schema first if it is not already known.\n\nReturns a list of JSON strings, where each string represents a\nresult document from the aggregation\n(tools cannot return complex types).\n\nAggregation pipelines allow for complex data processing including:\n* $match - filter documents\n* $group - group documents and perform calculations\n* $project - reshape documents\n* $sort - sort documents\n* $limit - limit results\n* $lookup - join with other collections\n* And many more stages",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "database_name": {
+            "type": "string",
+            "description": "The database name to query"
+          },
+          "collection_name": {
+            "type": "string",
+            "description": "The collection name to query"
+          },
+          "pipeline": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MongoDB aggregation pipeline as a list of JSON strings, each representing a stage. Example: ['{\"$match\": {\"status\": \"active\"}}', '{\"$group\": {\"_id\": \"$category\", \"count\": {\"$sum\": 1}}}']"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of results to return from the aggregation. Defaults to 1000."
+          }
+        },
+        "required": [
+          "database_name",
+          "collection_name",
+          "pipeline"
+        ]
+      }
+    },
+    {
+      "name": "Mongodb_CountDocuments",
+      "description": "Count documents in a MongoDB collection matching the given filter.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "database_name": {
+            "type": "string",
+            "description": "The database name to query"
+          },
+          "collection_name": {
+            "type": "string",
+            "description": "The collection name to query"
+          },
+          "filter_dict": {
+            "type": "string",
+            "description": "MongoDB filter/query as JSON string. Example: '{\"status\": \"active\"}'. Defaults to no filter, which counts all documents."
+          }
+        },
+        "required": [
+          "database_name",
+          "collection_name"
+        ]
+      }
+    },
+    {
+      "name": "Mongodb_ListCollections",
+      "description": "Discover all the collections in the MongoDB database.\n\nUse when the list of collections is not known.\nALWAYS use this tool before any other tool that requires a collection name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "database_name": {
+            "type": "string",
+            "description": "The database name to discover collections in"
+          }
+        },
+        "required": [
+          "database_name"
+        ]
+      }
+    },
+    {
+      "name": "Mongodb_ListDatabases",
+      "description": "Discover all the databases in the MongoDB instance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Mongodb_ListFields",
+      "description": "Get the schema/structure of a MongoDB collection by sampling documents.\n\nSince MongoDB is schema-less, this tool samples a configurable number of documents\nto infer the schema structure and data types.\n\nThis tool should ALWAYS be used before executing any query.\nAll collections in the query must be discovered first by listing the database's collections.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "database_name": {
+            "type": "string",
+            "description": "The database name to get the collection schema of"
+          },
+          "collection_name": {
+            "type": "string",
+            "description": "The collection to get the schema of"
+          },
+          "sample_size": {
+            "type": "integer",
+            "description": "The number of documents to sample for schema discovery. Defaults to 1000."
+          }
+        },
+        "required": [
+          "database_name",
+          "collection_name"
+        ]
+      }
+    },
+    {
+      "name": "Mongodb_QueryDocuments",
+      "description": "Find documents in a MongoDB collection.\n\nONLY use this tool if you have already loaded the schema of the collection you need to query.\nLoad the collection's schema first if it is not already known.\n\nReturns a list of JSON strings, where each string represents a\ndocument from the collection (tools cannot return complex types).\n\nWhen running queries, follow these rules which will help avoid errors:\n* Always specify projection to limit fields returned if you don't need all data.\n* Always sort your results by the most relevant fields first. Use '_id' if you're unsure.\n* Use appropriate MongoDB query operators for complex filtering ($gte, $lte, $in, $regex, etc.).\n* Be mindful of case sensitivity when querying string fields.\n* Use indexes when possible (typically on _id and commonly queried fields).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "database_name": {
+            "type": "string",
+            "description": "The database name to query"
+          },
+          "collection_name": {
+            "type": "string",
+            "description": "The collection name to query"
+          },
+          "filter_dict": {
+            "type": "string",
+            "description": "MongoDB filter/query as JSON string. Example: '{\"status\": \"active\", \"age\": {\"$gte\": 18}}'. Defaults to no filter, which finds all documents."
+          },
+          "projection": {
+            "type": "string",
+            "description": "Fields to include/exclude as JSON string. Use 1 to include, 0 to exclude. Example: '{\"name\": 1, \"email\": 1, \"_id\": 0}'. Defaults to all fields."
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sort criteria as list of JSON strings, each containing 'field' and 'direction' keys. Use 1 for ascending, -1 for descending. Example: ['{\"field\": \"name\", \"direction\": 1}', '{\"field\": \"created_at\", \"direction\": -1}']. Defaults to no sort."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of documents to return. Defaults to 1000."
+          },
+          "skip": {
+            "type": "integer",
+            "description": "The number of documents to skip. Defaults to 0."
+          }
+        },
+        "required": [
+          "database_name",
+          "collection_name"
+        ]
+      }
+    }
+  ]
+}

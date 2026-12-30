@@ -1,0 +1,94 @@
+{
+  "app": "Imgflip",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Imgflip_CreateMeme",
+      "description": "Create a custom meme using an Imgflip template\n\nThis tool creates a custom meme by adding your text to an existing\nmeme template. You can specify top and bottom text, choose fonts,\nand control text sizing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "description": "The meme template ID to use for creation, from a meme template listing or search result."
+          },
+          "top_text": {
+            "type": "string",
+            "description": "Text to display at the top of the meme. Defaults to an empty string (no top text)."
+          },
+          "bottom_text": {
+            "type": "string",
+            "description": "Text to display at the bottom of the meme. Defaults to an empty string (no bottom text)."
+          },
+          "font": {
+            "type": "string",
+            "enum": [
+              "impact",
+              "arial",
+              "roboto",
+              "open-sans",
+              "lato",
+              "montserrat",
+              "source-sans-pro",
+              "ubuntu",
+              "nunito",
+              "poppins",
+              "inter",
+              "work-sans"
+            ],
+            "description": "Font family to use for the text. Defaults to impact."
+          },
+          "max_font_size": {
+            "type": "integer",
+            "description": "Maximum font size for the text. Defaults to 50."
+          },
+          "no_watermark": {
+            "type": "boolean",
+            "description": "Remove the Imgflip watermark. Defaults to False."
+          }
+        },
+        "required": [
+          "template_id"
+        ]
+      }
+    },
+    {
+      "name": "Imgflip_ListPopularMemes",
+      "description": "Get popular meme templates from Imgflip\n\nThis tool retrieves a list of popular meme templates that can be used\nto create custom memes. These templates are ordered by popularity\nbased on how many times they've been captioned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of meme templates to return. Defaults to 20."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Imgflip_SearchMemes",
+      "description": "Search for meme templates by query\n\nThis tool searches through Imgflip's database of over 1 million meme templates\nto find ones that match your search query.\n\nWhat this tool provides:\n- Search results matching your query\n- Template information including IDs, names, and URLs\n- Caption count to show popularity\n- Ready-to-use template IDs for meme creation\n\nWhen to use this tool:\n- When you're looking for specific meme types or themes\n- When you want to find memes related to particular topics\n- When you need a specific meme format that's not in popular memes\n- When you want to discover niche or specialized meme templates\n\nWhen NOT to use this tool:\n- Do NOT use this if you just want the most popular meme templates\n- Do NOT use this to create a meme; it only finds templates",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query to find meme templates. Be specific for better results."
+          },
+          "include_nsfw": {
+            "type": "boolean",
+            "description": "Include not-safe-for-work memes in search results. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of meme templates to return. Defaults to 20."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

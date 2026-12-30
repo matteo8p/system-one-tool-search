@@ -1,0 +1,969 @@
+{
+  "app": "Figma",
+  "version": "3.0.0",
+  "tools": [
+    {
+      "name": "Figma_AggregateComponentActions",
+      "description": "Get how a Figma library's components were inserted and detached, week by week.\n\nDetachments are the signal that a component is not serving its consumers. Requires a\nFigma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "Key of the library file. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "asset",
+              "team"
+            ],
+            "description": "Whether to return one row per component or one row per acting team, per week. Defaults to ASSET."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Earliest week to include, as YYYY-MM-DD. Defaults to no lower bound."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Latest week to include, as YYYY-MM-DD. Defaults to no upper bound."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor from a previous call, to fetch the next page. Defaults to the first page."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_AggregateComponentUsages",
+      "description": "Get which files and teams currently use a Figma library's components.\n\nGrouping by asset answers \"how widely is this component used\"; grouping by file\nanswers \"which files depend on this library\". Requires a Figma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "Key of the library file. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "asset",
+              "file"
+            ],
+            "description": "Whether to return one row per component or one row per consuming file. Defaults to ASSET."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor from a previous call, to fetch the next page. Defaults to the first page."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_AggregateStyleActions",
+      "description": "Get how a Figma library's styles were applied and detached, week by week.\n\nRequires a Figma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "Key of the library file. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "asset",
+              "team"
+            ],
+            "description": "Whether to return one row per style or one row per acting team, per week. Defaults to ASSET."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Earliest week to include, as YYYY-MM-DD. Defaults to no lower bound."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Latest week to include, as YYYY-MM-DD. Defaults to no upper bound."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor from a previous call, to fetch the next page. Defaults to the first page."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_AggregateStyleUsages",
+      "description": "Get which files and teams currently use a Figma library's styles.\n\nRequires a Figma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "Key of the library file. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "asset",
+              "file"
+            ],
+            "description": "Whether to return one row per style or one row per consuming file. Defaults to ASSET."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor from a previous call, to fetch the next page. Defaults to the first page."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_AggregateVariableActions",
+      "description": "Get how a Figma library's variables were bound and detached, week by week.\n\nRequires a Figma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "Key of the library file. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "asset",
+              "team"
+            ],
+            "description": "Whether to return one row per variable or one row per acting team, per week. Defaults to ASSET."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Earliest week to include, as YYYY-MM-DD. Defaults to no lower bound."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Latest week to include, as YYYY-MM-DD. Defaults to no upper bound."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor from a previous call, to fetch the next page. Defaults to the first page."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_AggregateVariableUsages",
+      "description": "Get which files and teams currently bind a Figma library's variables.\n\nThis is the blast radius of a token change. Requires a Figma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "Key of the library file. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "asset",
+              "file"
+            ],
+            "description": "Whether to return one row per variable or one row per consuming file. Defaults to ASSET."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor from a previous call, to fetch the next page. Defaults to the first page."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_CreateComment",
+      "description": "Add a comment to a Figma file or reply to an existing comment.\n\nIf parent_comment_id is provided, creates a reply to that comment.\nOtherwise creates a new comment (optionally attached to a node).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "message": {
+            "type": "string",
+            "description": "The comment or reply text."
+          },
+          "parent_comment_id": {
+            "type": "string",
+            "description": "Parent comment ID to reply to. If provided, creates a reply. Defaults to a new top-level comment."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Node ID to attach the comment to. Ignored for replies. Defaults to a comment on the whole file."
+          },
+          "x": {
+            "type": "number",
+            "description": "X position offset on the node. Only used with node_id. Defaults to 0."
+          },
+          "y": {
+            "type": "number",
+            "description": "Y position offset on the node. Only used with node_id. Defaults to 0."
+          }
+        },
+        "required": [
+          "file_key",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "Figma_CreateDevResources",
+      "description": "Attach links to nodes in a Figma file.\n\nFigma accepts each link independently, so some may be created while others are\nrejected. Both outcomes are reported.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "description": "Node to attach the link to, as it appears in a Figma URL."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Display name for the link."
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Target URL, for example a pull request or a source file."
+                }
+              }
+            },
+            "description": "Links to attach. Each needs a node_id, a name, and a url. All are attached to the file named by file_key."
+          }
+        },
+        "required": [
+          "file_key",
+          "links"
+        ]
+      }
+    },
+    {
+      "name": "Figma_DeleteComment",
+      "description": "Delete a comment from a Figma file.\n\nDeleting a top-level comment also removes its replies. Figma has no way to resolve a\nthread, so deletion is how a finished thread is cleared.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "Identifier of the comment to delete."
+          }
+        },
+        "required": [
+          "file_key",
+          "comment_id"
+        ]
+      }
+    },
+    {
+      "name": "Figma_DeleteDevResource",
+      "description": "Remove a link from a node in a Figma file.\n\nThe link is gone once removed. The node and its design content are untouched.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "dev_resource_id": {
+            "type": "string",
+            "description": "Identifier of the link to remove."
+          }
+        },
+        "required": [
+          "file_key",
+          "dev_resource_id"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ExportImage",
+      "description": "Export Figma frames/nodes as images.\n\nReturns temporary URLs to download images. URLs valid for approximately 14 days.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of node IDs to export as images."
+          },
+          "image_format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "svg",
+              "pdf",
+              "jpg"
+            ],
+            "description": "Image format. Defaults to png."
+          },
+          "scale": {
+            "type": "number",
+            "description": "Scale factor (0.01 to 4.0). Only applies to PNG/JPG. Defaults to 1.0."
+          }
+        },
+        "required": [
+          "file_key",
+          "node_ids"
+        ]
+      }
+    },
+    {
+      "name": "Figma_GetComponent",
+      "description": "Get metadata for a specific component by its key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "component_key": {
+            "type": "string",
+            "description": "The unique component key."
+          }
+        },
+        "required": [
+          "component_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_GetComponentSet",
+      "description": "Get metadata for a specific component set by its key.\n\nA component set is a group of related component variants.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "component_set_key": {
+            "type": "string",
+            "description": "The unique component set key."
+          }
+        },
+        "required": [
+          "component_set_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_GetFile",
+      "description": "Get a Figma file's structure including pages and metadata.\n\nReturns the file name, version, thumbnail, and list of pages.\nUse depth parameter to limit how much of the tree is returned for large files.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "depth": {
+            "type": "integer",
+            "description": "How deep to traverse the node tree. Use 1 for pages only, 2 for pages and top-level frames. Defaults to the full depth."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_GetFileMetadata",
+      "description": "Identify a Figma file: its name, editor type, owner, and last edit.\n\nWorks for every editor type, including Slides and FigJam. The content_readable field\nreports whether the file's document tree can be read at all.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_GetStyle",
+      "description": "Get metadata for a specific style by its key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "style_key": {
+            "type": "string",
+            "description": "The unique style key."
+          }
+        },
+        "required": [
+          "style_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListComments",
+      "description": "Get comments on a Figma file.\n\nReturns comments with pagination support.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Starting offset for pagination. Defaults to 0."
+          },
+          "max_items": {
+            "type": "integer",
+            "description": "Maximum number of comments to return (1-50). Defaults to 10."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListComponentSets",
+      "description": "Get published component sets (groups of component variants) from a file or team library.\n\nComponent sets are groups of related component variants, like a Button\nwith states: default, hover, pressed, disabled.\n\nFor file: Returns all published component sets in the file.\nFor team: Returns paginated list of component sets across team library.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "file",
+              "team"
+            ],
+            "description": "Source type: 'file' for a specific file, 'team' for team library."
+          },
+          "source_id": {
+            "type": "string",
+            "description": "File key (if source='file') or team ID (if source='team')."
+          },
+          "page_size": {
+            "type": "integer",
+            "description": "Number of items per page (team mode only, 1-50). Defaults to 10."
+          },
+          "after_cursor": {
+            "type": "integer",
+            "description": "Cursor for next page (team mode only). Defaults to the first page."
+          }
+        },
+        "required": [
+          "source",
+          "source_id"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListComponents",
+      "description": "Get published components from a file or team library.\n\nFor file: Returns all published components in the file.\nFor team: Returns paginated list of components across team library.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "file",
+              "team"
+            ],
+            "description": "Source type: 'file' for a specific file, 'team' for team library."
+          },
+          "source_id": {
+            "type": "string",
+            "description": "File key (if source='file') or team ID (if source='team')."
+          },
+          "page_size": {
+            "type": "integer",
+            "description": "Number of items per page (team mode only, 1-50). Defaults to 10."
+          },
+          "after_cursor": {
+            "type": "integer",
+            "description": "Cursor for next page (team mode only). Defaults to the first page."
+          }
+        },
+        "required": [
+          "source",
+          "source_id"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListDevResources",
+      "description": "Get the links attached to nodes in a Figma file.\n\nDev resources point from a design node at the code, ticket, or document that\nimplements it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only return links attached to these nodes. Defaults to every link in the file."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListLocalVariables",
+      "description": "Get the design tokens a Figma file defines or subscribes to.\n\nReturns each variable with its value per mode, and the collections that group them.\nRequires a Figma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListNodes",
+      "description": "Get specific nodes from a Figma file by their IDs.\n\nReturns the requested nodes with their properties and optionally their children.\nUse this to fetch specific parts of a file without loading the entire document.\n\nSet include_raw_data=True to get raw paint/style details including fills, effects,\nboundVariables, and other node properties needed for inspecting gradients, styles,\nand state tokens.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of node IDs to retrieve. Node IDs can be found in Figma URL after ?node-id= parameter (URL encoded, e.g., '0:1' or '1-2')."
+          },
+          "depth": {
+            "type": "integer",
+            "description": "How deep to traverse from each node. Use 1 for direct children only. Defaults to all descendants."
+          },
+          "include_raw_data": {
+            "type": "boolean",
+            "description": "Include raw node payload (fills, strokes, effects, boundVariables, etc.) from Figma API. Defaults to False."
+          }
+        },
+        "required": [
+          "file_key",
+          "node_ids"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListPages",
+      "description": "Get a list of pages in a Figma file.\n\nReturns page IDs and names without the full node tree.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListPublishedVariables",
+      "description": "Get the design tokens a Figma library publishes to the files that subscribe to it.\n\nThis is the canonical set other files consume, as opposed to what one file defines\nlocally. Requires a Figma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "Key of the library file. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListStyles",
+      "description": "Get published styles from a file or team library.\n\nFor file: Returns all published styles in the file.\nFor team: Returns paginated list of styles across team library.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "file",
+              "team"
+            ],
+            "description": "Source type: 'file' for a specific file, 'team' for team library."
+          },
+          "source_id": {
+            "type": "string",
+            "description": "File key (if source='file') or team ID (if source='team')."
+          },
+          "page_size": {
+            "type": "integer",
+            "description": "Number of items per page (team mode only, 1-50). Defaults to 10."
+          },
+          "after_cursor": {
+            "type": "integer",
+            "description": "Cursor for next page (team mode only). Defaults to the first page."
+          }
+        },
+        "required": [
+          "source",
+          "source_id"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ListVersions",
+      "description": "Get a Figma file's version history, newest first.\n\nReturns the named checkpoints and autosaves Figma retains for the file, with who\nsaved each one.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum versions to return (1-50). Defaults to 30."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor from a previous call, to continue into older versions. Defaults to starting from the most recent version."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_ReactToComment",
+      "description": "Add or remove your own emoji reaction on a comment in a Figma file.\n\nReactions are how a thread gets triaged, since Figma exposes no way to resolve one.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "Identifier of the comment to react to."
+          },
+          "emoji": {
+            "type": "string",
+            "description": "Emoji shortcode of the reaction to add or remove, in colon-delimited form, for example :shortcode:."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "Whether to add your reaction or remove it. Defaults to add."
+          }
+        },
+        "required": [
+          "file_key",
+          "comment_id",
+          "emoji"
+        ]
+      }
+    },
+    {
+      "name": "Figma_UpdateDevResource",
+      "description": "Rename a link attached to a Figma node, or repoint it at a different URL.\n\nA link cannot be moved to a different node. Delete it and attach a new one instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "dev_resource_id": {
+            "type": "string",
+            "description": "Identifier of the link to update."
+          },
+          "name": {
+            "type": "string",
+            "description": "New display name. Providing this renames the link. Defaults to leaving the name unchanged."
+          },
+          "url": {
+            "type": "string",
+            "description": "New target URL. Providing this repoints the link. Defaults to leaving the URL unchanged."
+          }
+        },
+        "required": [
+          "dev_resource_id"
+        ]
+      }
+    },
+    {
+      "name": "Figma_UpdateVariables",
+      "description": "Create, update, and delete Figma variables, collections, and modes in one call.\n\nFigma applies the whole batch or none of it. Entities created in the same call can\nreference each other by the temporary ids you supply, and the response maps each of\nthose to the real id Figma assigned. Deleting a variable is permanent.\n\nRequires a Figma Enterprise organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_key": {
+            "type": "string",
+            "description": "File key. Can be found in Figma URL: https://www.figma.com/file/{FILE_KEY}/..."
+          },
+          "variable_collections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "CREATE",
+                    "UPDATE",
+                    "DELETE"
+                  ],
+                  "description": "What to do with this collection."
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Collection to act on. On CREATE this is a temporary id of your choosing, echoed\nback in created_ids mapped to the real id Figma assigned. On UPDATE and DELETE it is\nthe collection's real id."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Collection's name. Required on CREATE; on UPDATE, providing it renames the\ncollection and omitting it leaves the name unchanged."
+                },
+                "initial_mode_id": {
+                  "type": "string",
+                  "description": "Temporary id to give the collection's first mode on CREATE, so later changes in\nthe same call can refer to it. Ignored on UPDATE and DELETE."
+                },
+                "hidden_from_publishing": {
+                  "type": "boolean",
+                  "description": "Whether to withhold the collection when the library publishes."
+                }
+              }
+            },
+            "description": "Collections to create, update, or delete. Defaults to leaving collections unchanged."
+          },
+          "variable_modes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "CREATE",
+                    "UPDATE",
+                    "DELETE"
+                  ],
+                  "description": "What to do with this mode."
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Mode to act on. On CREATE this is a temporary id of your choosing; otherwise the\nmode's real id."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Mode's name. Required on CREATE; on UPDATE, providing it renames the mode."
+                },
+                "variable_collection_id": {
+                  "type": "string",
+                  "description": "Collection the mode belongs to. Required on CREATE and UPDATE."
+                }
+              }
+            },
+            "description": "Modes to create, update, or delete. Defaults to leaving modes unchanged."
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "CREATE",
+                    "UPDATE",
+                    "DELETE"
+                  ],
+                  "description": "What to do with this variable."
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Variable to act on. On CREATE this is a temporary id of your choosing; otherwise\nthe variable's real id."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Variable's name, slash-separated for grouping. Required on CREATE; on UPDATE,\nproviding it renames the variable."
+                },
+                "variable_collection_id": {
+                  "type": "string",
+                  "description": "Collection to create the variable in. Required on CREATE."
+                },
+                "resolved_type": {
+                  "type": "string",
+                  "enum": [
+                    "BOOLEAN",
+                    "FLOAT",
+                    "STRING",
+                    "COLOR"
+                  ],
+                  "description": "Type the variable resolves to. Required on CREATE and fixed thereafter."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description shown to consumers."
+                },
+                "hidden_from_publishing": {
+                  "type": "boolean",
+                  "description": "Whether to withhold the variable when the library publishes."
+                },
+                "scopes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "ALL_SCOPES",
+                      "TEXT_CONTENT",
+                      "CORNER_RADIUS",
+                      "WIDTH_HEIGHT",
+                      "GAP",
+                      "ALL_FILLS",
+                      "FRAME_FILL",
+                      "SHAPE_FILL",
+                      "TEXT_FILL",
+                      "STROKE_COLOR",
+                      "STROKE_FLOAT",
+                      "EFFECT_FLOAT",
+                      "EFFECT_COLOR",
+                      "OPACITY",
+                      "FONT_FAMILY",
+                      "FONT_STYLE",
+                      "FONT_WEIGHT",
+                      "FONT_SIZE",
+                      "LINE_HEIGHT",
+                      "LETTER_SPACING",
+                      "PARAGRAPH_SPACING",
+                      "PARAGRAPH_INDENT",
+                      "FONT_VARIATIONS"
+                    ]
+                  },
+                  "description": "Where the variable is offered in the Figma UI."
+                }
+              }
+            },
+            "description": "Variables to create, update, or delete. Defaults to leaving variables unchanged."
+          },
+          "variable_values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "variable_id": {
+                  "type": "string",
+                  "description": "Variable to set. May be a temporary id created earlier in the same call."
+                },
+                "mode_id": {
+                  "type": "string",
+                  "description": "Mode to set the value for. May be a temporary id created earlier in the same call."
+                },
+                "boolean_value": {
+                  "type": "boolean",
+                  "description": "Value for a BOOLEAN variable."
+                },
+                "number_value": {
+                  "type": "number",
+                  "description": "Value for a FLOAT variable."
+                },
+                "string_value": {
+                  "type": "string",
+                  "description": "Value for a STRING variable."
+                },
+                "color_value": {
+                  "type": "object",
+                  "properties": {
+                    "r": {
+                      "type": "number",
+                      "description": "Red channel, 0 to 1."
+                    },
+                    "g": {
+                      "type": "number",
+                      "description": "Green channel, 0 to 1."
+                    },
+                    "b": {
+                      "type": "number",
+                      "description": "Blue channel, 0 to 1."
+                    },
+                    "a": {
+                      "type": "number",
+                      "description": "Alpha channel, 0 to 1. Defaults to 1 when omitted."
+                    }
+                  },
+                  "description": "Value for a COLOR variable."
+                },
+                "alias_variable_id": {
+                  "type": "string",
+                  "description": "Id of another variable to alias, instead of setting a literal value."
+                }
+              }
+            },
+            "description": "Values to set per variable per mode. Defaults to leaving values unchanged."
+          }
+        },
+        "required": [
+          "file_key"
+        ]
+      }
+    },
+    {
+      "name": "Figma_WhoAmI",
+      "description": "Get the authenticated user's profile.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

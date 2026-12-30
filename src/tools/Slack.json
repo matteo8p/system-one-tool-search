@@ -1,0 +1,2110 @@
+{
+  "app": "Slack",
+  "version": "6.7.0",
+  "tools": [
+    {
+      "name": "Slack_CancelScheduledMessage",
+      "description": "Cancel an undelivered API-scheduled message using its schedule identifier. Delivered\nmessages require message deletion; inspect pending schedules if cancellation has an unknown\noutcome.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "description": "The pending schedule's existing C-, G- or D-prefixed conversation ID or exact #channel name, matching the conversation in the schedule result."
+          },
+          "scheduled_message_id": {
+            "type": "string",
+            "description": "The opaque scheduled_message_id returned when creating or listing pending schedules, up to 200 characters; this is not a message reference or timestamp."
+          }
+        },
+        "required": [
+          "conversation",
+          "scheduled_message_id"
+        ]
+      }
+    },
+    {
+      "name": "Slack_CheckAccess",
+      "description": "Check the connected Slack account with broad access prepared up front.\n\nUse when the user wants one authorization for all supported Slack features.\nIndividual task tools request fewer permissions. This check requires combined\nread and write scopes for conversations, messages, reactions, search, files,\ncanvases, lists and profiles, then validates the token with Slack and returns\nthe connected user and workspace IDs. It changes no Slack content. Required\nscopes are not a live grant inventory; workspace app approval, membership,\nplan limits and private-search consent still apply.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Slack_CreateCanvas",
+      "description": "Create a new canvas and optionally tab it in a channel or send it to people. Returns\ncanvas_id even if direct sharing fails; finish sharing that existing ID instead of creating\na duplicate. For an unknown creation, inspect Slack before retrying.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Set the new canvas's nonempty title."
+          },
+          "markdown": {
+            "type": "string",
+            "description": "Set the initial Markdown body, up to 1,048,576 characters; an empty string creates an empty canvas."
+          },
+          "channel_id": {
+            "type": "string",
+            "description": "Tab the canvas in this regular channel ID beginning with C or G, with channel write access. Names and DM IDs are not accepted; omit user_ids when set. Defaults to a standalone canvas."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Send a link in a DM and grant access to 1-20 Slack user IDs beginning with U or W; names/emails are not resolved. Omit channel_id when set. Defaults to no direct sharing; owner access accepts exactly one user."
+          },
+          "user_access": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write",
+              "owner"
+            ],
+            "description": "Grant this access to direct recipients; owner transfers ownership and requires one user. This setting does not change a channel-tabbed canvas's write access. Defaults to read access."
+          },
+          "share_comment": {
+            "type": "string",
+            "description": "Append this text after the link sent to direct recipients, up to 4,000 characters. Requires direct sharing. Defaults to an empty comment."
+          }
+        },
+        "required": [
+          "title",
+          "markdown"
+        ]
+      }
+    },
+    {
+      "name": "Slack_CreateConversation",
+      "description": "Create a channel with invitations and topic/purpose setup, or explicitly open/resume a DM or\ngroup DM. Returns conversation_id even if later setup is partial.\n\nReuse a returned ID as a message destination; do not recreate a channel after partial\nsuccess. Inspect existing conversation memberships before retrying an unknown creation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Create a channel with this name: 1-80 lowercase letters, digits, hyphens or underscores; a leading # is ignored. Defaults to an empty string, opening or resuming a DM/group DM using users."
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Select people by U/W user IDs, exact emails, or unique case-insensitive names/handles; leading @ is accepted. Supply up to 20 channel invitees, or 1-8 selected participants when name is empty. All resolve before creation. Defaults to no channel invitees; DM mode needs users."
+          },
+          "private": {
+            "type": "boolean",
+            "description": "Create a named channel as private when true, public when false. Defaults to false; leave false when opening a DM or group DM."
+          },
+          "topic": {
+            "type": "string",
+            "description": "Set the new named channel's topic, up to 250 characters. Defaults to an empty topic; leave empty in DM mode."
+          },
+          "purpose": {
+            "type": "string",
+            "description": "Set the new named channel's purpose, up to 250 characters. Defaults to an empty purpose; leave empty in DM mode."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Slack_CreateFileUpload",
+      "description": "Allocate a temporary upload_url and file_id for a client to upload bytes. POST exactly\nlength bytes to the URL without an Authorization header, then finalize the file ID;\nallocation alone does not make the file visible.\n\nA one-step upload accepts supplied text/base64 or opens a local file picker instead. Keep\nany returned file_id when allocation is partial, and check it before allocating again.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "Name the file whose bytes will be uploaded, 1-255 characters without path separators or control characters; this is a filename, not a local path."
+          },
+          "length": {
+            "type": "integer",
+            "description": "Allocate for exactly this many raw file bytes, from 1 to 1,073,741,824 (1 GiB), before base64 encoding. The client must upload the same byte length."
+          },
+          "alt_text": {
+            "type": "string",
+            "description": "Set an image accessibility description, up to 1,000 characters. Defaults to omitted, leaving no description override."
+          }
+        },
+        "required": [
+          "filename",
+          "length"
+        ]
+      }
+    },
+    {
+      "name": "Slack_CreateList",
+      "description": "Create a new list with typed columns and choices, returning its F-prefixed list ID. Read the\nlist's schema if Slack has not returned assigned column IDs. For an unknown creation,\ninspect Slack before retrying to avoid a duplicate list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Set the new list's nonempty display name."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "The nonempty stable column key, unique in this schema ignoring case. Cells can select it,\nand schema replacement matches unchanged keys by default."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The nonempty column display name; duplicate names require ID selectors."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "rich_text",
+                    "number",
+                    "select",
+                    "multi_select",
+                    "date",
+                    "user",
+                    "channel",
+                    "checkbox",
+                    "email",
+                    "phone",
+                    "link",
+                    "message",
+                    "attachment",
+                    "canvas",
+                    "reference",
+                    "rating",
+                    "vote",
+                    "created_by",
+                    "last_edited_by",
+                    "created_time",
+                    "last_edited_time",
+                    "todo_completed",
+                    "todo_assignee",
+                    "todo_due_date",
+                    "assignee",
+                    "due_date",
+                    "completed",
+                    "unknown"
+                  ],
+                  "description": "Choose the column's value type. Include a text column for the primary column; unknown and\ntodo_* types cannot be created. Task mode adds its own task columns; vote and computed\nauthor/time columns cannot be written as cells."
+                },
+                "is_primary_column": {
+                  "type": "boolean",
+                  "description": "Choose this text column as the list's one primary column. Defaults to false; if none is\nselected, the first text column becomes primary."
+                },
+                "options": {
+                  "type": "object",
+                  "properties": {
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string",
+                            "description": "The nonempty stored choice value, unique within this column; use it in cell values."
+                          },
+                          "label": {
+                            "type": "string",
+                            "description": "The choice's display label; cells also accept an unambiguous label."
+                          },
+                          "color": {
+                            "type": "string",
+                            "enum": [
+                              "indigo",
+                              "blue",
+                              "cyan",
+                              "pink",
+                              "yellow",
+                              "green",
+                              "gray",
+                              "red",
+                              "purple",
+                              "orange",
+                              "brown"
+                            ],
+                            "description": "The choice's display color in Slack."
+                          }
+                        },
+                        "required": [
+                          "color",
+                          "label",
+                          "value"
+                        ]
+                      },
+                      "description": "Define up to 100 select choices with unique nonempty stored values. Omit to leave choices\nunspecified; select cells must match the column's available choices."
+                    },
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "single_select",
+                        "multi_select",
+                        "single_entity",
+                        "multi_entity"
+                      ],
+                      "description": "Control single versus multiple selection for select or entity columns. Omit to use Slack's\ndefault format; a multi_select column type sets the multiple-choice format."
+                    },
+                    "precision": {
+                      "type": "integer",
+                      "description": "Display this many decimal places for a number column, from 0 to 10. Omit to use Slack's\ndefault number precision."
+                    },
+                    "date_format": {
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "DD/MM/YYYY",
+                        "MM/DD/YYYY",
+                        "YYYY/MM/DD",
+                        "MMMM DD, YYYY",
+                        "DD MMMM YYYY"
+                      ],
+                      "description": "Set a date column's display format; cell input dates still use YYYY-MM-DD. Omit to use\nSlack's default display format."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "description": "Set the rating or vote column's emoji using its Slack name. Omit to use Slack's default\nemoji; use emoji_team_id for a workspace-specific custom emoji."
+                    },
+                    "emoji_team_id": {
+                      "type": "string",
+                      "description": "The T-prefixed workspace ID owning a custom emoji named by emoji. Omit for Slack's default\nemoji workspace handling."
+                    },
+                    "max": {
+                      "type": "integer",
+                      "description": "Set a rating column's maximum whole-number score, from 1 to 10. Omit to leave the maximum\nunspecified; rating cell validation uses 5 if the schema has no maximum."
+                    },
+                    "default_value_typed": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Default people for a user column, as Slack user IDs beginning with U or W. Omit to leave\nuser defaults unset; names and emails are not resolved here."
+                        },
+                        "channel": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Default conversations for a channel column, as Slack IDs beginning with C, G or D. Omit to\nleave channel defaults unset; #channel names are not resolved here."
+                        },
+                        "select": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Default choices for a select column, using stored choice values from choices. Omit to leave\nselect defaults unset."
+                        }
+                      },
+                      "description": "Set defaults for the matching user, channel or select column using that single typed field.\nOmit to leave cell defaults unspecified."
+                    },
+                    "show_member_name": {
+                      "type": "boolean",
+                      "description": "Show member names in a user column when true. Omit to use Slack's default display setting."
+                    },
+                    "notify_users": {
+                      "type": "boolean",
+                      "description": "Allow Slack to notify users assigned in this column when true. Omit to use Slack's default\nnotification setting."
+                    }
+                  },
+                  "description": "Configure this column's choices, formatting or defaults using options applicable to its\ntype. Omit to use Slack's column defaults."
+                }
+              },
+              "required": [
+                "key",
+                "name",
+                "type"
+              ]
+            },
+            "description": "Define 1-100 typed columns with unique keys; the first text column becomes primary unless one is selected explicitly. Omit todo_* columns, which task mode adds automatically."
+          },
+          "description": {
+            "type": "string",
+            "description": "Set the list's plain-text description. Defaults to an empty string, which leaves the description empty."
+          },
+          "todo_mode": {
+            "type": "boolean",
+            "description": "Include Slack's task-tracking columns. Defaults to false."
+          }
+        },
+        "required": [
+          "name",
+          "columns"
+        ]
+      }
+    },
+    {
+      "name": "Slack_CreateListRecord",
+      "description": "Create one typed list record or subtask and return its new Rec-prefixed record ID. Updating\nan existing record is a separate action; after an unknown creation, inspect the list before\ncreating another row.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "Add a record to this F-prefixed Slack list ID; names and URLs are not accepted."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "description": "Select one existing column by its ID, key or name from the list's schema, ignoring case. Use\nan ID when names are ambiguous, and supply each column once per record."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Set a single string value: plain text for text/rich_text; a choice value or label for\nselect; a YYYY-MM-DD date; a U/W user, C/G/D conversation or F attachment/canvas ID; an\nHTTP(S) link; an email/phone string; or a Slack message permalink. Empty text clears\ntext/rich_text cells. Supply this or one other value field; omit when using another field."
+                },
+                "number": {
+                  "type": "number",
+                  "description": "Set a number cell to a finite number, or a rating cell to a whole number from 0 through its\nconfigured maximum (5 when absent). Omit when using another field."
+                },
+                "checkbox": {
+                  "type": "boolean",
+                  "description": "Set a checkbox or task-completion cell to true or false. Omit when using another field;\nomitting an entire cell update retains its existing value."
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Set up to 50 strings appropriate to the column: select choice values or unambiguous labels,\nYYYY-MM-DD dates, U/W user IDs, C/G/D conversation IDs, F attachment IDs, HTTP(S) links,\nemail/phone strings or Slack message permalinks. Single-select columns accept one choice. An\nempty array clears the cell; omit for another field."
+                },
+                "link": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "The HTTP or HTTPS URL stored in this link cell."
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Display this label instead of the URL. Omit to display the URL itself."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "description": "Set a link cell to an HTTP(S) URL with a display label. Supply this or one other value\nfield; omit when using another field."
+                },
+                "reference": {
+                  "type": "object",
+                  "properties": {
+                    "file_id": {
+                      "type": "string",
+                      "description": "Reference an F-prefixed Slack file or canvas ID. Use alone for a file or canvas, or pair\nonly with section_id for a canvas section; omit for other reference kinds."
+                    },
+                    "section_id": {
+                      "type": "string",
+                      "description": "Reference a nonempty section ID from a canvas section lookup, paired only with the canvas's\nfile_id. Omit to reference the whole file or another resource kind."
+                    },
+                    "list_id": {
+                      "type": "string",
+                      "description": "The F-prefixed list ID containing record_id. Supply both fields and no others for a\nlist-record reference; omit for other reference kinds."
+                    },
+                    "record_id": {
+                      "type": "string",
+                      "description": "The Rec-prefixed record ID in list_id. Supply both fields and no others for a list-record\nreference; omit for other reference kinds."
+                    },
+                    "conversation_id": {
+                      "type": "string",
+                      "description": "The existing C-, G- or D-prefixed conversation ID containing message_ts. Supply both fields\nand no others for a message reference; names are not resolved here. Omit for other reference\nkinds."
+                    },
+                    "message_ts": {
+                      "type": "string",
+                      "description": "The Slack timestamp in seconds.microseconds format, paired only with conversation_id for a\nmessage reference. Omit for other reference kinds; do not supply a permalink or a combined\nconversation_id:timestamp reference here."
+                    }
+                  },
+                  "description": "Set a reference or canvas cell using exactly one form: file_id alone; file_id with\nsection_id; list_id with record_id; or conversation_id with message_ts. Supply no unrelated\nkeys. Omit when using another value field."
+                },
+                "clear": {
+                  "type": "boolean",
+                  "description": "Set true as the cell's only value field to clear it (checkboxes become false). Do not send\nfalse or combine with another value. Omit when setting a value."
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Set 0-100 initial cells using existing column IDs, keys or unambiguous names from the list's schema. Each cell supplies one typed value field; an empty array creates a record without explicit values."
+          },
+          "parent_record_id": {
+            "type": "string",
+            "description": "Nest the new record under this existing Rec-prefixed record ID in the same list. Defaults to creating a top-level record."
+          }
+        },
+        "required": [
+          "list_id",
+          "cells"
+        ]
+      }
+    },
+    {
+      "name": "Slack_CreateScheduledMessage",
+      "description": "Schedule a future message or thread reply and return the scheduled_message_id used for\ncancellation. For an unknown outcome, inspect pending schedules before creating another.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "description": "Deliver to an existing C-, G- or D-prefixed conversation ID or exact #channel name. Explicitly open a DM first; user IDs, names and emails are not destinations."
+          },
+          "text": {
+            "type": "string",
+            "description": "Deliver this nonempty standard Markdown message, up to 12,000 characters. Use <@USER_ID> for mentions; link and media unfurls are disabled."
+          },
+          "post_at": {
+            "type": "string",
+            "description": "Deliver at this future ISO 8601 date and time with an explicit UTC offset or Z, within 120 days. Precision is whole seconds; Unix timestamps and timezone-free dates are not accepted."
+          },
+          "reply_to": {
+            "type": "string",
+            "description": "The parent conversation_id:timestamp reference or HTTPS Slack message permalink in the same destination conversation. Defaults to an empty string, scheduling a top-level message."
+          }
+        },
+        "required": [
+          "conversation",
+          "text",
+          "post_at"
+        ]
+      }
+    },
+    {
+      "name": "Slack_DeleteCanvas",
+      "description": "Permanently delete an entire canvas. A targeted section edit can delete one section instead;\nverify an uncertain deletion before repeating it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "canvas_id": {
+            "type": "string",
+            "description": "Permanently delete this F-prefixed canvas ID; URLs and titles are not accepted."
+          }
+        },
+        "required": [
+          "canvas_id"
+        ]
+      }
+    },
+    {
+      "name": "Slack_DeleteFiles",
+      "description": "Permanently delete files, with one confirmed, rejected or unknown outcome per file.\nCheck uncertain outcomes before repeating a deletion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Permanently delete these 1-10 distinct files, each an F-prefixed Slack file ID or HTTPS Slack file permalink at /files/USER_ID/FILE_ID. Slack must allow the authenticated account to delete each one; private download URLs and local paths are not accepted."
+          }
+        },
+        "required": [
+          "files"
+        ]
+      }
+    },
+    {
+      "name": "Slack_DeleteListRecords",
+      "description": "Permanently delete list records, with one confirmed, rejected or unknown outcome per ID.\nRead the list to check uncertain outcomes before repeating a deletion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "Delete records from this F-prefixed Slack list ID; names and URLs are not accepted."
+          },
+          "record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Permanently delete 1-10 distinct Rec-prefixed record IDs in this list. Each ID may appear only once; this does not delete the list itself."
+          }
+        },
+        "required": [
+          "list_id",
+          "record_ids"
+        ]
+      }
+    },
+    {
+      "name": "Slack_DeleteMessage",
+      "description": "Permanently delete an existing message the authenticated account may delete. Undelivered\nscheduled messages must be cancelled by their schedule identifier instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Delete this exact conversation_id:timestamp message reference or HTTPS Slack message permalink. Slack must allow the authenticated account to delete it."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "Slack_DownloadFile",
+      "description": "Read bounded private file text and open a preview/download App.\n\nOrdinary results omit file bytes. The App fetches them itself for supported image/text\npreview and exact-byte saving, up to 8 MiB. Non-App clients can explicitly request\ninclude_binary=True for client code; direct SDK MCP transports attach supported native\nimage/PDF content. Encoded JSON and a private URL alone do not give model vision.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Read this F-prefixed Slack file ID or HTTPS Slack file permalink at /files/USER_ID/FILE_ID. Private download URLs and local paths are not accepted; use file IDs from messages or search."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from DownloadFile for this file's exact content revision. Defaults to an empty string for the beginning; restart without it if the bytes changed."
+          },
+          "max_characters": {
+            "type": "integer",
+            "description": "Return at most this many extracted text characters, from 1 to 12,000. Defaults to 12,000; PDF results are also limited to three pages per part."
+          },
+          "include_binary": {
+            "type": "boolean",
+            "description": "Return original bytes as base64 on the first page for App preview/download or client code. Direct SDK MCP clients also receive supported native image/PDF media. Encoded JSON alone does not give an assistant vision. Defaults to False, which omits bytes."
+          }
+        },
+        "required": [
+          "file"
+        ]
+      }
+    },
+    {
+      "name": "Slack_FinalizeFileUpload",
+      "description": "Complete previously uploaded file bytes and optionally share the files in a conversation or\nthread. This does not upload bytes itself. Inspect stage, file_ids and\nlast_operation_status; check the existing files before retrying an unknown finalization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Finalize the F-prefixed file ID returned by upload allocation after its bytes have been\nuploaded to upload_url. A Slack file permalink is also accepted. Each allocated file may\nappear once in the batch."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Set the displayed title, 1-255 characters without path separators or control characters.\nOmit to let Slack use the allocated file's title."
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "description": "Finalize 1-10 distinct allocated files after their bytes have been uploaded; retain the IDs from upload allocation and supply each only once."
+          },
+          "conversation": {
+            "type": "string",
+            "description": "Share in an existing C-, G- or D-prefixed conversation ID or exact channel name with or without #. User selectors do not open DMs. Defaults to an empty string, keeping files private; thread_ts/comment need a conversation."
+          },
+          "thread_ts": {
+            "type": "string",
+            "description": "Share under this parent Slack timestamp in seconds.microseconds format, in conversation. Do not supply a permalink or conversation_id:timestamp reference. Defaults to an empty string, sharing outside a thread."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Post this initial comment with the files, up to 4,000 characters; requires conversation. Defaults to an empty string, posting no comment."
+          }
+        },
+        "required": [
+          "files"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ForwardMessage",
+      "description": "Post an attributed text copy with a link to the original message. Files remain linked and\nreactions are not copied.\n\nThe returned fidelity is attributed_copy. Inspect the destination before retrying an unknown\noutcome to avoid a duplicate copy.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Copy this exact conversation_id:timestamp source message reference or HTTPS Slack message permalink; the authorized account must be able to read it."
+          },
+          "conversation": {
+            "type": "string",
+            "description": "Post the copy to an existing C-, G- or D-prefixed conversation ID or exact #channel name. Explicitly open a DM first; do not supply a user selector."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Append this Slack mrkdwn comment after the attributed copy. The combined post must fit 40,000 characters. Defaults to an empty string, adding no comment."
+          },
+          "reply_to": {
+            "type": "string",
+            "description": "Post the copy under this destination parent's conversation_id:timestamp reference or HTTPS Slack message permalink in the same conversation. Defaults to an empty string, posting at the root."
+          }
+        },
+        "required": [
+          "source",
+          "conversation"
+        ]
+      }
+    },
+    {
+      "name": "Slack_GenerateMessageDraft",
+      "description": "Prepare a Markdown message draft for review and return its text and targeting fields.\n\nNothing is sent or saved in Slack. Clients that show interactive previews let the user edit\nthe draft and send or schedule it from the preview; otherwise posting or scheduling is a\nseparate action.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Prepare this nonempty standard Markdown text, up to 12,000 characters. Use <@USER_ID> for mentions."
+          },
+          "conversation": {
+            "type": "string",
+            "description": "The planned existing conversation ID beginning with C, G or D, or exact #channel name; no access lookup is performed. Defaults to an empty string, leaving the destination undecided."
+          },
+          "reply_to": {
+            "type": "string",
+            "description": "The planned parent conversation_id:timestamp reference or HTTPS Slack message permalink, in the destination conversation. Defaults to an empty string, preparing a top-level draft."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "Slack_GetCanvas",
+      "description": "Read a known canvas as Markdown in bounded parts. Follow next_cursor until null for its\ncomplete body; section lookup finds IDs for targeted edits.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "canvas_id": {
+            "type": "string",
+            "description": "Read this F-prefixed canvas ID; URLs and titles are not accepted."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return up to this many Markdown characters per part, from 1 to 50,000. Defaults to 12,000; the response may be shorter to fit its byte budget."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from GetCanvas for the same canvas revision. Defaults to no cursor, reading from the beginning; restart if the canvas changed."
+          }
+        },
+        "required": [
+          "canvas_id"
+        ]
+      }
+    },
+    {
+      "name": "Slack_GetConversationMetadata",
+      "description": "Read one conversation's topic, purpose, membership and available activity/read-state\nmetadata. Unavailable fields remain null; message history is a separate read.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "description": "Read an existing C-, G- or D-prefixed conversation ID or exact channel name with or without #. User selectors are not accepted and no DM is opened."
+          }
+        },
+        "required": [
+          "conversation"
+        ]
+      }
+    },
+    {
+      "name": "Slack_GetList",
+      "description": "Read a list's metadata, typed column schema and records in Slack's row order, or one exact\nrecord. Follow next_cursor for more records. Unavailable description/task-mode metadata\nremain null; use returned column selectors with record mutations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "Read this F-prefixed Slack list ID from a list creation result or Slack; names and URLs are not accepted."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "Read one exact Rec-prefixed record ID in this list; omit cursor in this mode. Defaults to reading a page of records instead."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return at most this many records per page, from 1 to 100. Defaults to 20; ignored for a single-record read."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from GetList with the same list_id and archived filter. Defaults to no cursor for the first page; do not combine with record_id."
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "Read archived records instead of active records when listing a page. Defaults to false; a single record_id lookup selects the record directly."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "Slack_GetMessage",
+      "description": "Read one exact message's complete text, including forwarded text, in bounded parts with file\nIDs and a permalink. Follow next_cursor until empty. Read its thread for surrounding\nreplies; attached file IDs can be used to download file content.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Read this exact conversation_id:timestamp message reference or HTTPS Slack message permalink, including a reply. This selects one message without expanding its surrounding thread."
+          },
+          "max_characters": {
+            "type": "integer",
+            "description": "Text characters per page, 1-24000. Defaults to 12000."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA output timezone. Defaults to empty (your Slack timezone, else UTC)."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass content_cursor from a truncated history/thread item, or next_cursor from this exact-message read, for the same message revision. Restart after an edit. Defaults to an empty string for its beginning."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "Slack_GetThread",
+      "description": "Read a thread's parent and replies, including a parent with no replies. Follow next_cursor\nfor remaining messages; continue an exact-message read for truncated text.\n\nReturns the parent, then replies oldest first. Conversation-wide history is a separate\nlisting.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Identify a thread by its parent or any reply's conversation_id:timestamp reference or HTTPS Slack message permalink. A reply resolves to its parent; a bare timestamp is not accepted."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Messages per page, 1-20. Defaults to 20."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA output timezone. Defaults to empty (your Slack timezone, else UTC)."
+          },
+          "after": {
+            "type": "string",
+            "description": "Only include thread messages at or after this ISO 8601 date and time with an explicit UTC offset or Z. Must not exceed before. Defaults to an empty string, with no lower bound."
+          },
+          "before": {
+            "type": "string",
+            "description": "Only include thread messages at or before this ISO 8601 date and time with an explicit UTC offset or Z. Defaults to an empty string, letting Slack use the current time."
+          },
+          "max_characters_per_message": {
+            "type": "integer",
+            "description": "Return up to this many characters of each message's text, 1-12000; a longer message comes back with text_complete false and a content_cursor. Larger values fit fewer messages on a page, with next_cursor for the rest. Defaults to 1200."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from GetThread with the same message, limit, max_characters_per_message, timezone and time bounds. Defaults to an empty string for the first page; restart if the page changed."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "Slack_GetUserProfile",
+      "description": "Read one person's detailed profile, including status, pronouns, timezone and labeled custom\nfields. Search people first to disambiguate a name, or inspect the authenticated identity\nfor your own account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "Identify one person by a U- or W-prefixed Slack user ID, exact email, or unique name/handle, with optional leading @. Name matching ignores case and prefers exact matches; search people first if ambiguous."
+          }
+        },
+        "required": [
+          "user"
+        ]
+      }
+    },
+    {
+      "name": "Slack_InviteUsersToConversation",
+      "description": "Invite people to an existing channel and report per-person outcomes. Already-present members\nsucceed with changed=false; inspect channel membership to check uncertain invitations before\nretrying.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "description": "Invite people to this existing C- or G-prefixed channel ID, or exact channel name with or without #. Opening a DM with participants is a separate action."
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Invite 1-20 people by U/W user IDs, exact emails, or unique case-insensitive names/handles, with optional leading @. All selectors resolve before any invitation; ambiguous names require choosing a user ID."
+          }
+        },
+        "required": [
+          "conversation",
+          "users"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ListConversationMembers",
+      "description": "List a conversation's member identities in Slack's order, retaining inaccessible profiles as\nunresolved user IDs. Follow next_cursor for more; request a selected member's profile for\ndetailed fields.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "description": "List members of this existing C-, G- or D-prefixed conversation ID or exact channel name with or without #. This does not open a DM from a user selector."
+          },
+          "include_bots": {
+            "type": "boolean",
+            "description": "Include bot accounts; unresolved identities remain visible by ID. Defaults to true."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return up to this many members, from 1 to 100. Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from ListConversationMembers with the same conversation and include_bots filter. Defaults to an empty string for the first page; an empty returned cursor ends the listing."
+          }
+        },
+        "required": [
+          "conversation"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ListConversations",
+      "description": "List conversations the authenticated user belongs to, in Slack's order, including archived\nmemberships by default. Follow next_cursor for more. Real-time content search can discover\naccessible unjoined channels; a known conversation can be read for detailed metadata.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "public_channel",
+                "private_channel",
+                "im",
+                "mpim"
+              ]
+            },
+            "description": "Only include memberships of these conversation types; this does not discover unjoined channels. Defaults to all types when omitted or given an empty array."
+          },
+          "include_archived": {
+            "type": "boolean",
+            "description": "Include archived conversations in your memberships. Defaults to true."
+          },
+          "name_prefix": {
+            "type": "string",
+            "description": "Only include conversation names beginning with this case-insensitive prefix, up to 80 characters; a leading # is ignored. Defaults to an empty string, including unnamed DMs and all names."
+          },
+          "team_id": {
+            "type": "string",
+            "description": "For an organization-wide token, select the workspace by its T-prefixed Slack workspace ID. Defaults to an empty string, using the token's workspace."
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "details",
+              "names",
+              "ids"
+            ],
+            "description": "Choose detailed metadata, compact ID/name pairs, or IDs alone. Defaults to details, whose pages are capped at 20 conversations; names and IDs can return up to limit."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return up to this many conversations, from 1 to 100; details pages contain at most 20. Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from ListConversations with the same filters and projection. Continue even after a partial-page warning when a cursor is returned. Defaults to an empty string for the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Slack_ListMessages",
+      "description": "Read conversation history newest first, with message references, author names, file IDs and\ncompact text excerpts. Thread replies are not listed; a thread parent's latest_reply_at says\nwhen it last got one, so read that thread when it is newer than you last saw. When\ntext_complete is false, continue an exact-message read using that message_ref and\ncontent_cursor. Follow next_cursor for older messages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "description": "Read an existing conversation ID beginning with C, G or D, or an exact channel name with or without #. User IDs, names and emails are not accepted; explicitly open a DM first."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Messages per page, 1-20. Defaults to 20."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA output timezone. Defaults to empty (your Slack timezone, else UTC)."
+          },
+          "after": {
+            "type": "string",
+            "description": "Only include messages at or after this ISO 8601 date and time with an explicit UTC offset or Z. Must not exceed before. Defaults to an empty string, with no lower bound."
+          },
+          "before": {
+            "type": "string",
+            "description": "Only include messages at or before this ISO 8601 date and time with an explicit UTC offset or Z. Defaults to an empty string, letting Slack use the current time."
+          },
+          "max_characters_per_message": {
+            "type": "integer",
+            "description": "Return up to this many characters of each message's text, 1-12000; a longer message comes back with text_complete false and a content_cursor. Larger values fit fewer messages on a page, with next_cursor for the rest. Defaults to 1200."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from ListMessages with the same conversation, limit, max_characters_per_message, timezone and time bounds. Defaults to an empty string for the first page; restart if the page changed."
+          }
+        },
+        "required": [
+          "conversation"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ListPinnedMessages",
+      "description": "List compact pinned messages and files in Slack's order, with references for reading their\ncontent. Follow next_cursor until empty; this does not pin or unpin anything.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "description": "Read pins in this existing C-, G- or D-prefixed conversation ID or exact #channel name; user names and emails do not open a DM."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return at most this many pinned items, from 1 to 50. Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from this conversation's previous pinned listing. Restart without it if the pinned set changed. Defaults to an empty string for the first page."
+          }
+        },
+        "required": [
+          "conversation"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ListReactions",
+      "description": "Read a message's reaction names, authoritative counts and optional user samples.\nusers_complete reports whether each sample covers its count; adding or removing your own\nreactions is a separate action.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Read reactions on this exact conversation_id:timestamp message reference or HTTPS Slack message permalink, including a thread reply."
+          },
+          "include_users": {
+            "type": "boolean",
+            "description": "Include up to 20 visible user references per reaction; Slack may omit other users. Defaults to false."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ListScheduledMessages",
+      "description": "List pending schedules visible to this API/token, with each page sorted by delivery time,\nearliest first. Slack UI schedules are excluded; the returned schedule identifiers can be\nused to cancel pending delivery.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "description": "Only include schedules for this existing C-, G- or D-prefixed conversation ID or exact #channel name. Defaults to an empty string, including all accessible API/token schedules."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return at most this many schedules, from 1 to 50. Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from ListScheduledMessages with the same conversation filter. Defaults to an empty string for the first page; an empty returned cursor ends the listing."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Slack_ListUsers",
+      "description": "List workspace accounts with compact identity fields in Slack's order. Follow next_cursor\nfor more accounts; search people to find a name/email or request one person's detailed\nprofile after choosing their user ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_bots": {
+            "type": "boolean",
+            "description": "Include bot and app accounts. Defaults to true."
+          },
+          "include_deleted": {
+            "type": "boolean",
+            "description": "Include deactivated accounts. Defaults to false."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return up to this many users, from 1 to 100. Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from ListUsers with the same include_bots and include_deleted filters. Defaults to an empty string for the first page; an empty returned cursor ends the listing."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Slack_MarkReadMessages",
+      "description": "Mark conversations read through the supplied messages for the authenticated user, returning\nan outcome for every input. This changes Slack read state; it does not retrieve message\ntext.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Set read markers to 1-20 exact conversation_id:timestamp message references or HTTPS Slack message permalinks, in input order. Later items for the same conversation set the marker again."
+          }
+        },
+        "required": [
+          "messages"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ReactToMessage",
+      "description": "Add or remove your own reactions with per-item outcomes. An already-present add or\nalready-absent remove succeeds with changed=false. Read the message's current reactions to\ncheck an unknown outcome before retrying.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "reactions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "Change a reaction on this exact conversation_id:timestamp message reference or HTTPS Slack\nmessage permalink, including a thread reply."
+                },
+                "emoji": {
+                  "type": "string",
+                  "description": "The emoji's Slack name, with or without surrounding colons, up to 100 characters with no\nwhitespace; do not use a Unicode glyph. Search custom emojis to discover workspace-specific\nnames."
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "remove"
+                  ],
+                  "description": "Add or remove the authenticated user's reaction. Defaults to add; removing does not affect\nother users' reactions."
+                }
+              },
+              "required": [
+                "emoji",
+                "message"
+              ]
+            },
+            "description": "Apply 1-20 changes in input order to the authenticated user's reactions. Each item identifies an exact message and emoji; inspect every indexed result."
+          }
+        },
+        "required": [
+          "reactions"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ReplaceListSchema",
+      "description": "Create a replacement list schema and copy active typed records incrementally, retaining the\nsource and archived records. The replacement gets new list, column and row IDs; sharing,\nhistory, reminders and ordering are not copied.\n\nFollow next_cursor and retain copied_rows. When reconciliation or parent mappings are\nrequested, continue the same replacement with those inputs; restarting without its cursor\ncreates another list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_list_id": {
+            "type": "string",
+            "description": "Copy active records from this F-prefixed Slack list ID and retain the original list. Names and URLs are not accepted."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "The nonempty stable column key, unique in this schema ignoring case. Cells can select it,\nand schema replacement matches unchanged keys by default."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The nonempty column display name; duplicate names require ID selectors."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "rich_text",
+                    "number",
+                    "select",
+                    "multi_select",
+                    "date",
+                    "user",
+                    "channel",
+                    "checkbox",
+                    "email",
+                    "phone",
+                    "link",
+                    "message",
+                    "attachment",
+                    "canvas",
+                    "reference",
+                    "rating",
+                    "vote",
+                    "created_by",
+                    "last_edited_by",
+                    "created_time",
+                    "last_edited_time",
+                    "todo_completed",
+                    "todo_assignee",
+                    "todo_due_date",
+                    "assignee",
+                    "due_date",
+                    "completed",
+                    "unknown"
+                  ],
+                  "description": "Choose the column's value type. Include a text column for the primary column; unknown and\ntodo_* types cannot be created. Task mode adds its own task columns; vote and computed\nauthor/time columns cannot be written as cells."
+                },
+                "is_primary_column": {
+                  "type": "boolean",
+                  "description": "Choose this text column as the list's one primary column. Defaults to false; if none is\nselected, the first text column becomes primary."
+                },
+                "options": {
+                  "type": "object",
+                  "properties": {
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string",
+                            "description": "The nonempty stored choice value, unique within this column; use it in cell values."
+                          },
+                          "label": {
+                            "type": "string",
+                            "description": "The choice's display label; cells also accept an unambiguous label."
+                          },
+                          "color": {
+                            "type": "string",
+                            "enum": [
+                              "indigo",
+                              "blue",
+                              "cyan",
+                              "pink",
+                              "yellow",
+                              "green",
+                              "gray",
+                              "red",
+                              "purple",
+                              "orange",
+                              "brown"
+                            ],
+                            "description": "The choice's display color in Slack."
+                          }
+                        },
+                        "required": [
+                          "color",
+                          "label",
+                          "value"
+                        ]
+                      },
+                      "description": "Define up to 100 select choices with unique nonempty stored values. Omit to leave choices\nunspecified; select cells must match the column's available choices."
+                    },
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "single_select",
+                        "multi_select",
+                        "single_entity",
+                        "multi_entity"
+                      ],
+                      "description": "Control single versus multiple selection for select or entity columns. Omit to use Slack's\ndefault format; a multi_select column type sets the multiple-choice format."
+                    },
+                    "precision": {
+                      "type": "integer",
+                      "description": "Display this many decimal places for a number column, from 0 to 10. Omit to use Slack's\ndefault number precision."
+                    },
+                    "date_format": {
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "DD/MM/YYYY",
+                        "MM/DD/YYYY",
+                        "YYYY/MM/DD",
+                        "MMMM DD, YYYY",
+                        "DD MMMM YYYY"
+                      ],
+                      "description": "Set a date column's display format; cell input dates still use YYYY-MM-DD. Omit to use\nSlack's default display format."
+                    },
+                    "emoji": {
+                      "type": "string",
+                      "description": "Set the rating or vote column's emoji using its Slack name. Omit to use Slack's default\nemoji; use emoji_team_id for a workspace-specific custom emoji."
+                    },
+                    "emoji_team_id": {
+                      "type": "string",
+                      "description": "The T-prefixed workspace ID owning a custom emoji named by emoji. Omit for Slack's default\nemoji workspace handling."
+                    },
+                    "max": {
+                      "type": "integer",
+                      "description": "Set a rating column's maximum whole-number score, from 1 to 10. Omit to leave the maximum\nunspecified; rating cell validation uses 5 if the schema has no maximum."
+                    },
+                    "default_value_typed": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Default people for a user column, as Slack user IDs beginning with U or W. Omit to leave\nuser defaults unset; names and emails are not resolved here."
+                        },
+                        "channel": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Default conversations for a channel column, as Slack IDs beginning with C, G or D. Omit to\nleave channel defaults unset; #channel names are not resolved here."
+                        },
+                        "select": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Default choices for a select column, using stored choice values from choices. Omit to leave\nselect defaults unset."
+                        }
+                      },
+                      "description": "Set defaults for the matching user, channel or select column using that single typed field.\nOmit to leave cell defaults unspecified."
+                    },
+                    "show_member_name": {
+                      "type": "boolean",
+                      "description": "Show member names in a user column when true. Omit to use Slack's default display setting."
+                    },
+                    "notify_users": {
+                      "type": "boolean",
+                      "description": "Allow Slack to notify users assigned in this column when true. Omit to use Slack's default\nnotification setting."
+                    }
+                  },
+                  "description": "Configure this column's choices, formatting or defaults using options applicable to its\ntype. Omit to use Slack's column defaults."
+                }
+              },
+              "required": [
+                "key",
+                "name",
+                "type"
+              ]
+            },
+            "description": "Define 1-100 replacement columns with unique keys and a primary text column. Mapped populated columns must retain compatible types. Omit todo_* columns; the replacement inherits source task mode."
+          },
+          "column_mapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_column": {
+                  "type": "string",
+                  "description": "Select a source column by its existing ID, key or unambiguous name, ignoring case; get these\nselectors from the list's schema on source_list_id."
+                },
+                "replacement_column": {
+                  "type": "string",
+                  "description": "Select a column in the supplied replacement schema by key or unambiguous name, ignoring\ncase. Map each replacement column only once; populated values need compatible source and\nreplacement types."
+                }
+              },
+              "required": [
+                "replacement_column",
+                "source_column"
+              ]
+            },
+            "description": "Override unchanged-key matches with up to 100 source-to-replacement column selectors. Defaults to matching unchanged keys; unmatched source columns are omitted and reported in unmapped_source_columns."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name the replacement. Defaults to the source name with a schema-replacement suffix."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Copy at most this many active source rows in this call, from 1 to 10. Defaults to 10; retain this value across continuation calls."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass the latest next_cursor unchanged to resume the existing replacement, keeping source_list_id, columns, column_mapping, name and limit unchanged. Defaults to no cursor, creating a new replacement; never restart creation after partial progress."
+          },
+          "parent_row_mappings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_record_id": {
+                  "type": "string",
+                  "description": "The Rec-prefixed record ID in the source list. For parent_row_mappings, use a prior\ncopied_rows entry requested in required_parent_record_ids."
+                },
+                "replacement_record_id": {
+                  "type": "string",
+                  "description": "The Rec-prefixed record ID already copied into this replacement list, paired with\nsource_record_id. For parent_row_mappings, use the paired ID from copied_rows, not an\nunrelated existing record."
+                }
+              },
+              "required": [
+                "replacement_record_id",
+                "source_record_id"
+              ]
+            },
+            "description": "Supply up to 10 verified source-to-replacement parent ID pairs from prior copied_rows results when required_parent_record_ids asks for them. Defaults to no prior-page parent mappings; retain all copied_rows results for later pages."
+          },
+          "resolution": {
+            "type": "object",
+            "properties": {
+              "source_record_id": {
+                "type": "string",
+                "description": "The Rec-prefixed pending_source_record_id from the previous replacement result whose write\nhad an unknown outcome."
+              },
+              "replacement_record_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The verified Rec-prefixed record ID already created in the replacement for the pending\nsource row; its typed values and parent are checked. Supply null only after inspecting the\nreplacement and confirming the write did not land, allowing the row to be created once."
+              }
+            },
+            "required": [
+              "replacement_record_id",
+              "source_record_id"
+            ],
+            "description": "With the latest cursor, reconcile pending_source_record_id after an unknown row write, using its verified replacement ID or null only after confirming no row was created. Defaults to no resolution, pausing ambiguous writes rather than duplicating them."
+          }
+        },
+        "required": [
+          "source_list_id",
+          "columns"
+        ]
+      }
+    },
+    {
+      "name": "Slack_SearchCanvasSections",
+      "description": "Look up section IDs inside one canvas for targeted content edits. This locates edit targets;\nreading the canvas body or searching content across Slack are separate actions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "canvas_id": {
+            "type": "string",
+            "description": "Search within this F-prefixed canvas ID; URLs and titles are not accepted."
+          },
+          "contains_text": {
+            "type": "string",
+            "description": "Only include sections containing this text. Defaults to no text filter; combine with section_types to narrow the match."
+          },
+          "section_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "any_header",
+                "blockquote",
+                "callout",
+                "canvas_unfurl",
+                "chart",
+                "citation",
+                "file_unfurl",
+                "flexbox",
+                "h1",
+                "h2",
+                "h3",
+                "horizontal_line",
+                "list",
+                "message_unfurl",
+                "sfdc_record_mention",
+                "sfdc_record_unfurl",
+                "table",
+                "user_mention",
+                "user_unfurl"
+              ]
+            },
+            "description": "Only include sections of these types, combined with contains_text when supplied. Defaults to no type filter; omit rather than send an empty array."
+          }
+        },
+        "required": [
+          "canvas_id"
+        ]
+      }
+    },
+    {
+      "name": "Slack_SearchContent",
+      "description": "Search accessible Slack messages, files, channels or people, including unjoined channels,\nthrough Slack real-time search. Requires Slack AI availability.\n\nClassic message/file search works without that feature. Follow next_cursor for more matches;\nselected references can be used to read exact messages, threads, files or profiles.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search nonempty text or Slack modifiers such as in:channel, from:user and has:file, up to 5,000 characters. Use Slack channel/user names or IDs inside modifiers rather than JSON field names."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA zone for posted_at values. Defaults to UTC."
+          },
+          "content_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "messages",
+                "files",
+                "channels",
+                "users"
+              ]
+            },
+            "description": "Only return matches of these resource types. Defaults to messages when omitted; an empty array is not accepted."
+          },
+          "channel_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "public_channel",
+                "private_channel",
+                "im",
+                "mpim"
+              ]
+            },
+            "description": "Only search conversations of these types. Defaults to all conversation types when omitted; an empty array is not accepted."
+          },
+          "only_my_channels": {
+            "type": "boolean",
+            "description": "Only include message and channel results from conversations you belong to, leaving out public channels you have not joined. File results are left out, since Slack does not say which conversations share a file, and a files-only search refuses this filter. A page can then hold fewer results than limit. Defaults to false."
+          },
+          "include_bots": {
+            "type": "boolean",
+            "description": "Include bot messages and users. Defaults to true."
+          },
+          "include_deleted_users": {
+            "type": "boolean",
+            "description": "Include deactivated users. Defaults to false."
+          },
+          "include_archived": {
+            "type": "boolean",
+            "description": "Search archived channels. Defaults to true."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "score",
+              "timestamp"
+            ],
+            "description": "Rank by relevance score or message time. Defaults to score; use order for the direction."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Order the chosen ranking from highest/newest to lowest/oldest when descending, or the reverse when ascending. Defaults to descending."
+          },
+          "after": {
+            "type": "string",
+            "description": "Only include results after this ISO 8601 date and time with an explicit UTC offset or Z; must not exceed before. Defaults to an empty string, with no lower bound."
+          },
+          "before": {
+            "type": "string",
+            "description": "Only include results before this ISO 8601 date and time with an explicit UTC offset or Z. Defaults to an empty string, with no upper bound."
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "details",
+              "refs"
+            ],
+            "description": "Choose message excerpts, or references whose text is a preview of at most 160 characters, for listing many matches cheaply and reading only the messages that matter. Defaults to details."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Results per Slack page, 1-20. Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from SearchContent with every other search input unchanged, including limit and timezone. Defaults to an empty string for the first page; restart if the result set changed."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Slack_SearchEmojis",
+      "description": "Find workspace custom emoji names and aliases, sorted by name, for use when adding\nreactions. Follow next_cursor until empty. Standard Unicode emoji are not listed; unresolved\nor cyclic aliases have a null URL.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Only include custom emoji names containing this case-insensitive substring, up to 100 characters; surrounding colons are ignored. Defaults to an empty string, listing all custom emojis."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return up to this many custom emojis, from 1 to 100. Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from SearchEmojis with the same query. Restart without it if the workspace's emoji set changed. Defaults to an empty string for the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Slack_SearchFiles",
+      "description": "Find files by classic Slack search with short excerpts, file IDs and permalinks, including\nwhen Slack AI real-time search is unavailable. Results follow sort/order; download a\nselected file ID for content or follow next_cursor for more matches.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search files with a nonempty classic Slack query, up to 5,000 characters. Supports type:, in:channel, from:user and date modifiers such as after:YYYY-MM-DD."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "score",
+              "timestamp"
+            ],
+            "description": "Rank matching files by relevance score or time. Defaults to score; use order for the direction."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Order the chosen ranking from highest/newest to lowest/oldest when descending, or the reverse when ascending. Defaults to descending."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Results per page, 1-20. Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from SearchFiles with the same query, sort, order and limit. Defaults to an empty string for the first page; narrow the query if classic search reaches its 100-page ceiling."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Slack_SearchMessages",
+      "description": "Search message text with classic Slack search, including when Slack AI real-time search is\nunavailable. Results use the selected sort/order and contain bounded excerpts with message\nreferences. Follow next_cursor for more; read an exact message or its thread for full\ncontext.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search messages with a nonempty classic Slack query, up to 5,000 characters. Supports in:channel, from:user, after:YYYY-MM-DD and before:YYYY-MM-DD modifiers."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA zone for posted_at values. Defaults to UTC."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "score",
+              "timestamp"
+            ],
+            "description": "Rank matching messages by relevance score or message time. Defaults to score; use order for the direction."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Order the chosen ranking from highest/newest to lowest/oldest when descending, or the reverse when ascending. Defaults to descending."
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "details",
+              "refs"
+            ],
+            "description": "Choose message excerpts, or references whose text is a preview of at most 160 characters, for listing many matches cheaply and reading only the messages that matter. Defaults to details."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Results per page, 1-20. Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from SearchMessages with the same query, sort, order, projection, limit and timezone. Defaults to an empty string for the first page; narrow the query if classic search reaches its 100-page ceiling."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Slack_SearchPublicContent",
+      "description": "Search messages, files, channels or people in public channels through Slack real-time\nsearch, without access to private channels or direct messages. Requires Slack AI\navailability.\n\nResults include public channels you have not joined. Follow next_cursor for more matches;\nselected references can be used to read exact messages, threads, files or profiles.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search nonempty text or Slack modifiers such as in:channel, from:user and has:file, up to 5,000 characters. Use Slack channel/user names or IDs inside modifiers rather than JSON field names."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA zone for posted_at values. Defaults to UTC."
+          },
+          "content_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "messages",
+                "files",
+                "channels",
+                "users"
+              ]
+            },
+            "description": "Only return matches of these resource types. Defaults to messages when omitted; an empty array is not accepted."
+          },
+          "only_my_channels": {
+            "type": "boolean",
+            "description": "Only include message and channel results from public channels you have joined. File results are left out, since Slack does not say which channels share a file, and a files-only search refuses this filter. A page can then hold fewer results than limit. Defaults to false."
+          },
+          "include_bots": {
+            "type": "boolean",
+            "description": "Include bot messages and users. Defaults to true."
+          },
+          "include_deleted_users": {
+            "type": "boolean",
+            "description": "Include deactivated users. Defaults to false."
+          },
+          "include_archived": {
+            "type": "boolean",
+            "description": "Search archived channels. Defaults to true."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "score",
+              "timestamp"
+            ],
+            "description": "Rank by relevance score or message time. Defaults to score; use order for the direction."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Order the chosen ranking from highest/newest to lowest/oldest when descending, or the reverse when ascending. Defaults to descending."
+          },
+          "after": {
+            "type": "string",
+            "description": "Only include results after this ISO 8601 date and time with an explicit UTC offset or Z; must not exceed before. Defaults to an empty string, with no lower bound."
+          },
+          "before": {
+            "type": "string",
+            "description": "Only include results before this ISO 8601 date and time with an explicit UTC offset or Z. Defaults to an empty string, with no upper bound."
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "details",
+              "refs"
+            ],
+            "description": "Choose message excerpts, or references whose text is a preview of at most 160 characters, for listing many matches cheaply and reading only the messages that matter. Defaults to details."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Results per Slack page, 1-20. Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from SearchPublicContent with every other search input unchanged, including limit and timezone. Defaults to an empty string for the first page; restart if the result set changed."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Slack_SearchUsers",
+      "description": "Find matching people and return all visible candidates rather than choosing an ambiguous\nname. Text matches keep Slack's order and may span next_cursor; an exact ID/email lookup\nreturns at most one account. A selected user ID can identify a profile or participants when\nopening a conversation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Match a U- or W-prefixed user ID, exact email, or case-insensitive substring in names, handles and email, up to 300 characters; a leading @ is ignored. Text search excludes deactivated users."
+          },
+          "include_bots": {
+            "type": "boolean",
+            "description": "Include bot and app accounts. Defaults to true."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Return up to this many matches, from 1 to 100. Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pass next_cursor unchanged from a text SearchUsers call with the same query and include_bots filter. Exact ID/email lookups do not accept a cursor. Defaults to an empty string for the first page."
+          },
+          "max_accounts_read": {
+            "type": "integer",
+            "description": "Stop a text search after reading this many workspace accounts, from 200 to 4,000, and return the matches so far with next_cursor to read on. Accounts are read 200 at a time, so the number rounds up to a multiple of 200. Defaults to 4,000; a smaller number answers sooner and uses less of Slack's per-minute allowance for listing people."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Slack_SendMessage",
+      "description": "Send messages now, including thread replies, and return each posted reference or failure.\n\nFor later delivery, schedule a message instead. For outcome_unknown, read destination\nhistory or the target thread before resending; retrying the whole batch can duplicate\nsuccessful posts.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "conversation": {
+                  "type": "string",
+                  "description": "Send to an existing conversation ID beginning with C, G or D, or an exact #channel name.\nUser IDs, names and emails are not destinations; explicitly open a DM first."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Send this nonempty standard Markdown text, up to 12,000 characters; Slack renders headings,\ntables, lists and code blocks. Use <@USER_ID> for mentions; link and media unfurls are\ndisabled."
+                },
+                "reply_to": {
+                  "type": "string",
+                  "description": "Reply under this parent message's conversation_id:timestamp reference or HTTPS Slack message\npermalink. It must be in the same conversation. Omit or use an empty string to send a\ntop-level message."
+                },
+                "broadcast_reply": {
+                  "type": "boolean",
+                  "description": "Also display the thread reply in the channel. Requires reply_to. Defaults to false, which\nkeeps the reply in its thread."
+                }
+              },
+              "required": [
+                "conversation",
+                "text"
+              ]
+            },
+            "description": "Send 1-20 messages in input order, each with its own destination, text and optional thread parent. Inspect every indexed result; one failure does not stop later items."
+          }
+        },
+        "required": [
+          "messages"
+        ]
+      }
+    },
+    {
+      "name": "Slack_ShareCanvas",
+      "description": "Share an existing canvas by posting its link before granting access, with an outcome per\ndestination. A link may have posted even when access failed; inspect message_reference and\nthe destination before retrying to avoid duplicate posts.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "canvas_id": {
+            "type": "string",
+            "description": "Share the existing F-prefixed canvas ID returned when creating a canvas or by Slack; a canvas URL is not accepted."
+          },
+          "channel_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Post a link and grant access to 1-20 regular channel IDs beginning with C or G. Do not supply names, DM IDs, or user_ids. Defaults to no channel sharing; provide these or user_ids."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Open/resume DMs, post a link and grant access to 1-20 U/W user IDs. Do not supply names/emails or channel_ids. Defaults to no direct sharing; provide these or channel_ids."
+          },
+          "access_level": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write",
+              "owner"
+            ],
+            "description": "Grant this access to recipients. Defaults to read access; owner transfers ownership and accepts exactly one user, never a channel."
+          },
+          "share_comment": {
+            "type": "string",
+            "description": "Append this text after each shared link, up to 4,000 characters. Defaults to an empty comment."
+          }
+        },
+        "required": [
+          "canvas_id"
+        ]
+      }
+    },
+    {
+      "name": "Slack_UpdateCanvas",
+      "description": "Apply one canvas content edit or rename. Section deletion and replacement remove content;\nread the canvas body after an uncertain insertion before retrying, since the inserted\ncontent may already exist.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "canvas_id": {
+            "type": "string",
+            "description": "Edit this F-prefixed canvas ID; URLs and titles are not accepted."
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "insert_after",
+              "insert_before",
+              "insert_at_start",
+              "insert_at_end",
+              "replace",
+              "delete",
+              "rename"
+            ],
+            "description": "Apply one edit: relative insertions and section deletion need section_id; replacement may target a section or the whole body; start/end insertion and rename do not accept section_id."
+          },
+          "markdown": {
+            "type": "string",
+            "description": "Supply Markdown content for insertion/replacement or the new nonempty title for rename, up to 1,048,576 characters. Defaults to omitted and must stay omitted for section deletion; an empty string clears replacement content."
+          },
+          "section_id": {
+            "type": "string",
+            "description": "Use an exact nonempty section ID from a canvas section lookup for relative insertion, deletion or targeted replacement. Defaults to no section target, valid for whole-canvas replacement, start/end insertion or rename."
+          }
+        },
+        "required": [
+          "canvas_id",
+          "operation"
+        ]
+      }
+    },
+    {
+      "name": "Slack_UpdateList",
+      "description": "Update an existing list's name, description or task mode without replacing its column\nschema. Schema replacement creates a new list, while updating a record changes selected cell\nvalues.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "Update this F-prefixed Slack list ID from a list creation or read result; names and URLs are not accepted."
+          },
+          "name": {
+            "type": "string",
+            "description": "Replace the display name with a nonempty name. Defaults to retaining the current name."
+          },
+          "description": {
+            "type": "string",
+            "description": "Replace the description; an empty string clears it. Defaults to retaining the description."
+          },
+          "todo_mode": {
+            "type": "boolean",
+            "description": "Show or hide Slack's task-tracking columns; provide at least one metadata field to change. Defaults to retaining the setting."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "Slack_UpdateListRecord",
+      "description": "Update selected typed cells in one existing record, preserving omitted cells. Creating a row\nor changing list-level metadata are separate actions; verify an uncertain write by reading\nthis exact record_id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "Update a record in this F-prefixed Slack list ID; names and URLs are not accepted."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "Update this existing Rec-prefixed record ID in the selected list; this does not create a row."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "description": "Select one existing column by its ID, key or name from the list's schema, ignoring case. Use\nan ID when names are ambiguous, and supply each column once per record."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Set a single string value: plain text for text/rich_text; a choice value or label for\nselect; a YYYY-MM-DD date; a U/W user, C/G/D conversation or F attachment/canvas ID; an\nHTTP(S) link; an email/phone string; or a Slack message permalink. Empty text clears\ntext/rich_text cells. Supply this or one other value field; omit when using another field."
+                },
+                "number": {
+                  "type": "number",
+                  "description": "Set a number cell to a finite number, or a rating cell to a whole number from 0 through its\nconfigured maximum (5 when absent). Omit when using another field."
+                },
+                "checkbox": {
+                  "type": "boolean",
+                  "description": "Set a checkbox or task-completion cell to true or false. Omit when using another field;\nomitting an entire cell update retains its existing value."
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Set up to 50 strings appropriate to the column: select choice values or unambiguous labels,\nYYYY-MM-DD dates, U/W user IDs, C/G/D conversation IDs, F attachment IDs, HTTP(S) links,\nemail/phone strings or Slack message permalinks. Single-select columns accept one choice. An\nempty array clears the cell; omit for another field."
+                },
+                "link": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "The HTTP or HTTPS URL stored in this link cell."
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Display this label instead of the URL. Omit to display the URL itself."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "description": "Set a link cell to an HTTP(S) URL with a display label. Supply this or one other value\nfield; omit when using another field."
+                },
+                "reference": {
+                  "type": "object",
+                  "properties": {
+                    "file_id": {
+                      "type": "string",
+                      "description": "Reference an F-prefixed Slack file or canvas ID. Use alone for a file or canvas, or pair\nonly with section_id for a canvas section; omit for other reference kinds."
+                    },
+                    "section_id": {
+                      "type": "string",
+                      "description": "Reference a nonempty section ID from a canvas section lookup, paired only with the canvas's\nfile_id. Omit to reference the whole file or another resource kind."
+                    },
+                    "list_id": {
+                      "type": "string",
+                      "description": "The F-prefixed list ID containing record_id. Supply both fields and no others for a\nlist-record reference; omit for other reference kinds."
+                    },
+                    "record_id": {
+                      "type": "string",
+                      "description": "The Rec-prefixed record ID in list_id. Supply both fields and no others for a list-record\nreference; omit for other reference kinds."
+                    },
+                    "conversation_id": {
+                      "type": "string",
+                      "description": "The existing C-, G- or D-prefixed conversation ID containing message_ts. Supply both fields\nand no others for a message reference; names are not resolved here. Omit for other reference\nkinds."
+                    },
+                    "message_ts": {
+                      "type": "string",
+                      "description": "The Slack timestamp in seconds.microseconds format, paired only with conversation_id for a\nmessage reference. Omit for other reference kinds; do not supply a permalink or a combined\nconversation_id:timestamp reference here."
+                    }
+                  },
+                  "description": "Set a reference or canvas cell using exactly one form: file_id alone; file_id with\nsection_id; list_id with record_id; or conversation_id with message_ts. Supply no unrelated\nkeys. Omit when using another value field."
+                },
+                "clear": {
+                  "type": "boolean",
+                  "description": "Set true as the cell's only value field to clear it (checkboxes become false). Do not send\nfalse or combine with another value. Omit when setting a value."
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Update 1-100 cells, each with one column selector and one typed value field or clear=true. Omitted columns retain their values; read the list's schema to obtain column IDs, keys, types and choices."
+          }
+        },
+        "required": [
+          "list_id",
+          "record_id",
+          "cells"
+        ]
+      }
+    },
+    {
+      "name": "Slack_UpdateMessage",
+      "description": "Replace an editable message's text and retain its reference. Read that exact message to\nverify an uncertain edit before retrying.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Edit this exact conversation_id:timestamp message reference or HTTPS Slack message permalink. Slack must allow the authenticated account to edit it."
+          },
+          "text": {
+            "type": "string",
+            "description": "Replace the entire message body with this nonempty standard Markdown text, up to 12,000 characters; this is not an appended comment."
+          }
+        },
+        "required": [
+          "message",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "Slack_UploadFile",
+      "description": "Upload supplied content or open a local file picker without uploading anything.\n\nOmit text and content_base64 to choose a file in an App-capable client. FileReader sends\nits bytes directly to this tool after the user confirms; the model receives only the\nresult references. Client code may supply text or base64 explicitly, up to 8 MiB.\nOpening or cancelling the picker creates no Slack file and posts no message.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "Name supplied text/bytes with 1-255 characters and no path separators or control characters. Defaults to an empty string so the App can use the selected local file's name; supplied content needs a filename."
+          },
+          "conversation": {
+            "type": "string",
+            "description": "Share in an existing C-, G- or D-prefixed conversation ID or exact channel name with or without #. User selectors do not open DMs. Defaults to an empty string, keeping the file private; thread_ts/comment need a conversation."
+          },
+          "thread_ts": {
+            "type": "string",
+            "description": "Share under this parent Slack timestamp in seconds.microseconds format, in conversation. Do not supply a permalink or conversation_id:timestamp reference. Defaults to an empty string, sharing outside a thread."
+          },
+          "text": {
+            "type": "string",
+            "description": "Upload this UTF-8 text as a file, mutually exclusive with content_base64; encoded size must be 1 byte to 8 MiB. Defaults to omitted; omitting both content fields opens the file picker."
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Upload these standard base64 bytes, mutually exclusive with text; decoded size must be 1 byte to 8 MiB. Client code must read local bytes; do not invent encoded content. Defaults to omitted; omitting both content fields opens the file picker."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Post this initial comment with the file, up to 4,000 characters; requires conversation. Defaults to an empty string, posting no comment."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Slack_WhoAmI",
+      "description": "Identify the authenticated Slack account and its workspace, timezone and compact profile.\nLooking up another person's detailed profile requires that person's user selector.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

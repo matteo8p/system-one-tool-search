@@ -1,0 +1,468 @@
+{
+  "app": "Attio",
+  "version": "2.0.2",
+  "tools": [
+    {
+      "name": "Attio_AddRecordToList",
+      "description": "Add a record to an Attio list.\n\nOptionally set list-specific attribute values via entry_values parameter.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "List UUID"
+          },
+          "record_id": {
+            "type": "string",
+            "description": "Record UUID to add to the list"
+          },
+          "entry_values": {
+            "type": "object",
+            "description": "List-specific attribute values. Defaults to no values."
+          }
+        },
+        "required": [
+          "list_id",
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "Attio_CreateNote",
+      "description": "Add a note to an Attio record.\n\nNotes are useful for logging activities, meeting notes, and outreach history.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parent_object": {
+            "type": "string",
+            "description": "The type of object to attach the note to. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object."
+          },
+          "parent_record_id": {
+            "type": "string",
+            "description": "Record UUID to attach note to"
+          },
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "content": {
+            "type": "string",
+            "description": "Note body text"
+          },
+          "format_type": {
+            "type": "string",
+            "enum": [
+              "plaintext",
+              "markdown"
+            ],
+            "description": "Note format. Defaults to plaintext."
+          }
+        },
+        "required": [
+          "parent_object",
+          "parent_record_id",
+          "title",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "Attio_CreateRecord",
+      "description": "Create a new record in Attio.\n\nAlways creates a new record — does not check for duplicates.\nFor upsert (create or update) behavior, match on a unique attribute instead.\n\nExample values for a deal:\n{\"name\": \"Acme Corp Deal\", \"stage\": \"Qualified\"}\n\nExample values for a person:\n{\"name\": [{\"first_name\": \"Jane\", \"last_name\": \"Doe\"}],\n \"email_addresses\": [{\"email_address\": \"user1@example.com\"}]}",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The type of object to create a record for. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object."
+          },
+          "values": {
+            "type": "object",
+            "description": "Attribute values to set on the new record"
+          }
+        },
+        "required": [
+          "object_type",
+          "values"
+        ]
+      }
+    },
+    {
+      "name": "Attio_CreateTask",
+      "description": "Create a task in Attio.\n\nTasks are useful for follow-ups, reminders, and action items.\nOptionally link to a record by providing both linked_record_id and linked_record_object.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Task description"
+          },
+          "assignee_id": {
+            "type": "string",
+            "description": "Workspace member UUID"
+          },
+          "deadline": {
+            "type": "string",
+            "description": "Due date in ISO 8601 format"
+          },
+          "linked_record_id": {
+            "type": "string",
+            "description": "Record UUID to link to the task. Defaults to no linked record."
+          },
+          "linked_record_object": {
+            "type": "string",
+            "description": "The type of object to link to the task. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object. Defaults to no linked record."
+          }
+        },
+        "required": [
+          "content",
+          "assignee_id",
+          "deadline"
+        ]
+      }
+    },
+    {
+      "name": "Attio_GetCallTranscript",
+      "description": "Get the full transcript from a call recording.\n\nReturns the transcript with speaker labels. Use this after finding a meeting\nthat has a call recording, along with its call_recording_id.\n\nThe transcript includes:\n- Full raw transcript text\n- Segmented transcript with speaker names\n- Call duration and participant info",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "Meeting UUID"
+          },
+          "call_recording_id": {
+            "type": "string",
+            "description": "Call recording UUID"
+          },
+          "include_timestamps": {
+            "type": "boolean",
+            "description": "Include start/end times for each segment. Defaults to False."
+          }
+        },
+        "required": [
+          "meeting_id",
+          "call_recording_id"
+        ]
+      }
+    },
+    {
+      "name": "Attio_GetDealTranscript",
+      "description": "Convenience tool to get a call transcript for a deal in one step.\n\nFinds meetings for the deal, gets the specified meeting's call recording,\nand returns the full transcript. Defaults to the most recent meeting.\n\nThis combines finding the deal's meetings and fetching a call transcript into one call.\nReturns an error if no meetings with recordings are found.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deal_record_id": {
+            "type": "string",
+            "description": "Deal record UUID"
+          },
+          "meeting_index": {
+            "type": "integer",
+            "description": "Which meeting (0=most recent, 1=second most recent). Defaults to 0."
+          }
+        },
+        "required": [
+          "deal_record_id"
+        ]
+      }
+    },
+    {
+      "name": "Attio_GetMeeting",
+      "description": "Get details of a specific meeting.\n\nReturns meeting metadata and call recording info if available.\nUse the call_recording_id together with the meeting_id to fetch the call transcript.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "Meeting UUID"
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "Attio_GetObjectSchema",
+      "description": "Get the schema/attributes for an Attio object.\n\nCall this to see an object's attributes before filtering its records. Returns attribute\nnames, types, filter syntax hints, and for select/status fields, the available option\nvalues to use in filters.\n\nIMPORTANT: Location and personal-name fields require NESTED filter syntax.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The type of object to get the schema for. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object."
+          }
+        },
+        "required": [
+          "object_type"
+        ]
+      }
+    },
+    {
+      "name": "Attio_GetRecord",
+      "description": "Get a single Attio record by ID.\n\nReturns the record with flattened values and a direct web URL.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The type of object to get a record for. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "Record UUID"
+          }
+        },
+        "required": [
+          "object_type",
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "Attio_ListEntries",
+      "description": "Get entries from an Attio list with pagination.\n\nReturns entries with their record IDs and flattened list-specific values.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "List UUID"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max entries to return. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of entries to skip. Defaults to 0."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      }
+    },
+    {
+      "name": "Attio_ListLists",
+      "description": "Get all lists in the Attio workspace with pagination.\n\nReturns list metadata including ID, name, and parent object type.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Max lists to return. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of lists to skip. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Attio_ListObjects",
+      "description": "List all objects (tables) in the Attio workspace.\n\nCALL THIS FIRST to discover what objects exist. Standard objects include\n'people', 'companies', 'deals', 'users'. Custom objects will also appear.\n\nReturns object slugs (API names) and titles (display names).",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Attio_ListRecordMeetings",
+      "description": "List meetings associated with an Attio record.\n\nReturns meetings linked to a deal, company, or person including:\n- Meeting ID and title\n- Meeting type (e.g., 'Discovery', 'Demo')\n- Start/end times\n- Whether the meeting has a call recording\n\nUse this to find meetings before fetching transcripts.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The type of object to get meetings for. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "Record UUID to get meetings for"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max meetings to return. Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of meetings to skip. Defaults to 0."
+          }
+        },
+        "required": [
+          "object_type",
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "Attio_ListTasks",
+      "description": "Get tasks from Attio with optional filtering and pagination.\n\nCan filter by assignee and/or completion status.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "assignee_id": {
+            "type": "string",
+            "description": "Only include tasks assigned to the workspace member with this UUID. Defaults to any assignee."
+          },
+          "is_completed": {
+            "type": "boolean",
+            "description": "Only include completed tasks when true, or incomplete tasks when false. Defaults to any status."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max tasks to return. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of tasks to skip. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Attio_ListWorkspaceMembers",
+      "description": "Get all members in the Attio workspace.\n\nUseful for task assignment and understanding who owns records.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Attio_QueryRecords",
+      "description": "Query Attio records with filtering and pagination.\n\nWorkflow: find the object type and its attribute API slugs, then query with those slugs\nas fields.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The type of object to query. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields to return, as the object's attribute API slugs"
+          },
+          "filter_json": {
+            "type": "string",
+            "description": "Only include records that match this filter, given as a JSON object using the operators $eq, $contains, $gt, and $lt. Defaults to no filter."
+          },
+          "sort_by": {
+            "type": "string",
+            "description": "Attribute to sort by. Defaults to no sorting."
+          },
+          "sort_direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Sort direction. Defaults to desc."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max records to return, up to 100. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of records to skip. Defaults to 0."
+          }
+        },
+        "required": [
+          "object_type",
+          "fields"
+        ]
+      }
+    },
+    {
+      "name": "Attio_RemoveEntryFromList",
+      "description": "Remove a record from an Attio list.\n\nNote: Use the entry_id of the record's entry in the list, not the record_id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "List UUID"
+          },
+          "entry_id": {
+            "type": "string",
+            "description": "Entry UUID (not record ID)"
+          }
+        },
+        "required": [
+          "list_id",
+          "entry_id"
+        ]
+      }
+    },
+    {
+      "name": "Attio_SaveRecord",
+      "description": "Create or update (upsert) a record using Attio's assert endpoint.\n\nThis is idempotent - safe to retry. If a record matching the attribute exists,\nit will be updated. Otherwise, a new record is created.\n\nIMPORTANT: The matching_attribute MUST be a unique attribute on the object.\nCommon unique attributes:\n- people: 'email_addresses'\n- companies: 'domains'\n- deals: 'record_id' (name is NOT unique by default)\n\nTo update a deal by name, first query to get the record_id, then update the record by that ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The type of object to upsert a record for. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object."
+          },
+          "matching_attribute": {
+            "type": "string",
+            "description": "Unique attribute for upsert match (e.g., 'email_addresses', 'domains')"
+          },
+          "values": {
+            "type": "object",
+            "description": "Attribute values to set on the record"
+          }
+        },
+        "required": [
+          "object_type",
+          "matching_attribute",
+          "values"
+        ]
+      }
+    },
+    {
+      "name": "Attio_UpdateRecord",
+      "description": "Update a record directly by ID.\n\nUse this when you have the record_id and want to update specific fields.\nThis doesn't require a unique matching attribute.\n\nFor status fields like 'stage', pass the status title as a string:\n{\"stage\": \"Closed Won\"}\n\nFor date fields, use ISO format:\n{\"close_date\": \"YYYY-MM-DD\"}",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The type of object to update a record for. Standard object types are 'people', 'companies', and 'deals'. Custom object types are the API slug of the object."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "Record UUID to update"
+          },
+          "values": {
+            "type": "object",
+            "description": "Attribute values to update on the record"
+          }
+        },
+        "required": [
+          "object_type",
+          "record_id",
+          "values"
+        ]
+      }
+    },
+    {
+      "name": "Attio_WhoAmI",
+      "description": "Get the authenticated user's profile and workspace context.\n\nCALL THIS FIRST to understand your identity and permissions.\nReturns the current user's name, email, and workspace membership info.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

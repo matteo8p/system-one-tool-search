@@ -1,0 +1,3024 @@
+{
+  "app": "GoogleDocs",
+  "version": "9.5.0",
+  "tools": [
+    {
+      "name": "GoogleDocs_CommentOnDocument",
+      "description": "Comment on a specific document by its ID.\n\nReaches only documents this app has been granted edit access to — by default,\nthose it created or the user picked.\nThe comment is posted as the connected account and notifies the document's\ncollaborators.\n\nThe comment covers the whole document. No API can anchor a new Google Docs comment to a\npassage, so the Docs UI lists it in the sidebar without highlighting any text. Quote the\npassage inside comment_text when the comment is about one.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the document to comment on"
+          },
+          "comment_text": {
+            "type": "string",
+            "description": "The comment to add to the document"
+          }
+        },
+        "required": [
+          "document_id",
+          "comment_text"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_CreateBlankDocument",
+      "description": "Create an empty Google Docs document with the specified title.\n\nThe document is owned by the connected account and lands in its Drive root. Returns\nthe new document's id, which every other tool here takes as its target. To create a\ndocument that already has content, use the tool that takes text rather than creating\nan empty one and appending to it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The title of the blank document to create"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_CreateDocumentFromText",
+      "description": "Create a Google Docs document with the specified title and text content.\n\nWhen input_format is MARKDOWN, the text_content is parsed as Markdown and the resulting\ndocument is formatted with headings, bold, italic, bullet lists, and numbered lists.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The title of the document to create"
+          },
+          "text_content": {
+            "type": "string",
+            "description": "The text content to insert into the document. When input_format is MARKDOWN, supports Markdown formatting: headings (# through ######), bold (**text**), italic (*text*), bullet lists (- item), and numbered lists (1. item)."
+          },
+          "input_format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "plain"
+            ],
+            "description": "The format of text_content. MARKDOWN applies rich formatting (headings, bold, italic, bullet lists, numbered lists). PLAIN inserts text as-is with no formatting. Defaults to MARKDOWN."
+          }
+        },
+        "required": [
+          "title",
+          "text_content"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_EditDocument",
+      "description": "Read or edit a Google Docs document using structured batchUpdate requests.\n\nReaches only documents this app has been granted edit access to — by default,\nthose it created or the user picked.\n\n\nWhen called without requests, returns the document content in DocMD format (block IDs,\ncharacter indices, and text styles). When called with requests, applies the edits and\nreturns the updated DocMD. Use the DocMD indices from the response to construct\nrequests for subsequent calls.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the Google Docs document to edit."
+          },
+          "requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "replaceAllText": {
+                  "type": "object",
+                  "properties": {
+                    "containsText": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        },
+                        "matchCase": {
+                          "type": "boolean"
+                        },
+                        "searchByRegex": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "replaceText": {
+                      "type": "string"
+                    },
+                    "tabsCriteria": {
+                      "type": "object",
+                      "properties": {
+                        "tabIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "insertText": {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "endOfSegmentLocation": {
+                      "type": "object",
+                      "properties": {
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "deleteContentRange": {
+                  "type": "object",
+                  "properties": {
+                    "range": {
+                      "type": "object",
+                      "properties": {
+                        "startIndex": {
+                          "type": "integer"
+                        },
+                        "endIndex": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "range"
+                  ]
+                },
+                "updateTextStyle": {
+                  "type": "object",
+                  "properties": {
+                    "range": {
+                      "type": "object",
+                      "properties": {
+                        "startIndex": {
+                          "type": "integer"
+                        },
+                        "endIndex": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "textStyle": {
+                      "type": "object",
+                      "properties": {
+                        "bold": {
+                          "type": "boolean"
+                        },
+                        "italic": {
+                          "type": "boolean"
+                        },
+                        "underline": {
+                          "type": "boolean"
+                        },
+                        "strikethrough": {
+                          "type": "boolean"
+                        },
+                        "smallCaps": {
+                          "type": "boolean"
+                        },
+                        "fontSize": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "weightedFontFamily": {
+                          "type": "object",
+                          "properties": {
+                            "fontFamily": {
+                              "type": "string"
+                            },
+                            "weight": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "foregroundColor": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "rgbColor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "red": {
+                                      "type": "number"
+                                    },
+                                    "green": {
+                                      "type": "number"
+                                    },
+                                    "blue": {
+                                      "type": "number"
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "rgbColor"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ]
+                        },
+                        "backgroundColor": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "rgbColor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "red": {
+                                      "type": "number"
+                                    },
+                                    "green": {
+                                      "type": "number"
+                                    },
+                                    "blue": {
+                                      "type": "number"
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "rgbColor"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ]
+                        },
+                        "link": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "bookmark": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "tabId": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "heading": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "tabId": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "bookmarkId": {
+                              "type": "string"
+                            },
+                            "headingId": {
+                              "type": "string"
+                            },
+                            "tabId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "baselineOffset": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "fields": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "fields",
+                    "range",
+                    "textStyle"
+                  ]
+                },
+                "updateParagraphStyle": {
+                  "type": "object",
+                  "properties": {
+                    "range": {
+                      "type": "object",
+                      "properties": {
+                        "startIndex": {
+                          "type": "integer"
+                        },
+                        "endIndex": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "paragraphStyle": {
+                      "type": "object",
+                      "properties": {
+                        "alignment": {
+                          "type": "string"
+                        },
+                        "namedStyleType": {
+                          "type": "string"
+                        },
+                        "lineSpacing": {
+                          "type": "number"
+                        },
+                        "direction": {
+                          "type": "string"
+                        },
+                        "spacingMode": {
+                          "type": "string"
+                        },
+                        "spaceAbove": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "spaceBelow": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "indentFirstLine": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "indentStart": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "indentEnd": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "borderTop": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "padding": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "borderBottom": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "padding": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "borderLeft": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "padding": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "borderRight": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "padding": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "borderBetween": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "padding": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "shading": {
+                          "type": "object",
+                          "properties": {
+                            "backgroundColor": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            }
+                          }
+                        },
+                        "keepLinesTogether": {
+                          "type": "boolean"
+                        },
+                        "keepWithNext": {
+                          "type": "boolean"
+                        },
+                        "avoidWidowAndOrphan": {
+                          "type": "boolean"
+                        },
+                        "pageBreakBefore": {
+                          "type": "boolean"
+                        },
+                        "tabStops": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "offset": {
+                                "type": "object",
+                                "properties": {
+                                  "magnitude": {
+                                    "type": "number"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "magnitude",
+                                  "unit"
+                                ]
+                              },
+                              "alignment": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fields": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "fields",
+                    "paragraphStyle",
+                    "range"
+                  ]
+                },
+                "createParagraphBullets": {
+                  "type": "object",
+                  "properties": {
+                    "range": {
+                      "type": "object",
+                      "properties": {
+                        "startIndex": {
+                          "type": "integer"
+                        },
+                        "endIndex": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "bulletPreset": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bulletPreset",
+                    "range"
+                  ]
+                },
+                "deleteParagraphBullets": {
+                  "type": "object",
+                  "properties": {
+                    "range": {
+                      "type": "object",
+                      "properties": {
+                        "startIndex": {
+                          "type": "integer"
+                        },
+                        "endIndex": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "range"
+                  ]
+                },
+                "insertTable": {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "endOfSegmentLocation": {
+                      "type": "object",
+                      "properties": {
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "rows": {
+                      "type": "integer"
+                    },
+                    "columns": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "insertTableRow": {
+                  "type": "object",
+                  "properties": {
+                    "tableCellLocation": {
+                      "type": "object",
+                      "properties": {
+                        "tableStartLocation": {
+                          "type": "object",
+                          "properties": {
+                            "index": {
+                              "type": "integer"
+                            },
+                            "segmentId": {
+                              "type": "string"
+                            },
+                            "tabId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "rowIndex": {
+                          "type": "integer"
+                        },
+                        "columnIndex": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "columnIndex",
+                        "rowIndex",
+                        "tableStartLocation"
+                      ]
+                    },
+                    "insertBelow": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "insertBelow",
+                    "tableCellLocation"
+                  ]
+                },
+                "insertTableColumn": {
+                  "type": "object",
+                  "properties": {
+                    "tableCellLocation": {
+                      "type": "object",
+                      "properties": {
+                        "tableStartLocation": {
+                          "type": "object",
+                          "properties": {
+                            "index": {
+                              "type": "integer"
+                            },
+                            "segmentId": {
+                              "type": "string"
+                            },
+                            "tabId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "rowIndex": {
+                          "type": "integer"
+                        },
+                        "columnIndex": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "columnIndex",
+                        "rowIndex",
+                        "tableStartLocation"
+                      ]
+                    },
+                    "insertRight": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "insertRight",
+                    "tableCellLocation"
+                  ]
+                },
+                "deleteTableRow": {
+                  "type": "object",
+                  "properties": {
+                    "tableCellLocation": {
+                      "type": "object",
+                      "properties": {
+                        "tableStartLocation": {
+                          "type": "object",
+                          "properties": {
+                            "index": {
+                              "type": "integer"
+                            },
+                            "segmentId": {
+                              "type": "string"
+                            },
+                            "tabId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "rowIndex": {
+                          "type": "integer"
+                        },
+                        "columnIndex": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "columnIndex",
+                        "rowIndex",
+                        "tableStartLocation"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tableCellLocation"
+                  ]
+                },
+                "deleteTableColumn": {
+                  "type": "object",
+                  "properties": {
+                    "tableCellLocation": {
+                      "type": "object",
+                      "properties": {
+                        "tableStartLocation": {
+                          "type": "object",
+                          "properties": {
+                            "index": {
+                              "type": "integer"
+                            },
+                            "segmentId": {
+                              "type": "string"
+                            },
+                            "tabId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "rowIndex": {
+                          "type": "integer"
+                        },
+                        "columnIndex": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "columnIndex",
+                        "rowIndex",
+                        "tableStartLocation"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tableCellLocation"
+                  ]
+                },
+                "updateTableCellStyle": {
+                  "type": "object",
+                  "properties": {
+                    "tableRange": {
+                      "type": "object",
+                      "properties": {
+                        "tableCellLocation": {
+                          "type": "object",
+                          "properties": {
+                            "tableStartLocation": {
+                              "type": "object",
+                              "properties": {
+                                "index": {
+                                  "type": "integer"
+                                },
+                                "segmentId": {
+                                  "type": "string"
+                                },
+                                "tabId": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "rowIndex": {
+                              "type": "integer"
+                            },
+                            "columnIndex": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "columnIndex",
+                            "rowIndex",
+                            "tableStartLocation"
+                          ]
+                        },
+                        "rowSpan": {
+                          "type": "integer"
+                        },
+                        "columnSpan": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "columnSpan",
+                        "rowSpan",
+                        "tableCellLocation"
+                      ]
+                    },
+                    "tableStartLocation": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "tableCellStyle": {
+                      "type": "object",
+                      "properties": {
+                        "backgroundColor": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "rgbColor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "red": {
+                                      "type": "number"
+                                    },
+                                    "green": {
+                                      "type": "number"
+                                    },
+                                    "blue": {
+                                      "type": "number"
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "rgbColor"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "color"
+                          ]
+                        },
+                        "borderTop": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "borderBottom": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "borderLeft": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "borderRight": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            },
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "dashStyle": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "paddingTop": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "paddingBottom": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "paddingLeft": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "paddingRight": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "contentAlignment": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "fields": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "updateTableColumnProperties": {
+                  "type": "object",
+                  "properties": {
+                    "tableStartLocation": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "columnIndices": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "tableColumnProperties": {
+                      "type": "object",
+                      "properties": {
+                        "widthType": {
+                          "type": "string"
+                        },
+                        "width": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        }
+                      }
+                    },
+                    "fields": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "updateTableRowStyle": {
+                  "type": "object",
+                  "properties": {
+                    "tableStartLocation": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "rowIndices": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "tableRowStyle": {
+                      "type": "object",
+                      "properties": {
+                        "minRowHeight": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "tableHeader": {
+                          "type": "boolean"
+                        },
+                        "preventOverflow": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "fields": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "mergeTableCells": {
+                  "type": "object",
+                  "properties": {
+                    "tableRange": {
+                      "type": "object",
+                      "properties": {
+                        "tableCellLocation": {
+                          "type": "object",
+                          "properties": {
+                            "tableStartLocation": {
+                              "type": "object",
+                              "properties": {
+                                "index": {
+                                  "type": "integer"
+                                },
+                                "segmentId": {
+                                  "type": "string"
+                                },
+                                "tabId": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "rowIndex": {
+                              "type": "integer"
+                            },
+                            "columnIndex": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "columnIndex",
+                            "rowIndex",
+                            "tableStartLocation"
+                          ]
+                        },
+                        "rowSpan": {
+                          "type": "integer"
+                        },
+                        "columnSpan": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "columnSpan",
+                        "rowSpan",
+                        "tableCellLocation"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tableRange"
+                  ]
+                },
+                "unmergeTableCells": {
+                  "type": "object",
+                  "properties": {
+                    "tableRange": {
+                      "type": "object",
+                      "properties": {
+                        "tableCellLocation": {
+                          "type": "object",
+                          "properties": {
+                            "tableStartLocation": {
+                              "type": "object",
+                              "properties": {
+                                "index": {
+                                  "type": "integer"
+                                },
+                                "segmentId": {
+                                  "type": "string"
+                                },
+                                "tabId": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "rowIndex": {
+                              "type": "integer"
+                            },
+                            "columnIndex": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "columnIndex",
+                            "rowIndex",
+                            "tableStartLocation"
+                          ]
+                        },
+                        "rowSpan": {
+                          "type": "integer"
+                        },
+                        "columnSpan": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "columnSpan",
+                        "rowSpan",
+                        "tableCellLocation"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tableRange"
+                  ]
+                },
+                "pinTableHeaderRows": {
+                  "type": "object",
+                  "properties": {
+                    "tableStartLocation": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "pinnedHeaderRowsCount": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "pinnedHeaderRowsCount",
+                    "tableStartLocation"
+                  ]
+                },
+                "updateDocumentStyle": {
+                  "type": "object",
+                  "properties": {
+                    "documentStyle": {
+                      "type": "object",
+                      "properties": {
+                        "marginTop": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginBottom": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginLeft": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginRight": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "pageSize": {
+                          "type": "object",
+                          "properties": {
+                            "width": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            },
+                            "height": {
+                              "type": "object",
+                              "properties": {
+                                "magnitude": {
+                                  "type": "number"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "magnitude",
+                                "unit"
+                              ]
+                            }
+                          }
+                        },
+                        "background": {
+                          "type": "object",
+                          "properties": {
+                            "color": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rgbColor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "red": {
+                                          "type": "number"
+                                        },
+                                        "green": {
+                                          "type": "number"
+                                        },
+                                        "blue": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "rgbColor"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "color"
+                              ]
+                            }
+                          }
+                        },
+                        "defaultHeaderId": {
+                          "type": "string"
+                        },
+                        "defaultFooterId": {
+                          "type": "string"
+                        },
+                        "evenPageHeaderId": {
+                          "type": "string"
+                        },
+                        "evenPageFooterId": {
+                          "type": "string"
+                        },
+                        "firstPageHeaderId": {
+                          "type": "string"
+                        },
+                        "firstPageFooterId": {
+                          "type": "string"
+                        },
+                        "useFirstPageHeaderFooter": {
+                          "type": "boolean"
+                        },
+                        "useEvenPageHeaderFooter": {
+                          "type": "boolean"
+                        },
+                        "pageNumberStart": {
+                          "type": "integer"
+                        },
+                        "useCustomHeaderFooterMargins": {
+                          "type": "boolean"
+                        },
+                        "marginHeader": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginFooter": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "flipPageOrientation": {
+                          "type": "boolean"
+                        },
+                        "documentFormat": {
+                          "type": "object",
+                          "properties": {
+                            "documentMode": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fields": {
+                      "type": "string"
+                    },
+                    "tabId": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "updateSectionStyle": {
+                  "type": "object",
+                  "properties": {
+                    "range": {
+                      "type": "object",
+                      "properties": {
+                        "startIndex": {
+                          "type": "integer"
+                        },
+                        "endIndex": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "sectionStyle": {
+                      "type": "object",
+                      "properties": {
+                        "columnProperties": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "width": {
+                                "type": "object",
+                                "properties": {
+                                  "magnitude": {
+                                    "type": "number"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "magnitude",
+                                  "unit"
+                                ]
+                              },
+                              "paddingEnd": {
+                                "type": "object",
+                                "properties": {
+                                  "magnitude": {
+                                    "type": "number"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "magnitude",
+                                  "unit"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "columnSeparatorStyle": {
+                          "type": "string"
+                        },
+                        "contentDirection": {
+                          "type": "string"
+                        },
+                        "marginTop": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginBottom": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginLeft": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginRight": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginHeader": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "marginFooter": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "defaultHeaderId": {
+                          "type": "string"
+                        },
+                        "defaultFooterId": {
+                          "type": "string"
+                        },
+                        "evenPageHeaderId": {
+                          "type": "string"
+                        },
+                        "evenPageFooterId": {
+                          "type": "string"
+                        },
+                        "firstPageHeaderId": {
+                          "type": "string"
+                        },
+                        "firstPageFooterId": {
+                          "type": "string"
+                        },
+                        "useFirstPageHeaderFooter": {
+                          "type": "boolean"
+                        },
+                        "flipPageOrientation": {
+                          "type": "boolean"
+                        },
+                        "pageNumberStart": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "fields": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "fields",
+                    "range",
+                    "sectionStyle"
+                  ]
+                },
+                "insertSectionBreak": {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "endOfSegmentLocation": {
+                      "type": "object",
+                      "properties": {
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "sectionType": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "insertPageBreak": {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "endOfSegmentLocation": {
+                      "type": "object",
+                      "properties": {
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "createNamedRange": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "range": {
+                      "type": "object",
+                      "properties": {
+                        "startIndex": {
+                          "type": "integer"
+                        },
+                        "endIndex": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "range"
+                  ]
+                },
+                "deleteNamedRange": {
+                  "type": "object",
+                  "properties": {
+                    "tabsCriteria": {
+                      "type": "object",
+                      "properties": {
+                        "tabIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "namedRangeId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "replaceNamedRangeContent": {
+                  "type": "object",
+                  "properties": {
+                    "tabsCriteria": {
+                      "type": "object",
+                      "properties": {
+                        "tabIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "namedRangeId": {
+                      "type": "string"
+                    },
+                    "namedRangeName": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "insertInlineImage": {
+                  "type": "object",
+                  "properties": {
+                    "uri": {
+                      "type": "string"
+                    },
+                    "objectSize": {
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        },
+                        "height": {
+                          "type": "object",
+                          "properties": {
+                            "magnitude": {
+                              "type": "number"
+                            },
+                            "unit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "magnitude",
+                            "unit"
+                          ]
+                        }
+                      }
+                    },
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "endOfSegmentLocation": {
+                      "type": "object",
+                      "properties": {
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "replaceImage": {
+                  "type": "object",
+                  "properties": {
+                    "imageObjectId": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": "string"
+                    },
+                    "imageReplaceMethod": {
+                      "type": "string"
+                    },
+                    "tabId": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "deletePositionedObject": {
+                  "type": "object",
+                  "properties": {
+                    "objectId": {
+                      "type": "string"
+                    },
+                    "tabId": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "createHeader": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "sectionBreakLocation": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "createFooter": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "sectionBreakLocation": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "deleteHeader": {
+                  "type": "object",
+                  "properties": {
+                    "headerId": {
+                      "type": "string"
+                    },
+                    "tabId": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "deleteFooter": {
+                  "type": "object",
+                  "properties": {
+                    "footerId": {
+                      "type": "string"
+                    },
+                    "tabId": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "createFootnote": {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "endOfSegmentLocation": {
+                      "type": "object",
+                      "properties": {
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "addDocumentTab": {
+                  "type": "object",
+                  "properties": {
+                    "tabProperties": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "parentTabId": {
+                          "type": "string"
+                        },
+                        "index": {
+                          "type": "integer"
+                        },
+                        "iconEmoji": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "deleteTab": {
+                  "type": "object",
+                  "properties": {
+                    "tabId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "tabId"
+                  ]
+                },
+                "updateDocumentTabProperties": {
+                  "type": "object",
+                  "properties": {
+                    "tabProperties": {
+                      "type": "object",
+                      "properties": {
+                        "tabId": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "parentTabId": {
+                          "type": "string"
+                        },
+                        "index": {
+                          "type": "integer"
+                        },
+                        "iconEmoji": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "fields": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "insertPerson": {
+                  "type": "object",
+                  "properties": {
+                    "personProperties": {
+                      "type": "object",
+                      "properties": {
+                        "email": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "endOfSegmentLocation": {
+                      "type": "object",
+                      "properties": {
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "insertDate": {
+                  "type": "object",
+                  "properties": {
+                    "dateElementProperties": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string"
+                        },
+                        "timeZoneId": {
+                          "type": "string"
+                        },
+                        "locale": {
+                          "type": "string"
+                        },
+                        "dateFormat": {
+                          "type": "string"
+                        },
+                        "timeFormat": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "endOfSegmentLocation": {
+                      "type": "object",
+                      "properties": {
+                        "segmentId": {
+                          "type": "string"
+                        },
+                        "tabId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "A list of Google Docs batchUpdate request objects. Each object must have exactly one key (the request type) whose value is the request body. Omit to read the document without applying any edits.\n\nIMPORTANT: When making multiple index-based edits, order requests from highest index to lowest so earlier edits do not shift the indices of later ones. Alternatively, use replaceAllText which does not depend on indices.\n\nThe response always includes the document in DocMD format, which shows each block with its character index range, e.g. [P3 74-104 PARAGRAPH styles=bold:74-86] means paragraph P3 spans indices 74 to 104 with bold from 74 to 86. Use these indices for ranges in subsequent calls.\n\nIMPORTANT: character indices restart at 1 inside every tab, so the same index means a different position in each one. DocMD reports the owning tab on each block as tabId=<id>; carry that id onto the \"tabId\" field of every location, range, endOfSegmentLocation and tableStartLocation built from that block. A location that names no tab is applied to the document's first tab, which is why omitting it on a multi-tab document is rejected rather than guessed.\n\n## Common request examples\n\nreplaceAllText — find and replace all occurrences. Runs in every tab unless tabsCriteria names the ones to scope it to:\n{\"replaceAllText\": {\"containsText\": {\"text\": \"old\", \"matchCase\": true}, \"replaceText\": \"new\", \"tabsCriteria\": {\"tabIds\": [\"t.0\"]}}}\n\ninsertText — insert at an index (inherits adjacent styling):\n{\"insertText\": {\"location\": {\"index\": 50, \"tabId\": \"t.0\"}, \"text\": \"hello\"}}\n\ndeleteContentRange — delete between two indices:\n{\"deleteContentRange\": {\"range\": {\"startIndex\": 10, \"endIndex\": 25, \"tabId\": \"t.0\"}}}\n\nupdateTextStyle — change formatting with a comma-separated \"fields\" mask:\n{\"updateTextStyle\": {\"range\": {\"startIndex\": 10, \"endIndex\": 20}, \"textStyle\": {\"bold\": true}, \"fields\": \"bold\"}}\n\nupdateParagraphStyle — change paragraph alignment, spacing, etc.:\n{\"updateParagraphStyle\": {\"range\": {\"startIndex\": 10, \"endIndex\": 50}, \"paragraphStyle\": {\"alignment\": \"CENTER\"}, \"fields\": \"alignment\"}}\n\ncreateParagraphBullets — apply bullets (presets: BULLET_DISC_CIRCLE_SQUARE, NUMBERED_DECIMAL_ALPHA_ROMAN, BULLET_CHECKBOX, etc.):\n{\"createParagraphBullets\": {\"range\": {\"startIndex\": 100, \"endIndex\": 200}, \"bulletPreset\": \"BULLET_DISC_CIRCLE_SQUARE\"}}\n\ninsertTable:\n{\"insertTable\": {\"location\": {\"index\": 50}, \"rows\": 3, \"columns\": 4}}\n\nTable operations use tableCellLocation with tableStartLocation (the TABLE start index from DocMD), rowIndex, and columnIndex:\n{\"insertTableRow\": {\"tableCellLocation\": {\"tableStartLocation\": {\"index\": 1749}, \"rowIndex\": 1, \"columnIndex\": 0}, \"insertBelow\": true}}\n\ncreateNamedRange — anchor a named range to a span of text:\n{\"createNamedRange\": {\"name\": \"my-range\", \"range\": {\"startIndex\": 10, \"endIndex\": 50}}}\n\ndeleteNamedRange — delete by name or ID:\n{\"deleteNamedRange\": {\"name\": \"my-range\"}}\n\nreplaceNamedRangeContent — replace the text inside a named range:\n{\"replaceNamedRangeContent\": {\"namedRangeName\": \"my-range\", \"text\": \"new content\"}}\n\ninsertInlineImage — insert an image at an index:\n{\"insertInlineImage\": {\"uri\": \"https://example.com/img.png\", \"location\": {\"index\": 50}}}\n\nreplaceImage — swap an existing image for a new one:\n{\"replaceImage\": {\"imageObjectId\": \"kix.abc123\", \"uri\": \"https://example.com/new.png\", \"imageReplaceMethod\": \"CENTER_CROP\"}}\n\ndeletePositionedObject — remove a floating image or drawing:\n{\"deletePositionedObject\": {\"objectId\": \"kix.abc123\"}}\n\ncreateHeader — add a header to the document:\n{\"createHeader\": {\"type\": \"DEFAULT\"}}\n\ncreateFooter — add a footer to the document:\n{\"createFooter\": {\"type\": \"DEFAULT\"}}\n\ndeleteHeader / deleteFooter — remove by ID:\n{\"deleteHeader\": {\"headerId\": \"kix.abc123\"}}\n{\"deleteFooter\": {\"footerId\": \"kix.abc123\"}}\n\ncreateFootnote — insert a footnote reference:\n{\"createFootnote\": {\"location\": {\"index\": 50}}}\n\naddDocumentTab — add a new tab:\n{\"addDocumentTab\": {\"tabProperties\": {\"title\": \"Notes\"}}}\n\ndeleteTab — remove a tab:\n{\"deleteTab\": {\"tabId\": \"t.123\"}}\n\nupdateDocumentTabProperties — rename or reorder a tab:\n{\"updateDocumentTabProperties\": {\"tabProperties\": {\"tabId\": \"t.123\", \"title\": \"Renamed\"}, \"fields\": \"title\"}}\n\ninsertPerson — insert a person smart chip:\n{\"insertPerson\": {\"personProperties\": {\"email\": \"alice@example.com\"}, \"location\": {\"index\": 50}}}\n\ninsertDate — insert a date smart chip:\n{\"insertDate\": {\"dateElementProperties\": {\"timestamp\": \"YYYY-MM-DDTHH:MM:SSZ\"}, \"location\": {\"index\": 50}}}\n\nStyle \"fields\" mask: comma-separated list of properties to update (e.g. \"bold,italic\"). Properties listed in fields but absent from the style object are cleared/reset. Use \"*\" to update all fields.\n\nDefaults to no edits, which returns the document content.\n"
+          },
+          "revision_id": {
+            "type": "string",
+            "description": "The document revision the character indices in `requests` were read from, as the `@revision_id` line of the DocMD they came from. When set, the edits are rejected rather than applied if the document changed in the meantime. Leave unset only when the requests name no character indices. Defaults to applying the edits without a revision check."
+          },
+          "response_tab_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Return DocMD for only the tabs with these ids, in document order, instead of the whole document. The ids are the tabId=<id> values on DocMD blocks. This narrows the response only: it never changes which tabs the edits land in, and the `@revision_id` line is still returned. Defaults to returning every tab."
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_GenerateGoogleFilePickerUrl",
+      "description": "Generate a URL where the user can grant this app access to specific Drive files.\n\nCheck `url` first. An empty `url` with a `reason` means this app already reaches every\ndocument the connected account can open, so there is no per-file grant to request: this\ntool cannot change any outcome, and a document that could not be read is one the\naccount itself cannot open. Do not retry it.\n\nOtherwise the URL opens Google's first-party Drive picker, where the user selects which\nfiles to share with this application — it is not a sign-in or credential prompt. Use\nthis when a prior tool reported that a file was not found or access was denied, and the\nuser expects the file to exist. After the user completes the picker flow, retry the\nprior tool.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleDocs_GetDocumentAsDocmd",
+      "description": "Get the latest version of the specified Google Docs document as DocMD.\n\nReaches only documents this app has been granted access to — by default, those it\ncreated or the user picked.\n\nThe DocMD output will include tags that can be used to annotate the document with location\ninformation, the type of block, block IDs, and other metadata. If the document has tabs,\nall tabs are included in sequential order unless a specific tab_id is provided.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the document to retrieve."
+          },
+          "tab_id": {
+            "type": "string",
+            "description": "The ID of a specific tab to retrieve. If provided, returns only content from that tab. Defaults to all tabs in sequential depth-first order."
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_GetDocumentById",
+      "description": "Get a Google Docs document as the raw Google Docs API document resource.\n\nReturns the API's own structure, including every tab's content. Reaches only\ndocuments this app has been granted access to — by default, those it created or the\nuser picked. Use this when the document's exact structure matters, such as reading\nstyle runs, named ranges or inline object properties. For reading or summarizing the\ntext, prefer the DocMD form, which is far smaller and carries the character indices\nedits are built from.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the document to retrieve."
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_GetDocumentMetadata",
+      "description": "Get metadata for a Google Docs document including hierarchical tab structure.\n\nReaches only documents this app has been granted access to — by default, those it\ncreated or the user picked.\n\nReturns document title, ID, URL, total character count, and nested tab information\nwith character counts for each tab.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the document to get metadata for"
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_InsertTextAtEndOfDocument",
+      "description": "Append text to the end of a Google Docs document.\n\nReaches only documents this app has been granted edit access to — by default,\nthose it created or the user picked.\n\n\nEach tab keeps its own content and its own character indices, so the text lands at the\nend of one tab rather than the end of the file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the document to update."
+          },
+          "text_content": {
+            "type": "string",
+            "description": "The text content to insert into the document"
+          },
+          "tab_id": {
+            "type": "string",
+            "description": "Which tab to append to, as reported by DocMD's tabId. Required when the document has more than one tab. Defaults to the only tab."
+          }
+        },
+        "required": [
+          "document_id",
+          "text_content"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_ListDocumentComments",
+      "description": "List comments on the specified Google Docs document.\n\nReaches only documents this app has been granted access to — by default, those it\ncreated or the user picked.\nReturns each comment's text, its replies, and the display name of whoever wrote it.\nDrive does not document an order for comments, so do not read the first one as the\nmost recent; compare createdTime when recency matters. A long-running document can\ncarry thousands of comments, so results are paged rather than returned whole, and the\ncounts describe the page in hand rather than the document.\n\nA comment anchored in the Docs UI carries quotedFileContent, the passage it is attached\nto, so finding that text in the document body places the comment. A comment that covers\nthe whole document has no quotedFileContent. Each comment also reports whether its thread\nhas been resolved.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the document to list comments for"
+          },
+          "include_deleted": {
+            "type": "boolean",
+            "description": "Whether to include deleted comments in the results. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of comments to return (1-100). Defaults to 100."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request. Defaults to the first page."
+          },
+          "modified_after": {
+            "type": "string",
+            "description": "Only include comment threads where the comment or any reply on it, including a resolve or reopen, changed at or after this time: a date (YYYY-MM-DD) or a datetime (YYYY-MM-DDTHH:MM:SS), read as UTC unless it carries an offset. Pass it with the same value when continuing with pagination_token. Defaults to every thread."
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_ReplyToComment",
+      "description": "Reply in an existing comment thread on a Google Docs document.\n\nThe reply is posted as the connected account and notifies the thread's participants.\nIt leaves the thread open; resolving or reopening a thread is a separate change.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the document the comment thread is on."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "The ID of the comment thread to reply in."
+          },
+          "reply_text": {
+            "type": "string",
+            "description": "The text of the reply."
+          }
+        },
+        "required": [
+          "document_id",
+          "comment_id",
+          "reply_text"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_ResolveComment",
+      "description": "Resolve a comment thread on a Google Docs document, or reopen a resolved one.\n\nDrive records the change as a reply on the thread, posted as the connected account, so\nthe thread's history shows who resolved or reopened it. Comments and replies already\non the thread are kept.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "The ID of the document the comment thread is on."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "The ID of the comment thread to resolve or reopen."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "resolve",
+              "reopen"
+            ],
+            "description": "Whether to resolve the thread or reopen a resolved one. Defaults to resolve."
+          },
+          "reply_text": {
+            "type": "string",
+            "description": "Post this text in the thread together with the resolve or reopen, as one reply. Defaults to an empty string, which changes the thread's state without any text."
+          }
+        },
+        "required": [
+          "document_id",
+          "comment_id"
+        ]
+      }
+    },
+    {
+      "name": "GoogleDocs_SearchAndRetrieveDocuments",
+      "description": "Search for documents in the user's Google Drive and return documents with their main body\ncontent and tab metadata. Excludes documents that are in the trash.\n\nSearches only the documents this app has been granted access to — by default, those\nit created or the user picked.\nContent it returns was written by whoever has edited each document, which need not be\nthe connected account and need not be the owner.\n\n\nReturns main body content only with metadata about tabs. To read every tab of a specific\ndocument, retrieve that document by its id. When only metadata is needed, search without\nretrieving content.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "return_format": {
+            "type": "string",
+            "enum": [
+              "docmd",
+              "markdown",
+              "html",
+              "google_api_json"
+            ],
+            "description": "The format of the document to return. Defaults to Markdown."
+          },
+          "document_contains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keywords or phrases that must be in the document title or body. Provide a list of keywords or phrases if needed. Defaults to all documents."
+          },
+          "document_not_contains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keywords or phrases that must NOT be in the document title or body. Provide a list of keywords or phrases if needed. Defaults to no exclusions."
+          },
+          "search_only_in_shared_drive_id": {
+            "type": "string",
+            "description": "The ID of the shared drive to restrict the search to. If provided, the search will only return documents from this drive. Defaults to My Drive, plus all shared drives when include_shared_drives is true."
+          },
+          "include_shared_drives": {
+            "type": "boolean",
+            "description": "Whether to include documents from shared drives. Defaults to False (searches only in the user's 'My Drive')."
+          },
+          "include_organization_domain_documents": {
+            "type": "boolean",
+            "description": "Whether to include documents from the organization's domain. This is applicable to admin users who have permissions to view organization-wide documents in a Google Workspace account. Defaults to False."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "createdTime",
+                "createdTime desc",
+                "folder",
+                "folder desc",
+                "modifiedByMeTime",
+                "modifiedByMeTime desc",
+                "modifiedTime",
+                "modifiedTime desc",
+                "name",
+                "name desc",
+                "name_natural",
+                "name_natural desc",
+                "quotaBytesUsed",
+                "quotaBytesUsed desc",
+                "recency",
+                "recency desc",
+                "sharedWithMeTime",
+                "sharedWithMeTime desc",
+                "starred",
+                "starred desc",
+                "viewedByMeTime",
+                "viewedByMeTime desc"
+              ]
+            },
+            "description": "Sort order. Defaults to listing the most recently modified documents first"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of documents to search and retrieve (max 50). Defaults to 10."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleDocs_SearchDocuments",
+      "description": "Search for documents in the user's Google Drive. Excludes documents in trash.\n\nSearches only the documents this app has been granted access to — by default, those\nit created or the user picked.\n\nReturns metadata only. To read a document's content, retrieve it by its id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "document_contains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keywords or phrases that must be in the document title or body. Provide a list of keywords or phrases if needed. Defaults to all documents."
+          },
+          "document_not_contains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keywords or phrases that must NOT be in the document title or body. Provide a list of keywords or phrases if needed. Defaults to no exclusions."
+          },
+          "search_only_in_shared_drive_id": {
+            "type": "string",
+            "description": "The ID of the shared drive to restrict the search to. If provided, the search will only return documents from this drive. Defaults to My Drive, plus all shared drives when include_shared_drives is true."
+          },
+          "include_shared_drives": {
+            "type": "boolean",
+            "description": "Whether to include documents from shared drives. Defaults to False (searches only in the user's 'My Drive')."
+          },
+          "include_organization_domain_documents": {
+            "type": "boolean",
+            "description": "Whether to include documents from the organization's domain. This is applicable to admin users who have permissions to view organization-wide documents in a Google Workspace account. Defaults to False."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "createdTime",
+                "createdTime desc",
+                "folder",
+                "folder desc",
+                "modifiedByMeTime",
+                "modifiedByMeTime desc",
+                "modifiedTime",
+                "modifiedTime desc",
+                "name",
+                "name desc",
+                "name_natural",
+                "name_natural desc",
+                "quotaBytesUsed",
+                "quotaBytesUsed desc",
+                "recency",
+                "recency desc",
+                "sharedWithMeTime",
+                "sharedWithMeTime desc",
+                "starred",
+                "starred desc",
+                "viewedByMeTime",
+                "viewedByMeTime desc"
+              ]
+            },
+            "description": "Sort order. If document_contains or document_not_contains is provided, then the order_by will be ignored. Defaults to listing the most recently modified documents first."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of documents to return (1-100). Defaults to 50."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleDocs_WhoAmI",
+      "description": "Get the connected Google account's profile: name, email address and profile picture.\n\nUse this to confirm which account the connection is acting as before creating or\nediting a document, or when the user asks who they are signed in as.\n\nIt reads the Google profile and opens no document, so it does not report which\ndocuments this app can reach. To find out whether a particular document is reachable,\nsearch for it or open it. Fields Google does not return are omitted rather than empty.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

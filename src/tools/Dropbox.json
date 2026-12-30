@@ -1,0 +1,92 @@
+{
+  "app": "Dropbox",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Dropbox_DownloadFile",
+      "description": "Download the specified file.\n\nNote: either one of `file_path` or `file_id` must be provided.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "The path of the file to download. E.g. '/AcmeInc/Reports/Q1_2025.txt'. Defaults to finding the file by file_id."
+          },
+          "file_id": {
+            "type": "string",
+            "description": "The ID of the file to download. E.g. 'id:a4ayc_80_OEAAAAAAAAAYa'. Defaults to finding the file by file_path."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Dropbox_ListFolderItems",
+      "description": "Provide a dictionary containing the list of items in the specified folder path.\n\nNote 1: when paginating, it is not necessary to provide any other argument besides the cursor.\nNote 2: when paginating, any given item (file or folder) may be returned in multiple pages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "The path to the folder to list the contents of. E.g. '/AcmeInc/Reports'. Defaults to an empty string (list items in the Dropbox root folder)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of items to return, up to 2000. Defaults to 100."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The cursor token for the next page of results. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Dropbox_SearchItems",
+      "description": "Return a list of items in the specified folder path matching the search criteria.\n\nNote 1: the Dropbox API will return up to 10,000 (ten thousand) items cumulatively across\nmultiple pagination requests using the cursor token.\nNote 2: when paginating, it is not necessary to provide any other argument besides the cursor.\nNote 3: when paginating, any given item (file or folder) may be returned in multiple pages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "The keywords to search for. E.g. 'quarterly report'. Maximum length allowed by the Dropbox API is 1000 characters. "
+          },
+          "search_in_folder_path": {
+            "type": "string",
+            "description": "Restricts the search to the specified folder path. E.g. '/AcmeInc/Reports'. Defaults to the entire Dropbox."
+          },
+          "filter_by_category": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "image",
+                "document",
+                "pdf",
+                "spreadsheet",
+                "presentation",
+                "audio",
+                "video",
+                "folder",
+                "paper"
+              ]
+            },
+            "description": "Restricts the search to the specified category(ies) of items. Defaults to all categories."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of items to return, up to 1000. Defaults to 100."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The cursor token for the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2665 @@
+{
+  "app": "MicrosoftOutlookMail",
+  "version": "5.5.5",
+  "tools": [
+    {
+      "name": "MicrosoftOutlookMail_CheckSharedMailboxCapabilities",
+      "description": "Check which provided mailboxes are reachable via shared mailbox APIs.\n\nThis is a capability checker, not an Exchange permission inventory. It\nverifies whether each provided mailbox can be reached through a cheap,\nread-only Graph call. When checking multiple mailboxes, pass them together\nin one ``owner_emails`` list so results can be deduplicated and rate-limited\nconsistently. Microsoft Graph does not expose exact ``Send As`` vs ``Send\non behalf`` permissions, so the response names that limitation explicitly\ninstead of guessing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Mailbox addresses to check. Use exact email addresses or UPNs. Pass all candidate mailboxes in this single list instead of calling the tool once per mailbox, at most 50 addresses per call, duplicates and invalid ones included. This tool performs read-only Graph probes and returns one result per address."
+          }
+        },
+        "required": [
+          "owner_emails"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_CreateForwardDraft",
+      "description": "Create a forward of an existing Outlook email, with its attachments, as an unsent draft.\n\nRecipients are optional, but the draft needs one before it can be sent. Returns the draft;\nits message_id is the draft's own id, used to revise or send it later.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to forward."
+          },
+          "body": {
+            "type": "string",
+            "description": "A note placed above the quoted original. Defaults to an empty string, which adds no note."
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to forward to. Defaults to no recipients, so the draft can be addressed later."
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to copy. Addresses already on to_recipients are skipped. Defaults to copying nobody."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to blind-copy. Defaults to blind-copying nobody."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "The content type of body. Defaults to plain text."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_CreateMailFolder",
+      "description": "Create a mail folder in the user's own Outlook mailbox, to keep related messages together.\n\nThe folder is created in the signed-in user's own mailbox, and in no other:\nthis tool cannot reach a mailbox named by address, whether a team mailbox or\nanother person's.\nSafe to call for a folder that may already exist: an existing folder of the\nsame name under the same parent is returned instead of a duplicate. A\nparent_folder that names no folder in the mailbox creates nothing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name for the new folder, as it should read in Outlook. Surrounding whitespace is trimmed; the trimmed name is what gets created."
+          },
+          "parent_folder": {
+            "type": "string",
+            "description": "The folder to create this one inside, given as the word inbox or archive, or as a folder_id taken from a mail-folder listing of this mailbox. A display name or a path is refused: one display name can belong to several folders, and proving which one was meant costs a read of every folder in the mailbox, so the parent is named exactly or the request is declined. Defaults to the top level of the mailbox."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_CreateReplyDraft",
+      "description": "Create a reply or reply-all draft for an existing Outlook email without sending it.\n\nThe draft is threaded to the original message and saved to the Drafts folder,\nso it can be reviewed, edited, and sent later. For a reply-all, the original\nrecipients (excluding the mailbox owner) are populated automatically. Use\ncc_add to copy someone in on the draft, including someone who was never on\nthe thread, and cc_remove to take somebody off the copied line; who the\nreply is addressed to is the thread's own and reply_type decides it. This\ntool never sends the email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to create a reply draft for"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the reply draft"
+          },
+          "reply_type": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "reply_all"
+            ],
+            "description": "Specify reply to draft a reply to only the sender, or reply_all to draft a reply to all recipients. Defaults to reply."
+          },
+          "cc_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to copy on the reply draft, in addition to whoever Outlook already copied. On a reply to all recipients Outlook copies the thread's other participants, and they stay copied; this only adds. Each address is copied once, and an address the draft already addresses is left addressed rather than also copied, so nobody receives the reply twice. Defaults to copying nobody new."
+          },
+          "cc_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to take off the reply draft's copied line. Anyone Outlook copied and this does not name stays copied; an address that is not on the copied line is ignored. An address the draft addresses cannot be taken off it, since reply_type decides that line, so naming one is refused and no draft is kept. Defaults to removing nobody."
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to blind-copy on the reply draft. This does not remove an address from To or Cc: it remains visible to other recipients if it is also on either line, including through cc_add. To move someone from Cc to Bcc, include them in cc_remove and bcc, not cc_add; an address on To cannot be hidden through bcc. Outlook never blind-copies anyone on a reply, so this is the whole line rather than a change to one. Defaults to blind-copying nobody."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "How body is read. Plain text reaches the recipient as the characters supplied, line breaks and angle brackets included; html reads body as markup, so tags in it render instead of being shown. A reply draft is always stored as an HTML document because the quoted original is one, so this decides how body is read rather than what is stored. Defaults to plain text."
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Files to attach. Put each file's local path in 'source' as file:///absolute/path; the client substitutes the bytes, so never put base64 or file contents there. filename and mime_type are read from the file when omitted. The files may total 25 MB. Defaults to no attachments."
+          }
+        },
+        "required": [
+          "message_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_CreateSharedMailboxForwardDraft",
+      "description": "Create a forward of an email in a shared or delegated mailbox, with its attachments, as an unsent draft.\n\nSaved to that mailbox's Drafts folder, from the shared mailbox address. Recipients are\noptional, but the draft needs one before it can be sent.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "Shared or delegated mailbox to create the draft in, as a UPN (local-part@verified-domain)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to forward."
+          },
+          "body": {
+            "type": "string",
+            "description": "Note placed above the quoted original. Defaults to an empty string, which adds no note."
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to forward to. Defaults to no recipients, so the draft can be addressed later."
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to copy. Addresses already on to_recipients are skipped. Defaults to copying nobody."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to blind-copy. Defaults to blind-copying nobody."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "Content type of body. Defaults to plain text."
+          }
+        },
+        "required": [
+          "owner_email",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_CreateSharedMailboxMailFolder",
+      "description": "Create a mail folder in a shared or delegated mailbox, to keep related messages together.\n\nCreates the folder in the mailbox `owner_email` names, which is what a\nrequest for a folder in a team mailbox, or in another person's, asks for.\nThe folder id it returns addresses that mailbox only. Safe to call for a folder that may\nalready exist: an existing folder of the same name under the same parent is\nreturned instead of a duplicate. A parent_folder that names no folder in\nthat mailbox creates nothing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox to create the folder in. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide the exact mailbox email address."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name for the new folder, as it should read in Outlook. Surrounding whitespace is trimmed; the trimmed name is what gets created."
+          },
+          "parent_folder": {
+            "type": "string",
+            "description": "The folder to create this one inside, given as the word inbox or archive, or as a folder_id taken from a mail-folder listing of the owner_email mailbox. A display name or a path is refused: one display name can belong to several folders, and proving which one was meant costs a read of every folder in the mailbox, so the parent is named exactly or the request is declined. Defaults to the top level of that mailbox."
+          }
+        },
+        "required": [
+          "owner_email",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_CreateSharedMailboxReplyDraft",
+      "description": "Create a reply or reply-all draft in a shared or delegated mailbox without sending it.\n\nThe draft is threaded to the original message and saved to the mailbox's\nDrafts folder, so it can be reviewed, edited, and sent later. For a\nreply-all, the original recipients (excluding the mailbox owner) are\npopulated automatically. Use cc_add to copy someone in on the draft,\nincluding someone who was never on the thread, and cc_remove to take\nsomebody off the copied line; who the reply is addressed to is the thread's\nown and reply_type decides it. This tool never sends the email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address to create the reply draft in. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to create a reply draft for"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the reply draft"
+          },
+          "reply_type": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "reply_all"
+            ],
+            "description": "Specify reply to draft a reply to only the sender, or reply_all to draft a reply to all recipients. Defaults to reply."
+          },
+          "cc_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to copy on the reply draft, in addition to whoever Outlook already copied. On a reply to all recipients Outlook copies the thread's other participants, and they stay copied; this only adds. Each address is copied once, and an address the draft already addresses is left addressed rather than also copied, so nobody receives the reply twice. Defaults to copying nobody new."
+          },
+          "cc_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to take off the reply draft's copied line. Anyone Outlook copied and this does not name stays copied; an address that is not on the copied line is ignored. An address the draft addresses cannot be taken off it, since reply_type decides that line, so naming one is refused and no draft is kept. Defaults to removing nobody."
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to blind-copy on the reply draft. A blind-copied address receives the reply, once it is sent, without appearing on any other recipient's copy of it. Outlook never blind-copies anyone on a reply, so this is the whole line rather than a change to one. Defaults to blind-copying nobody."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "How body is read. Plain text reaches the recipient as the characters supplied, line breaks and angle brackets included; html reads body as markup, so tags in it render instead of being shown. A reply draft is always stored as an HTML document because the quoted original is one, so this decides how body is read rather than what is stored. Defaults to plain text."
+          }
+        },
+        "required": [
+          "owner_email",
+          "message_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_DeleteCategory",
+      "description": "Delete a category (label or tag) from the user's own Outlook mailbox and take it off every\nemail that carries it, in every folder.\n\nThe category is deleted only once no email carries it. Up to 50 emails per call; a bigger\njob is refused before anything changes. Running it again finishes a call that stopped\nshort. Calendar events and bounce reports keep the name. Taking a category off emails\nwhile keeping it is not this call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "The category, as its name or its category_id from the category list. A name matches ignoring case and surrounding spaces, and one that matches several categories is refused with their ids."
+          },
+          "count_only": {
+            "type": "boolean",
+            "description": "Change nothing; report what would change and list the email ids, to batch a job over 50. Defaults to False."
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_DeleteMailRule",
+      "description": "Delete one Inbox rule (filter) from the user's own Outlook mailbox by its rule_id. Cannot\nbe undone.\n\nMail the rule already filed stays where it is, and later rules move up one place. To pause\na rule, switch it off instead. Returns the deleted rule's id, name and position.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "description": "The rule to delete, as the rule listing reports it."
+          }
+        },
+        "required": [
+          "rule_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ForwardMessage",
+      "description": "Forward an existing email in Outlook, with its attachments, and send it immediately.\n\nAt least one recipient is required across to_recipients, cc_recipients and bcc_recipients.\nReturns the forward's message_id, its conversation_id (the original thread's) and how many\naddresses it reached.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to forward."
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to forward to. Pass an empty list to send only to cc_recipients or bcc_recipients."
+          },
+          "body": {
+            "type": "string",
+            "description": "A note placed above the quoted original. Defaults to an empty string, which adds no note."
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to copy. Addresses already on to_recipients are skipped. Defaults to copying nobody."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to blind-copy. Defaults to blind-copying nobody."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "The content type of body. Defaults to plain text."
+          }
+        },
+        "required": [
+          "message_id",
+          "to_recipients"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ForwardSharedMailboxMessage",
+      "description": "Forward an email in a shared or delegated mailbox, with its attachments, and send it immediately.\n\nSent from the shared mailbox address, not the signed-in user's own.\nAt least one of to_recipients, cc_recipients or bcc_recipients must be non-empty.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "Shared or delegated mailbox to forward from, as a UPN (local-part@verified-domain)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to forward."
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to forward to. Pass an empty list to send only to cc_recipients or bcc_recipients."
+          },
+          "body": {
+            "type": "string",
+            "description": "Note placed above the quoted original. Defaults to an empty string, which adds no note."
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to copy. Addresses already on to_recipients are skipped. Defaults to copying nobody."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to blind-copy. Defaults to blind-copying nobody."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "Content type of body. Defaults to plain text."
+          }
+        },
+        "required": [
+          "owner_email",
+          "message_id",
+          "to_recipients"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_GetAutomaticReplySettings",
+      "description": "Check the user's out-of-office automatic replies (auto-reply, vacation responder): whether they are going out now, what they say, to whom, and until when.\n\nReads the signed-in user's own mailbox. These are the replies Outlook sends to\nincoming mail, not an out-of-office block on the calendar.\n\nReports the current state only. Times are UTC, with a copy in the mailbox's timezone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "plain_text strips HTML from the reply messages; html returns them as stored. Defaults to plain_text."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_GetMessage",
+      "description": "Retrieve a single email message by its ID.\n\nReturns email metadata, categories, and body content. By default, the body\nis returned as plain text (HTML tags stripped) and capped at 5000\ncharacters. Set body_format to HTML to get the original markup. Use\nbody_offset to continue reading long emails: body_total_characters reports how long\nthe body is, and body_next_offset is where the next call resumes.\n\nUse this tool to read the full content of an email whose ID is already\nknown, to see which categories it is tagged with, and to page through a\nbody too long for one response.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email message to retrieve."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "Format for the returned email body. PLAIN_TEXT strips HTML tags for clean reading. HTML returns the original markup. Defaults to PLAIN_TEXT."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Maximum number of characters to return from the email body (0-100000); 0 returns the message without its body. The response always reports body_total_characters, so a body longer than the cap is read by calling again with body_offset set to the returned body_next_offset until body_has_more is false. Defaults to 5000."
+          },
+          "body_offset": {
+            "type": "integer",
+            "description": "Character offset to start reading the body from. Use this to continue reading a long email body that was capped by ``max_body_characters`` on a prior call. Defaults to 0 (start of body)."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_GetSharedMailboxMessage",
+      "description": "Retrieve a single email from a shared or delegated mailbox by message ID.\n\nReturns email metadata and body content. By default, the body is returned\nas plain text (HTML tags stripped) and capped at 5000 characters. Use\nbody_offset to continue reading long emails:\nbody_total_characters reports how long the body is, and body_next_offset is\nwhere the next call resumes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address to read from. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email message to retrieve."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "Format for the returned email body. PLAIN_TEXT strips HTML tags for clean reading. HTML returns the original markup. Defaults to PLAIN_TEXT."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Maximum number of characters to return from the email body (0-100000); 0 returns the message without its body. The response always reports body_total_characters, so a body longer than the cap is read by calling again with body_offset set to the returned body_next_offset until body_has_more is false. Defaults to 5000."
+          },
+          "body_offset": {
+            "type": "integer",
+            "description": "Character offset to start reading the body from. Use this to continue reading a long email body that was previously capped. Defaults to 0 (start of body)."
+          }
+        },
+        "required": [
+          "owner_email",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListAttachments",
+      "description": "List attachment metadata for an email message.\n\nReturns metadata only (name, size, type, etc.). Attachment content is not included.\nUse this tool when the user wants to know what files are attached to an email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email message to list attachments for."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of attachments to return. Max is 100. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position to start from. Repeat the same arguments alongside it: every page is described by the call that asked for it, so a filter left out on the second page widens the second page. Pass back the next_offset the response returns rather than adding limit yourself. Defaults to 0, the first result."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListCategories",
+      "description": "List the categories (labels or tags) in the user's Outlook mailbox.\n\nReturns categories, not emails. Two names can look alike; use category_id to\ntell them apart. Emails can carry a category not in this list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of categories to return, up to 250. Defaults to 250."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position to start from. Pass back the next_offset the response returns. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListMailFolders",
+      "description": "List mail folders in the user's mailbox.\n\nReturns folder names, IDs, unread counts, and total item counts. A returned\nfolder ID is what scopes a mail listing to a user-created folder.\nOmit parent_folder_id to list top-level folders, or provide a folder ID\nto list its child folders.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parent_folder_id": {
+            "type": "string",
+            "description": "ID of a parent folder to list child folders of. Defaults to the top-level mailbox folders."
+          },
+          "include_hidden": {
+            "type": "boolean",
+            "description": "Whether to include hidden folders in the response. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of folders to return. Max is 100. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position to start from. Repeat the same arguments alongside it: every page is described by the call that asked for it, so a filter left out on the second page widens the second page. Pass back the next_offset the response returns rather than adding limit yourself. Defaults to 0, the first result."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListMailRules",
+      "description": "List the Inbox rules (filters) in the user's own Outlook mailbox, in the order they run.\n\nRules act on email as it arrives, not on mail already filed. Destination folders are\nnamed, and other_conditions, other_exceptions and other_actions name parts only Outlook\ncan edit.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "is_enabled": {
+            "type": "boolean",
+            "description": "Only include rules that are on when true, or rules that are off when false. Defaults to all rules."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max rules, up to 100. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed start. Pass back next_offset. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListMessages",
+      "description": "List email messages in the user's mailbox.\n\nReturns ordinary mail by default: Deleted Items, Junk Email, Sent Items and\nDrafts are left out unless named in folders, folder_ids or conversation_id.\n\nRows carry a 255-character body preview unless include_body is set, which\nreturns each message in full up to max_body_characters.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "archive",
+                "deleteditems",
+                "drafts",
+                "inbox",
+                "junkemail",
+                "sentitems"
+              ]
+            },
+            "description": "Well-known folders to list mail from. Naming folders replaces the default rather than adding to it, so pass deleteditems to read deleted mail. Combined with conversation_id, this narrows the thread to these folders. Defaults to every folder except Deleted Items, Junk Email, Sent Items and Drafts."
+          },
+          "folder_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of user-created folders to list mail from. Combined with any value given for folders. Defaults to only what folders selects."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "Return only messages in this conversation, across every folder including Sent Items and Deleted Items. Use it to read a whole thread. Naming folders or folder_ids alongside it narrows the thread to those folders, so leave both out to see all of it. Defaults to an empty string, which returns mail from any conversation."
+          },
+          "subject": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "equals",
+                  "not_equals",
+                  "contains",
+                  "starts_with"
+                ]
+              }
+            },
+            "required": [
+              "operator",
+              "value"
+            ],
+            "description": "Only include mail whose subject passes this comparison, given as a value plus the operator to compare the subject with. Defaults to any subject."
+          },
+          "sender": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "equals",
+                  "not_equals",
+                  "contains",
+                  "starts_with"
+                ]
+              }
+            },
+            "required": [
+              "operator",
+              "value"
+            ],
+            "description": "Only include mail whose sender email address passes this comparison, given as a value plus the operator to compare the address with. Defaults to any sender."
+          },
+          "is_read": {
+            "type": "boolean",
+            "description": "Only include read mail when True, or unread mail when False. Defaults to both."
+          },
+          "has_attachments": {
+            "type": "boolean",
+            "description": "Only include mail carrying attachments when True, or mail without attachments when False. Defaults to both."
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "Return only mail at this importance level, and nothing else. Never use it to express an exclusion: setting it to normal to mean 'not low' drops every high-importance message. Use exclude_importance for that. Defaults to every importance level."
+          },
+          "exclude_importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "Return mail at every importance level except this one. Leave importance out alongside it: naming both narrows to a single level instead of excluding one. Defaults to excluding no level."
+          },
+          "flag_status": {
+            "type": "string",
+            "enum": [
+              "notFlagged",
+              "flagged",
+              "complete"
+            ],
+            "description": "Return only mail in this follow-up flag state. Defaults to any flag state."
+          },
+          "received_after": {
+            "type": "string",
+            "description": "Return only mail received on or after this date (YYYY-MM-DD, UTC). Defaults to no lower bound, as does an empty value."
+          },
+          "received_before": {
+            "type": "string",
+            "description": "Return only mail received on or before this date (YYYY-MM-DD, UTC). The whole of that day is included. Defaults to no upper bound, as does an empty value."
+          },
+          "only_focused": {
+            "type": "boolean",
+            "description": "Return only mail the mailbox itself classified as Focused, using Outlook's Focused Inbox split. Sender addresses are not inspected. Mailboxes with Focused Inbox turned off classify everything as focused, so this filters nothing there. Defaults to False."
+          },
+          "include_body": {
+            "type": "boolean",
+            "description": "Return each message's full body. Defaults to False, which returns a preview of at most 255 characters per row."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Cap on body characters per row when include_body is True (0-20000); 0 returns the row without a body. Ignored when include_body is False. A row cut at the cap is marked body_truncated. Defaults to 5000."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "receivedDateTime",
+              "subject",
+              "sender_email_address",
+              "importance"
+            ],
+            "description": "Property to sort results by. Defaults to received date."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "ascending",
+              "descending"
+            ],
+            "description": "Sort direction. Defaults to descending."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of messages to return. Values above 25 are clamped to 25 and the response reports limit_clamped_to_max; values below 1 are raised to 1. Defaults to 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Position of a further page, copied from a previous response's cursor. Repeat the same listing arguments alongside it: a cursor names a listing rather than a row number, and one handed back beside different arguments is refused. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListSharedMailboxAttachments",
+      "description": "List attachment metadata for an email in a shared or delegated mailbox.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address that owns the email. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email message to list attachments for."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of attachments to return. Max is 100. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position to start from. Repeat the same arguments alongside it: every page is described by the call that asked for it, so a filter left out on the second page widens the second page. Pass back the next_offset the response returns rather than adding limit yourself. Defaults to 0, the first result."
+          }
+        },
+        "required": [
+          "owner_email",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListSharedMailboxMailFolders",
+      "description": "List mail folders in a shared or delegated mailbox.\n\nReturns folder names, IDs, unread counts, and total item counts. A returned\nfolder ID is what scopes a mail listing to a user-created folder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address to read folders from. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "parent_folder_id": {
+            "type": "string",
+            "description": "ID of a parent folder to list child folders of. Defaults to the top-level mailbox folders."
+          },
+          "include_hidden": {
+            "type": "boolean",
+            "description": "Whether to include hidden folders in the response. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of folders to return. Max is 100. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position to start from. Repeat the same arguments alongside it: every page is described by the call that asked for it, so a filter left out on the second page widens the second page. Pass back the next_offset the response returns rather than adding limit yourself. Defaults to 0, the first result."
+          }
+        },
+        "required": [
+          "owner_email"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListSharedMailboxMessages",
+      "description": "List email messages in a shared or delegated mailbox.\n\nReturns ordinary mail by default: Deleted Items, Junk Email, Sent Items and\nDrafts are left out unless named in folders, folder_ids or conversation_id.\nEach row reports the folder it came from in parent_folder_id.\n\nEvery filter narrows the same result set, so unread mail in one folder is a\nsingle call.\n\nNaming exactly one folder reads that folder itself, which is also the only\nread a mailbox shared one folder at a time can serve. If a call that names\nno folder, or several, is refused for lack of access to the whole mailbox,\nrepeat it naming one folder at a time.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "Email address of the mailbox to read, for example a team or resource mailbox."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "archive",
+                "deleteditems",
+                "drafts",
+                "inbox",
+                "junkemail",
+                "sentitems"
+              ]
+            },
+            "description": "Well-known folders to list mail from. Naming folders replaces the default rather than adding to it. Combined with conversation_id, this narrows the thread to these folders. Defaults to every folder except Deleted Items, Junk Email, Sent Items and Drafts."
+          },
+          "folder_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of user-created folders to list mail from. Combined with any value given for folders. Defaults to only what folders selects."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "Return only messages in this conversation, across every folder including Sent Items and Deleted Items. Naming folders or folder_ids alongside it narrows the thread to those folders, so leave both out to see all of it. Defaults to an empty string, which returns mail from any conversation."
+          },
+          "subject": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "equals",
+                  "not_equals",
+                  "contains",
+                  "starts_with"
+                ]
+              }
+            },
+            "required": [
+              "operator",
+              "value"
+            ],
+            "description": "Only include mail whose subject passes this comparison, given as a value plus the operator to compare the subject with. Defaults to any subject."
+          },
+          "sender": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "equals",
+                  "not_equals",
+                  "contains",
+                  "starts_with"
+                ]
+              }
+            },
+            "required": [
+              "operator",
+              "value"
+            ],
+            "description": "Only include mail whose sender email address passes this comparison, given as a value plus the operator to compare the address with. Defaults to any sender."
+          },
+          "is_read": {
+            "type": "boolean",
+            "description": "Only include read mail when True, or unread mail when False. Defaults to both."
+          },
+          "has_attachments": {
+            "type": "boolean",
+            "description": "Only include mail carrying attachments when True, or mail without attachments when False. Defaults to both."
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "Return only mail at this importance level, and nothing else. Never use it to express an exclusion: setting it to normal to mean 'not low' drops every high-importance message. Use exclude_importance for that. Defaults to every importance level."
+          },
+          "exclude_importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "Return mail at every importance level except this one. Leave importance out alongside it: naming both narrows to a single level instead of excluding one. Defaults to excluding no level."
+          },
+          "flag_status": {
+            "type": "string",
+            "enum": [
+              "notFlagged",
+              "flagged",
+              "complete"
+            ],
+            "description": "Return only mail in this follow-up flag state. Defaults to any flag state."
+          },
+          "received_after": {
+            "type": "string",
+            "description": "Return only mail received on or after this date (YYYY-MM-DD, UTC). Defaults to no lower bound, as does an empty value."
+          },
+          "received_before": {
+            "type": "string",
+            "description": "Return only mail received on or before this date (YYYY-MM-DD, UTC). The whole of that day is included. Defaults to no upper bound, as does an empty value."
+          },
+          "only_focused": {
+            "type": "boolean",
+            "description": "Return only mail the mailbox itself classified as Focused, using Outlook's Focused Inbox split. Sender addresses are not inspected. Defaults to False."
+          },
+          "include_body": {
+            "type": "boolean",
+            "description": "Return each message's full body. Defaults to False, which returns a preview of at most 255 characters per row."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Cap on body characters per row when include_body is True (0-20000); 0 returns the row without a body. Ignored when include_body is False. A row cut at the cap is marked body_truncated. Defaults to 5000."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "receivedDateTime",
+              "subject",
+              "sender_email_address",
+              "importance"
+            ],
+            "description": "Property to sort results by. Defaults to received date."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "ascending",
+              "descending"
+            ],
+            "description": "Sort direction. Defaults to descending."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of messages to return. Values above 25 are clamped to 25 and the response reports limit_clamped_to_max; values below 1 are raised to 1. Defaults to 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Position of a further page, copied from a previous response's cursor. Repeat the same listing arguments alongside it: a cursor names a listing rather than a row number, and one handed back beside different arguments is refused. Defaults to the first page."
+          }
+        },
+        "required": [
+          "owner_email"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ListUnansweredConversations",
+      "description": "List the user's conversations by who sent the newest message: someone else (waiting on\nthe user) or the user (waiting on the other side); whether mail was read plays no part.\nReads every folder except Deleted Items and Junk Email, leaving out and counting meeting\ninvitations and responses. Each row states facts about the newest message, never whether a\nreply is owed or urgent. An unsent draft is not a reply: the row names the draft so it can be\nupdated rather than duplicated. The read stops after 5000 messages or 20 seconds: with\nscan_complete false, older mail in the window was not checked, so say how far back it read;\nwith scan_complete true and no rows, nothing matched in the window, not in the whole mailbox.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "waiting_on_me",
+              "waiting_on_them",
+              "both"
+            ],
+            "description": "Which side the returned conversations are waiting on. Defaults to waiting_on_me."
+          },
+          "days_back": {
+            "type": "integer",
+            "description": "Days of mail to read, counting today, in the mailbox's time zone; from 1 to 90. Defaults to 30."
+          },
+          "min_days_waiting": {
+            "type": "integer",
+            "description": "Only include conversations whose newest message is at least this many whole days old. Must be less than days_back. Defaults to 0."
+          },
+          "exclude_automated": {
+            "type": "boolean",
+            "description": "Leave out and count mail from others that Outlook's Focused Inbox put under Other. With Focused Inbox off, it leaves out nothing. Defaults to True."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "longest_waiting",
+              "most_recent"
+            ],
+            "description": "Order of the conversations by when their newest message arrived. Defaults to longest_waiting, the oldest first."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of conversations to return. Values above 25 are reduced to 25 and the response reports limit_clamped_to_max. Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Position of a further page, copied from a previous response's cursor. Repeat the same arguments alongside it; a cursor beside different arguments is refused. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_MarkMessages",
+      "description": "Set the read state or the follow-up flag on a selection of emails in the user's own mailbox.\n\nOne call for a list of ids, a whole thread, or a search, reporting one\noutcome per email. Select exactly one way. An email already in the state\nasked for is a success that changed nothing, and a job needing more than 50\nchanges is refused whole rather than part-done.\n\nA request to star, pin, flag or follow up on mail is this call; it never\nmoves the mail.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "is_read": {
+            "type": "boolean",
+            "description": "Whether the selected emails should end up read. Defaults to leaving the read state unchanged."
+          },
+          "flag_status": {
+            "type": "string",
+            "enum": [
+              "notFlagged",
+              "flagged",
+              "complete"
+            ],
+            "description": "What the follow-up flag should end up as. complete drops the start and due dates, which each row hands back. Defaults to leaving the flag unchanged, or flagged when start_date or due_date is named."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "When the follow-up begins: YYYY-MM-DD, or YYYY-MM-DDTHH:MM:SS ending in Z or +HH:MM. A bare date means 08:00, and a time with no Z or offset is read in the mailbox's timezone. Defaults to keeping the current start, or today for a new deadline with no start."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "The follow-up deadline, in the same formats as start_date. A bare date means 17:00. Records a deadline, not a reminder. Defaults to keeping the current deadline."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Narrow to emails currently in these folders: the words inbox, archive, junk or trash, or a folder_id from a folder listing. Display names and paths are refused. A word also reaches whatever is filed under that folder. Naming folders replaces the selection's own scope, so name every folder to cover, including sentitems or drafts. Alongside message_ids, an email outside them comes back skipped. Defaults to the selection's own scope."
+          },
+          "message_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The emails to act on, as the ids a listing, a search or an email read reported. At most 50 per request. Defaults to selecting emails another way."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to select emails by, in Outlook's own search syntax, such as from:user1@example.com or wording from the subject. Write a phrase as the words alone. Deleted and junk mail are left out unless folders names them. Defaults to selecting emails another way."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The thread to act on, as the conversation_id a listing or a search reported. Covers its mail wherever it sits; the user's own sent replies and unsent drafts come back skipped unless folders names them. Defaults to selecting emails another way."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Take the next set of a selection a previous call stopped short of, as the cursor it reported. Keep calling with the last cursor, beside the same selector and folders, until it comes back empty. Defaults to the start of the selection."
+          },
+          "count_only": {
+            "type": "boolean",
+            "description": "Report what the request would affect and change nothing, listing the ids, so a job too big for one call can be run in batches of them. Defaults to False."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_MarkSharedMailboxMessages",
+      "description": "Set the read state or the follow-up flag on emails in a shared or delegated mailbox.\n\nOne call for a list of ids, a whole thread, or a search, reporting one\noutcome per email. Select exactly one way. An email already in the state\nasked for is a success that changed nothing, and a job needing more than 50\nchanges is refused whole rather than part-done.\n\nA request to star, pin, flag or follow up on mail is this call; it never\nmoves the mail.\n\nNeeds Full Access to the mailbox; a folder-level share is refused.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox holding the emails, as its exact address. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Every id in this call -- of an email, of a folder -- belongs to this mailbox and resolves nowhere else."
+          },
+          "is_read": {
+            "type": "boolean",
+            "description": "Whether the selected emails should end up read. Defaults to leaving the read state unchanged."
+          },
+          "flag_status": {
+            "type": "string",
+            "enum": [
+              "notFlagged",
+              "flagged",
+              "complete"
+            ],
+            "description": "What the follow-up flag should end up as. complete drops the start and due dates, which each row hands back. Defaults to leaving the flag unchanged, or flagged when start_date or due_date is named."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "When the follow-up begins: YYYY-MM-DD, or YYYY-MM-DDTHH:MM:SS ending in Z or +HH:MM. A bare date means 08:00, and a time with no Z or offset is read in the mailbox's timezone. Defaults to keeping the current start, or today for a new deadline with no start."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "The follow-up deadline, in the same formats as start_date. A bare date means 17:00. Records a deadline, not a reminder. Defaults to keeping the current deadline."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Narrow to emails currently in these folders: the words inbox, archive, junk or trash, or a folder_id from a folder listing. Display names and paths are refused. A word also reaches whatever is filed under that folder. Naming folders replaces the selection's own scope, so name every folder to cover, including sentitems or drafts. Alongside message_ids, an email outside them comes back skipped. Defaults to the selection's own scope."
+          },
+          "message_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The emails to act on, as the ids a listing, a search or an email read reported. At most 50 per request. Defaults to selecting emails another way."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to select emails by, in Outlook's own search syntax, such as from:user1@example.com or wording from the subject. Write a phrase as the words alone. Deleted and junk mail are left out unless folders names them. Defaults to selecting emails another way."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The thread to act on, as the conversation_id a listing or a search reported. Covers its mail wherever it sits; the mailbox's own sent replies and unsent drafts come back skipped unless folders names them. Defaults to selecting emails another way."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Take the next set of a selection a previous call stopped short of, as the cursor it reported. Keep calling with the last cursor, beside the same selector and folders, until it comes back empty. Defaults to the start of the selection."
+          },
+          "count_only": {
+            "type": "boolean",
+            "description": "Report what the request would affect and change nothing, listing the ids, so a job too big for one call can be run in batches of them. Defaults to False."
+          }
+        },
+        "required": [
+          "owner_email"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_MoveMessages",
+      "description": "Move a selection of emails into one folder in the user's own mailbox.\n\nUse this single call for a pile of emails instead of moving them one at a\ntime: it takes a list of ids, a whole conversation, or a search, and reports\none outcome per email.\n\nSelect the emails exactly one way. Naming none, or naming two, is refused\nand moves nothing, as is a selection of more than 50 emails.\n\nA conversation spans folders, so filing a thread moves the unsent drafts\nand sent replies in it too unless folders narrows the selection. Run the\nrequest with count_only first when that matters: it reports which folders\nthe mail would leave before anything moves.\n\nAnything the caller got wrong -- the selection, an id, a folder that names\nseveral folders or none -- is refused before the first email moves. After\nthat, an email Outlook refuses is reported as a failed row beside the ones\nthat moved rather than failing the whole request.\n\nFiling into junk is not a reversible hide: Outlook permanently deletes mail\nleft in the Junk Email folder after 14 days, it does not report the sender\nto Microsoft, and it does not train the junk filter. Tell the user that\nbefore junking mail on their behalf.\n\nOutlook does not record where an email came from, so putting mail back is a\nmove to the inbox like any other: name inbox as the destination, and name\nthe folder it is coming out of in folders so mail sitting elsewhere is left\nalone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string",
+            "description": "The folder to move the selected emails into, as one of the words inbox, archive, junk or trash, or as a folder_id from a folder listing of this mailbox. A display name or a path is refused: one display name can belong to several folders, and filing mail into the wrong one is not undoable, so the folder is named exactly or the request is declined. archive is this mailbox's own Archive folder, which is Outlook's One-Click Archive, not a separate Exchange Online archive mailbox. This never creates a folder."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only move emails that are currently in these folders, each given as one of the words inbox, archive, junk or trash, or as a folder_id from a folder listing of this mailbox. Display names and paths are refused, for the same reason as destination. One of the four words also reaches whatever is filed underneath that folder; a folder_id means that folder alone, so to include what is filed underneath one, list its children and name them here too. Use it to file the part of a thread that is in the Inbox without moving the unsent drafts and sent replies in the same thread, and to put junked or deleted mail back in the inbox without disturbing mail that is already elsewhere. Alongside message_ids an email outside these folders is reported as skipped and left where it is; alongside query or conversation_id it is left out of the selection. Naming folders replaces the default exclusion of deleted and junk mail rather than adding to it, and costs one search per folder named. Defaults to the whole selection, wherever it sits."
+          },
+          "message_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The emails to act on, as the ids a listing, a search or a message read reported. At most 50 per request, and more than that is refused rather than trimmed. Defaults to selecting emails another way."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to select emails by, in Outlook's own search syntax, such as from:user1@example.com or wording from the subject. Write a phrase as the words alone: double quotes around it are refused rather than searched for. Deleted and junk mail are left out unless folders names one of them. Defaults to selecting emails another way."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation to act on, as the conversation_id a listing, a search or a message read reported. Selects every message in that thread, including ones in other folders such as unsent drafts and sent replies; name folders alongside it to act on only part of the thread. Defaults to selecting emails another way."
+          },
+          "count_only": {
+            "type": "boolean",
+            "description": "Report what the request would affect and change nothing: how many emails would move, which folders they would leave, and their ids. A search or a conversation holding more emails than one request moves is counted rather than refused, so a job too big to run in one call can be sized and then run in batches of those ids. Defaults to False (carry the request out)."
+          }
+        },
+        "required": [
+          "destination"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_MoveSharedMailboxMessages",
+      "description": "Move a selection of emails into one folder in a shared or delegated mailbox.\n\nUse this single call for a pile of emails instead of moving them one at a\ntime: it takes a list of ids, a whole conversation, or a search, and reports\none outcome per email.\n\nSelect the emails exactly one way. Naming none, or naming two, is refused\nand moves nothing, as is a selection of more than 50 emails.\n\nA conversation spans folders, so filing a thread moves the unsent drafts\nand sent replies in it too unless folders narrows the selection. Run the\nrequest with count_only first when that matters: it reports which folders\nthe mail would leave before anything moves.\n\nAnything the caller got wrong -- the selection, an id, a folder that names\nseveral folders or none -- is refused before the first email moves. After\nthat, an email Outlook refuses is reported as a failed row beside the ones\nthat moved rather than failing the whole request.\n\nFiling into junk is not a reversible hide: Outlook permanently deletes mail\nleft in the Junk Email folder after 14 days, it does not report the sender\nto Microsoft, and it does not train the junk filter. Tell the user that\nbefore junking mail on their behalf.\n\nOutlook does not record where an email came from, so putting mail back is a\nmove to the inbox like any other: name inbox as the destination, and name\nthe folder it is coming out of in folders so mail sitting elsewhere is left\nalone.\n\nFiling needs Full Access to the mailbox. A mailbox the signed-in user holds\none folder at a time instead -- a MAPI folder share -- is refused with that\nsaid, because every selection here reads the mailbox above the shared\nfolder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox holding the emails, as its exact address. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Every id in this call -- of an email, of a folder -- belongs to this mailbox and resolves nowhere else."
+          },
+          "destination": {
+            "type": "string",
+            "description": "The folder to move the selected emails into, as one of the words inbox, archive, junk or trash, or as a folder_id from a folder listing of the mailbox named by owner_email. A display name or a path is refused: one display name can belong to several folders, and filing mail into the wrong one is not undoable, so the folder is named exactly or the request is declined. archive is this mailbox's own Archive folder, which is Outlook's One-Click Archive, not a separate Exchange Online archive mailbox. This never creates a folder."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only move emails that are currently in these folders, each given as one of the words inbox, archive, junk or trash, or as a folder_id from a folder listing of the mailbox named by owner_email. Display names and paths are refused, for the same reason as destination. One of the four words also reaches whatever is filed underneath that folder; a folder_id means that folder alone, so to include what is filed underneath one, list its children and name them here too. Use it to file the part of a thread that is in the Inbox without moving the unsent drafts and sent replies in the same thread, and to put junked or deleted mail back in the inbox without disturbing mail that is already elsewhere. Alongside message_ids an email outside these folders is reported as skipped and left where it is; alongside query or conversation_id it is left out of the selection. Naming folders replaces the default exclusion of deleted and junk mail rather than adding to it, and costs one search per folder named. Defaults to the whole selection, wherever it sits."
+          },
+          "message_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The emails to act on, as the ids a listing, a search or a message read of this same mailbox reported. At most 50 per request, and more than that is refused rather than trimmed. Defaults to selecting emails another way."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to select emails by, in Outlook's own search syntax, such as from:user1@example.com or wording from the subject. Write a phrase as the words alone: double quotes around it are refused rather than searched for. Deleted and junk mail are left out unless folders names one of them. Defaults to selecting emails another way."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation to act on, as the conversation_id a listing, a search or a message read of this same mailbox reported. Selects every message in that thread, including ones in other folders such as unsent drafts and sent replies; name folders alongside it to act on only part of the thread. Defaults to selecting emails another way."
+          },
+          "count_only": {
+            "type": "boolean",
+            "description": "Report what the request would affect and change nothing: how many emails would move, which folders they would leave, and their ids. A search or a conversation holding more emails than one request moves is counted rather than refused, so a job too big to run in one call can be sized and then run in batches of those ids. Defaults to False (carry the request out)."
+          }
+        },
+        "required": [
+          "owner_email",
+          "destination"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_QueryMessages",
+      "description": "Search the user's mailbox with an Outlook KQL query.\n\nUse it when the search needs what named filters cannot express, such as\nan OR across different fields or a NOT.\n\nThe query is sent to Outlook's search index as written. Outlook does not\nreject a malformed query: it may come back empty or return unrelated mail,\nso check the results against what was asked.\n\nJunk Email and Deleted Items are left out. Results come newest first, and the index\nserves at most 275 results per query, so a walk that runs out of pages has\nreached what the index serves rather than the end of the mailbox; narrow the\nquery, for example with a received range, to reach older mail.\n\nMessage ids come from the search index in the legacy REST format; use\nconversation_id to correlate results across tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Outlook KQL, sent as written. Properties: from:, to:, cc:, participants:, subject:, body:, attachment:, hasAttachment:true|false, isRead:true|false, importance:high|medium|low, category: (name contains), received>=YYYY-MM-DD, received<YYYY-MM-DD. Combine with AND, OR, NOT and parentheses; quote phrases. Example: from:user1@example.com AND hasAttachment:true."
+          },
+          "include_body": {
+            "type": "boolean",
+            "description": "Return each message's full body. Defaults to False, which returns a preview of at most 255 characters per row."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Cap on body characters per row when include_body is True (0-20000); 0 returns the row without a body. Ignored when include_body is False. A row cut at the cap is marked body_truncated. Defaults to 5000."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return. Values above 25 are clamped to 25 and the response reports limit_clamped_to_max; values below 1 are raised to 1. Defaults to 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor from a previous response. Pass it with the same query; beside a different query it is refused. A page with no rows and has_more true is not the end: call again with its cursor. Defaults to the first page."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_QuerySharedMailboxMessages",
+      "description": "Search a shared or delegated mailbox with an Outlook KQL query.\n\nUse it when the search needs what named filters cannot express, such as\nan OR across different fields or a NOT.\n\nThe query is sent to Outlook's search index as written. Outlook does not\nreject a malformed query: it may come back empty or return unrelated mail,\nso check the results against what was asked.\n\nJunk Email and Deleted Items are left out. Results come newest first, and the index\nserves at most 275 results per query, so a walk that runs out of pages has\nreached what the index serves rather than the end of the mailbox; narrow the\nquery, for example with a received range, to reach older mail.\n\nMessage ids come from the search index in the legacy REST format; use\nconversation_id to correlate results across tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address to search. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "query": {
+            "type": "string",
+            "description": "Outlook KQL, sent as written. Properties: from:, to:, cc:, participants:, subject:, body:, attachment:, hasAttachment:true|false, isRead:true|false, importance:high|medium|low, category: (name contains), received>=YYYY-MM-DD, received<YYYY-MM-DD. Combine with AND, OR, NOT and parentheses; quote phrases. Example: from:user1@example.com AND hasAttachment:true."
+          },
+          "include_body": {
+            "type": "boolean",
+            "description": "Return each message's full body. Defaults to False, which returns a preview of at most 255 characters per row."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Cap on body characters per row when include_body is True (0-20000); 0 returns the row without a body. Ignored when include_body is False. A row cut at the cap is marked body_truncated. Defaults to 5000."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return. Values above 25 are clamped to 25 and the response reports limit_clamped_to_max; values below 1 are raised to 1. Defaults to 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor from a previous response. Pass it with the same query; beside a different query it is refused. A page with no rows and has_more true is not the end: call again with its cursor. Defaults to the first page."
+          }
+        },
+        "required": [
+          "owner_email",
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ReplyToMessage",
+      "description": "Reply to an existing email in Outlook.\n\nUse this tool to reply to the sender or all recipients of the email.\nSpecify the reply_type to determine the scope of the reply. Use cc_add to\ncopy someone in on the reply, including someone who was never on the thread,\nand cc_remove to take somebody off the copied line; who the reply is\naddressed to is the thread's own and reply_type decides it.\n\nThe confirmation message names how many recipient addresses the reply went to\nacross To, Cc and Bcc, when Outlook reported both the To and Cc lines.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to reply to"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the reply to the email"
+          },
+          "reply_type": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "reply_all"
+            ],
+            "description": "Specify reply to reply only to the sender or reply_all to reply to all recipients. Defaults to reply."
+          },
+          "cc_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to copy on the reply, in addition to whoever Outlook already copied. On a reply to all recipients Outlook copies the thread's other participants, and they stay copied; this only adds. Each address is copied once, and an address the reply already addresses is left addressed rather than also copied, so nobody receives the reply twice. Defaults to copying nobody new."
+          },
+          "cc_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to take off the reply's copied line. Anyone Outlook copied and this does not name stays copied; an address that is not on the copied line is ignored. An address the reply addresses cannot be taken off it, since reply_type decides that line, so naming one is refused and nothing is sent. Defaults to removing nobody."
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to blind-copy on the reply. This does not remove an address from To or Cc: it remains visible to other recipients if it is also on either line, including through cc_add. To move someone from Cc to Bcc, include them in cc_remove and bcc, not cc_add; an address on To cannot be hidden through bcc. Outlook never blind-copies anyone on a reply, so this is the whole line rather than a change to one. Defaults to blind-copying nobody."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "How body is read. Plain text reaches the recipient as the characters supplied, line breaks and angle brackets included; html reads body as markup, so tags in it render instead of being shown. A reply is always stored as an HTML document because the quoted original is one, so this decides how body is read rather than what is stored. Defaults to plain text."
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Files to attach. Put each file's local path in 'source' as file:///absolute/path; the client substitutes the bytes, so never put base64 or file contents there. filename and mime_type are read from the file when omitted. The files may total 25 MB. Defaults to no attachments."
+          }
+        },
+        "required": [
+          "message_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_ReplyToSharedMailboxMessage",
+      "description": "Reply to an email in a shared or delegated mailbox.\n\nThe reply is sent from the shared mailbox address, not the signed-in\nuser's personal address. Specify reply_type to reply only to the sender\nor to all recipients. Use cc_add to copy someone in on the reply, including\nsomeone who was never on the thread, and cc_remove to take somebody off the\ncopied line; who the reply is addressed to is the thread's own and reply_type\ndecides it.\n\nThe confirmation message names how many recipient addresses the reply went to\nacross To, Cc and Bcc, when Outlook reported the line it was addressed to.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address to reply from. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to reply to"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the reply to the email"
+          },
+          "reply_type": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "reply_all"
+            ],
+            "description": "Specify reply to reply only to the sender or reply_all to reply to all recipients. Defaults to reply."
+          },
+          "cc_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to copy on the reply, in addition to whoever Outlook already copied. On a reply to all recipients Outlook copies the thread's other participants, and they stay copied; this only adds. Each address is copied once, and an address the reply already addresses is left addressed rather than also copied, so nobody receives the reply twice. Defaults to copying nobody new."
+          },
+          "cc_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to take off the reply's copied line. Anyone Outlook copied and this does not name stays copied; an address that is not on the copied line is ignored. An address the reply addresses cannot be taken off it, since reply_type decides that line, so naming one is refused and nothing is sent. Defaults to removing nobody."
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses to blind-copy on the reply. A blind-copied address receives the reply without appearing on any other recipient's copy of it. Outlook never blind-copies anyone on a reply, so this is the whole line rather than a change to one. Defaults to blind-copying nobody."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "How body is read. Plain text reaches the recipient as the characters supplied, line breaks and angle brackets included; html reads body as markup, so tags in it render instead of being shown. A reply is always stored as an HTML document because the quoted original is one, so this decides how body is read rather than what is stored. Defaults to plain text."
+          }
+        },
+        "required": [
+          "owner_email",
+          "message_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SaveCategory",
+      "description": "Create a category (label or tag) in the user's own Outlook mailbox, or recolor an\nexisting one. Cannot add one to a shared mailbox.\n\nDoes not rename categories or tag emails. Safe to repeat.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "The category to create or recolor, as its name or category_id. A name matches ignoring case and surrounding spaces; an unmatched name creates the category, an unknown category_id does not."
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "no_color",
+              "red",
+              "orange",
+              "brown",
+              "yellow",
+              "green",
+              "teal",
+              "olive",
+              "blue",
+              "purple",
+              "cranberry",
+              "steel",
+              "dark_steel",
+              "gray",
+              "dark_gray",
+              "black",
+              "dark_red",
+              "dark_orange",
+              "dark_brown",
+              "dark_yellow",
+              "dark_green",
+              "dark_teal",
+              "dark_olive",
+              "dark_blue",
+              "dark_purple",
+              "dark_cranberry"
+            ],
+            "description": "The color to give the category. Defaults to red for a new category and to keeping the current color of an existing one."
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SaveDraft",
+      "description": "Save an email draft in Outlook, creating a new one or revising one that exists.\n\nSupplying message_id revises that draft; omitting it creates a new one. Only the\nfields supplied are written — anything left out keeps whatever the draft already\nhad. Files can be added to the draft and taken off it. Nothing is ever sent: to\nsend a draft with a new file, add the file here, then send the draft.\n\nReturns a DraftMessage. Its message_id identifies the saved draft and can be passed\nstraight back to this tool to make further changes to it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The draft to save the changes onto. Any un-sent message works, including a reply or forward draft. The id of a draft saved earlier in this conversation is the message_id this tool returned; the id of a draft that already existed comes from listing the Drafts folder. Defaults to creating a new draft."
+          },
+          "subject": {
+            "type": "string",
+            "description": "The subject to set. Pass an empty string to clear it. Defaults to leaving the current subject unchanged."
+          },
+          "body": {
+            "type": "string",
+            "description": "The body to set. On a reply or forward draft it replaces only the text above the quoted original, which is kept. Pass an empty string to clear it. Defaults to leaving the current body unchanged."
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The complete list of To recipients, replacing whatever the draft currently carries: any address left out of this list is removed from the draft, so include the ones to keep as well as the ones to add. Read the draft first when the current list is not already known. Pass an empty list to remove every To recipient. Defaults to leaving the To line unchanged."
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The complete list of Cc recipients, replacing whatever the draft currently carries: any address left out of this list is removed from the draft, so include the ones to keep as well as the ones to add. Read the draft first when the current list is not already known. Pass an empty list to remove every Cc recipient. Defaults to leaving the Cc line unchanged."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The complete list of Bcc recipients, replacing whatever the draft currently carries: any address left out of this list is removed from the draft, so include the ones to keep as well as the ones to add. Read the draft first when the current list is not already known. Pass an empty list to remove every Bcc recipient. Defaults to leaving the Bcc line unchanged."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "html",
+              "plain_text"
+            ],
+            "description": "Read body in this format. Markdown is saved as the HTML it renders to, and plain text shows every character as typed. Has no effect unless body is supplied. Defaults to markdown, or to plain text when revising a plain-text draft."
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Files to add to the draft; the files it already has stay. Put each file's local path in 'source' as file:///absolute/path; the client substitutes the bytes, so never put base64 or file contents there. filename and mime_type are read from the file when omitted. The draft's files may total 25 MB after this call. Defaults to adding no files."
+          },
+          "remove_attachments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Attachment ids of files to take off the draft. The ids come back in the attachments field of a saved draft, or from listing its attachments. An id not on this draft is refused and nothing changes. Defaults to removing no files."
+          },
+          "expected_change_key": {
+            "type": "string",
+            "description": "Only save if the draft is still at this version, the change_key from when you last read it. Has no effect when creating a draft. Defaults to saving over whatever the draft holds now."
+          },
+          "file_upload": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string",
+                "description": "The file name the attachment gets."
+              },
+              "mime_type": {
+                "type": "string",
+                "description": "The file's MIME type, in type/subtype form."
+              },
+              "size_bytes": {
+                "type": "integer",
+                "description": "The file's size in bytes."
+              },
+              "sha256": {
+                "type": "string",
+                "description": "The SHA-256 digest of the file's bytes, as 64 hex characters, never checked against them."
+              },
+              "upload": {
+                "type": "string",
+                "description": "The upload the first step returned. Omitting it opens a new upload."
+              },
+              "file_offset": {
+                "type": "integer",
+                "description": "Where in the file chunk_base64 starts: the last next_file_offset."
+              },
+              "chunk_base64": {
+                "type": "string",
+                "description": "Base64 of the next_file_bytes bytes of the file from file_offset."
+              }
+            },
+            "required": [
+              "filename",
+              "mime_type",
+              "sha256",
+              "size_bytes"
+            ],
+            "description": "Only the draft view sends this: it uploads a file the view holds, in chunks, to the draft message_id names, and cannot be combined with other changes. To attach a file from the conversation, use attachments. Defaults to no upload."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SaveMailRule",
+      "description": "Create an Inbox rule (filter) in the user's own Outlook mailbox that acts on email as it\narrives, or change one by its rule_id.\n\nIt never acts on mail already in the mailbox. Use only conditions the user gave; if none,\nask. Without rule_id it creates a rule; a name another rule uses is refused with that\nrule's id. With rule_id, each set you pass replaces that whole set, so resend what should\nstay (a folder as its folder_id); sets left out are kept. Resending listed actions, leave\nout forwards_to, forwards_as_attachment_to, redirects_to and permanently_deletes. Returns\nthe stored rule and the replaced sets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name to give the rule; with rule_id, this renames it. Needed to create. Defaults to keeping the name."
+          },
+          "rule_id": {
+            "type": "string",
+            "description": "The rule to change, from the rule listing. Defaults to creating a new rule."
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "from_addresses": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Full addresses, matched exactly. For a domain, use sender_contains."
+              },
+              "sender_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Text in the sender's address, not their name. Stored upper-cased."
+              },
+              "subject_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "body_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "body_or_subject_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "recipient_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Any recipient's name or address text."
+              },
+              "sent_to_addresses": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Full addresses, matched exactly. For a domain, use recipient_contains."
+              },
+              "sent_to_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "On the To line."
+              },
+              "sent_cc_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "sent_to_or_cc_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "sent_only_to_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "not_sent_to_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "has_attachments": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "importance": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "low",
+                  "normal",
+                  "high",
+                  null
+                ]
+              },
+              "categories": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names from the category list."
+              }
+            },
+            "description": "What an arriving email must match: every field given, and any one entry of each list (a list cannot require all its entries). Needed to create. With rule_id, replaces all stored conditions. Defaults to keeping them."
+          },
+          "exceptions": {
+            "type": "object",
+            "properties": {
+              "from_addresses": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Full addresses, matched exactly. For a domain, use sender_contains."
+              },
+              "sender_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Text in the sender's address, not their name. Stored upper-cased."
+              },
+              "subject_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "body_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "body_or_subject_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "recipient_contains": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Any recipient's name or address text."
+              },
+              "sent_to_addresses": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Full addresses, matched exactly. For a domain, use recipient_contains."
+              },
+              "sent_to_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "On the To line."
+              },
+              "sent_cc_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "sent_to_or_cc_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "sent_only_to_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "not_sent_to_me": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "has_attachments": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "importance": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "low",
+                  "normal",
+                  "high",
+                  null
+                ]
+              },
+              "categories": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names from the category list."
+              }
+            },
+            "description": "An email matching any one exception is left alone. Replaces the stored exceptions. Defaults to keeping them."
+          },
+          "actions": {
+            "type": "object",
+            "properties": {
+              "move_to_folder": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "inbox, archive, junk, trash, or a folder_id from a folder listing."
+              },
+              "copy_to_folder": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Given like move_to_folder."
+              },
+              "mark_as_read": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "mark_importance": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "low",
+                  "normal",
+                  "high",
+                  null
+                ]
+              },
+              "assign_categories": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names from the category list."
+              },
+              "move_to_deleted_items": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Also stops later rules."
+              },
+              "stop_processing_rules": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Later rules skip this email."
+              }
+            },
+            "description": "What to do with a matching email. Needed to create. With rule_id, replaces all stored actions. Defaults to keeping them."
+          },
+          "clear_exceptions": {
+            "type": "boolean",
+            "description": "true removes every stored exception. Defaults to keeping them."
+          },
+          "is_enabled": {
+            "type": "boolean",
+            "description": "false switches the rule off without deleting it. Defaults to on for a new rule and the current state for an existing one."
+          },
+          "position": {
+            "type": "integer",
+            "description": "Run order, 1 runs first; later rules shift down. Past the end means last. Defaults to last for a new rule and the current place for an existing one."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SaveSharedMailboxDraft",
+      "description": "Save an email draft in a shared or delegated Outlook mailbox.\n\nSupplying message_id revises that draft; omitting it creates a new one. Only the\nfields supplied are written — anything left out keeps whatever the draft already\nhad. Nothing is ever sent.\n\nReturns a DraftMessage. Its message_id identifies the saved draft and can be passed\nstraight back to this tool to make further changes to it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox to save the draft in. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The draft to save the changes onto. Any un-sent message works, including a reply or forward draft. The id of a draft saved earlier in this conversation is the message_id this tool returned; the id of a draft that already existed comes from listing the mailbox's Drafts folder. Defaults to creating a new draft."
+          },
+          "subject": {
+            "type": "string",
+            "description": "The subject to set. Pass an empty string to clear it. Defaults to leaving the current subject unchanged."
+          },
+          "body": {
+            "type": "string",
+            "description": "The body to set. On a reply or forward draft it replaces only the text above the quoted original, which is kept. Pass an empty string to clear it. Defaults to leaving the current body unchanged."
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The complete list of To recipients, replacing whatever the draft currently carries: any address left out of this list is removed from the draft, so include the ones to keep as well as the ones to add. Read the draft first when the current list is not already known. Pass an empty list to remove every To recipient. Defaults to leaving the To line unchanged."
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The complete list of Cc recipients, replacing whatever the draft currently carries: any address left out of this list is removed from the draft, so include the ones to keep as well as the ones to add. Read the draft first when the current list is not already known. Pass an empty list to remove every Cc recipient. Defaults to leaving the Cc line unchanged."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The complete list of Bcc recipients, replacing whatever the draft currently carries: any address left out of this list is removed from the draft, so include the ones to keep as well as the ones to add. Read the draft first when the current list is not already known. Pass an empty list to remove every Bcc recipient. Defaults to leaving the Bcc line unchanged."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "html",
+              "plain_text"
+            ],
+            "description": "Read body in this format. Markdown is saved as the HTML it renders to, and plain text shows every character as typed. Has no effect unless body is supplied. Defaults to markdown, or to plain text when revising a plain-text draft."
+          }
+        },
+        "required": [
+          "owner_email"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SearchMessages",
+      "description": "Search emails across the user's entire mailbox.\n\nCombines full-text keyword search with structured filters for sender,\nread status, attachments, importance, and more. All provided parameters\nare combined with AND.\n\nAt least one search criterion is required. folder, only_focused,\ninclude_body and limit narrow or page a result set rather than build one,\nso they are not enough on their own.\n\nJunk Email and Deleted Items are left out unless `folder` names one of them;\nsent mail and drafts stay searchable. Rows carry a 255-character body preview\nunless include_body is set.\n\nResults come back in the search index's own order and cannot be re-sorted.\n\nOutlook's search index answers one query with at most 1,000 messages, so a\nwalk that runs out of pages has reached the end of what the index serves\nrather than the end of the mailbox. The folders left out, the Focused\nsplit and the exact category match are applied to those 1,000 after they\nare chosen, so a broad term matching a lot of junk can come back with few\nrows, or none, while matching mail exists. A narrower term reaches it; a\nsmaller limit does not.\n\nUse this tool when the user wants to find emails by content, topic, sender,\nor a combination of criteria.\n\n.. note::\n   Microsoft Graph's ``$search`` on messages is backed by the Microsoft\n   Search index, which returns message IDs in the legacy REST-ID format\n   even when the client opts into Immutable IDs. Do not directly compare\n   these message IDs with Immutable IDs; the formats differ. Use\n   ``conversation_id`` to correlate conversations across result sets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words or phrases to search for across email subject, body, and sender fields. All terms must match (AND operator). Defaults to no keyword terms."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Only include emails whose subject contains these words. Matched as words within the subject rather than as the whole line. Defaults to any subject."
+          },
+          "sender": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include emails from these senders, given as email addresses, display names, or aliases. When multiple values are provided, emails from any of the senders are returned (OR operator). Defaults to any sender."
+          },
+          "recipient": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include emails addressed To these recipients, given as email addresses or display names. When multiple values are provided, emails to any of the recipients are returned (OR operator). Defaults to any recipient."
+          },
+          "attachment_name": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include emails carrying an attachment with one of these filenames. When multiple values are provided, emails with any of the attachment names are returned (OR operator). Defaults to not filtering by attachment name."
+          },
+          "has_attachments": {
+            "type": "boolean",
+            "description": "Only include emails with attachments when True, or emails without attachments when False. Defaults to both."
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "Only include emails at this importance level. Defaults to every importance level."
+          },
+          "is_read": {
+            "type": "boolean",
+            "description": "Only include read emails when True, or unread emails when False. Defaults to both."
+          },
+          "category": {
+            "type": "string",
+            "description": "Only include emails tagged exactly this category name. Case and surrounding spaces are ignored; a longer name containing it does not match. Defaults to not filtering by category."
+          },
+          "received_after": {
+            "type": "string",
+            "description": "Only include emails received on or after this date (YYYY-MM-DD). Dates are interpreted in UTC. Defaults to no lower bound, as does an empty value."
+          },
+          "received_before": {
+            "type": "string",
+            "description": "Only include emails received on or before this date (YYYY-MM-DD). Dates are interpreted in UTC. Defaults to no upper bound, as does an empty value."
+          },
+          "folder": {
+            "type": "string",
+            "enum": [
+              "archive",
+              "deleteditems",
+              "drafts",
+              "inbox",
+              "junkemail",
+              "sentitems"
+            ],
+            "description": "Search a single folder instead of the whole mailbox. Naming a folder replaces the default, so pass deleteditems to search deleted mail. Defaults to everywhere except Junk Email and Deleted Items."
+          },
+          "only_focused": {
+            "type": "boolean",
+            "description": "Return only mail the mailbox itself classified as Focused, using Outlook's Focused Inbox split. Sender addresses are not inspected. Defaults to False."
+          },
+          "include_body": {
+            "type": "boolean",
+            "description": "Return each message's full body. Defaults to False, which returns a preview of at most 255 characters per row."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Cap on body characters per row when include_body is True (0-20000); 0 returns the row without a body. Ignored when include_body is False. A row cut at the cap is marked body_truncated. Defaults to 5000."
+          },
+          "mentioned_email_address": {
+            "type": "string",
+            "description": "Only include emails whose body @-mentions the person with this email address (tagged, called out or pinged with @), or 'me' for the signed-in user. Naming the person in text, or listing them as a recipient, is not a mention. Put what the mention is about in keywords. Requires received_after: every email received in that window is read, so keywords then match words as written and attachment_name is not supported. If the user named no start date, ask for one or pick a recent one and tell the user which window was read. Defaults to no mention filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return. Values above 25 are clamped to 25 and the response reports limit_clamped_to_max; values below 1 are raised to 1. Defaults to 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Position of a further page, copied from a previous response's cursor. Repeat the same search arguments alongside it, only_focused included: a cursor names a search rather than a position in a result set, and one handed back beside different arguments is refused. A page with no rows and has_more true is not the end: call again with its cursor before saying nothing matched. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SearchSharedMailboxMessages",
+      "description": "Search emails in a shared or delegated mailbox.\n\nCombines full-text keyword search with structured filters for sender,\nread status, attachments, importance, and more. All provided parameters\nare combined with AND.\n\nAt least one search criterion is required. folder, only_focused,\ninclude_body and limit narrow or page a result set rather than build one,\nso they are not enough on their own.\n\nJunk Email and Deleted Items are left out unless `folder` names one of them;\nsent mail and drafts stay searchable. Rows carry a 255-character body preview\nunless include_body is set.\n\nResults come back in the search index's own order and cannot be re-sorted.\n\nOutlook's search index answers one query with at most 1,000 messages, so a\nwalk that runs out of pages has reached the end of what the index serves\nrather than the end of the mailbox. The folders left out, the Focused\nsplit and the exact category match are applied to those 1,000 after they\nare chosen, so a broad term matching a lot of junk can come back with few\nrows, or none, while matching mail exists. A narrower term reaches it; a\nsmaller limit does not.\n\n.. note::\n   Search results may use a different Graph ID shape than list/get\n   results. Use returned message IDs directly for message retrieval and\n   ``conversation_id`` for deduplication across result sets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address to search. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words or phrases to search for across email subject, body, and sender fields. All terms must match (AND operator). Defaults to no keyword terms."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Only include emails whose subject contains these words. Matched as words within the subject rather than as the whole line. Defaults to any subject."
+          },
+          "sender": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include emails from any of these senders, given as email addresses, display names, or aliases. Defaults to any sender."
+          },
+          "recipient": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include emails addressed To any of these recipients, given as email addresses or display names. Defaults to any recipient."
+          },
+          "attachment_name": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include emails carrying an attachment with any of these filenames. Defaults to not filtering by attachment name."
+          },
+          "has_attachments": {
+            "type": "boolean",
+            "description": "Only include emails with attachments when True, or emails without attachments when False. Defaults to both."
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "Only include emails at this importance level. Defaults to every importance level."
+          },
+          "is_read": {
+            "type": "boolean",
+            "description": "Only include read emails when True, or unread emails when False. Defaults to both."
+          },
+          "category": {
+            "type": "string",
+            "description": "Only include emails tagged exactly this category name. Case and surrounding spaces are ignored; a longer name containing it does not match. Defaults to not filtering by category."
+          },
+          "received_after": {
+            "type": "string",
+            "description": "Only include emails received on or after this date (YYYY-MM-DD). Dates are interpreted in UTC. Defaults to no lower bound, as does an empty value."
+          },
+          "received_before": {
+            "type": "string",
+            "description": "Only include emails received on or before this date (YYYY-MM-DD). Dates are interpreted in UTC. Defaults to no upper bound, as does an empty value."
+          },
+          "folder": {
+            "type": "string",
+            "enum": [
+              "archive",
+              "deleteditems",
+              "drafts",
+              "inbox",
+              "junkemail",
+              "sentitems"
+            ],
+            "description": "Search a single folder instead of the whole mailbox. Defaults to everywhere except Junk Email and Deleted Items."
+          },
+          "only_focused": {
+            "type": "boolean",
+            "description": "Return only mail the mailbox itself classified as Focused. Sender addresses are not inspected. Defaults to False."
+          },
+          "include_body": {
+            "type": "boolean",
+            "description": "Return each message's full body. Defaults to False, which returns a preview of at most 255 characters per row."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Cap on body characters per row when include_body is True (0-20000); 0 returns the row without a body. Ignored when include_body is False. A row cut at the cap is marked body_truncated. Defaults to 5000."
+          },
+          "mentioned_email_address": {
+            "type": "string",
+            "description": "Only include emails whose body @-mentions the person with this email address (tagged, called out or pinged with @), or 'me' for the signed-in user. Naming the person in text, or listing them as a recipient, is not a mention. Requires received_after: every email received in that window is read, so keywords then match words as written and attachment_name is not supported. If the user named no start date, ask for one or pick a recent one and tell the user which window was read. Defaults to no mention filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return. Values above 25 are clamped to 25 and the response reports limit_clamped_to_max; values below 1 are raised to 1. Defaults to 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Position of a further page, copied from a previous response's cursor. Repeat the same search arguments alongside it, only_focused included: a cursor names a search rather than a position in a result set, and one handed back beside different arguments is refused. Defaults to the first page."
+          }
+        },
+        "required": [
+          "owner_email"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SendDraft",
+      "description": "Send an existing draft email in Outlook.\n\nSends any un-sent message — draft, reply-draft, reply-all draft, or\nforward draft — and returns the message's ``message_id`` and\n``conversation_id`` so callers can chain follow-ups (e.g. reply to\nthe message they just sent) without searching Sent Items.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the draft email to send"
+          },
+          "expected_change_key": {
+            "type": "string",
+            "description": "Only send the draft if it is still at this version, the change_key from when you last read it. Defaults to sending whatever the draft holds now."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SendMessage",
+      "description": "Create and immediately send a new email in Outlook to the specified recipients.\n\nReturns the sent message's ``message_id`` and ``conversation_id`` so callers\ncan immediately chain follow-ups (e.g. reply to what they just sent) without\nhaving to search Sent Items.\n\nThe confirmation message names how many recipient addresses the email went to\nacross To, Cc and Bcc.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The subject of the email to create"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the email to create"
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the recipients of the email"
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the CC recipients of the email. Defaults to no CC recipients."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the BCC recipients of the email. Defaults to no BCC recipients."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "html",
+              "plain_text"
+            ],
+            "description": "Read body in this format. Markdown is sent as the HTML it renders to, and plain text shows every character as typed. Defaults to markdown."
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Files to attach. Put each file's local path in 'source' as file:///absolute/path; the client substitutes the bytes, so never put base64 or file contents there. filename and mime_type are read from the file when omitted. The files may total 25 MB. Defaults to no attachments."
+          }
+        },
+        "required": [
+          "subject",
+          "body",
+          "to_recipients"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SendSharedMailboxDraft",
+      "description": "Send an existing draft email from a shared or delegated mailbox.\n\nThis tool can send any un-sent email in the shared mailbox:\n    - draft\n    - reply-draft\n    - reply-all draft\n    - forward draft\n\nReturns the message's ``message_id`` and ``conversation_id`` so callers\ncan chain follow-ups (e.g. reply to the message they just sent) without\nsearching Sent Items.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address that owns the draft. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the draft email to send"
+          }
+        },
+        "required": [
+          "owner_email",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SendSharedMailboxMessage",
+      "description": "Create and immediately send an email from a shared or delegated mailbox.\n\nUse this when the user wants the email to be sent from a team inbox (like\nsales@ or support@) or from an executive's mailbox they have been\ndelegated access to, rather than from their own address.\n\nThe confirmation message names how many recipient addresses the email went to\nacross To, Cc and Bcc.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox address to send from. Can be a team or shared mailbox, or a specific person's mailbox you have been delegated Send-As or Send-On-Behalf permission for. Provide as a Microsoft Graph UPN (local-part@verified-domain)."
+          },
+          "subject": {
+            "type": "string",
+            "description": "The subject of the email to create"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the email to create"
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the recipients of the email"
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the CC recipients of the email. Defaults to no CC recipients."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the BCC recipients of the email. Defaults to no BCC recipients."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "html",
+              "plain_text"
+            ],
+            "description": "Read body in this format. Markdown is sent as the HTML it renders to, and plain text shows every character as typed. Defaults to markdown."
+          }
+        },
+        "required": [
+          "owner_email",
+          "subject",
+          "body",
+          "to_recipients"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_SetAutomaticReplySettings",
+      "description": "Turn the user's out-of-office automatic replies (auto-reply, vacation responder) on, off, or on a schedule, and set what they say.\n\nActs on the signed-in user's own mailbox. This is the reply Outlook sends to\nincoming mail; it does not forward mail or block time on the calendar.\n\nOmitted arguments keep what is stored, except as each one says. A start already\npast sends replies at once.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "always_enabled",
+              "scheduled"
+            ],
+            "description": "disabled turns replies off; always_enabled sends them until turned off; scheduled sends them between scheduled_start and scheduled_end."
+          },
+          "internal_message": {
+            "type": "string",
+            "description": "Reply to senders in the user's organization, in plain text. A blank value keeps the stored one. Defaults to keeping the stored one."
+          },
+          "external_message": {
+            "type": "string",
+            "description": "Plain-text auto-reply sent to senders outside the organization. Only used when replies to outside senders are enabled. A blank value counts as omitted. Defaults to internal_message when given in this call, then to the stored external message, then to the stored internal message."
+          },
+          "external_audience": {
+            "type": "string",
+            "enum": [
+              "no_outside_senders",
+              "contacts_only",
+              "all"
+            ],
+            "description": "Which outside senders get external_message. Defaults to contacts_only when turning replies on, unless the stored audience is no_outside_senders, which is kept, and to the stored audience when turning replies off."
+          },
+          "scheduled_start": {
+            "type": "string",
+            "description": "When scheduled replies begin. Accepts YYYY-MM-DD (midnight at the start of that day) or YYYY-MM-DDTHH:MM:SS with a Z or +HH:MM/-HH:MM offset. Values without an offset, including plain dates, are interpreted in the mailbox's timezone. Defaults to the start of an existing stored schedule, otherwise to starting immediately."
+          },
+          "scheduled_end": {
+            "type": "string",
+            "description": "When scheduled replies stop. Accepts the same formats as scheduled_start; a plain date means the end of that day. Required when no schedule is stored. Defaults to the end of an existing stored schedule."
+          }
+        },
+        "required": [
+          "status"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_UpdateCategoryName",
+      "description": "Rename a category (label or tag) in the user's own Outlook mailbox, keeping it on every\nemail that carries it, in every folder.\n\nOutlook cannot rename in place, so this creates the new name in the old one's colour, or\nuses it if it already exists, joining the emails to that category. It moves the tag on each\nemail and deletes the old name only once no email carries it. Up to 50 emails per call; a\nbigger job is refused before anything changes. A call that stops short leaves both names,\nand running it again finishes it. Calendar events and bounce reports keep the old name. A\nchange of letter case or surrounding spaces alone is not possible.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "The category to rename, as its name or its category_id from the category list. A name matches ignoring case and surrounding spaces, and one that matches several categories is refused with their ids."
+          },
+          "new_name": {
+            "type": "string",
+            "description": "The new name, or the category_id of an existing category. If it already exists, the emails join it and the old category is deleted."
+          },
+          "count_only": {
+            "type": "boolean",
+            "description": "Change nothing; report what would change and list the email ids, to batch a job over 50. Defaults to False."
+          }
+        },
+        "required": [
+          "category",
+          "new_name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_UpdateMessageCategory",
+      "description": "Put a category on emails in the user's own mailbox, or take one off, keeping every\nother category each email carries.\n\nOne call for a list of ids, a whole thread, a search, or every email that\nalready carries the category, reporting one outcome per email with its\ncategories before and after. Select exactly one way. The category must\nalready be in the mailbox's category list to be added, and this call cannot\ncreate one; a category that is no longer in the list can still be removed.\nAn email already in the state asked for is a success that changed nothing,\nand a job needing more than 50 changes is refused whole rather than\npart-done.\n\nTagging, labelling or categorizing mail is this call; it never moves the\nmail and never flags it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "Whether to put the category on the selected emails or take it off."
+          },
+          "category": {
+            "type": "string",
+            "description": "The category, as its name or its category_id from the category list. A name matches ignoring case and surrounding spaces, and one that matches several categories is refused with their ids."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Narrow to emails currently in these folders: the words inbox, archive, junk or trash, or a folder_id from a folder listing. Display names and paths are refused. A word also reaches whatever is filed under that folder. Naming folders replaces the selection's own scope, so name every folder to cover, including sentitems or drafts. Alongside message_ids, an email outside them comes back skipped. Defaults to the selection's own scope."
+          },
+          "message_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The emails to act on, as the ids a listing, a search or an email read reported. At most 50 per request. Defaults to selecting emails another way."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to select emails by, in Outlook's own search syntax, such as from:user1@example.com or wording from the subject. Write a phrase as the words alone. Deleted and junk mail are left out unless folders names them. Defaults to selecting emails another way."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The thread to act on, as the conversation_id a listing or a search reported. Covers every copy of its mail wherever it sits, the user's own sent replies, drafts and deleted copies included. Defaults to selecting emails another way."
+          },
+          "every_tagged_email": {
+            "type": "boolean",
+            "description": "Select every email that carries category, to take it off all of them. Deleted and junk mail are left out unless folders names them. Defaults to False."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Take the next set of a selection a previous call stopped short of, as the cursor it reported. Keep calling with the last cursor, beside the same selector and folders, until it comes back empty. Defaults to the start of the selection."
+          },
+          "count_only": {
+            "type": "boolean",
+            "description": "Report what the request would affect and change nothing, listing the ids, so a job too big for one call can be run in batches of them. Defaults to False."
+          }
+        },
+        "required": [
+          "action",
+          "category"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_UpdateSharedMailboxMessageCategory",
+      "description": "Put a category on emails in a shared or delegated mailbox, or take one off, keeping\nevery other category each email carries.\n\nOne call for a list of ids, a whole thread, a search, or every email that\nalready carries the category, reporting one outcome per email with its\ncategories before and after. Select exactly one way. The category must\nalready be in that mailbox's category list to be added, and this call cannot\ncreate one; a category that is no longer in the list can still be removed.\nAn email already in the state asked for is a success that changed nothing,\nand a job needing more than 50 changes is refused whole rather than\npart-done.\n\nTagging, labelling or categorizing mail is this call; it never moves the\nmail and never flags it.\n\nNeeds Full Access to the mailbox; a folder-level share is refused.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_email": {
+            "type": "string",
+            "description": "The mailbox holding the emails, as its exact address. Can be a team or shared mailbox, or a specific person's mailbox you have delegate access to. Every id in this call -- of an email, of a folder -- belongs to this mailbox and resolves nowhere else."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "Whether to put the category on the selected emails or take it off."
+          },
+          "category": {
+            "type": "string",
+            "description": "The category, as its name or its category_id from the category list. A name matches ignoring case and surrounding spaces, and one that matches several categories is refused with their ids."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Narrow to emails currently in these folders: the words inbox, archive, junk or trash, or a folder_id from a folder listing. Display names and paths are refused. A word also reaches whatever is filed under that folder. Naming folders replaces the selection's own scope, so name every folder to cover, including sentitems or drafts. Alongside message_ids, an email outside them comes back skipped. Defaults to the selection's own scope."
+          },
+          "message_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The emails to act on, as the ids a listing, a search or an email read reported. At most 50 per request. Defaults to selecting emails another way."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to select emails by, in Outlook's own search syntax, such as from:user1@example.com or wording from the subject. Write a phrase as the words alone. Deleted and junk mail are left out unless folders names them. Defaults to selecting emails another way."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The thread to act on, as the conversation_id a listing or a search reported. Covers every copy of its mail wherever it sits, the mailbox's own sent replies, drafts and deleted copies included. Defaults to selecting emails another way."
+          },
+          "every_tagged_email": {
+            "type": "boolean",
+            "description": "Select every email that carries category, to take it off all of them. Deleted and junk mail are left out unless folders names them. Defaults to False."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Take the next set of a selection a previous call stopped short of, as the cursor it reported. Keep calling with the last cursor, beside the same selector and folders, until it comes back empty. Defaults to the start of the selection."
+          },
+          "count_only": {
+            "type": "boolean",
+            "description": "Report what the request would affect and change nothing, listing the ids, so a job too big for one call can be run in batches of them. Defaults to False."
+          }
+        },
+        "required": [
+          "owner_email",
+          "action",
+          "category"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftOutlookMail_WhoAmI",
+      "description": "Get the signed-in user's profile and the mailbox this toolkit acts on.\n\nReturns the user's name, email, tenant and other profile details, plus the mailbox\nthe toolkit reads mail from. mailbox_timezone identifies the mailbox's configured\ntime zone or the fallback identified by mailbox_timezone_source. received_date_time\nremains in UTC; received_date_time_local contains its local representation when\navailable.\n\nmailbox_timezone may be a Windows zone name (<Region> Standard Time) rather than an\nIANA identifier. A Windows name covers its region's daylight saving too, even though\nit ends in Standard Time.\nmailbox_timezone_source says where that zone came from: \"mailbox\" and \"mailbox_utc\"\nmean the mailbox itself names the zone, whereas \"default_not_configured\" (the mailbox\nnames none) and \"default_unreadable\" (the setting could not be read) mean UTC is a\nfallback this toolkit applied, not a zone the mailbox is set to. On either fallback,\ndo not tell the user their mailbox is configured for that zone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

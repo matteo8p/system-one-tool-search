@@ -1,0 +1,144 @@
+{
+  "app": "Brightdata",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Brightdata_ExtractWebPageFields",
+      "description": "Extract structured data from various websites like LinkedIn, Amazon, Instagram, etc.\nNEVER MAKE UP LINKS. IF LINKS ARE NEEDED, FIND THEM WITH A WEB SEARCH FIRST.\nSupported source types:\n- amazon_product, amazon_product_reviews\n- linkedin_person_profile, linkedin_company_profile\n- zoominfo_company_profile\n- instagram_profiles, instagram_posts, instagram_reels, instagram_comments\n- facebook_posts, facebook_marketplace_listings, facebook_company_reviews\n- x_posts\n- zillow_properties_listing\n- booking_hotel_listings\n- youtube_videos\n\nExamples:\n    extract_web_page_fields(\"amazon_product\", \"https://amazon.com/dp/B08N5WRWNW\")\n        -> {\"source_type\": \"amazon_product\", \"url\": \"...\", \"records\": [{\"title\": ...}]}\n    extract_web_page_fields(\n        \"facebook_company_reviews\", \"https://facebook.com/company\", num_of_reviews=50\n    ) -> {\"source_type\": \"facebook_company_reviews\", \"url\": \"...\", \"records\": [...]}",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "amazon_product",
+              "amazon_product_reviews",
+              "linkedin_person_profile",
+              "linkedin_company_profile",
+              "zoominfo_company_profile",
+              "instagram_profiles",
+              "instagram_posts",
+              "instagram_reels",
+              "instagram_comments",
+              "facebook_posts",
+              "facebook_marketplace_listings",
+              "facebook_company_reviews",
+              "x_posts",
+              "zillow_properties_listing",
+              "booking_hotel_listings",
+              "youtube_videos"
+            ],
+            "description": "Type of data source"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL of the web resource to extract data from"
+          },
+          "num_of_reviews": {
+            "type": "integer",
+            "description": "Number of reviews to retrieve. Only applicable for facebook_company_reviews. Defaults to the Bright Data default number of reviews."
+          },
+          "timeout": {
+            "type": "integer",
+            "description": "Maximum time in seconds to wait for data retrieval, at most 50. Defaults to 50."
+          },
+          "polling_interval": {
+            "type": "integer",
+            "description": "Time in seconds between polling attempts. Defaults to 1."
+          }
+        },
+        "required": [
+          "source_type",
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "Brightdata_GetWebPage",
+      "description": "    Scrape a webpage and return content in Markdown format using Bright Data.\n\n    Examples:\n        get_web_page(\"https://example.com\")\n            -> {\"url\": \"https://example.com\", \"markdown\": \"# Example Page\n\nContent...\"}\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL to scrape"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "Brightdata_SearchWebPages",
+      "description": "    Search using Google, Bing, or Yandex with advanced parameters using Bright Data.\n\n    Examples:\n        search_web_pages(\"climate change\")\n            -> {\"query\": \"climate change\", \"content\": \"# Search Results\n\n## Climate...\"}\n        search_web_pages(\"Python tutorials\", engine=\"bing\", num_results=5)\n        search_web_pages(\"cats\", search_type=\"images\", country_code=\"us\")\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "google",
+              "bing",
+              "yandex"
+            ],
+            "description": "Search engine to use. Defaults to google."
+          },
+          "language": {
+            "type": "string",
+            "description": "Two-letter language code. Defaults to no language preference."
+          },
+          "country_code": {
+            "type": "string",
+            "description": "Two-letter country code. Defaults to no country preference."
+          },
+          "search_type": {
+            "type": "string",
+            "enum": [
+              "images",
+              "shopping",
+              "news",
+              "jobs"
+            ],
+            "description": "Type of search. Defaults to a regular web search."
+          },
+          "start": {
+            "type": "integer",
+            "description": "Results pagination offset. Defaults to the first page."
+          },
+          "num_results": {
+            "type": "integer",
+            "description": "Number of results to return. Defaults to 10."
+          },
+          "location": {
+            "type": "string",
+            "description": "Location for search results. Defaults to no location preference."
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "ios",
+              "iphone",
+              "ipad",
+              "android",
+              "android_tablet"
+            ],
+            "description": "Device type. Defaults to a desktop device."
+          },
+          "return_json": {
+            "type": "boolean",
+            "description": "Return JSON instead of Markdown. Defaults to False."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

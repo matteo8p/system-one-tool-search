@@ -1,0 +1,387 @@
+{
+  "app": "Confluence",
+  "version": "4.1.0",
+  "tools": [
+    {
+      "name": "Confluence_CreatePage",
+      "description": "Create a new page at the root of the given space.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_identifier": {
+            "type": "string",
+            "description": "The ID or title of the space to create the page in"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the page"
+          },
+          "content": {
+            "type": "string",
+            "description": "The body of the new page, as plain text or Markdown."
+          },
+          "parent_id": {
+            "type": "string",
+            "description": "The ID of the parent. Defaults to the root of the space."
+          },
+          "is_private": {
+            "type": "boolean",
+            "description": "If true, then only the user who creates this page will be able to see it. Defaults to False"
+          },
+          "is_draft": {
+            "type": "boolean",
+            "description": "If true, then the page will be created as a draft. Defaults to False"
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": [
+          "space_identifier",
+          "title",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "Confluence_GetPage",
+      "description": "Retrieve a SINGLE page's content by its ID or title.\n\nIf a title is provided, then the first page with an exact matching title will be returned.\n\nIMPORTANT: For retrieving MULTIPLE pages, request them by ID in one batch call instead\nfor a massive performance and efficiency boost. If you call this function multiple times\ninstead of making one batch call, then the universe will explode.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_identifier": {
+            "type": "string",
+            "description": "Can be a page's ID or title. Numerical titles are NOT supported."
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": [
+          "page_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Confluence_GetSpace",
+      "description": "Get the details of a space by its ID or key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_identifier": {
+            "type": "string",
+            "description": "Can be a space's ID or key. Numerical keys are NOT supported"
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": [
+          "space_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Confluence_ListAtlassianClouds",
+      "description": "Get available Atlassian Clouds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Confluence_ListAttachments",
+      "description": "List attachments in a workspace",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "created-date-oldest-to-newest",
+              "created-date-newest-to-oldest",
+              "modified-date-oldest-to-newest",
+              "modified-date-newest-to-oldest"
+            ],
+            "description": "The order of the attachments to sort by. Defaults to created-date-newest-to-oldest"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of attachments to return. Max is 250. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to use for the next page of results. Defaults to the first page."
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Confluence_ListDirectChildren",
+      "description": "List one page of direct children for a Confluence content item.\n\nCall this again with a returned child ID to continue exploring that child's children. For\npagination, send only pagination_token and optionally limit.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "description": "The ID of the Confluence content item whose children to list. Required for the first page. Ignored when pagination_token is provided. Defaults to the parent stored in pagination_token."
+          },
+          "parent_type": {
+            "type": "string",
+            "enum": [
+              "space",
+              "page",
+              "folder",
+              "database",
+              "whiteboard",
+              "embed"
+            ],
+            "description": "The type of parent content. For spaces, parent_id can be the space ID or key. Ignored when pagination_token is provided. Defaults to page."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of children to return. Max is 50. Defaults to 10."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "child-position-ascending",
+              "child-position-descending",
+              "created-date-ascending",
+              "created-date-descending",
+              "id-ascending",
+              "id-descending",
+              "modified-date-ascending",
+              "modified-date-descending",
+              "title-ascending",
+              "title-descending"
+            ],
+            "description": "The order of the children to sort by. Ignored when pagination_token is provided because the token preserves the original sort order. For space roots, child-position ordering is omitted because Confluence does not support it on the space pages endpoint. Defaults to child-position-ascending."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to use for the next page of child results. When provided, parent_id, parent_type, and sort_by are read from the token and do not need to be sent. Only limit may be changed. Defaults to the first page."
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Confluence_ListPageAttachments",
+      "description": "Get attachments for a page by its ID or title.\n\nIf a page title is provided, then the first page with an exact matching title will be returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_identifier": {
+            "type": "string",
+            "description": "The ID or title of the page to get attachments for"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of attachments to return. Max is 250. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to use for the next page of results. Defaults to the first page."
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": [
+          "page_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Confluence_ListPages",
+      "description": "List pages with their content, newest first by default, optionally only the pages with\nthe given IDs or in the given spaces.\n\nTo read the content of several pages, list them by their IDs in one call instead of making\none call per page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "space_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Restrict the response to only include pages in these spaces. Only space IDs are supported. Titles of spaces are NOT supported. Maximum of 100 space ids supported. Defaults to all spaces."
+          },
+          "page_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include the pages with these IDs. IDs are numeric. Titles of pages are NOT supported. Maximum of 250 page ids supported. Defaults to pages with any ID."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "id-ascending",
+              "id-descending",
+              "title-ascending",
+              "title-descending",
+              "created-date-oldest-to-newest",
+              "created-date-newest-to-oldest",
+              "modified-date-oldest-to-newest",
+              "modified-date-newest-to-oldest"
+            ],
+            "description": "The order of the pages to sort by. Defaults to created-date-newest-to-oldest"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of pages to return. Max is 250. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to use for the next page of results. Defaults to the first page."
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Confluence_ListSpaces",
+      "description": "List all spaces sorted by name in ascending order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of spaces to return. Max is 250. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to use for the next page of results. Defaults to the first page."
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Confluence_SearchContent",
+      "description": "Search for content in Confluence.\n\nThe search is performed across all content in the authenticated user's Confluence workspace.\nAll search terms in Confluence are case insensitive.\n\nYou can use the parameters in different ways:\n- must_contain_all: For AND logic - content must contain ALL of these\n- can_contain_any: For OR logic - content can contain ANY of these\n- Combine them: must_contain_all=['banana'] AND can_contain_any=['database', 'guide']",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "must_contain_all": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words/phrases that content MUST contain (AND logic). Each item can be:\n- Single word: 'banana' - content must contain this word\n- Multi-word phrase: 'How to' - content must contain all these words (in any order)\n- All items in this list must be present for content to match\n- Example: ['banana', 'apple'] finds content containing BOTH 'banana' AND 'apple'.\nDefaults to no required words."
+          },
+          "can_contain_any": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words/phrases where content can contain ANY of these (OR logic). Each item can be:\n- Single word: 'project' - content containing this word will match\n- Multi-word phrase: 'pen & paper' - content containing all these words will match\n- Content matching ANY item in this list will be included\n- Example: ['project', 'documentation'] finds content with 'project' OR 'documentation'.\nDefaults to no optional words."
+          },
+          "enable_fuzzy": {
+            "type": "boolean",
+            "description": "Enable fuzzy matching to find similar terms (e.g. 'roam' will find 'foam'). Defaults to True"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return (1-100). Defaults to 25"
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Confluence_UpdatePageContent",
+      "description": "Update a page's content.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_identifier": {
+            "type": "string",
+            "description": "The ID or title of the page to update. Numerical titles are NOT supported."
+          },
+          "content": {
+            "type": "string",
+            "description": "Plain text or Markdown to append, prepend, or use as the replacement page body. Empty content clears the page in replace mode. Append and prepend require nonblank content."
+          },
+          "update_mode": {
+            "type": "string",
+            "enum": [
+              "prepend",
+              "append",
+              "replace"
+            ],
+            "description": "The mode of update. Defaults to 'append'."
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": [
+          "page_identifier",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "Confluence_UpdatePageTitle",
+      "description": "Rename a page by changing its title.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_identifier": {
+            "type": "string",
+            "description": "The ID or title of the page to rename. Numerical titles are NOT supported."
+          },
+          "title": {
+            "type": "string",
+            "description": "The new title to give the page."
+          },
+          "atlassian_cloud_id": {
+            "type": "string",
+            "description": "The ID of the Atlassian Cloud to use. Required when the user has more than one cloud authorized. Defaults to the user's only authorized cloud."
+          }
+        },
+        "required": [
+          "page_identifier",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "Confluence_WhoAmI",
+      "description": "CALL THIS TOOL FIRST to establish user profile context.\n\nGet information about the currently logged-in user and their available Confluence clouds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}
