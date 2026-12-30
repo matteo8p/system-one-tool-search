@@ -1,4 +1,4 @@
-"""Usage: uv run main.py configs/bm25.json"""
+"""Usage: uv run main.py configs/bm25_large.json"""
 
 import json
 import sys

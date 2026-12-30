@@ -10,8 +10,8 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key. Runs cost mo
 ```bash
 export ANTHROPIC_API_KEY=...
 cd src
-uv run main.py configs/bm25.json
-uv run main.py configs/regex.json
+uv run main.py configs/bm25_large.json
+uv run main.py configs/regex_large.json
 ```
 
 To run the System One search, also set a [TypeSafe](https://console.typesafe.ai) key:
@@ -29,7 +29,7 @@ Each run prints a summary and saves it to `src/results/`, along with every full 
 |---|---|
 | `main.py` | Starts a run |
 | `configs/` | Search method, model, apps and test file for each run |
-| `test_cases/` | Conversations and the tools that should be found for them |
+| `test_cases/` | Conversations and the tools that should be found for them. Tune on `golden.json`, and save `holdout.json` for the end |
 | `tools/` | Tool schemas, one file per app |
 | `runner/evaluation.py` | `Evaluation`: runs all tests and summarizes the results |
 | `runner/test_runner.py` | `TestRunner`: runs one test against Claude |

@@ -88,7 +88,7 @@ The first version asked "Does this tool directly do `task`?". It was too strict:
 
 - `src/runner/search_tools/jev_search.py`: the search tool. Its defaults are at the top of the file.
 - `src/runner/search_tools/bm25.py`: makes the shortlist. It covers the same fields as Anthropic's search: tool names, descriptions, parameter names and parameter descriptions.
-- `src/configs/jev.json` and `jev_large.json`: the same as the BM25 configs, apart from the search method.
+- `src/configs/jev_large.json`: the same as `bm25_large.json`, apart from the search method.
 
 It needs `TYPESAFE_API_KEY` in the environment. A missing key stops the run at the start.
 
@@ -100,7 +100,7 @@ If Jev is down or over its rate limit after 5 retries, the test is marked as an 
 
 # Target
 
-The number to beat is `bm25_large` with Haiku 5.5:
+These numbers come from the old 80-test set. Rerun `bm25_large` on the new [golden set](../Research/GOLDEN_SET.md) before comparing:
 
 | Metric | BM25 today | Goal |
 |---|---|---|
@@ -118,7 +118,7 @@ A full run made 121 searches. At ~15k tokens each, Jev adds about **$0.08 per ru
 
 1. Run `smoke.json` first, to check the key, speed and token use.
 2. Run `jev_large` and compare it with `bm25_large`.
-3. Hill climb. Keep about 20 of the 80 tests aside, and only check them at the end.
+3. Hill climb. Tune on `golden.json`, and only run `holdout.json` at the end. See [Golden Set](../Research/GOLDEN_SET.md).
 
 Things to try while hill climbing, cheapest first:
 
@@ -131,7 +131,7 @@ Things to try while hill climbing, cheapest first:
 # Open questions
 
 - **Rate limits:** TypeSafe sets these per account. Four parallel tests with several tasks each could reach them.
-- **Will the shortlist hold up?** It was measured on searches Claude wrote for BM25, on our own 80 tests. Claude may write `tasks` differently, so check this again after the first run.
+- **Will the shortlist hold up?** It was measured on searches Claude wrote for BM25, on the old 80-test set. Claude may write `tasks` differently, so check this again after the first run.
 - **Speed:** TypeSafe reports 0.4 seconds for the slowest of 17 parallel requests with about 300 questions each. We haven't measured ours.
 
 # Later: choosing tools before Claude starts
