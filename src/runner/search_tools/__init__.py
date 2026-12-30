@@ -1,5 +1,6 @@
 from .base import CustomSearchTool, SearchResult
 from .embedding_search import EmbeddingSearch
+from .jev_fixed_search import JevFixedSearch
 from .jev_search import JevSearch
 from .regex_search import RegexSearch
 from .rerank_search import RerankSearch
@@ -9,5 +10,6 @@ CUSTOM_SEARCH_TOOLS: dict[str, type[CustomSearchTool]] = {
     "custom_regex": RegexSearch,
     "embedding": EmbeddingSearch,
     "jev": JevSearch,
+    "jev_fixed": JevFixedSearch,
     "rerank": RerankSearch,
 }

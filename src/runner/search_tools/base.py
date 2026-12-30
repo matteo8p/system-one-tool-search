@@ -9,6 +9,7 @@ class SearchResult:
     names: list[str]
     tokens: int = 0
     cost: float = 0  # US dollars.
+    seconds: float = 0  # Filled in by the runner.
 
 
 class CustomSearchTool(ABC):

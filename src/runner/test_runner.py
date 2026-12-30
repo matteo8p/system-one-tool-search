@@ -89,7 +89,7 @@ class TestRunner:
 
     def _tool_results(self, test: TestCase, content: list[dict], log: SearchLog) -> list[dict]:
         """Run custom searches. Any other tool gets a fake result, because real tools never run."""
-        results, queries, found, tokens, cost = [], [], [], 0, 0
+        results, queries, found, seconds, tokens, cost = [], [], [], [], 0, 0
         for block in content:
             if block["type"] != "tool_use":
                 continue
@@ -99,16 +99,19 @@ class TestRunner:
                 found += search.names
                 tokens += search.tokens
                 cost += search.cost
+                if not result.get("is_error"):
+                    seconds.append(search.seconds)
             else:
                 mock = test.mock_results.get(block["name"], {"status": "ok"})
                 result = {"content": json.dumps(mock)}
             results.append({"type": "tool_result", "tool_use_id": block["id"], **result})
         if queries:
-            log.add_iteration(queries, found, tokens, cost)
+            log.add_iteration(queries, found, tokens, cost, seconds)
         return results
 
     def _search(self, params: dict) -> tuple[SearchResult, dict]:
         """Run the custom search tool. Returns what it found and the result for Claude."""
+        started = time.perf_counter()
         try:
             search = self.custom_search.search(**params)
         except ValueError as error:
@@ -117,6 +120,7 @@ class TestRunner:
             raise SearchToolError(error) from error
         if isinstance(search, list):
             search = SearchResult(search)
+        search.seconds = round(time.perf_counter() - started, 4)
         search.names = list(dict.fromkeys(search.names))
         if not search.names:
             return search, {"content": "No tools found."}

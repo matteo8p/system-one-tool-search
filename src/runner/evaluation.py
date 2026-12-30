@@ -1,4 +1,5 @@
 import json
+import math
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
@@ -38,8 +39,10 @@ class Evaluation:
         finished = [r for r in results if not r.error]
         scored = [r for r in finished if r.needs_tools]
         found = [r for r in scored if r.found_at]
-        # Only custom search tools report a cost. It doesn't include Claude's own tokens.
-        costs = [s["cost"] for r in results for s in r.searches if "cost" in s]
+        # We can only time and price custom search tools. Claude's own time and tokens aren't included.
+        rounds = [s for r in results for s in r.searches if "seconds" in s]
+        seconds = sorted(n for s in rounds for n in s["seconds"])
+        cost = sum(s["cost"] for s in rounds)
         limits = sorted({1, 2, 3, self.config["max_iterations"]})
         return {
             "tests": len(results),
@@ -52,8 +55,10 @@ class Evaluation:
             "average_iterations_to_find": _average([r.found_at for r in found]),
             "average_irrelevant_tools": _average([len(r.irrelevant_tools) for r in finished]),
             "average_seconds": _average([r.seconds for r in finished]),
-            "search_cost_dollars": round(sum(costs), 6) if costs else None,
-            "average_cost_per_search_dollars": round(sum(costs) / len(costs), 6) if costs else None,
+            "median_search_seconds": _percentile(seconds, 50),
+            "p95_search_seconds": _percentile(seconds, 95),
+            "search_cost_dollars": round(cost, 6) if seconds else None,
+            "average_cost_per_search_dollars": round(cost / len(seconds), 6) if seconds else None,
         }
 
     def save(self, path: Path, results: list[TestResult]) -> None:
@@ -75,6 +80,11 @@ class Evaluation:
         else:
             status = f"MISSED {result.missing_tools}"
         print(f"{result.name}: {status}")
+
+
+def _percentile(values: list, percent: int) -> float | None:
+    """The value that this percent of a sorted list is at or below."""
+    return values[math.ceil(len(values) * percent / 100) - 1] if values else None
 
 
 def _average(values: list) -> float | None:

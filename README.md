@@ -25,7 +25,8 @@ To run the System One search, also set a [TypeSafe](https://console.typesafe.ai)
 
 ```bash
 export TYPESAFE_API_KEY=...
-uv run main.py configs/jev_large.json
+uv run main.py configs/jev_large.json        # Claude can change the settings
+uv run main.py configs/jev_fixed_large.json  # Settings stay at their defaults
 ```
 
 Each run prints a summary and saves it to `src/results/`, along with every full conversation.

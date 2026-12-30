@@ -24,11 +24,20 @@ class SearchLog:
                 self._waiting = False
 
     def add_iteration(
-        self, queries: list[dict], tools: list[str], tokens: int, cost: float
+        self, queries: list[dict], tools: list[str], tokens: int, cost: float, seconds: list[float]
     ) -> None:
-        """Record one round of searches run by a custom search tool."""
+        """Record one round of searches run by a custom search tool.
+
+        `seconds` has one entry per search, leaving out any with bad parameters.
+        """
         self.iterations.append(
-            {"queries": queries, "tools": tools, "tokens": tokens, "cost": cost}
+            {
+                "queries": queries,
+                "tools": tools,
+                "tokens": tokens,
+                "cost": cost,
+                "seconds": seconds,
+            }
         )
 
     def loaded(self, iterations: int) -> set[str]:
