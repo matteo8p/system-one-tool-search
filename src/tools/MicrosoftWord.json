@@ -1,0 +1,269 @@
+{
+  "app": "MicrosoftWord",
+  "version": "4.1.0",
+  "tools": [
+    {
+      "name": "MicrosoftWord_AddTextToDocument",
+      "description": "Append text to the end of a Word document (supports only `.docx`, 4MB limit).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the Word document to update."
+          },
+          "text_content": {
+            "type": "string",
+            "description": "The text content to append to the document."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "text_content"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftWord_CreateDocument",
+      "description": "Create a new Word document in OneDrive (4MB upload limit).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "Name of the new document. The .docx extension is added if missing."
+          },
+          "text_content": {
+            "type": "string",
+            "description": "Text content to include in the new document. Defaults to an empty document."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "Parent folder ID. Defaults to the root of the drive."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the folder, from the folder's drive_id. Defaults to the user's own OneDrive."
+          },
+          "conflict_behavior": {
+            "type": "string",
+            "enum": [
+              "fail",
+              "replace",
+              "rename"
+            ],
+            "description": "On a name conflict, fail creates nothing, rename creates the document under a new name, and replace overwrites the existing file. Ask the user before replace. Defaults to fail."
+          }
+        },
+        "required": [
+          "file_name"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftWord_CreateDocumentComment",
+      "description": "Add a comment to a Word document on a passage of its text, as the signed-in user.\n\nReturns the new comment_id and the document's new etag.\nWorks on files up to 10 MB. To answer an existing comment, reply to it instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The Word document."
+          },
+          "passage": {
+            "type": "string",
+            "description": "Exact text the comment points at, within one paragraph; it must appear once. Markdown marks copied from a Markdown view are tolerated."
+          },
+          "text": {
+            "type": "string",
+            "description": "The comment."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "passage",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftWord_GetDocument",
+      "description": "Get a Word document's metadata and content (.docx only).\n\nReturns the content as Markdown; comments, headers and footers are not in the content.\nThe response carries drive_id and etag for later edits to the same document. To find a\ndocument by name or text, search instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the Word document. Defaults to finding it by link."
+          },
+          "link": {
+            "type": "string",
+            "description": "A OneDrive, SharePoint or Teams link to the document, as the user pasted it. Opening a sharing link records the user as one of the people the link was used by. Defaults to finding it by item_id."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Goes with item_id. Defaults to the user's own OneDrive."
+          },
+          "metadata_only": {
+            "type": "boolean",
+            "description": "If True, return only the document metadata without downloading the content. Defaults to False."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftWord_ListDocumentComments",
+      "description": "List the comment threads reviewers left on a Word document, each with the passage it\npoints at, its replies, and whether it is resolved.\n\nThreads come in the order their passages appear in the document, and threads with no\npassage last. Resolved threads are included and marked. Each comment carries a comment_id\nto reply to. A time ending in Z is UTC; one without Z is the author's local time with no\ntime zone recorded. To read the document's own text, read the document instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The Word document."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftWord_ReplyToDocumentComment",
+      "description": "Reply to a comment thread in a Word document, as the signed-in user.\n\nReplying to a resolved thread reopens it, as Word does, and the response says so. Returns\nthe reply's comment_id and the document's new etag. Works on files up to 10 MB.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The Word document."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "A comment_id from the document's comments: the thread's first comment or any reply in it. The reply goes to the end of that thread."
+          },
+          "text": {
+            "type": "string",
+            "description": "The reply."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "comment_id",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftWord_SearchDocuments",
+      "description": "Search Word documents (.docx) the user can open in OneDrive and SharePoint by words in\ntheir name or text, most recently modified first.\n\nThe order follows the modified date saved inside each document, which for uploaded or\ncopied files can differ from when the file last changed in OneDrive. Each result carries\nitem_id and drive_id to open the document, and where it is stored. Only the first 500\nmatches are reachable, and new files can take 15 minutes to appear.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "Words to match in file names and contents. Defaults to an empty string, which lists by the filters alone."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "my_files",
+              "shared_with_me",
+              "sharepoint_libraries",
+              "all_accessible"
+            ],
+            "description": "Where to search. shared_with_me covers files in other people's OneDrive shared with the user, not SharePoint; a share from the last 15 minutes may not appear yet, and results do not say who shared a file or when. Defaults to all_accessible."
+          },
+          "modified_after": {
+            "type": "string",
+            "description": "Only include files changed on or after this date, as YYYY-MM-DD or an ISO 8601 date and time. Defaults to no lower bound."
+          },
+          "modified_before": {
+            "type": "string",
+            "description": "Only include files changed before this date, as YYYY-MM-DD or an ISO 8601 date and time. Defaults to no upper bound."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Items per page (1 to 50). Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Where the page starts; pass next_offset from the previous page. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftWord_UpdateDocument",
+      "description": "Find and replace text in an existing Word document in one batch, keeping its formatting:\nfill a template's placeholders or change wording everywhere it appears.\n\nEach edit replaces every case-sensitive occurrence of its find text in the body, tables,\nheaders, footers and text boxes; footnotes, endnotes, comments and text inside tracked\nchanges are not searched. Works on files up to 10 MB. If any edit finds nothing, nothing is\nsaved and the error names the edits that missed. Returns each edit's replacement count and\nthe document's new etag, which a next edit can pass. To add text at the end of a document,\nappend it instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The Word document to edit."
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "find": {
+                  "type": "string",
+                  "description": "Exact text within one paragraph; markdown marks from a Markdown view are tolerated."
+                },
+                "replace": {
+                  "type": "string",
+                  "description": "Text to put in its place; empty deletes it, and a new line becomes a line break."
+                }
+              },
+              "required": [
+                "find",
+                "replace"
+              ]
+            },
+            "description": "Replacements, 1 to 50, applied in order, each to the text the earlier ones left. Each find appears once in the list."
+          },
+          "etag": {
+            "type": "string",
+            "description": "The document's etag from the read these edits were planned from. If the document changed since, the edit is refused. Defaults to no check."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "edits"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftWord_WhoAmI",
+      "description": "Get information about the current user and their Microsoft Word environment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

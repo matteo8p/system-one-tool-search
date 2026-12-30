@@ -1,0 +1,22 @@
+{
+  "app": "Linkedin",
+  "version": "1.1.5",
+  "tools": [
+    {
+      "name": "Linkedin_CreateTextPost",
+      "description": "Share a new text post to LinkedIn.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The text content of the post"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ]
+}

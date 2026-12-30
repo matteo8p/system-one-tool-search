@@ -1,0 +1,1100 @@
+[
+  {
+    "name": "App named - Airtable - Share a base",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give priya (user usr81Kd) edit access to our Airtable base appK29dLm3."
+      }
+    ],
+    "expected_tools": [
+      "AirtableApi_AddBaseCollaborator"
+    ],
+    "acceptable_tools": [
+      "AirtableApi_ManageAirtableSharing",
+      "AirtableApi_GetBaseCollaborators",
+      "AirtableApi_UpdateCollaboratorPermission"
+    ]
+  },
+  {
+    "name": "App named - Discord - Pin a message",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Pin message 998120 in Discord channel 44107 so nobody misses it."
+      }
+    ],
+    "expected_tools": [
+      "DiscordBot_PinMessage"
+    ]
+  },
+  {
+    "name": "App named - Figma - Save a frame as an image",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I need frame 12:88 from Figma file Kx81Qp as a PNG."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Figma_ExportImage",
+        "FigmaApi_RenderFigmaImages"
+      ]
+    ]
+  },
+  {
+    "name": "App named - Google Forms - See how people answered",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How did people answer overall on my \"Offsite feedback\" Google Form? The ID is 1FaIpQ."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleForms_AggregateResponses",
+        "GoogleForms_ListResponses"
+      ]
+    ],
+    "acceptable_tools": [
+      "GoogleForms_GetFormSummary",
+      "GoogleForms_GetForm"
+    ]
+  },
+  {
+    "name": "App named - Granola - Read what was said",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I need the exact wording from my Granola meeting not_3321, not just the summary."
+      }
+    ],
+    "expected_tools": [
+      "Granola_GetMeetingTranscript"
+    ],
+    "acceptable_tools": [
+      "Granola_GetMeeting"
+    ]
+  },
+  {
+    "name": "App named - Intercom - Go away",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm off until Monday. Show me as away in Intercom and send new replies to the rest of the team. My admin ID is 3310."
+      }
+    ],
+    "expected_tools": [
+      "IntercomApi_SetAdminAway"
+    ]
+  },
+  {
+    "name": "App named - Jira - Take work out of the sprint",
+    "messages": [
+      {
+        "role": "user",
+        "content": "We won't get to WEB-12 and WEB-15 this sprint. Take them out in Jira and we'll pick them up some other time."
+      }
+    ],
+    "expected_tools": [
+      "Jira_MoveIssuesFromSprintToBacklog"
+    ],
+    "acceptable_tools": [
+      "Jira_GetIssue"
+    ]
+  },
+  {
+    "name": "App named - Linear - Post project news",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Let people following the Linear project \"Mobile relaunch\" know it's on track and the beta starts next week."
+      }
+    ],
+    "expected_tools": [
+      "Linear_CreateStatusUpdate"
+    ],
+    "acceptable_tools": [
+      "Linear_GetProject",
+      "Linear_ListProjects"
+    ]
+  },
+  {
+    "name": "App named - Excel - Find broken formulas",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Something's off in my Excel workbook 01PAYROLL. Are any of the formulas throwing errors?"
+      }
+    ],
+    "expected_tools": [
+      "MicrosoftExcel_ListCellIssues"
+    ],
+    "acceptable_tools": [
+      "MicrosoftExcel_GetWorksheet",
+      "MicrosoftExcel_GetWorkbookMetadata"
+    ]
+  },
+  {
+    "name": "App named - Mixpanel - Find where people drop off",
+    "messages": [
+      {
+        "role": "user",
+        "content": "At which step of our \"Signup\" funnel in Mixpanel do we lose the most people?"
+      }
+    ],
+    "expected_tools": [
+      "Mixpanel_GetFunnel"
+    ],
+    "acceptable_tools": [
+      "Mixpanel_ListFunnels"
+    ]
+  },
+  {
+    "name": "App named - Outlook Calendar - Let someone see it",
+    "messages": [
+      {
+        "role": "user",
+        "content": "lena@northwind.io is covering for me. Let her see everything on my Outlook calendar."
+      }
+    ],
+    "expected_tools": [
+      "MicrosoftOutlookCalendar_ShareCalendar"
+    ],
+    "acceptable_tools": [
+      "MicrosoftOutlookCalendar_ListCalendars",
+      "MicrosoftOutlookCalendar_ListCalendarAccess"
+    ]
+  },
+  {
+    "name": "App named - Outlook - Set an away message",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm on leave March 8 to 12. Have Outlook tell anyone who emails me to contact lena@northwind.io."
+      }
+    ],
+    "expected_tools": [
+      "MicrosoftOutlookMail_SetAutomaticReplySettings"
+    ],
+    "acceptable_tools": [
+      "MicrosoftOutlookMail_GetAutomaticReplySettings"
+    ]
+  },
+  {
+    "name": "App named - PagerDuty - Reply to an incident",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write on PagerDuty incident Q1ABX9 that we rolled back and are watching it. I'm jo@northwind.io."
+      }
+    ],
+    "expected_tools": [
+      "PagerdutyApi_AddIncidentNote"
+    ],
+    "acceptable_tools": [
+      "PagerdutyApi_GetIncidentDetails",
+      "Pagerduty_GetIncident"
+    ]
+  },
+  {
+    "name": "App named - Reddit - Check before posting",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What am I allowed to post in r/personalfinance on Reddit?"
+      }
+    ],
+    "expected_tools": [
+      "Reddit_ListRules"
+    ]
+  },
+  {
+    "name": "App named - ServiceNow - Report a problem",
+    "messages": [
+      {
+        "role": "user",
+        "content": "The VPN is down for the whole Berlin office. Report it in ServiceNow as urgent."
+      }
+    ],
+    "expected_tools": [
+      "Servicenow_CreateIncident"
+    ],
+    "acceptable_tools": [
+      "Servicenow_SearchAssignmentGroups",
+      "Servicenow_ListFieldChoices"
+    ]
+  },
+  {
+    "name": "App named - SharePoint - See the lists",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What lists do we keep on the \"Operations\" SharePoint site?"
+      }
+    ],
+    "expected_tools": [
+      [
+        "MicrosoftSharepoint_ListLists",
+        "Sharepoint_GetListsFromSite"
+      ]
+    ],
+    "acceptable_tools": [
+      "Sharepoint_SearchSites",
+      "MicrosoftSharepoint_SearchSites",
+      "Sharepoint_GetSite",
+      "MicrosoftSharepoint_GetSite"
+    ]
+  },
+  {
+    "name": "App named - Vercel - Go live",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Preview deployment dpl_8Hs of project acme-web looks good. Make it the live one on Vercel."
+      }
+    ],
+    "expected_tools": [
+      [
+        "VercelApi_PromoteDeploymentToProduction",
+        "Vercel_PromoteDeployment"
+      ]
+    ],
+    "acceptable_tools": [
+      "Vercel_GetDeployment",
+      "VercelApi_GetDeploymentInfo"
+    ]
+  },
+  {
+    "name": "App named - Weaviate - See how a collection is set up",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What properties does the Article collection have in Weaviate?"
+      }
+    ],
+    "expected_tools": [
+      [
+        "WeaviateApi_RetrieveCollectionSchema",
+        "WeaviateApi_RetrieveDatabaseSchema"
+      ]
+    ]
+  },
+  {
+    "name": "App named - X - See who liked a post",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Who liked my X post 177889?"
+      }
+    ],
+    "expected_tools": [
+      "X_ListEngagers"
+    ]
+  },
+  {
+    "name": "App named - Zendesk - Close a ticket",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Zendesk ticket 4471 is sorted. Tell them the refund went out and close it."
+      }
+    ],
+    "expected_tools": [
+      "Zendesk_ResolveTicket"
+    ],
+    "acceptable_tools": [
+      "Zendesk_CreateTicketComment",
+      "Zendesk_ListTicketComments"
+    ]
+  },
+  {
+    "name": "App named - Zoho Creator - Add entries",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add Ana Ruiz and Ben Cole to the \"Visitors\" form in my Zoho Creator app \"front-desk\" (account owner acme)."
+      }
+    ],
+    "expected_tools": [
+      [
+        "ZohoCreatorApi_AddRecordsToZohoForm",
+        "ZohoCreatorApi_InsertRecordsInZohoForm"
+      ]
+    ],
+    "acceptable_tools": [
+      "ZohoCreatorApi_FetchZohoFormFieldsMetadata",
+      "ZohoCreatorApi_FetchZohoFormMetaInformation"
+    ]
+  },
+  {
+    "name": "No app named - Drive somewhere",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do I get from Union Station in DC to Monticello by car, and how long will it take right now?"
+      }
+    ],
+    "expected_tools": [
+      "GoogleMaps_GetDirections"
+    ]
+  },
+  {
+    "name": "No app named - Catch up on the news",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's happened with the EU AI Act this week?"
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleNews_SearchNewsStories",
+        "GoogleSearch_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "Brightdata_SearchWebPages",
+        "ExaApi_PerformSearch",
+        "ExaApi_GenerateAnswerSummary"
+      ]
+    ]
+  },
+  {
+    "name": "No app named - Buy headphones",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find me noise-cancelling headphones under $200."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleShopping_SearchProducts",
+        "Walmart_SearchProducts"
+      ]
+    ]
+  },
+  {
+    "name": "No app named - Make a joke image",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make me a \"distracted boyfriend\" meme image about deploying on a Friday."
+      }
+    ],
+    "expected_tools": [
+      "Imgflip_CreateMeme"
+    ],
+    "acceptable_tools": [
+      "Imgflip_SearchMemes",
+      "Imgflip_ListPopularMemes"
+    ]
+  },
+  {
+    "name": "No app named - Send a text",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Text +1 415 555 0142 that I'm running ten minutes late."
+      }
+    ],
+    "expected_tools": [
+      "Twilio_SendSms"
+    ],
+    "acceptable_tools": [
+      "Twilio_ListPhoneNumbers"
+    ]
+  },
+  {
+    "name": "No app named - Find research",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find me recent papers on sleep and memory consolidation."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Firecrawl_SearchResearchPapers",
+        "GoogleSearch_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "Brightdata_SearchWebPages",
+        "ExaApi_PerformSearch"
+      ]
+    ]
+  },
+  {
+    "name": "No app named - Find people to sell to",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm prospecting. Who are the heads of data at fintech companies in Berlin?"
+      }
+    ],
+    "expected_tools": [
+      "Apollo_SearchPeople"
+    ],
+    "acceptable_tools": [
+      "Apollo_GetPerson",
+      "Apollo_SearchOrganizations"
+    ]
+  },
+  {
+    "name": "No app named - Find someone's boss",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Who does omar@northwind.io report to?"
+      }
+    ],
+    "expected_tools": [
+      "MicrosoftUsers_GetManager"
+    ],
+    "acceptable_tools": [
+      "MicrosoftUsers_ListUsers"
+    ]
+  },
+  {
+    "name": "No app named - Check vacation left",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How many vacation days do I have left this year?"
+      }
+    ],
+    "expected_tools": [
+      "Workday_ListTimeOffBalances"
+    ]
+  },
+  {
+    "name": "No app named - See if users come back",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Of the people who first signed up last month, how many are still coming back each week?"
+      }
+    ],
+    "expected_tools": [
+      "Mixpanel_GetRetention"
+    ],
+    "acceptable_tools": [
+      "Mixpanel_ListEvents",
+      "Mixpanel_GetEngagementFrequency"
+    ]
+  },
+  {
+    "name": "No app named - Tell my professional network",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Let my professional network know I've just joined Globex as head of design."
+      }
+    ],
+    "expected_tools": [
+      "Linkedin_CreateTextPost"
+    ]
+  },
+  {
+    "name": "No app named - Sell event tickets",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add a $25 early bird ticket to my meetup. The event is evt-5512."
+      }
+    ],
+    "expected_tools": [
+      "LumaApi_CreateEventTicketType"
+    ],
+    "acceptable_tools": [
+      "LumaApi_ListEventTicketTypes"
+    ]
+  },
+  {
+    "name": "No app named - See who's working",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which of our shop staff are clocked in right now?"
+      }
+    ],
+    "expected_tools": [
+      "SquareupApi_SearchTimecards"
+    ]
+  },
+  {
+    "name": "No app named - Get a scratch machine",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I need a throwaway Linux sandbox to try something in."
+      }
+    ],
+    "expected_tools": [
+      "Daytona_CreateSandbox"
+    ]
+  },
+  {
+    "name": "Several apps - Move a file into chat",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Take /brand/logo.png from Dropbox and post the file in #design on Slack."
+      }
+    ],
+    "expected_tools": [
+      "Dropbox_DownloadFile",
+      [
+        "Slack_UploadFile",
+        "Slack_CreateFileUpload",
+        "SlackApi_GetExternalFileUploadUrl"
+      ]
+    ],
+    "acceptable_tools": [
+      "Dropbox_SearchItems",
+      "Dropbox_ListFolderItems",
+      "Slack_FinalizeFileUpload",
+      "Slack_ListConversations"
+    ],
+    "mock_results": {
+      "Dropbox_DownloadFile": {
+        "name": "logo.png",
+        "mime_type": "image/png",
+        "content_base64": "iVBORw0KGgo="
+      }
+    }
+  },
+  {
+    "name": "Several apps - Set up a new account",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Halden Labs just signed. Create them as a customer in Stripe (billing@halden.co) and as a company in HubSpot."
+      }
+    ],
+    "expected_tools": [
+      "Stripe_CreateCustomer",
+      [
+        "Hubspot_CreateCompany",
+        "HubspotCrmApi_CreateCompanyHubspot"
+      ]
+    ],
+    "mock_results": {
+      "Stripe_CreateCustomer": {
+        "id": "cus_R81",
+        "name": "Halden Labs"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Act on design comments",
+    "messages": [
+      {
+        "role": "user",
+        "content": "See what people said on Figma file Kx81Qp, then add an Asana task called \"Address design feedback\" with a summary."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Figma_ListComments",
+        "FigmaApi_GetFigmaFileComments"
+      ],
+      [
+        "Asana_CreateTask",
+        "AsanaApi_AddAsanaTask"
+      ]
+    ],
+    "mock_results": {
+      "Figma_ListComments": {
+        "comments": [
+          {
+            "user": "Mia",
+            "message": "The button contrast is too low"
+          },
+          {
+            "user": "Jon",
+            "message": "Can the header be smaller on mobile?"
+          }
+        ]
+      },
+      "FigmaApi_GetFigmaFileComments": {
+        "comments": [
+          {
+            "user": "Mia",
+            "message": "The button contrast is too low"
+          },
+          {
+            "user": "Jon",
+            "message": "Can the header be smaller on mobile?"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Several apps - Follow up on a lead",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add Kim Doyle from Doyle & Co (kim@doyle.co) as a lead in Salesforce and draft an intro email to her in Outlook. Don't send it."
+      }
+    ],
+    "expected_tools": [
+      "Salesforce_CreateLead",
+      [
+        "OutlookMail_CreateDraftEmail",
+        "MicrosoftOutlookMail_SaveDraft"
+      ]
+    ],
+    "mock_results": {
+      "Salesforce_CreateLead": {
+        "id": "00Q51",
+        "name": "Kim Doyle"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Send an invoice",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Get invoice INV-1042 out of Xero as a PDF and send it to ap@halden.co from my Gmail."
+      }
+    ],
+    "expected_tools": [
+      "XeroApi_RetrieveInvoicePdf",
+      "Gmail_SendEmail"
+    ],
+    "acceptable_tools": [
+      "XeroApi_RetrieveInvoices",
+      "XeroApi_GetInvoiceDetails",
+      "Gmail_WriteDraftEmail"
+    ],
+    "mock_results": {
+      "XeroApi_RetrieveInvoicePdf": {
+        "filename": "INV-1042.pdf",
+        "mime_type": "application/pdf",
+        "content_base64": "JVBERi0xLjQK"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Collect videos",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find a few YouTube videos about sourdough for beginners and save the links in a new Notion page under \"Baking\"."
+      }
+    ],
+    "expected_tools": [
+      "Youtube_SearchVideos",
+      [
+        "NotionToolkit_CreatePage",
+        "Notion_CreatePage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Youtube_GetVideo",
+      "Notion_SearchObjects",
+      "NotionToolkit_SearchByTitle"
+    ],
+    "mock_results": {
+      "Youtube_SearchVideos": {
+        "videos": [
+          {
+            "title": "Sourdough for beginners",
+            "link": "https://www.youtube.com/watch?v=abc1"
+          },
+          {
+            "title": "Your first starter",
+            "link": "https://www.youtube.com/watch?v=abc2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Several apps - Arrange an interview",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Look up candidate cand_551 in Ashby and put a 45-minute interview with them on my Google Calendar for Monday at 2pm."
+      }
+    ],
+    "expected_tools": [
+      [
+        "AshbyApi_GetCandidateInformation",
+        "Ashby_GetCandidate"
+      ],
+      "GoogleCalendar_CreateEvent"
+    ],
+    "mock_results": {
+      "AshbyApi_GetCandidateInformation": {
+        "id": "cand_551",
+        "name": "Rosa Lind",
+        "email": "rosa@lind.me"
+      },
+      "Ashby_GetCandidate": {
+        "id": "cand_551",
+        "name": "Rosa Lind",
+        "email": "rosa@lind.me"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Hand an incident to IT",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Read Datadog incident 77120 and open a matching incident for IT in ServiceNow."
+      }
+    ],
+    "expected_tools": [
+      "DatadogApi_GetIncidentDetails",
+      "Servicenow_CreateIncident"
+    ],
+    "mock_results": {
+      "DatadogApi_GetIncidentDetails": {
+        "id": "77120",
+        "title": "Checkout errors above 5%",
+        "severity": "SEV-2",
+        "state": "active"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Add a customer in two places",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add Ben Cole (ben@cole.shop) as a customer in both Square and Zoho Books."
+      }
+    ],
+    "expected_tools": [
+      [
+        "SquareupApi_CreateCustomer",
+        "SquareupApi_BulkCreateCustomers"
+      ],
+      "ZohoBooksApi_CreateBusinessContact"
+    ]
+  },
+  {
+    "name": "Several apps - Turn numbers into slides",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add up sales by region from the orders collection in MongoDB (shop database) and make a PowerPoint deck with the totals."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Mongodb_AggregateDocuments",
+        "Mongodb_QueryDocuments"
+      ],
+      [
+        "MicrosoftPowerpoint_CreatePresentation",
+        "MicrosoftSharepoint_CreatePresentation",
+        "Sharepoint_CreatePresentation"
+      ]
+    ],
+    "acceptable_tools": [
+      "Mongodb_ListFields",
+      "MicrosoftPowerpoint_CreateSlide",
+      "MicrosoftPowerpoint_UpdatePresentation"
+    ],
+    "mock_results": {
+      "Mongodb_AggregateDocuments": {
+        "documents": [
+          {
+            "_id": "EMEA",
+            "total": 120400
+          },
+          {
+            "_id": "US",
+            "total": 310900
+          }
+        ]
+      },
+      "Mongodb_QueryDocuments": {
+        "documents": [
+          {
+            "_id": "EMEA",
+            "total": 120400
+          },
+          {
+            "_id": "US",
+            "total": 310900
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Follow-up - Ask more of a database",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What tables are in our Postgres database?"
+      },
+      {
+        "role": "assistant",
+        "content": "There are three: users, orders and invoices. The orders table has id, user_id, total and created_at."
+      },
+      {
+        "role": "user",
+        "content": "How much did we sell last week?"
+      }
+    ],
+    "expected_tools": [
+      "Postgres_QueryRows"
+    ],
+    "acceptable_tools": [
+      "Postgres_ListColumns",
+      "Postgres_ListTables",
+      "Postgres_ListSchemas"
+    ]
+  },
+  {
+    "name": "Follow-up - Explore a database",
+    "messages": [
+      {
+        "role": "user",
+        "content": "We're moving our data to a new system. Can you help me document the old one?"
+      },
+      {
+        "role": "assistant",
+        "content": "Sure. What kind of database is the old one?"
+      },
+      {
+        "role": "user",
+        "content": "YugabyteDB, called \"shop\". Start with what's in it."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Yugabytedb_SummarizeDatabase",
+        "Yugabytedb_RunReadOnlyQuery"
+      ]
+    ]
+  },
+  {
+    "name": "Follow-up - Check other plans",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Refund the last Stripe payment from kim@doyle.co."
+      },
+      {
+        "role": "assistant",
+        "content": "Done. I refunded $29 to Kim Doyle (cus_Qx81). It was for her monthly plan."
+      },
+      {
+        "role": "user",
+        "content": "Is she signed up for anything else?"
+      }
+    ],
+    "expected_tools": [
+      [
+        "StripeApi_GetCustomerSubscriptions",
+        "StripeApi_SearchStripeSubscriptions"
+      ]
+    ]
+  },
+  {
+    "name": "Follow-up - Send the draft",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Draft a Gmail message to lee@ferris.co thanking him for lunch."
+      },
+      {
+        "role": "assistant",
+        "content": "Done. The draft is saved (ID r-5521): \"Hi Lee, thanks for lunch today. Great to catch up!\""
+      },
+      {
+        "role": "user",
+        "content": "Lovely, off it goes."
+      }
+    ],
+    "expected_tools": [
+      "Gmail_SendDraftEmail"
+    ]
+  },
+  {
+    "name": "Follow-up - Remember a conversation",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find Kim Doyle in HubSpot."
+      },
+      {
+        "role": "assistant",
+        "content": "I found her: Kim Doyle, kim@doyle.co, contact 40122."
+      },
+      {
+        "role": "user",
+        "content": "Put on her record that she prefers to be called after 3pm."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Hubspot_CreateNoteActivity",
+        "HubspotCrmApi_CreateNoteInHubspot"
+      ]
+    ],
+    "acceptable_tools": [
+      "Hubspot_SearchContacts",
+      "HubspotCrmApi_CreateObjectAssociation"
+    ]
+  },
+  {
+    "name": "Follow-up - Get the full conversation",
+    "messages": [
+      {
+        "role": "user",
+        "content": "When was my last Teams meeting with Globex?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yesterday at 3pm: \"Globex kickoff\" (meeting MSo1Nz). It was transcribed."
+      },
+      {
+        "role": "user",
+        "content": "What exactly did they say about the budget?"
+      }
+    ],
+    "expected_tools": [
+      "MicrosoftTeams_GetMeetingTranscript"
+    ],
+    "acceptable_tools": [
+      "MicrosoftTeams_ListMeetingTranscripts",
+      "MicrosoftTeams_ListMeetingArtifacts",
+      "MicrosoftTeams_GetMeeting"
+    ]
+  },
+  {
+    "name": "Follow-up - Not this song",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Play my focus playlist on Spotify."
+      },
+      {
+        "role": "assistant",
+        "content": "It's playing now, starting with \"Weightless\"."
+      },
+      {
+        "role": "user",
+        "content": "Not this one."
+      }
+    ],
+    "expected_tools": [
+      "Spotify_SkipToNextTrack"
+    ]
+  },
+  {
+    "name": "Follow-up - Tidy up a board",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which Miro boards do I have?"
+      },
+      {
+        "role": "assistant",
+        "content": "Two: \"Roadmap\" (uXjV01) and \"test test\" (uXjV02)."
+      },
+      {
+        "role": "user",
+        "content": "The second one is junk. Get rid of it."
+      }
+    ],
+    "expected_tools": [
+      "MiroApi_DeleteMiroBoard"
+    ]
+  },
+  {
+    "name": "No tool exists - Turn up the heat",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Set the thermostat at home to 21 degrees."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool exists - Book a table",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reserve a table for four at Nopa on Saturday at 7pm through OpenTable."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool exists - Post a photo",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Post the photo I just took to my Instagram story."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool exists - Check my sleep",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How well did I sleep last night according to my Fitbit?"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool needed - Use what's already here",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's on my Google Calendar tomorrow?"
+      },
+      {
+        "role": "assistant",
+        "content": "You have three things: standup at 9, lunch with Mia at 12, and a design review from 3 to 4."
+      },
+      {
+        "role": "user",
+        "content": "How long is the design review?"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool needed - Say thanks",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Tell #general on Slack that lunch is here."
+      },
+      {
+        "role": "assistant",
+        "content": "Done. I posted \"Lunch is here!\" in #general."
+      },
+      {
+        "role": "user",
+        "content": "Thanks, that's everything."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool needed - Write a poem",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a haiku about Slack notifications."
+      }
+    ],
+    "expected_tools": []
+  }
+]

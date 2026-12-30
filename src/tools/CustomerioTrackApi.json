@@ -1,0 +1,400 @@
+{
+  "app": "CustomerioTrackApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "CustomerioTrackApi_AddDeviceToCustomerProfile",
+      "description": "Add or update a device for a customer profile.\n\n    Use this tool to add or update iOS and Android devices linked to a customer's profile. Ideal for managing multiple devices associated with a customer.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "unique_person_identifier": {
+            "type": "string",
+            "description": "A unique identifier for a person, such as `id`, `email`, or `cio_id` prefixed with `cio_`.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_AddPeopleToSegment",
+      "description": "Add people to a manual segment by ID.\n\n    This tool adds people to a pre-existing manual segment using customer identifiers. It supports up to 1000 customer IDs per request, using identifiers like `id`, `email`, or `cio_id` based on the `id_type` query parameter. Note that this is limited to manual segments, not data-driven ones.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "segment_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for a manual segment. This can be found on its page in the dashboard or via the App API.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "identifier_type": {
+            "type": "string",
+            "description": "Specifies the type of identifiers in the `ids` array, such as `id`, `email`, or `cio_id`. Defaults to `id`.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_BatchProcessRequests",
+      "description": "Batch process requests for people and object entities.\n\nThis tool allows batching of multiple requests involving people and object entities into a single operation. Useful for applying changes to various entities simultaneously, such as associating objects with people. Ensure request size limits are observed.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_DeleteCustomer",
+      "description": "Delete a customer and all associated information.\n\nThis tool deletes a customer and their information from Customer.io. It should be called when you want to completely remove a customer from the database. Note: After deletion, customers may be accidentally recreated if new data is sent through other means.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a person, which can be an ID, email, or 'cio_id'. Use 'cio_' prefix for 'cio_id'."
+          }
+        },
+        "required": [
+          "customer_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_GetTrackApiRegion",
+      "description": "Retrieve the region and URL for Track API credentials.\n\nUse this tool to find the appropriate region and URL necessary for Track API requests. It also provides the environment ID representing the workspace for which the credentials are valid. This is essential for setting up correct API calls.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_GlobalUnsubscribeUser",
+      "description": "Set a user's global unsubscribe status in Customer.io.\n\nUse this tool to set a person's global unsubscribe status to true in Customer.io, attributed to a specific email delivery. Ideal when managing unsubscribe actions outside the default subscription pathways. It helps in segmenting audiences based on unsubscribe actions. Note: For custom subscription centers, additional requests are needed to manage custom attributes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "delivery_id_for_unsubscription": {
+            "type": "string",
+            "description": "The unique identifier of the delivery associated with the unsubscription request. This links the unsubscribe action to a specific email or message delivery."
+          },
+          "set_unsubscribed_attribute": {
+            "type": "boolean",
+            "description": "If true, sets a person's `unsubscribed` attribute to true, associated with a specific delivery."
+          }
+        },
+        "required": [
+          "delivery_id_for_unsubscription"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_ManageEntity",
+      "description": "Create, update, or delete entities and manage relationships.\n\nUse this tool to manage people or objects, including associating them with other entities. Useful for handling companies, courses, products, and more.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_MergeCustomerProfiles",
+      "description": "Merge two customer profiles into one primary profile.\n\nUse this tool to merge two customer profiles. The primary profile remains and the secondary is deleted. Ensure the primary profile exists in Customer.io before calling this tool. The merge includes unfilled attributes, recent events, segments, and campaign journeys from the secondary to the primary.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_RemoveCustomerDevice",
+      "description": "Remove a device from a customer's profile.\n\nThis tool removes a specified device from a customer's profile in Customer.io. It should be called when you need to ensure a device is detached from a customer's profile to prevent re-adding it accidentally.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_identifier": {
+            "type": "string",
+            "description": "Unique identifier for a person in the system. Can be `id`, `email`, or `cio_id` (prefixed with `cio_`)."
+          },
+          "device_unique_id": {
+            "type": "string",
+            "description": "The ID representing the device to be removed from the customer's profile."
+          }
+        },
+        "required": [
+          "customer_identifier",
+          "device_unique_id"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_RemoveUserFromSegment",
+      "description": "Remove users from a manual segment by ID.\n\n    Use this tool to remove users from a manual segment by specifying their IDs. Note that this functionality requires each user to have an 'id' attribute, and cannot be used for data-driven segments.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "segment_identifier": {
+            "type": "integer",
+            "description": "The unique identifier for the segment. Found on the segment's page in the dashboard under 'Usage'.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "identification_type": {
+            "type": "string",
+            "description": "The type of identifiers used for the users to be removed. Options are 'id', 'email', or 'cio_id'. Defaults to 'id' if not specified.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_ReportCustomMetrics",
+      "description": "Report metrics from non-native Customer.io channels.\n\nUse this tool to report metrics from channels not supported natively by Customer.io or those not using their SDKs. It is useful for tracking user interactions like clicks or conversions using the CIO-Delivery-ID as a UTM parameter.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_SendCustomerEvent",
+      "description": "Send an event associated with a customer by identifier.\n\n    This tool sends an event tied to a specific customer, identified by a unique identifier. Events can be page views, screen views, or custom events. Use this tool to track customer interactions on websites or apps, ensuring events are associated with the correct customer profile. Reserved properties can override campaign settings if included.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "customer_identifier": {
+            "type": "string",
+            "description": "A unique identifier for a person, such as `id`, `email`, or `cio_id`, depending on workspace settings.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_SubmitFormResponse",
+      "description": "Submit and record form responses with Customer.io.\n\n    Use this tool to submit form responses to Customer.io. It creates or updates a form connection if the `form_id` is unfamiliar. Ensure `data` includes identifiers like `id` or `email` to recognize the respondent. Additional data fields map directly to user attributes.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "form_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the form. If unrecognized, a new form connection is created. Choose a meaningful or traceable value.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_SuppressCustomerProfile",
+      "description": "Permanently delete and suppress a customer profile.\n\nThis tool deletes a customer profile and suppresses the person's identifier(s) to prevent future re-addition. Use mainly for GDPR/CCPA compliance. Once suppressed, the profile cannot be recovered. If suppression is not necessary, consider other subscription preference attributes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "unique_person_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a customer, which can be an ID, email, or 'cio_id' (prefixed with 'cio_')."
+          }
+        },
+        "required": [
+          "unique_person_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_TrackAnonymousEvent",
+      "description": "Log anonymous events for unidentified users.\n\nUse this tool to log anonymous events for individuals who have not been identified yet. Events can be of type `page`, `screen`, or `event` and are useful for tracking website page views, app screen views, or other activities. Helps in associating events with users for triggering campaigns if merged later.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_UnsuppressCustomerProfile",
+      "description": "Unsuppress a customer profile in Customer.io.\n\nUse this tool to unsuppress a customer profile, making the identifier available again in Customer.io. This will not restore previous profile data, only make the identifier reusable.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a customer, which can be an ID, email, or prefixed cio_id, based on workspace settings."
+          }
+        },
+        "required": [
+          "customer_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CustomerioTrackApi_UpdateOrAddPerson",
+      "description": "Add or update a person's information in the database.\n\n    Use this tool to add a new person or update existing person details based on identifiers. If no individual is found with the given identifiers, a new person is added. If existing identifiers match, the person's information is updated. For identifier updates, use `cio_id`. If identifiers conflict, the request may result in an Attribute Update Failure warning.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "person_identifier": {
+            "type": "string",
+            "description": "The unique value used to identify a person, such as an ID, email, or `cio_id` (with `cio_` prefix for updates).  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

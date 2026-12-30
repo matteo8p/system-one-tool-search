@@ -1,0 +1,34 @@
+{
+  "app": "GoogleNews",
+  "version": "3.2.8",
+  "tools": [
+    {
+      "name": "GoogleNews_SearchNewsStories",
+      "description": "Search for news articles related to a given query.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for news articles. E.g. 'Apple launches new iPhone'."
+          },
+          "country_code": {
+            "type": "string",
+            "description": "2-character country code to search for news articles. E.g. 'us' (United States). Defaults to 'us'."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "2-character language code to search for news articles. E.g. 'en' (English). Defaults to 'en'."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of news articles to return. Defaults to all results found by the API."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    }
+  ]
+}

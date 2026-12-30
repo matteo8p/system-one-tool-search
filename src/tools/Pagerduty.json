@@ -1,0 +1,397 @@
+{
+  "app": "Pagerduty",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Pagerduty_AssignIncident",
+      "description": "Reassign an incident to a specific user without changing its status.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Incident ID to reassign."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "PagerDuty user ID of the person to assign the incident to (opaque ID like PABC123)."
+          }
+        },
+        "required": [
+          "incident_id",
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "Pagerduty_GetEscalationPolicy",
+      "description": "Get a single escalation policy by ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "escalation_policy_id": {
+            "type": "string",
+            "description": "Escalation policy ID to fetch."
+          }
+        },
+        "required": [
+          "escalation_policy_id"
+        ]
+      }
+    },
+    {
+      "name": "Pagerduty_GetIncident",
+      "description": "Get a single incident by ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Incident ID to fetch."
+          }
+        },
+        "required": [
+          "incident_id"
+        ]
+      }
+    },
+    {
+      "name": "Pagerduty_GetService",
+      "description": "Get a single service by ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "service_id": {
+            "type": "string",
+            "description": "Service ID to fetch."
+          }
+        },
+        "required": [
+          "service_id"
+        ]
+      }
+    },
+    {
+      "name": "Pagerduty_GetTeam",
+      "description": "Get a single team by ID including members and linked resources.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "description": "Team ID to fetch."
+          }
+        },
+        "required": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "Pagerduty_ListEscalationPolicies",
+      "description": "List escalation policies.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum policies to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset for pagination. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pagerduty_ListIncidents",
+      "description": "List incidents with optional status, urgency, service, team, and time filters.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "triggered",
+              "acknowledged",
+              "resolved"
+            ],
+            "description": "Only include incidents with this status. Defaults to all statuses."
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "high",
+              "low"
+            ],
+            "description": "Only include incidents with this urgency. Defaults to all urgencies."
+          },
+          "service_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include incidents on these services, given as service IDs. Defaults to all services."
+          },
+          "team_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include incidents belonging to these teams, given as team IDs. Defaults to all teams."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only include incidents in the date range that starts at this time, in ISO 8601 UTC. Defaults to PagerDuty's default time window."
+          },
+          "until": {
+            "type": "string",
+            "description": "Only include incidents in the date range that ends at this time, in ISO 8601 UTC. Defaults to PagerDuty's default time window."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum incidents to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset for pagination. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pagerduty_ListLogEntries",
+      "description": "List log entries (activity feed) showing recent incident events.\n\nReturns events like incident triggers, acknowledgments, escalations,\nand resolutions across the account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "Only include log entries in the date range that starts at this time, in ISO 8601 UTC. Defaults to PagerDuty's default time window."
+          },
+          "until": {
+            "type": "string",
+            "description": "Only include log entries in the date range that ends at this time, in ISO 8601 UTC. Defaults to PagerDuty's default time window."
+          },
+          "team_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include log entries for these teams, given as team IDs. Defaults to all teams."
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "Time zone for times, as an IANA name (Area/Location). Defaults to the account time zone."
+          },
+          "is_overview": {
+            "type": "boolean",
+            "description": "Return compact overview entries. Defaults to True."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum entries to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset for pagination. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pagerduty_ListOncalls",
+      "description": "List on-call entries with optional filters.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "schedule_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include on-call entries for these schedules, given as schedule IDs. Defaults to all schedules."
+          },
+          "escalation_policy_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include on-call entries for these escalation policies, given as escalation policy IDs. Defaults to all policies."
+          },
+          "team_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include on-call entries for these teams, given as team IDs. Defaults to all teams."
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "Time zone for times. Defaults to the account time zone."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum on-call entries to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset for pagination. Defaults to the first page."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only include on-call entries still in effect at or after this ISO 8601 time. Defaults to PagerDuty's default time window."
+          },
+          "until": {
+            "type": "string",
+            "description": "Only include on-call entries already in effect at or before this ISO 8601 time. Defaults to PagerDuty's default time window."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pagerduty_ListSchedules",
+      "description": "List schedules.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum schedules to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset for pagination. Defaults to the first page."
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "Time zone, as an IANA name (Area/Location). Defaults to the account time zone."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pagerduty_ListServices",
+      "description": "List services with optional name search.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search services by name. Defaults to all services."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum services to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset for pagination. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pagerduty_ListTeams",
+      "description": "List teams.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum teams to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset for pagination. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pagerduty_ListUsers",
+      "description": "List users.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum users to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset for pagination. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Pagerduty_SearchUsers",
+      "description": "Search users using local fuzzy matching on name/email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search string to match against user name and email."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Pagerduty_UpdateIncidentStatus",
+      "description": "Update an incident's status (acknowledge, resolve/close, or reopen).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "description": "Incident ID to update."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "triggered",
+              "acknowledged",
+              "resolved"
+            ],
+            "description": "New status. Acknowledged stops paging; resolved closes the incident; triggered reopens it."
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Note stored on the resolve log entry. Only used when status is resolved. Defaults to no note."
+          }
+        },
+        "required": [
+          "incident_id",
+          "status"
+        ]
+      }
+    },
+    {
+      "name": "Pagerduty_WhoAmI",
+      "description": "Get the authenticated PagerDuty user's profile with contact and notification summaries.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

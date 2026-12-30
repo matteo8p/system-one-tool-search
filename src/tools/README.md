@@ -1,0 +1,1 @@
+Tool schemas from [Arcade](https://www.arcade.dev)'s public catalog (`https://experience.arcade.dev/api/public/tools`), downloaded 2026-12-29 and converted to Claude's tool format. Only the newest version of each app is kept. This project is not affiliated with Arcade.

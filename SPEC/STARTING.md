@@ -23,3 +23,4 @@ We want to explore the possibility of using System One models to assist with doi
 - https://arxiv.org/pdf/2609.30906 (ToolSearcher: Optimizing Tool Selection at Scale via
 Reinforcement Learning)
 - https://arxiv.org/pdf/2509.20386
+- https://www.anthropic.com/research/demystifying-evals-for-ai-agents

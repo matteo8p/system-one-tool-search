@@ -1,0 +1,168 @@
+{
+  "app": "HubspotUsersApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "HubspotUsersApi_CreateHubspotUser",
+      "description": "Create a new user in HubSpot with basic permissions.\n\nThis tool creates a new user in HubSpot with minimal permissions (contacts-base). The user will receive a welcome email to set a password and log in.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_email": {
+            "type": "string",
+            "description": "The email address of the user to be created in HubSpot."
+          },
+          "additional_team_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of IDs representing the user's additional teams."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "The last name of the user to be created in HubSpot."
+          },
+          "primary_team_id": {
+            "type": "string",
+            "description": "The identifier for the user's primary team in HubSpot."
+          },
+          "send_welcome_email": {
+            "type": "boolean",
+            "description": "Set to true to send a welcome email prompting the user to set a password and log in."
+          },
+          "user_first_name": {
+            "type": "string",
+            "description": "The first name of the user to be created in HubSpot."
+          },
+          "user_role_id": {
+            "type": "string",
+            "description": "A string representing the new user's role within HubSpot."
+          }
+        },
+        "required": [
+          "user_email"
+        ]
+      }
+    },
+    {
+      "name": "HubspotUsersApi_FetchHubspotUsersList",
+      "description": "Retrieve a list of users from a HubSpot account.\n\nUse this tool to get a list of users associated with a specific HubSpot account. It is useful for managing or viewing user information within the account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_cursor_after": {
+            "type": "string",
+            "description": "A string token used to retrieve the next page of users, if more than 100 users are available."
+          },
+          "user_retrieval_limit": {
+            "type": "integer",
+            "description": "Specify the maximum number of users to retrieve from the HubSpot account."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotUsersApi_GetAccountRoles",
+      "description": "Retrieve all user roles from an account.\n\nThis tool is called to fetch and list all the roles available on a specific account from Hubspot.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotUsersApi_RemoveUserHubspot",
+      "description": "Remove a user from HubSpot using their ID or email.\n\nThis tool removes a user from HubSpot, identified by either their user ID or email. It should be called when a user needs to be permanently deleted or archived from the HubSpot system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "Identifier of the user to remove from HubSpot. It can be a user ID or an email address."
+          },
+          "user_identifier_property": {
+            "type": "string",
+            "description": "Specify whether to use `USER_ID` or `EMAIL` to identify the user."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotUsersApi_RetrieveHubspotUserById",
+      "description": "Retrieve Hubspot user details using user ID or email.\n\nCall this tool to retrieve detailed information about a Hubspot user identified by their user ID or optionally by email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "Identifier of the Hubspot user to retrieve. It can be the user ID or email based on the `id_property`."
+          },
+          "user_identifier_property": {
+            "type": "string",
+            "description": "Specifies the property to identify the user: `USER_ID` (default) or `EMAIL`."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotUsersApi_UpdateHubspotUserInfo",
+      "description": "Update information for a specified Hubspot user.\n\nThis tool modifies the information of a Hubspot user identified by `userId`. It can be called when you need to update user data using their ID or email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the user. Can be the user's ID or email, based on the `id_property`."
+          },
+          "additional_teams_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of strings representing the IDs of the user's additional teams."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "The first name of the user to update. This should be a string value."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "The last name of the user to be modified. This is the new value of the user's last name."
+          },
+          "user_identifier_property": {
+            "type": "string",
+            "description": "Specifies if the user is identified by 'USER_ID' or 'EMAIL'. Default is 'USER_ID'."
+          },
+          "user_primary_team_id": {
+            "type": "string",
+            "description": "The unique ID for the user's primary team."
+          },
+          "user_role_id": {
+            "type": "string",
+            "description": "The ID representing the user's role. Used to assign the user a specific role within the system."
+          }
+        },
+        "required": [
+          "user_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotUsersApi_ViewAccountTeams",
+      "description": "Retrieve all teams for the account.\n\nCall this tool to view all teams associated with a specific account in Hubspot. Useful for managing or reviewing team structures.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

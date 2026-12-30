@@ -1,0 +1,380 @@
+{
+  "app": "Firecrawl",
+  "version": "5.0.1",
+  "tools": [
+    {
+      "name": "Firecrawl_CancelCrawl",
+      "description": "Stop a crawl that is still running.\n\nPages the crawl already collected stay readable by its job id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "The crawl job id returned when the crawl started."
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_ExtractRecords",
+      "description": "Collect structured records from the web from a plain-language description.\n\nUse this when the answer is fields such as products, prices, or contacts,\nrather than the page text itself. An extraction that outruns wait_seconds\nkeeps running, and the result carries its job_id for collecting the results\nlater.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The data to collect, in plain language, such as every product name and its price."
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Pages to start from. Defaults to letting Firecrawl find its own sources."
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "spark-1-mini",
+              "spark-1-pro",
+              "spark-2"
+            ],
+            "description": "Which model collects the data. Defaults to the fastest and cheapest one; move up only for a site that needs more reasoning."
+          },
+          "effort": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "How hard the model should work. Higher effort costs more and takes longer. Defaults to the model's own setting."
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "description": "How long to wait before handing back a job id, from 5 to 25 seconds. Defaults to 25."
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_GetCrawlStatus",
+      "description": "Check how far a crawl has progressed, without fetching its pages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "The crawl job id returned when the crawl started."
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_GetExtractStatus",
+      "description": "Collect the results of an extraction that is already running.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "The extraction job id returned when the extraction started."
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_GetWebPage",
+      "description": "Read one web page whose URL is already known and return its content.\n\nIt reads only the page at the given URL. It does not search the web, crawl\nother pages of the site, or pull structured fields out of the page text.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Absolute http(s) URL of the page to read."
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "markdown",
+                "html",
+                "rawHtml",
+                "links",
+                "screenshot",
+                "summary"
+              ]
+            },
+            "description": "Content formats to return. Defaults to markdown only."
+          },
+          "only_main_content": {
+            "type": "boolean",
+            "description": "Drop navigation, sidebars, and footers, keeping the page's main content. Defaults to true."
+          },
+          "proxy": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "stealth",
+              "enhanced",
+              "auto"
+            ],
+            "description": "Route the fetch through a different proxy. Escalate to a slower, harder-to-block proxy for a page that returns a block page or empty content. Defaults to Firecrawl's own choice."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_ListCrawlPages",
+      "description": "Read the pages a crawl has collected so far.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "The crawl job id returned when the crawl started."
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_ListWebsiteUrls",
+      "description": "List the URLs on a website, without reading the pages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Absolute http(s) URL to map from, such as a homepage or section root."
+          },
+          "search": {
+            "type": "string",
+            "description": "Keep only links related to this keyword. Defaults to returning every link found."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many URLs to return, from 1 to 5000. Defaults to 100."
+          },
+          "include_subdomains": {
+            "type": "boolean",
+            "description": "Also map the site's subdomains. Defaults to false."
+          },
+          "sitemap": {
+            "type": "string",
+            "enum": [
+              "include",
+              "skip",
+              "only"
+            ],
+            "description": "How to use the site's own sitemap when finding URLs. Defaults to including it alongside discovered links."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_SearchDeveloperDocuments",
+      "description": "Search developer documentation and repositories, quoting the text that matched.\n\nUse this to answer a question about how a library or API works. It searches\nindexed repositories, not the open web.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for across documentation, READMEs, issues, and PRs."
+          },
+          "k": {
+            "type": "integer",
+            "description": "How many results to return, from 1 to 25. Defaults to 8."
+          },
+          "passages": {
+            "type": "integer",
+            "description": "How many quoted passages to return per result, from 1 to 5. Defaults to 2."
+          },
+          "repos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Limit the search to these repositories, each written as owner/name. Defaults to searching every indexed repository."
+          },
+          "language": {
+            "type": "string",
+            "description": "Limit the search to one programming language. Defaults to every language."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_SearchGithubIssues",
+      "description": "Search GitHub issues across indexed repositories.\n\nOnly issues are searched; documentation, READMEs, and pull requests are not.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The problem or topic to find GitHub issues about."
+          },
+          "k": {
+            "type": "integer",
+            "description": "How many issues to return, from 1 to 25. Defaults to 10."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_SearchResearchPapers",
+      "description": "Search published scientific papers and return their abstracts.\n\nThis reads a corpus of paper records drawn from PubMed, bioRxiv, medRxiv,\nand arXiv. To find ordinary web pages that happen to sit on academic sites,\nuse a web search narrowed to research instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The topic or question to find published research on."
+          },
+          "k": {
+            "type": "integer",
+            "description": "How many papers to return, from 1 to 25. Defaults to 10."
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keep only papers by these authors. Defaults to every author."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keep only papers filed under these subject categories. Defaults to every category."
+          },
+          "include_citation_counts": {
+            "type": "boolean",
+            "description": "Also look up each paper's citation count and subject categories. Costs one extra request per paper, so ask for fewer papers when using it; papers looked up after the time budget runs out come back without those two fields. Defaults to false."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_SearchWebPages",
+      "description": "Search the web and optionally read each result page in the same call.\n\nUse this when no URL is known yet. It searches the open web rather than a\ncorpus of scientific papers or indexed code documentation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to search the web for."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many results to return, from 1 to 20. Defaults to 5."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "web",
+                "news",
+                "images"
+              ]
+            },
+            "description": "Which families of results to search. Defaults to web pages only."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "github",
+                "research",
+                "pdf",
+                "developer"
+              ]
+            },
+            "description": "Narrow the results to one kind of source. The developer category cannot be combined with the others. Defaults to no narrowing."
+          },
+          "scrape_content": {
+            "type": "boolean",
+            "description": "Also read each result page, so one call returns content rather than just links. Defaults to true."
+          },
+          "location": {
+            "type": "string",
+            "description": "Bias results toward a place, written as 'City, Region, Country'. Defaults to no location bias."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Firecrawl_StartCrawl",
+      "description": "Read many pages of one website and return each page's content.\n\nA crawl that outruns wait_seconds keeps running: the result carries its\njob_id for checking progress, reading the pages, or cancelling it later.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Absolute http(s) URL to start the crawl from."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many pages to read at most, from 1 to 100. Defaults to 10."
+          },
+          "max_discovery_depth": {
+            "type": "integer",
+            "description": "How many links deep to follow from the starting URL. Defaults to Firecrawl's own depth."
+          },
+          "sitemap": {
+            "type": "string",
+            "enum": [
+              "include",
+              "skip",
+              "only"
+            ],
+            "description": "How to use the site's own sitemap when finding pages. Defaults to including it alongside discovered links."
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "description": "How long to wait for the crawl before handing back a job id, from 5 to 25 seconds. Defaults to 25."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  ]
+}

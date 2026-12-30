@@ -1,0 +1,68 @@
+{
+  "app": "Granola",
+  "version": "2.1.4",
+  "tools": [
+    {
+      "name": "Granola_GetMeeting",
+      "description": "Get full metadata for one Granola meeting by its note ID.\n\nDoes not return notes or transcript content. Fetch the transcript separately with the same\nmeeting ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "Granola note ID in format 'not_<14 chars>' (e.g. 'not_XXXXXXXXXXXXXX')."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "Granola_GetMeetingTranscript",
+      "description": "Get the verbatim transcript for a Granola meeting, with speaker labels and timestamps.\n\nReturns all segments by default. Use speaker_filter to narrow to a single speaker.\nNote: transcripts can be large for long meetings.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "Granola note ID in format 'not_<14 chars>' (e.g. 'not_XXXXXXXXXXXXXX')."
+          },
+          "speaker_filter": {
+            "type": "string",
+            "description": "Only include transcript segments spoken by the speaker with this name, matched case-insensitively against the whole name. Defaults to an empty string, which returns all speakers."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "Granola_ListMeetings",
+      "description": "List Granola meetings, optionally filtered by date range, with cursor pagination.\n\nReturns metadata only — no notes or transcript content. Results are newest first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "created_after": {
+            "type": "string",
+            "description": "Only return meetings created on or after this date (YYYY-MM-DD). Defaults to an empty string, which applies no lower bound."
+          },
+          "created_before": {
+            "type": "string",
+            "description": "Only return meetings created before this date (YYYY-MM-DD). Defaults to an empty string, which applies no upper bound."
+          },
+          "page_size": {
+            "type": "integer",
+            "description": "Number of results per page (1-30). Defaults to 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination cursor returned by a previous list_meetings call. Defaults to an empty string, which returns the first page."
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

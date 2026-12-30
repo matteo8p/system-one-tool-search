@@ -1,0 +1,751 @@
+{
+  "app": "MicrosoftExcel",
+  "version": "4.1.0",
+  "tools": [
+    {
+      "name": "MicrosoftExcel_AggregateWorksheet",
+      "description": "Summarize a worksheet by grouping rows and computing per-group aggregates in one call.\n\nUse this instead of reading and paginating raw rows when you need totals, averages, counts,\nor min/max broken down by one or more columns (e.g. revenue by region). Columns can be\nreferenced by letter (group_by) or by header name (group_by_headers) — use whichever is\nmore convenient. Groups are returned in first-seen order and capped by ``limit``.\n\nAlways check each aggregate's ``numeric_count`` field: non-numeric and formula-error cells\nare silently skipped for sum/average/min/max, so a clean-looking total may exclude rows —\nthe ``warnings`` list will name every column and group where this occurred.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the Excel workbook."
+          },
+          "group_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Column letters to group rows by (e.g. ['A'] groups by column A). Defaults to a single grand-total group over the whole sheet."
+          },
+          "group_by_headers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Header names to group rows by (e.g. ['Region']). Alternative to group_by when has_header is true — column letters are resolved automatically from the header row. Can be combined with group_by. Requires has_header=true. Defaults to no header grouping."
+          },
+          "aggregations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "column": {
+                  "type": "string"
+                },
+                "function": {
+                  "type": "string",
+                  "enum": [
+                    "sum",
+                    "average",
+                    "count",
+                    "min",
+                    "max"
+                  ]
+                }
+              },
+              "required": [
+                "column",
+                "function"
+              ]
+            },
+            "description": "Aggregates to compute per group, each a column letter plus a function. Defaults to only each group's row count."
+          },
+          "worksheet": {
+            "type": "string",
+            "description": "Worksheet name to aggregate. Defaults to the first worksheet."
+          },
+          "cell_range": {
+            "type": "string",
+            "description": "Limit aggregation to a bounded A1 range such as 'A3:F20' instead of the full used range. Use this when the sheet has a decorative title row above the data headers (e.g. title in row 1, headers in row 3 → cell_range='A3:F100'). Defaults to the full used range."
+          },
+          "has_header": {
+            "type": "boolean",
+            "description": "Treat the first row as a header and exclude it from the data. The header label is returned with each aggregate. Defaults to true."
+          },
+          "filter_column": {
+            "type": "string",
+            "description": "Column letter to filter rows on before grouping (used with filter_contains). Defaults to no filter."
+          },
+          "filter_contains": {
+            "type": "string",
+            "description": "Keep only rows whose filter_column cell contains this text (case-insensitive). Defaults to no filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of groups to return (1-1000). When more groups exist the result is marked truncated. Defaults to 100."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Session ID from a previous operation for better performance. Defaults to a new session."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftExcel_GetWorkbookMetadata",
+      "description": "Get a workbook's structure: worksheets, named ranges, and optionally extents and objects.\n\nCall this first when exploring an unfamiliar workbook: it surfaces hidden worksheets and\nworkbook-scoped named ranges. Use `include_used_ranges` to also learn where data lives\n(used ranges, protection state, and worksheet-local named ranges) before reading, and\n`include_objects` to enumerate tables, charts and pivot tables. Both add a per-worksheet\nfan-out, so leave them off for a quick worksheet listing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the Excel workbook."
+          },
+          "include_used_ranges": {
+            "type": "boolean",
+            "description": "Also report each worksheet's used range, dimensions, first-row preview, protection state, and worksheet-local named ranges. Adds a per-worksheet fan-out. Defaults to false."
+          },
+          "include_objects": {
+            "type": "boolean",
+            "description": "Also list tables and charts with their locations, and pivot tables with their worksheets. Adds a per-worksheet fan-out. Defaults to false."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Session ID from a previous operation for consistency and performance. Defaults to a new session."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftExcel_GetWorksheet",
+      "description": "Read a worksheet range with the detail you choose, with guardrails for large sheets.\n\nUse this to show workbook data when the workbook ID is known. Workbook metadata is only\nneeded when the user asks about structure instead of cell contents.\n\nReads are bounded to the used range and capped by a row limit and cell budget; a larger\nrange comes back one page at a time, with `next_range` naming the rest. With records rows,\nthe header row is carried across pages so every page stays keyed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the Excel workbook."
+          },
+          "worksheet": {
+            "type": "string",
+            "description": "Worksheet to read. Defaults to the first worksheet."
+          },
+          "cell_range": {
+            "type": "string",
+            "description": "Bounded A1 range to read, in the form <col><row>:<col><row>. Entire-row/column ranges are bounded to the worksheet's populated extent. Defaults to the worksheet's populated extent."
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "formulas",
+                "types",
+                "number_formats",
+                "fill",
+                "font",
+                "borders"
+              ]
+            },
+            "description": "Extra detail to attach. formulas/types/number_formats are per-cell (under 'annotations'); fill/font/borders report the range's overall formatting (under 'range_format'). Defaults to only displayed values."
+          },
+          "filter_column": {
+            "type": "string",
+            "description": "Column letter to filter rows on (used with filter_contains). Defaults to no filter."
+          },
+          "filter_contains": {
+            "type": "string",
+            "description": "Keep only rows whose filter_column cell contains this text (case-insensitive, matched against the full untruncated value). Defaults to no filter."
+          },
+          "has_header": {
+            "type": "boolean",
+            "description": "When true and a filter is active, the first row is treated as a column header and always included in the output regardless of the filter value. Defaults to true."
+          },
+          "row_format": {
+            "type": "string",
+            "enum": [
+              "array",
+              "records"
+            ],
+            "description": "Shape of each row in the response. 'array' returns positional cell values under 'values'. 'records' additionally attaches a 'record' dict to each data row, keying values by their column header; requires has_header=true. Blank headers become 'column_<LETTER>' and duplicate headers are disambiguated with a numeric suffix. Defaults to array."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Column letters to return, in this order. Projecting fewer columns also raises how many rows fit in one page. Defaults to all columns in the range."
+          },
+          "export": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "tsv"
+            ],
+            "description": "Also return the range rendered as delimited text under 'export'. Defaults to no export."
+          },
+          "max_rows": {
+            "type": "integer",
+            "description": "Maximum rows to scan for this page (1-1000). This is an upper bound, not a guarantee: a page may return fewer rows than this and set next_range to continue. On wide sheets a per-page cell budget (rows x columns) caps the window below max_rows, so raising max_rows alone may not enlarge the page; project fewer columns to fit more rows. With a filter, a page returns only the matching rows scanned within this bound. Defaults to 200."
+          },
+          "max_length": {
+            "type": "integer",
+            "description": "Per-cell display length cap; longer values are truncated with an overflow marker. Set to 0 to disable truncation. Defaults to 200."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Session ID from a previous operation for consistency and performance. Defaults to a new session."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftExcel_ListCellIssues",
+      "description": "Scan a worksheet (or the whole workbook) for data-quality problems as a structured list.\n\nEach issue carries a ``severity`` field (``\"high\"``, ``\"medium\"``, or ``\"low\"``) and the\nlist is ordered high → low before any truncation cap is applied, so critical findings are\nnever dropped in favour of lower-priority ones.\n\nBy default the scan is sheet-scoped (the named worksheet, or the first sheet when\n``worksheet`` is omitted). Pass ``worksheet='*'`` for a workbook-wide audit: every sheet\nis scanned in one call and each issue carries its own ``worksheet`` field.\n\nDetects formula-error cells (``severity=\"high\"``), type outliers within a column —\na column mostly one type with a few cells of another — (``severity=\"medium\"``),\ninconsistent_column for a column that mixes cell types without a strong majority\n(``severity=\"medium\"``), accidental duplicate values in mostly-unique columns\n(``severity=\"medium\"``), and blank cells inside an otherwise-populated region\n(``severity=\"low\"``). Categorical columns (where repetition is expected) are not flagged\nas duplicates, and the header row is excluded from type-outlier and duplicate checks.\nA clean sheet returns an empty issues list. Detection is deterministic.\nResults are capped; when the cap is reached ``truncated`` is True and a warning is added.\n\nMerged cells are a known limitation: Microsoft Graph reports only the merge anchor as\npopulated and every covered cell as empty, so cells hidden under a merge may be flagged as\nblanks. A worksheet cannot be scanned when its used range exceeds an internal cell limit\n(this tool takes no range argument): a single-sheet scan raises an error asking you to\nreduce the data, while a whole-workbook scan skips the oversized sheet and names it in a\nwarning so the rest of the workbook is still scanned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the Excel workbook."
+          },
+          "worksheet": {
+            "type": "string",
+            "description": "Worksheet name to scan, or '*' to scan every worksheet in the workbook in one call. Defaults to the first worksheet."
+          },
+          "has_header": {
+            "type": "boolean",
+            "description": "Treat the first row as a header and exclude it from type-outlier and duplicate checks. Defaults to true."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Session ID from a previous operation for better performance. Defaults to a new session."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftExcel_ListWorkbookComments",
+      "description": "List a workbook's comments, or the replies on a specific comment thread.\n\nProvide a comment ID to retrieve that thread's replies instead of the top-level comments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the Excel workbook."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "When provided, lists the replies on that comment thread in the order they were posted. Defaults to listing the workbook's comments."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftExcel_ReplyToWorkbookComment",
+      "description": "Post a plain-text reply to an existing comment thread on a workbook.\n\nThe reply is appended to the end of the thread.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the Excel workbook."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "The ID of the comment thread to reply to."
+          },
+          "content": {
+            "type": "string",
+            "description": "The plain-text body of the reply. Cannot be empty."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "comment_id",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftExcel_SaveWorkbook",
+      "description": "Create a new .xlsx workbook or edit an existing one in OneDrive for Business.\n\nEdit directly when the workbook ID is known. Deleting a named worksheet does not require\nreading workbook metadata first.\n\nOmit `item_id` to create (an empty workbook is created from `file_name`, then the\noperations are applied); provide `item_id` to edit. To create a populated workbook, pass\n`file_name` plus set_values operations; name the target tab via `worksheet` (or reference\none consistent sheet name in the operations) and the new workbook's initial sheet is\nrenamed to match.\n\nBy default, when creating a workbook for a person to read, build a clean,\nprofessional-looking table rather than a bare value dump: preserve typed numbers and dates,\napply appropriate number formats, turn tabular data into a native Excel table (add_table),\nand ALWAYS resize columns (format_columns with autofit=true over every used column —\nagents usually omit this and labels get truncated). If autofit still clips a long label,\nset an explicit column_width. Keep sheet names and headers plain text (no emojis). Only\nskip the polish when the user asks for raw data or a specific style.\n\nEach entry in `operations` selects a behavior via its `type`: write/clear cells, format\ncells (font, fill, borders, alignment, wrap, row height), size rows and columns,\nsort, add/restyle tables (style, totals, banding, filter), add/move/restyle charts (anchor\ncell, size, title, legend, axis titles), manage worksheets and named ranges, protect a\nsheet, and recalculate. See the `operations` parameter for per-type fields and examples.\n\nFor a workbook you already have as a complete .xlsx file, upload its bytes rather than\nrebuilding it cell-by-cell.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "set_values",
+                    "append_rows",
+                    "clear",
+                    "format_cells",
+                    "format_columns",
+                    "merge",
+                    "unmerge",
+                    "sort",
+                    "insert_rows",
+                    "delete_rows",
+                    "insert_columns",
+                    "delete_columns",
+                    "add_worksheet",
+                    "delete_worksheet",
+                    "update_worksheet",
+                    "duplicate_worksheet",
+                    "add_table",
+                    "update_table",
+                    "add_chart",
+                    "update_chart",
+                    "add_named_range",
+                    "delete_table",
+                    "delete_chart",
+                    "delete_named_range",
+                    "protect_worksheet",
+                    "unprotect_worksheet",
+                    "recalculate",
+                    "delete_table_row",
+                    "apply_table_filter",
+                    "clear_table_filter",
+                    "refresh_pivot_tables"
+                  ]
+                },
+                "worksheet": {
+                  "type": "string"
+                },
+                "range": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "string"
+                },
+                "values_tsv": {
+                  "type": "string"
+                },
+                "values_csv": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "rows": {
+                  "type": "string"
+                },
+                "columns": {
+                  "type": "string"
+                },
+                "at_row": {
+                  "type": "integer"
+                },
+                "at_column": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "sort_key_column": {
+                  "type": "string"
+                },
+                "sort_order": {
+                  "type": "string",
+                  "enum": [
+                    "ascending",
+                    "descending"
+                  ]
+                },
+                "has_header": {
+                  "type": "boolean"
+                },
+                "number_format": {
+                  "type": "string"
+                },
+                "bold": {
+                  "type": "boolean"
+                },
+                "italic": {
+                  "type": "boolean"
+                },
+                "font_color": {
+                  "type": "string"
+                },
+                "font_size": {
+                  "type": "number"
+                },
+                "fill_color": {
+                  "type": "string"
+                },
+                "horizontal_alignment": {
+                  "type": "string",
+                  "enum": [
+                    "General",
+                    "Left",
+                    "Center",
+                    "Right"
+                  ]
+                },
+                "vertical_alignment": {
+                  "type": "string",
+                  "enum": [
+                    "Top",
+                    "Center",
+                    "Bottom"
+                  ]
+                },
+                "border_style": {
+                  "type": "string",
+                  "enum": [
+                    "None",
+                    "Continuous",
+                    "Dash",
+                    "DashDot",
+                    "Dot",
+                    "Double"
+                  ]
+                },
+                "wrap_text": {
+                  "type": "boolean"
+                },
+                "row_height": {
+                  "type": "number"
+                },
+                "autofit": {
+                  "type": "boolean"
+                },
+                "column_width": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "new_name": {
+                  "type": "string"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "Visible",
+                    "Hidden",
+                    "VeryHidden"
+                  ]
+                },
+                "source_worksheet": {
+                  "type": "string"
+                },
+                "new_worksheet_name": {
+                  "type": "string"
+                },
+                "chart_type": {
+                  "type": "string",
+                  "enum": [
+                    "ColumnClustered",
+                    "ColumnStacked",
+                    "BarClustered",
+                    "BarStacked",
+                    "Line",
+                    "LineMarkers",
+                    "Pie",
+                    "Doughnut",
+                    "Area",
+                    "XYScatter"
+                  ]
+                },
+                "anchor_cell": {
+                  "type": "string"
+                },
+                "end_cell": {
+                  "type": "string"
+                },
+                "chart_top": {
+                  "type": "number"
+                },
+                "chart_left": {
+                  "type": "number"
+                },
+                "chart_width": {
+                  "type": "number"
+                },
+                "chart_height": {
+                  "type": "number"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "legend_position": {
+                  "type": "string",
+                  "enum": [
+                    "Top",
+                    "Bottom",
+                    "Left",
+                    "Right",
+                    "Corner"
+                  ]
+                },
+                "legend_visible": {
+                  "type": "boolean"
+                },
+                "value_axis_title": {
+                  "type": "string"
+                },
+                "category_axis_title": {
+                  "type": "string"
+                },
+                "table_style": {
+                  "type": "string"
+                },
+                "show_totals": {
+                  "type": "boolean"
+                },
+                "show_banded_rows": {
+                  "type": "boolean"
+                },
+                "show_banded_columns": {
+                  "type": "boolean"
+                },
+                "show_filter_button": {
+                  "type": "boolean"
+                },
+                "highlight_first_column": {
+                  "type": "boolean"
+                },
+                "highlight_last_column": {
+                  "type": "boolean"
+                },
+                "protection_options": {
+                  "type": "object",
+                  "properties": {
+                    "allowFormatCells": {
+                      "type": "boolean"
+                    },
+                    "allowFormatColumns": {
+                      "type": "boolean"
+                    },
+                    "allowFormatRows": {
+                      "type": "boolean"
+                    },
+                    "allowInsertColumns": {
+                      "type": "boolean"
+                    },
+                    "allowInsertRows": {
+                      "type": "boolean"
+                    },
+                    "allowInsertHyperlinks": {
+                      "type": "boolean"
+                    },
+                    "allowDeleteColumns": {
+                      "type": "boolean"
+                    },
+                    "allowDeleteRows": {
+                      "type": "boolean"
+                    },
+                    "allowSort": {
+                      "type": "boolean"
+                    },
+                    "allowAutoFilter": {
+                      "type": "boolean"
+                    },
+                    "allowPivotTables": {
+                      "type": "boolean"
+                    },
+                    "allowEditObjects": {
+                      "type": "boolean"
+                    },
+                    "allowEditScenarios": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "calculation_type": {
+                  "type": "string",
+                  "enum": [
+                    "Recalculate",
+                    "Full",
+                    "FullRebuild"
+                  ]
+                },
+                "column": {
+                  "type": "string"
+                },
+                "filter_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "criterion1": {
+                  "type": "string"
+                },
+                "criterion2": {
+                  "type": "string"
+                },
+                "criteria_operator": {
+                  "type": "string",
+                  "enum": [
+                    "and",
+                    "or"
+                  ]
+                }
+              }
+            },
+            "description": "An ordered list of edits applied to one workbook. Each entry is an object whose \"type\" selects which other fields are read; fields that don't belong to the type are ignored. Operations run in order and the batch is non-atomic (up to 50 operations sharing a ~25s budget), so inspect operation_results to confirm each one landed.\n\nDEFAULT QUALITY: when creating a workbook for a person to read, produce a clean, professional table by default rather than a bare value dump. The reliable recipe is: write typed values, turn the data into a native Excel table with a restrained built-in style, apply appropriate number formats, and ALWAYS resize columns so every header and label is fully readable. Keep sheet names and headers plain text (no emojis) unless asked. Only skip the polish when the user asks for raw data or a specific style.\n\nRESIZING IS MANDATORY (agents usually skip this — do not): after writing values, end the same call with format_columns autofit=true over every column that has content (e.g. \"A:D\"). Default column widths leave long labels truncated (#### or cut off in the UI). Autofit is the required fix; if a label is still clipped after autofit, follow up with an explicit column_width (points) on that column. Never ship a user-facing workbook without a resizing step.\n\nProfessional table (the default recipe for tabular data — one set_values write, then styling; the last op MUST autofit):\n[{\"type\": \"set_values\", \"worksheet\": \"Sales\", \"values_csv\": \"Region,Units,Revenue\\nEast,120,15000\\nWest,90,11800\\nNorth,75,9600\"}, {\"type\": \"add_table\", \"worksheet\": \"Sales\", \"range\": \"A1:C4\", \"has_header\": true, \"table_style\": \"TableStyleMedium2\", \"show_banded_rows\": true, \"show_filter_button\": true}, {\"type\": \"format_columns\", \"worksheet\": \"Sales\", \"columns\": \"C:C\", \"number_format\": \"$#,##0\"}, {\"type\": \"format_columns\", \"worksheet\": \"Sales\", \"columns\": \"A:C\", \"autofit\": true}]\n\nVALUES AND FORMATTING ARE SEPARATE STEPS: one operation does not carry both cell values and their formatting. Write the data with set_values, then style it with add_table / format_columns / format_cells in later operations of the same call. Autofit must be its own format_columns operation after the values exist — sizing before set_values does nothing useful.\n\nset_values — write typed values and formulas. Prefer values_csv (or values_tsv) for a plain grid; numbers and booleans in the text are stored as such, and a cell beginning with = is a formula. If a value contains the delimiter — e.g. a comma inside a formula like =SUM(A1,B1) when using values_csv — use values_tsv or the values JSON form so it is not split into separate cells. Writing a table row's cells updates that row of the table. Anchor at the top-left of range if given, otherwise at A1:\n{\"type\": \"set_values\", \"worksheet\": \"Q1\", \"values_csv\": \"Item,Price,Qty,Total\\nPen,1.5,10,=B2*C2\\nPad,3.25,4,=B3*C3\"}\nUse values (a JSON-encoded 2D-array string) when you need exact typing, e.g. to keep a leading-zero code as text:\n{\"type\": \"set_values\", \"worksheet\": \"Q1\", \"range\": \"A1\", \"values\": \"[[\\\"SKU\\\",\\\"Qty\\\"],[\\\"007\\\",12]]\"}\n\nappend_rows — add rows after the current used range (rows is a JSON-encoded 2D array):\n{\"type\": \"append_rows\", \"worksheet\": \"Log\", \"rows\": \"[[\\\"Restock\\\", 42]]\"}\n\nformat_cells — style a range: bold, italic, font_color, font_size, fill_color, horizontal_alignment (Left/Center/Right), vertical_alignment (Top/Center/Bottom), border_style, wrap_text, row_height, and number_format. Colors are hex like #4472C4:\n{\"type\": \"format_cells\", \"worksheet\": \"Sales\", \"range\": \"A1:C1\", \"bold\": true, \"fill_color\": \"#4472C4\", \"font_color\": \"#FFFFFF\", \"horizontal_alignment\": \"Center\"}\n{\"type\": \"format_cells\", \"worksheet\": \"Sales\", \"range\": \"C2:C100\", \"number_format\": \"$#,##0.00\"}\nNumber-format codes are standard Excel: \"#,##0\" (grouped integer), \"0.00%\" (percent), \"$#,##0.00\" (currency), \"yyyy-mm-dd\" (date), \"@\" (force text).\n\nformat_columns — ALWAYS autofit (or set an explicit column_width) on every used column before finishing a create/edit for a human reader; also apply number_format down whole columns when needed. Target with columns like \"A:D\" (or range). Autofit example (required closing step of the default recipe):\n{\"type\": \"format_columns\", \"worksheet\": \"Sales\", \"columns\": \"A:D\", \"autofit\": true}\nNumber-format-only example:\n{\"type\": \"format_columns\", \"worksheet\": \"Sales\", \"columns\": \"B:B\", \"number_format\": \"0.00%\"}\n\nadd_table — turn a range into a native Excel table, which gives a styled header, banding, and filter buttons. has_header defaults to true; table_style is a built-in name like \"TableStyleMedium2\". Set show_totals to add a totals row below the table (Excel totals the last column by default) when the data has a column worth totaling:\n{\"type\": \"add_table\", \"worksheet\": \"Sales\", \"range\": \"A1:D20\", \"table_style\": \"TableStyleMedium2\", \"show_banded_rows\": true, \"show_filter_button\": true}\n\nsort — reorder rows by one column; has_header keeps the first row in place:\n{\"type\": \"sort\", \"worksheet\": \"Sales\", \"range\": \"A1:D20\", \"sort_key_column\": \"C\", \"sort_order\": \"descending\", \"has_header\": true}\n\nadd_chart — build a chart from a data range and place it with anchor_cell (plus optional end_cell to size it); title, legend_position, value_axis_title, and category_axis_title refine it:\n{\"type\": \"add_chart\", \"worksheet\": \"Sales\", \"range\": \"A1:B5\", \"chart_type\": \"ColumnClustered\", \"title\": \"Revenue by region\", \"anchor_cell\": \"F2\", \"end_cell\": \"L20\"}\n\ndelete_rows: deletes whole sheet rows, including cells beside a table: worksheet and either at_row (plus optional count) or a rows span such as \"<first row>:<last row>\".\n\ndelete_table_row: remove rows from a table, given by sheet row number (at_row plus optional count, or a rows span such as \"<first row>:<last row>\") and the table's name. Only the table's cells shift up; cells beside the table stay where they are. Refused while the table has a filter on. At most 20 rows per operation.\n{\"type\": \"delete_table_row\", \"name\": \"<table name>\", \"rows\": \"<first sheet row>:<last sheet row>\"}\n\napply_table_filter: filter a table's column for everyone who opens the file (not a read filter): name, column, and either filter_values (show rows matching any value) or criterion1 with optional criterion2 and criteria_operator (default and), such as \"<operator><value>\". columns is accepted for column. Filters on other columns stay. Turns the table's filter buttons on. The result says how many rows remain visible.\n{\"type\": \"apply_table_filter\", \"name\": \"<table name>\", \"column\": \"<column header>\", \"filter_values\": [\"<value to show>\"]}\n\nclear_table_filter: name, and column (or columns) to clear one column's filter; omit column (or columns) to clear every filter on the table.\n\nrefresh_pivot_tables: recompute pivot tables from their current source data; formula recalculation does not do this. With neither worksheet nor name, it refreshes every pivot in the workbook. With worksheet alone, it refreshes that sheet's pivots. With both, it refreshes one pivot. With name alone, it finds that pivot on any sheet. The call's default worksheet does not apply. Refreshing one pivot can also refresh others built from the same source.\n\nOther operations use the same object shape, selected by type: clear, merge, unmerge, insert_rows, insert_columns, delete_columns, add_worksheet, delete_worksheet, update_worksheet, duplicate_worksheet, update_table, delete_table, update_chart, delete_chart, add_named_range, delete_named_range, protect_worksheet, unprotect_worksheet, recalculate.\n\nNot available as operations: conditional formatting, data-validation dropdowns, and frozen panes. A workbook that needs those must be built as a complete .xlsx file and uploaded, rather than assembled from these operations.\n\nRanges are bounded A1 (e.g. \"A1:D10\"). Each operation may name its own worksheet; if omitted, the call's default worksheet is used (table and pivot-refresh operations excepted). Defaults to no edits."
+          },
+          "item_id": {
+            "type": "string",
+            "description": "Workbook to edit. Defaults to creating a new workbook named by 'file_name'."
+          },
+          "file_name": {
+            "type": "string",
+            "description": "File name for a new workbook (the .xlsx extension is added if missing). Used only when creating; ignored when editing. Defaults to no name, which only works when editing."
+          },
+          "worksheet": {
+            "type": "string",
+            "description": "Default worksheet for operations that omit their own 'worksheet'. When creating a new workbook, the initial sheet is renamed to this name so operations targeting it succeed in the same call. Defaults to the first worksheet."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "The folder to save a new workbook in. Defaults to the root of the drive."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the workbook, or the folder a new one goes in, from its drive_id. Defaults to the user's own OneDrive."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Session ID returned by a previous call against the same workbook. This call closes the session before it returns. Defaults to a new session."
+          },
+          "conflict_behavior": {
+            "type": "string",
+            "enum": [
+              "fail",
+              "rename"
+            ],
+            "description": "When creating, fail creates nothing on a name conflict, and rename creates the workbook under a new name. Ignored when editing. Defaults to fail."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftExcel_SearchWorkbooks",
+      "description": "Find Excel workbooks in OneDrive by keyword or folder, returning their item_ids.\n\nOnly .xlsx files are returned. Use a returned `item_id` with its `drive_id` to read, edit,\nscan, or comment on a workbook you did not create this session.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword to match against the workbook name or contents across the whole drive. Leave empty to list workbooks in a folder instead. Defaults to empty."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "Folder to list workbooks from when no query is given. Defaults to an empty string, which lists the OneDrive root."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum workbooks to return (1-50). Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position of the first workbook to return. Defaults to 0."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive to search or list, from an item's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftExcel_UploadWorkbook",
+      "description": "Upload a complete .xlsx file into OneDrive for Business, preserving it byte-for-byte.\n\nUse this to store a workbook you already have as a complete file — one the user provided,\nor one produced elsewhere with formatting, formulas, and charts intact. To build and format\na workbook from data, apply formatting operations when creating it rather than uploading\nbytes. Large files are uploaded via a resumable upload session automatically.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "Destination file name (the .xlsx extension is added if missing)."
+          },
+          "file_content_base64": {
+            "type": "string",
+            "description": "The complete .xlsx file contents, base64-encoded. Uploaded intact so formatting, formulas, charts, and tables are preserved."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "The folder to upload into. Defaults to the root of the drive."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the folder, from the folder's drive_id. Defaults to the user's own OneDrive."
+          },
+          "conflict_behavior": {
+            "type": "string",
+            "enum": [
+              "fail",
+              "replace",
+              "rename"
+            ],
+            "description": "On a name conflict, fail rejects the upload, rename saves under a new name, and replace overwrites the existing file. Ask the user before replace. Defaults to fail."
+          }
+        },
+        "required": [
+          "file_name",
+          "file_content_base64"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftExcel_WhoAmI",
+      "description": "Get information about the current user and their Microsoft Excel environment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

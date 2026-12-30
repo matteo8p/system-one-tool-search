@@ -1,0 +1,30 @@
+{
+  "app": "Glean",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Glean_SearchDocuments",
+      "description": "Search the user's Glean enterprise index and return ranked results.\n\nResults are permission-filtered to the authorized user. Use 'offset' with\n'limit' to page; 'has_next_page' indicates more results remain. Offset\npaging is supported up to roughly 2000 results (20 pages x 100 items);\ndeeper offsets raise an error rather than return a misleading empty page.\nWhen the fetch budget is exhausted before the requested window is filled,\nthe tool raises rather than return a partial page (fail loud over mislead).\nThe result list is trimmed to a size budget when items are large;\n'truncated' flags it and 'has_next_page' stays true so the caller can page\nor narrow the query.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Natural-language search query to run against the user's Glean index."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return (1-100). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position of the first result to return. Defaults to 0 (first result)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

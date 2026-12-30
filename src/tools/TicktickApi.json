@@ -1,0 +1,246 @@
+{
+  "app": "TicktickApi",
+  "version": "0.1.1",
+  "tools": [
+    {
+      "name": "TicktickApi_CreateProjectInTicktick",
+      "description": "Create a new project in Ticktick with optional properties.\n\nUse this tool to create a new project in Ticktick. You can specify the project's name and other optional properties such as color, sort order, view mode, and kind (TASK or NOTE).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "description": "Name of the project to be created. This is a required field."
+          },
+          "project_color": {
+            "type": "string",
+            "description": "Hex color code representing the project's color (e.g., '#F18181')."
+          },
+          "project_kind": {
+            "type": "string",
+            "description": "Specifies the type of items the project will store. Choose 'TASK' for tasks or 'NOTE' for notes."
+          },
+          "project_sort_order": {
+            "type": "integer",
+            "description": "The integer value representing the project's sort order."
+          },
+          "project_view_mode": {
+            "type": "string",
+            "description": "The display mode for the project: choose from 'list', 'kanban', or 'timeline'."
+          }
+        },
+        "required": [
+          "project_name"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_CreateTaskTicktick",
+      "description": "Create a new task in Ticktick with specified properties.\n\nUse this tool to create a new task in Ticktick by specifying title, content, dates, reminders, subtasks, and the project it belongs to.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_DeleteSpecificTask",
+      "description": "Permanently delete a task using project and task IDs.\n\nThis tool is used to permanently remove a specific task by providing its project ID and task ID from Ticktick. Use this when you need to delete a task and ensure it is no longer available in the project.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "The unique ID of the project containing the task to be deleted."
+          },
+          "task_identifier_to_delete": {
+            "type": "string",
+            "description": "The unique ID of the task to permanently delete from a project."
+          }
+        },
+        "required": [
+          "project_id",
+          "task_identifier_to_delete"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_DeleteTicktickProject",
+      "description": "Permanently delete a project in Ticktick by ID.\n\nUse this tool to permanently remove a specific project and all associated tasks from Ticktick by providing the project's ID. Ensure you no longer need the project, as this action cannot be undone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "The unique ID of the Ticktick project to permanently delete. Ensure the ID is correct, as this action cannot be undone."
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_GetTicktickProjectById",
+      "description": "Retrieve Ticktick project details by project ID.\n\nThis tool retrieves detailed information about a specific project in Ticktick using its ID. It provides the project's name, color, view mode, and kind.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "The unique ID of the Ticktick project to retrieve."
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_GetUserProjects",
+      "description": "Retrieve all user-accessible projects from Ticktick.\n\nThis tool fetches a list of all projects that the authenticated user has access to in Ticktick. It should be called when a user wants to view or manage their projects within the platform.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "TicktickApi_MarkTaskComplete",
+      "description": "Marks a specific task as completed in Ticktick.\n\nUse this tool to mark a task as completed in Ticktick, updating its status and setting the completion time.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "Unique ID of the project containing the task to be completed."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique ID of the task to be marked as completed."
+          }
+        },
+        "required": [
+          "project_id",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_RetrieveProjectWithTasks",
+      "description": "Retrieve detailed project information and all related tasks.\n\nCall this tool to get a complete view of a project, including tasks and column configurations, especially useful for understanding project status and organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "The unique ID of the project to retrieve with all data, including tasks and columns."
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_RetrieveTaskDetails",
+      "description": "Retrieve detailed information for a specific task.\n\nUse this tool to get detailed information about a task by providing the project ID and task ID. It returns information including subtasks, reminders, and scheduling details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_identifier": {
+            "type": "string",
+            "description": "The unique ID of the project containing the task to retrieve."
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the task to retrieve detailed information including subtasks and reminders."
+          }
+        },
+        "required": [
+          "project_identifier",
+          "task_identifier"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_UpdateProjectProperties",
+      "description": "Update properties of an existing project.\n\nThis tool updates various properties of an existing project, such as name, color, sort order, view mode, and kind. It should be used when changes to these attributes are needed for a project on Ticktick.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_identifier": {
+            "type": "string",
+            "description": "Unique ID of the project to update."
+          },
+          "project_color": {
+            "type": "string",
+            "description": "Hex color code representing the color of the project, such as '#FFFFFF'."
+          },
+          "project_kind": {
+            "type": "string",
+            "description": "Specify the type of project: TASK or NOTE."
+          },
+          "project_name": {
+            "type": "string",
+            "description": "The new name for the project to be updated. This should be a string representing the desired project name."
+          },
+          "project_sort_order": {
+            "type": "integer",
+            "description": "Sort order value for the project, default is 0. Determines the project's position relative to others."
+          },
+          "project_view_mode": {
+            "type": "string",
+            "description": "Specifies the view mode of the project. Options are 'list', 'kanban', or 'timeline'."
+          }
+        },
+        "required": [
+          "project_identifier"
+        ]
+      }
+    },
+    {
+      "name": "TicktickApi_UpdateTaskProperties",
+      "description": "Update a task's properties in Ticktick.\n\n    Use this tool to update various properties of a task in Ticktick. It requires the task ID and project ID, while other fields are optional. Ideal for modifying task details such as status, title, or due date.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "task_identifier": {
+            "type": "string",
+            "description": "The unique ID of the task to update in Ticktick. This is required to identify the specific task to be updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

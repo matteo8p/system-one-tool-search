@@ -1,0 +1,49 @@
+{
+  "app": "E2b",
+  "version": "3.1.4",
+  "tools": [
+    {
+      "name": "E2b_CreateStaticMatplotlibChart",
+      "description": "Run the provided Python code to generate a static matplotlib chart.\nThe resulting chart is returned as a base64 encoded image.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The Python code to run"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "E2b_RunCode",
+      "description": "Run code in a sandbox and return the output.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The code to run"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "python",
+              "js",
+              "r",
+              "java",
+              "bash"
+            ],
+            "description": "The language of the code. Defaults to python."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

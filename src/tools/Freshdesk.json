@@ -1,0 +1,534 @@
+{
+  "app": "Freshdesk",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "Freshdesk_CreatePrivateNote",
+      "description": "Add an internal private note to a ticket that the requester cannot see.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "integer",
+            "description": "The ticket to annotate."
+          },
+          "body": {
+            "type": "string",
+            "description": "The internal note text. Not visible to the requester."
+          },
+          "notify_agent_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Agent emails to notify about the note. Defaults to notifying no one."
+          }
+        },
+        "required": [
+          "ticket_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_CreateTicket",
+      "description": "Open a ticket on a customer's behalf. Requires a subject, a description, and a\nrequester identified by email or id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The ticket subject line."
+          },
+          "description": {
+            "type": "string",
+            "description": "The ticket's first-message body. Plain text or HTML."
+          },
+          "requester_email": {
+            "type": "string",
+            "description": "Email of the contact the ticket is for. Provide this or requester_id. Defaults to an empty string; leave it empty when using requester_id."
+          },
+          "requester_id": {
+            "type": "integer",
+            "description": "Id of an existing contact the ticket is for. Provide this or requester_email. Defaults to using requester_email."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "pending",
+              "resolved",
+              "closed"
+            ],
+            "description": "Initial status. Defaults to OPEN."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "description": "Initial priority. Defaults to MEDIUM."
+          },
+          "group_id": {
+            "type": "integer",
+            "description": "Group to assign the new ticket to. Defaults to unassigned."
+          },
+          "agent_id": {
+            "type": "integer",
+            "description": "Agent to assign as owner. Defaults to unassigned."
+          }
+        },
+        "required": [
+          "subject",
+          "description"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_GetArticle",
+      "description": "Read a single knowledge base article's full content by id.\n\nA missing id returns a not-found envelope (``found`` false) rather than raising, so a\nstale or guessed id can be recovered from within the same turn.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "article_id": {
+            "type": "integer",
+            "description": "The article's unique identifier."
+          }
+        },
+        "required": [
+          "article_id"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_GetCompany",
+      "description": "Read a single company's details by id.\n\nA missing id returns a not-found envelope (``found`` false) rather than raising, so a\nstale or guessed id can be recovered from within the same turn.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "integer",
+            "description": "The company's unique identifier."
+          }
+        },
+        "required": [
+          "company_id"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_GetContact",
+      "description": "Read a single contact's details by id.\n\nA missing id returns a not-found envelope (``found`` false) rather than raising, so a\nstale or guessed id can be recovered from within the same turn.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer",
+            "description": "The contact's unique identifier."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_GetCustomerOverview",
+      "description": "Assemble one requester's full context — their contact record, their company, and their\ntickets — in a single call instead of three separate lookups.\n\nIdentify the requester by contact_id or email; a missing requester returns a not-found\nenvelope rather than raising, so a stale id or wrong email can be recovered in the same turn.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer",
+            "description": "Id of the requester to profile. Takes precedence over email. Defaults to looking up by email."
+          },
+          "email": {
+            "type": "string",
+            "description": "Exact email of the requester to profile. Used only when contact_id is omitted. Defaults to an empty string, which relies on contact_id."
+          },
+          "include_closed": {
+            "type": "boolean",
+            "description": "Include resolved and closed tickets too (true) or only open and pending ones (false). Defaults to false."
+          },
+          "ticket_limit": {
+            "type": "integer",
+            "description": "Maximum tickets to return (1-100). Defaults to 20."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshdesk_GetTicket",
+      "description": "Read a ticket together with its full public-reply and private-note history.\n\nA missing id returns a not-found envelope (``found`` false) rather than raising, so a\nstale or guessed id can be recovered from within the same turn.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "integer",
+            "description": "The ticket's unique identifier."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_ListAgents",
+      "description": "List the helpdesk's agents, optionally filtered to one email, for routing tickets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Exact email to find a single agent by. Defaults to an empty string, which lists all agents."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum agents to return (1-100). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshdesk_ListGroups",
+      "description": "List the helpdesk's groups for routing tickets to a team.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum groups to return (1-100). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshdesk_ListTickets",
+      "description": "Find tickets in the queue by status, priority, requester, agent, group, tag,\ntype, or recency. With no filters, returns the most recently updated tickets.\n\nPass requester_id (or requester_email) to pull one customer's full ticket history;\nother filters then refine that requester's tickets. A just-created ticket may take a\nmoment to appear here while Freshdesk indexes it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "pending",
+              "resolved",
+              "closed"
+            ],
+            "description": "Only include tickets with this status. Defaults to no filter."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "description": "Only include tickets with this priority. Defaults to no filter."
+          },
+          "requester_email": {
+            "type": "string",
+            "description": "Only include tickets opened by the contact with this email. Ignored when requester_id is given. Defaults to an empty string, which applies no filter."
+          },
+          "requester_id": {
+            "type": "integer",
+            "description": "Only include tickets opened by the contact with this id. Takes precedence over requester_email. Defaults to no filter."
+          },
+          "agent_id": {
+            "type": "integer",
+            "description": "Only include tickets assigned to this agent. Defaults to no filter."
+          },
+          "group_id": {
+            "type": "integer",
+            "description": "Only include tickets in this group. Defaults to no filter."
+          },
+          "tag": {
+            "type": "string",
+            "description": "Only include tickets carrying this tag. Defaults to an empty string, which applies no filter."
+          },
+          "ticket_type": {
+            "type": "string",
+            "description": "Only include tickets of this type. Defaults to an empty string, which applies no filter."
+          },
+          "updated_since": {
+            "type": "string",
+            "description": "Only include tickets updated on or after this date (YYYY-MM-DD). Defaults to an empty string, which sets no lower bound."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum tickets to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshdesk_MergeTickets",
+      "description": "Merge duplicate tickets into one. Use this to consolidate related tickets from the same\nrequester so the conversation lives in a single place; the secondary tickets are closed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "primary_ticket_id": {
+            "type": "integer",
+            "description": "The ticket that survives the merge and absorbs the others."
+          },
+          "secondary_ticket_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ids of the duplicate tickets to fold into the primary. Each is closed and its conversation linked into the primary ticket."
+          },
+          "note": {
+            "type": "string",
+            "description": "Internal note added to the primary ticket recording the merge. Defaults to an empty string, which adds no note."
+          }
+        },
+        "required": [
+          "primary_ticket_id",
+          "secondary_ticket_ids"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_ReplyToTicket",
+      "description": "Post a public reply on a ticket that the requester can see.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "integer",
+            "description": "The ticket to reply to."
+          },
+          "body": {
+            "type": "string",
+            "description": "The public reply text the requester will see. Plain text or HTML."
+          }
+        },
+        "required": [
+          "ticket_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_SaveCompany",
+      "description": "Create a new company account or update an existing one. To create, omit company_id and\nprovide a name; link a contact to the result by passing its id as a contact's company.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "integer",
+            "description": "Id of the company to update. Defaults to creating a new company."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name to set on the company. When creating, this is required and must be unique. When updating, providing it renames the company. Defaults to leaving the name unchanged."
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email domains to set on the company, used to auto-associate new contacts. Providing this replaces the existing list. Defaults to leaving the domains unset or unchanged."
+          },
+          "note": {
+            "type": "string",
+            "description": "Free-text account note to set on the company. Defaults to leaving the note unset or unchanged."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshdesk_SaveContact",
+      "description": "Create a new contact or update an existing one. To create, omit contact_id and\nprovide a name plus at least one of email, phone, or mobile.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer",
+            "description": "Id of the contact to update. Defaults to creating a new contact."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name to set on the contact. When creating, this is required. When updating, providing it changes the name. Defaults to leaving the name unchanged."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email to set on the contact. Defaults to leaving the email unset or unchanged."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number to set on the contact. Defaults to leaving the phone unset or unchanged."
+          },
+          "mobile": {
+            "type": "string",
+            "description": "Mobile number to set on the contact. Defaults to leaving the mobile unset or unchanged."
+          },
+          "company_id": {
+            "type": "integer",
+            "description": "Company to associate the contact with. Defaults to leaving the company unset or unchanged."
+          },
+          "job_title": {
+            "type": "string",
+            "description": "Job title to set on the contact. Defaults to leaving the title unset or unchanged."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshdesk_SearchArticles",
+      "description": "Search the knowledge base for published solution articles matching a term.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "The keyword or phrase to search published articles for."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum articles to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": [
+          "term"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_SearchCompanies",
+      "description": "Find companies by name. Match is by name prefix; use the full name for an exact hit.\n\nReturns lightweight summaries without the company note; read a single company by id for\nits full detail.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Name or name prefix to match companies by. The name autocomplete requires at least 2 characters; a single-character query returns no matches rather than an error."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum companies to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_SearchContacts",
+      "description": "Find contacts by name, exact email, or company. With no filters, returns recent\ncontacts.\n\nCombining a name with a company scans up to the company's first 1000 contacts and matches the\nname among them; at a company with more contacts than that, a name match recorded beyond the\nscan may not appear.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Name or name prefix to match contacts by. The name autocomplete requires at least 2 characters; a single-character query returns no matches rather than an error. Defaults to an empty string, which does not filter by name."
+          },
+          "email": {
+            "type": "string",
+            "description": "Exact email to look up a contact by. Defaults to an empty string, which does not filter by email."
+          },
+          "company_id": {
+            "type": "integer",
+            "description": "Only include contacts at this company. Defaults to no filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum contacts to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshdesk_UpdateTicket",
+      "description": "Change a ticket's status, priority, assignee, or group. Fields left unset are\nunchanged; at least one field must be provided.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "integer",
+            "description": "The ticket to update."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "pending",
+              "resolved",
+              "closed"
+            ],
+            "description": "New status. Defaults to leaving the status unchanged."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "description": "New priority. Defaults to leaving the priority unchanged."
+          },
+          "agent_id": {
+            "type": "integer",
+            "description": "Agent to assign as owner. Defaults to leaving the assignee unchanged."
+          },
+          "group_id": {
+            "type": "integer",
+            "description": "Group to move the ticket to. Defaults to leaving the group unchanged."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "Freshdesk_WhoAmI",
+      "description": "Return the authenticated Freshdesk agent's profile.\n\nUse this to verify the configured API key and confirm which Freshdesk account\n(domain) the tools are connected to; it is not a required preamble to the other tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

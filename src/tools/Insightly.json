@@ -1,0 +1,989 @@
+{
+  "app": "Insightly",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "Insightly_AggregateOpportunities",
+      "description": "Roll up opportunities by pipeline stage with a count and summed value per stage.\n\nA forecast view for closing out the week: groups are ordered by the stage's defined order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "WON",
+              "LOST",
+              "ABANDONED",
+              "SUSPENDED",
+              "ALL"
+            ],
+            "description": "Roll up only opportunities in this state, or every state for ALL. Defaults to OPEN (the live forecast)."
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Roll up only opportunities on this pipeline id. Defaults to empty (all pipelines)."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Roll up only opportunities linked to this organization id. Defaults to empty (no filter)."
+          },
+          "responsible_user_id": {
+            "type": "integer",
+            "description": "Roll up only opportunities owned by this user id (the caller's own id gives a 'my pipeline' view). Defaults to 0 (every owner)."
+          },
+          "include_empty_stages": {
+            "type": "boolean",
+            "description": "Also list configured stages that hold no opportunities in scope, with a count and value of 0, so the forecast covers every stage rather than only the populated ones. Scoped to pipeline_id when set, otherwise every pipeline's stages. Defaults to false."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_ConvertLead",
+      "description": "Convert a qualified lead into a contact (when the lead names a person), an organization\n(when the lead names one), and optionally an opportunity, then mark the lead converted.\n\nThe lead's name, email, phone, and title carry onto the contact, and its name/phone/website\nonto the organization. A lead with only a last name becomes a contact under that name, since\nInsightly stores a single-name person in the contact's first-name field. Insightly leaves the\nlead's notes on the lead, so by default they are copied onto the new contact (or organization).\n\nFails if the lead has already been converted. Conversion is several creates followed by the\nfinal lead update; it is not idempotent, so if a later step fails the lead stays unconverted\nand any records already created remain. Check the lead in Insightly before retrying a failed\nconversion so a retry does not duplicate records.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "description": "The unique identifier of the lead to convert."
+          },
+          "create_opportunity": {
+            "type": "boolean",
+            "description": "Also create an opportunity (true) or only a contact and org (false). Defaults to false."
+          },
+          "opportunity_name": {
+            "type": "string",
+            "description": "Name for the created opportunity. Used only when create_opportunity is true. Defaults to empty, which names it after the lead's organization or last name."
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Pipeline id for the created opportunity. Used only when create_opportunity is true. Defaults to empty, which leaves the pipeline unset."
+          },
+          "stage_id": {
+            "type": "string",
+            "description": "Stage id for the created opportunity. Used only when create_opportunity is true. Defaults to empty, which leaves the stage unset."
+          },
+          "value": {
+            "type": "number",
+            "description": "Monetary value to size the created opportunity. Used only when create_opportunity is true. Defaults to leaving the value unset."
+          },
+          "forecast_close_date": {
+            "type": "string",
+            "description": "Forecast close date (YYYY-MM-DD) for the created opportunity. Used only when create_opportunity is true. Defaults to empty, which leaves it unset."
+          },
+          "responsible_user_id": {
+            "type": "integer",
+            "description": "User id to own the created opportunity. Used only when create_opportunity is true. Defaults to leaving the owner unset."
+          },
+          "copy_notes": {
+            "type": "boolean",
+            "description": "Carry the lead's notes onto the new record (true) so the converted contact keeps the context that lived on the lead, or leave them on the lead only (false). Defaults to true."
+          }
+        },
+        "required": [
+          "lead_id"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_CreateNote",
+      "description": "Log a note against one CRM record. Provide exactly one record id to attach it to.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "The note text, such as a call summary or meeting recap."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short subject line for the note. Defaults to empty, which derives it from the body's first line."
+          },
+          "contact_id": {
+            "type": "string",
+            "description": "Attach the note to this contact. Defaults to empty (no contact)."
+          },
+          "opportunity_id": {
+            "type": "string",
+            "description": "Attach the note to this opportunity. Defaults to empty (no opportunity)."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Attach the note to this organization. Defaults to empty (no organization)."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Attach the note to this project. Defaults to empty (no project)."
+          },
+          "lead_id": {
+            "type": "string",
+            "description": "Attach the note to this lead. Defaults to empty (no lead)."
+          }
+        },
+        "required": [
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_GetContact",
+      "description": "Retrieve a single contact by its identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_GetLead",
+      "description": "Retrieve a single lead by its identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "description": "The unique identifier of the lead."
+          }
+        },
+        "required": [
+          "lead_id"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_GetOpenWork",
+      "description": "Roll up one user's open deals and open tasks in a single call.\n\nDefaults to the caller (the authenticated user), so \"what's on my plate\" is one read instead\nof a separate pipeline summary and task search. The summed open-deal value covers every\nmatched deal, not just the returned window.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "responsible_user_id": {
+            "type": "integer",
+            "description": "Roll up the open work owned by this user id; 0 means the caller. Defaults to the caller's own id, giving a 'what's on my plate' view."
+          },
+          "opportunity_limit": {
+            "type": "integer",
+            "description": "Maximum open opportunities to include, soonest forecast close first (1-100). Defaults to 10."
+          },
+          "task_limit": {
+            "type": "integer",
+            "description": "Maximum open tasks to include, soonest due first (1-100). Defaults to 10."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_GetOpportunity",
+      "description": "Retrieve a single opportunity by its identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "opportunity_id": {
+            "type": "string",
+            "description": "The unique identifier of the opportunity."
+          }
+        },
+        "required": [
+          "opportunity_id"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_GetOrganization",
+      "description": "Retrieve a single organization by its identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "description": "The unique identifier of the organization."
+          }
+        },
+        "required": [
+          "organization_id"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_GetProject",
+      "description": "Retrieve a single project by its identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "The unique identifier of the project."
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_GetRecordActivity",
+      "description": "Gather one record's recent notes and open tasks in one call, plus the deal stage.\n\nProvide exactly one record id. Use this single call to prepare for a call or recap an\naccount instead of running separate note and task searches. When the record is an\nopportunity, the response also carries that deal's current stage, state, and value; when\nit is a project, it carries the project's parent opportunity and that deal's organization\nso a delivery kickoff brief is one read; when it is a contact or organization, the response\nalso carries the opportunities and delivery projects that touch the account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "Gather activity for this contact. Defaults to empty (no contact)."
+          },
+          "opportunity_id": {
+            "type": "string",
+            "description": "Gather activity for this opportunity. Defaults to empty (no opportunity)."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Gather activity for this organization. Defaults to empty (no organization)."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Gather activity for this project. Defaults to empty (no project)."
+          },
+          "lead_id": {
+            "type": "string",
+            "description": "Gather activity for this lead. Defaults to empty (no lead)."
+          },
+          "exclude_system_notes": {
+            "type": "boolean",
+            "description": "Exclude Insightly's auto-generated stage/state/status-change notes so the brief shows only human-logged notes. Defaults to true."
+          },
+          "note_limit": {
+            "type": "integer",
+            "description": "Maximum notes to include, most recent first (1-100). The response's note_count is the full match total; when it exceeds the notes returned, raise this to include more. Defaults to 10."
+          },
+          "task_limit": {
+            "type": "integer",
+            "description": "Maximum open tasks to include, soonest due first (1-100). The response's open_task_count is the full match total; when it exceeds the tasks returned, raise this to include more. Defaults to 10."
+          },
+          "linked_limit": {
+            "type": "integer",
+            "description": "Maximum linked opportunities and projects to include for a contact or organization, most recently updated first (1-100). The response's linked_opportunity_count / linked_project_count are the full match totals; when either exceeds the items returned, raise this to include more. Defaults to 10."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_GetTask",
+      "description": "Retrieve a single task by its identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The unique identifier of the task."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_ListLeadFieldOptions",
+      "description": "List the account's configured lead statuses and lead sources so a natural-language\nstatus or source name maps to the id used when creating or updating a lead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_ListPipelineStages",
+      "description": "List a pipeline's stages in their defined order, so stage moves target real stages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pipeline_id": {
+            "type": "string",
+            "description": "The pipeline id whose stages to list."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": [
+          "pipeline_id"
+        ]
+      }
+    },
+    {
+      "name": "Insightly_ListPipelines",
+      "description": "List the configured pipelines, optionally filtered to opportunity or project pipelines.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "for_opportunities": {
+            "type": "boolean",
+            "description": "Filter to opportunity pipelines (true) or non-opportunity (false). Defaults to all pipelines."
+          },
+          "for_projects": {
+            "type": "boolean",
+            "description": "Filter to project pipelines (true) or non-project (false). Defaults to all pipelines."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_ListUsers",
+      "description": "List the users in the account, for attributing and assigning records.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Only return users whose email contains this text (case-insensitive). Defaults to empty, which matches all."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum users to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SaveContact",
+      "description": "Create or update a contact. Omit contact_id to create (a first or last name is required).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "Id of an existing contact to update. Defaults to an empty string, which creates a new contact."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "First name to set on the contact. Defaults to leaving the first name unset or unchanged."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "Last name to set on the contact. Defaults to leaving the last name unset or unchanged."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address to set on the contact. An empty string clears it. Defaults to leaving the email unset or unchanged."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number to set on the contact. An empty string clears it. Defaults to leaving the phone unset or unchanged."
+          },
+          "title": {
+            "type": "string",
+            "description": "Job title to set on the contact. Defaults to leaving the title unset or unchanged."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Organization id to link the contact to. Defaults to leaving the organization unset or unchanged."
+          },
+          "background": {
+            "type": "string",
+            "description": "Freeform background notes to set on the contact. Defaults to leaving the background unset or unchanged."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SaveLead",
+      "description": "Create or update a lead. Omit lead_id to create a new lead (supply a last name, an\norganization name, or both).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "description": "Id of an existing lead to update. Defaults to an empty string, which creates a new lead."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "Last name to set on the lead. When creating, supply this or an organization name (a company-only lead needs no person). Defaults to leaving the last name unset or unchanged."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "First name to set on the lead. Defaults to leaving the first name unset or unchanged."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address to set on the lead. An empty string clears it. Defaults to leaving the email unset or unchanged."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number to set on the lead. An empty string clears it. Defaults to leaving the phone unset or unchanged."
+          },
+          "organization_name": {
+            "type": "string",
+            "description": "Organization name to set on the lead. Defaults to leaving the organization name unset or unchanged."
+          },
+          "title": {
+            "type": "string",
+            "description": "Job title to set on the lead. Defaults to leaving the title unset or unchanged."
+          },
+          "lead_status_id": {
+            "type": "integer",
+            "description": "Status to set on the lead, as a lead status id. Defaults to leaving the status unset or unchanged."
+          },
+          "lead_source_id": {
+            "type": "integer",
+            "description": "Source to set on the lead, as a lead source id. Defaults to leaving the source unset or unchanged."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SaveOpportunity",
+      "description": "Create or update an opportunity, including advancing its stage and recording won/lost.\n\nOmit opportunity_id to create (a name is required). A new opportunity created without a\npipeline_id and stage_id is left unplaced: it still rolls up in the forecast under the\n\"(no stage)\" bucket but cannot advance through a stage-based pipeline, so set pipeline_id\nand stage_id together when you know the deal's pipeline and stage.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "opportunity_id": {
+            "type": "string",
+            "description": "Id of an existing opportunity to update. Defaults to an empty string, which creates a new opportunity."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name to set on the opportunity. Defaults to leaving the name unset or unchanged."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Organization id to link the opportunity to. Defaults to leaving the organization unset or unchanged."
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Place the opportunity on this pipeline id. Combine with stage_id to also set the stage. Defaults to leaving the pipeline unset or unchanged."
+          },
+          "stage_id": {
+            "type": "string",
+            "description": "Move the opportunity to this stage id (advance the deal). Defaults to leaving the stage unset or unchanged."
+          },
+          "value": {
+            "type": "number",
+            "description": "Monetary value to set on the deal. Defaults to leaving the value unset or unchanged."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "WON",
+              "LOST",
+              "ABANDONED",
+              "SUSPENDED"
+            ],
+            "description": "Record this lifecycle state (for example mark won or lost). Defaults to leaving the state unset or unchanged."
+          },
+          "forecast_close_date": {
+            "type": "string",
+            "description": "Forecast close date to set on the opportunity (YYYY-MM-DD). Defaults to leaving the date unset or unchanged."
+          },
+          "responsible_user_id": {
+            "type": "integer",
+            "description": "Make the user with this id responsible for the opportunity. Defaults to leaving the owner unset or unchanged."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SaveOrganization",
+      "description": "Create or update an organization. Omit organization_id to create (a name is required).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "description": "Id of an existing organization to update. Defaults to an empty string, which creates a new organization."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name to set on the organization. Defaults to leaving the name unset or unchanged."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number to set on the organization. An empty string clears it. Defaults to leaving the phone unset or unchanged."
+          },
+          "website": {
+            "type": "string",
+            "description": "Website URL to set on the organization. An empty string clears it. Defaults to leaving the website unset or unchanged."
+          },
+          "background": {
+            "type": "string",
+            "description": "Freeform background notes to set on the organization. Defaults to leaving the background unset or unchanged."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SaveProject",
+      "description": "Create or update a delivery project, including advancing its stage.\n\nOmit project_id to create (a name is required).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "Id of an existing project to update. Defaults to an empty string, which creates a new project."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name to set on the project. Defaults to leaving the name unset or unchanged."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "completed",
+              "deferred",
+              "abandoned"
+            ],
+            "description": "Status to set on the project (for example mark completed). Defaults to NOT_STARTED when creating and to leaving the status unchanged when updating."
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Place the project on this pipeline id. Combine with stage_id to also set the stage. Defaults to leaving the pipeline unset or unchanged."
+          },
+          "stage_id": {
+            "type": "string",
+            "description": "Move the project to this stage id (advance it). Defaults to leaving the stage unset or unchanged."
+          },
+          "opportunity_id": {
+            "type": "string",
+            "description": "Opportunity id to link the project to. Defaults to leaving the link unset or unchanged."
+          },
+          "responsible_user_id": {
+            "type": "integer",
+            "description": "Make the user with this id responsible for the project. Defaults to leaving the owner unset or unchanged."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SaveTask",
+      "description": "Create or update a task, optionally linked to a deal, project, contact, or org.\n\nOmit task_id to create (a title is required).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "Id of an existing task to update. Defaults to an empty string, which creates a new task."
+          },
+          "title": {
+            "type": "string",
+            "description": "Title to set on the task. Defaults to leaving the title unset or unchanged."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "waiting",
+              "completed",
+              "deferred"
+            ],
+            "description": "Task status; set it to COMPLETED to complete the task or a non-completed value to reopen it. Defaults to NOT_STARTED when creating and to leaving the status unchanged when updating."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Due date to set on the task (YYYY-MM-DD). An empty string clears it. Defaults to leaving the due date unset or unchanged."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "NORMAL",
+              "HIGH"
+            ],
+            "description": "Priority to set on the task. Defaults to NORMAL when creating and to leaving the priority unchanged when updating."
+          },
+          "responsible_user_id": {
+            "type": "integer",
+            "description": "Make the user with this id responsible for the task. Defaults to leaving the owner unset or unchanged."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Link the task to this project id. Defaults to adding no project link."
+          },
+          "opportunity_id": {
+            "type": "string",
+            "description": "Link the task to this opportunity id. Defaults to adding no opportunity link."
+          },
+          "contact_id": {
+            "type": "string",
+            "description": "Link the task to this contact id. Defaults to adding no contact link."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Link the task to this organization id. Defaults to adding no organization link."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SearchContacts",
+      "description": "Find contacts by name, email, or organization. Returns the account's default order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Match against contact name or email (case-insensitive substring). Defaults to empty, which matches all."
+          },
+          "email": {
+            "type": "string",
+            "description": "Only return contacts whose email contains this text. Defaults to empty (no filter)."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Only return contacts linked to this organization id. Defaults to empty (no filter)."
+          },
+          "updated_after": {
+            "type": "string",
+            "description": "Only return contacts updated on or after this UTC date (YYYY-MM-DD). Defaults to empty (no lower bound)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SearchLeads",
+      "description": "Find leads by name, email, conversion state, or status. Returns the account's default\norder.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Match against lead name, organization, or email (substring). Defaults to empty, which matches all."
+          },
+          "email": {
+            "type": "string",
+            "description": "Only return leads whose email contains this text. Defaults to empty (no filter)."
+          },
+          "converted": {
+            "type": "boolean",
+            "description": "Only return converted leads when true, or unconverted leads when false. Defaults to both converted and unconverted leads."
+          },
+          "lead_status_id": {
+            "type": "integer",
+            "description": "Only return leads in this status (its id). Defaults to 0 (no status filter)."
+          },
+          "updated_after": {
+            "type": "string",
+            "description": "Only return leads updated on or after this UTC date (YYYY-MM-DD). Defaults to empty (no lower bound)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SearchNotes",
+      "description": "Read notes most recently created first within the scanned window, account-wide or for one\nrecord.\n\nOmit every record id for an account-wide activity feed (combine owner_user_id and the\ncreated_after / created_before window for a standup-style recap), or provide exactly one\nrecord id to read the notes on that single record. Date bounds are inclusive.\n\nNotes are gathered by scanning the collection up to a ceiling and ordering that scanned set\nmost-recently-created first; when scan_truncated is true the scan stopped before reaching the\nwhole collection, so the newest notes may lie beyond the scanned window. Narrow with a record\nid, owner, or a created_after / created_before window to bring the result within that window.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "Read notes attached to this contact. Defaults to empty (no contact filter)."
+          },
+          "opportunity_id": {
+            "type": "string",
+            "description": "Read notes attached to this opportunity. Defaults to empty (no opportunity filter)."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Read notes attached to this organization. Defaults to empty (no organization filter)."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Read notes attached to this project. Defaults to empty (no project filter)."
+          },
+          "lead_id": {
+            "type": "string",
+            "description": "Read notes attached to this lead. Defaults to empty (no lead filter)."
+          },
+          "record_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "CONTACT",
+                "OPPORTUNITY",
+                "ORGANISATION",
+                "PROJECT",
+                "LEAD"
+              ]
+            },
+            "description": "Only return notes attached to a record of one of these kinds (for example to exclude auto-logged opportunity stage-change chatter from a recap). Defaults to any kind."
+          },
+          "exclude_system_notes": {
+            "type": "boolean",
+            "description": "Exclude Insightly's auto-generated stage/state/status-change notes (across opportunities, projects, and tasks) so a recap shows only human-logged notes. Defaults to false (every note is returned)."
+          },
+          "query": {
+            "type": "string",
+            "description": "Match this text against the note title or body (case-insensitive substring). Defaults to empty, which matches all notes in scope."
+          },
+          "owner_user_id": {
+            "type": "integer",
+            "description": "Only return notes authored by this user id. Defaults to 0 (no owner filter)."
+          },
+          "created_after": {
+            "type": "string",
+            "description": "Only return notes created on or after this UTC date (YYYY-MM-DD). Defaults to empty (no lower bound)."
+          },
+          "created_before": {
+            "type": "string",
+            "description": "Only return notes created on or before this UTC date (YYYY-MM-DD). Defaults to empty (no upper bound)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SearchOpportunities",
+      "description": "Find opportunities by name, state, pipeline, or organization. Returns the default order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Match against the opportunity name (case-insensitive substring). Defaults to empty, which matches all."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "WON",
+              "LOST",
+              "ABANDONED",
+              "SUSPENDED"
+            ],
+            "description": "Only return opportunities in this state. Defaults to any state."
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Only return opportunities on this pipeline id. Defaults to empty (no filter)."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Only return opportunities linked to this organization id. Defaults to empty (no filter)."
+          },
+          "updated_after": {
+            "type": "string",
+            "description": "Only return opportunities updated on or after this UTC date (YYYY-MM-DD). Defaults to empty (no lower bound)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SearchOrganizations",
+      "description": "Find organizations by name or domain. Returns records in the account's default order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Match against the organization name (case-insensitive substring). Defaults to empty, which matches all."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Only return orgs whose website contains this domain. Defaults to empty (no filter)."
+          },
+          "updated_after": {
+            "type": "string",
+            "description": "Only return organizations updated on or after this UTC date (YYYY-MM-DD). Defaults to empty (no lower bound)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SearchProjects",
+      "description": "Find projects by name, status, or pipeline. Returns the account's default order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Match against the project name (case-insensitive substring). Defaults to empty, which matches all."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "completed",
+              "deferred",
+              "abandoned"
+            ],
+            "description": "Only return projects in this status. Defaults to any status."
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Only return projects on this pipeline id. Defaults to empty (no filter)."
+          },
+          "updated_after": {
+            "type": "string",
+            "description": "Only return projects updated on or after this UTC date (YYYY-MM-DD). Defaults to empty (no lower bound)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_SearchTasks",
+      "description": "Find tasks by title, status, completion, due date, owner, or link. Due bounds inclusive.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Match this text against the task title (case-insensitive substring). Defaults to empty, which matches all."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "waiting",
+              "completed",
+              "deferred"
+            ],
+            "description": "Only return tasks in this status. Defaults to any status."
+          },
+          "completed": {
+            "type": "boolean",
+            "description": "Only return completed tasks when true, or open tasks when false. Defaults to both open and completed tasks."
+          },
+          "due_before": {
+            "type": "string",
+            "description": "Only return tasks due on or before this date (YYYY-MM-DD). Defaults to empty (no upper bound)."
+          },
+          "due_after": {
+            "type": "string",
+            "description": "Only return tasks due on or after this date (YYYY-MM-DD). Defaults to empty (no lower bound)."
+          },
+          "responsible_user_id": {
+            "type": "integer",
+            "description": "Only return tasks assigned to this user id. Defaults to 0 (no owner filter)."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Only return tasks linked to this project id. Defaults to empty (no project filter)."
+          },
+          "opportunity_id": {
+            "type": "string",
+            "description": "Only return tasks linked to this opportunity id. Defaults to empty (no opportunity filter)."
+          },
+          "contact_id": {
+            "type": "string",
+            "description": "Only return tasks linked to this contact id. Defaults to empty (no contact filter)."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Only return tasks linked to this organization id. Defaults to empty (no organization filter)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Insightly_WhoAmI",
+      "description": "Return the identity of the authenticated Insightly user (the \"who am I\" for this account).\n\nCall this first to confirm who actions will be attributed to.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

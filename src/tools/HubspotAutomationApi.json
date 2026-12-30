@@ -1,0 +1,206 @@
+{
+  "app": "HubspotAutomationApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "HubspotAutomationApi_CheckContactEnrollmentStatus",
+      "description": "Retrieve the sequence enrollment status of a contact by ID.\n\nUse this tool to find out if a contact is enrolled in any sequences, using their contact ID to get the status information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique ID of the contact to check their sequence enrollment status."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotAutomationApi_CompleteActionExecution",
+      "description": "Complete a specific blocked action execution by ID.\n\n    Call this tool to complete an action in an automation workflow that is currently blocked by its ID.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "action_execution_id": {
+            "type": "string",
+            "description": "The unique identifier of the action execution to be completed.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotAutomationApi_CompleteBatchActionExecutions",
+      "description": "Complete a batch of blocked action executions.\n\nUse this tool to mark a batch of previously blocked action executions as complete. Ideal for situations where action executions need to be finalized as part of an automated workflow.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotAutomationApi_EnrollContactInSequence",
+      "description": "Enroll a contact into a sequence with user ID and details.\n\nThis tool enrolls a specified contact into an automation sequence using the provided user ID and sequence details, facilitating automated follow-up actions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact to be enrolled in the sequence."
+          },
+          "sender_email": {
+            "type": "string",
+            "description": "The email address of the sender enrolling the contact. This should be a valid email associated with the sender's HubSpot user account."
+          },
+          "sequence_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the sequence to enroll the contact into. It should be a valid string matching the sequence available in the system."
+          },
+          "sender_alias_address": {
+            "type": "string",
+            "description": "Email alias for the sender addressing the sequence. This is used instead of the default email address."
+          }
+        },
+        "required": [
+          "contact_id",
+          "sender_email",
+          "sequence_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotAutomationApi_FetchEmailCampaigns",
+      "description": "Fetch email campaigns from HubSpot Automation.\n\nUse this tool to retrieve information about email campaigns managed within HubSpot's automation platform. It can be called to get an overview of current or past email marketing activities.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_campaign_flow_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of flow IDs to specify which email campaigns to retrieve. Each ID should be a string."
+          },
+          "end_date_filter": {
+            "type": "string",
+            "description": "A timestamp filter to get campaigns before a specific date (in YYYY-MM-DD format)."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Specifies the maximum number of email campaign entries to retrieve. Should be an integer value."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Specify the start date for fetching email campaigns. This should be in the format YYYY-MM-DD to filter results starting after this date."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotAutomationApi_GetSequenceDetails",
+      "description": "Retrieve details of a specific sequence by its ID.\n\nThis tool retrieves information about a specific sequence using its ID. It should be called when you need details about a sequence within HubSpot Automation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sequence_id": {
+            "type": "string",
+            "description": "The unique ID of the sequence to retrieve details for. This ID identifies which sequence's information will be returned."
+          }
+        },
+        "required": [
+          "sequence_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotAutomationApi_GetUserSequences",
+      "description": "Retrieve a list of sequences for a specific user.\n\nUse this tool to get sequences associated with a user in HubSpot. Useful for tracking user-specific automated processes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotAutomationApi_GetWorkflowIdMappings",
+      "description": "Retrieve HubSpot workflow ID mappings in batch.\n\nCall this tool to obtain mappings for HubSpot workflow IDs in batch. Useful for integrating workflows and managing automation processes.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotAutomationApi_GetWorkflows",
+      "description": "Retrieve details of HubSpot workflows.\n\nThis tool allows you to fetch information about workflows in HubSpot. Use it when you need to access or manage workflow details for automation purposes.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

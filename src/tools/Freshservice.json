@@ -1,0 +1,206 @@
+{
+  "app": "Freshservice",
+  "version": "3.4.0",
+  "tools": [
+    {
+      "name": "Freshservice_GetTicket",
+      "description": "Read one ticket's whole story: fields, conversation, tasks, and any linked change or problem.\n\nWith every embed disabled this makes exactly one upstream request and sends\nno include parameter at all; leaving any one embed enabled also resolves\nthe ticket's formal change and problem linkage.\n\nOnly a change or problem Freshservice itself formally linked to the ticket\nis reported as linked. One merely named in the conversation text is not a\nlink, and has to be found by searching changes or problems for the affected\nsystem's name instead.\n\nThe conversation returned is the most recent history rather than a\nguaranteed-complete thread: a very long thread is reported as shortened, not\nsilently cut.\n\nFiles attached to the ticket or to a reply are listed by name, type and\nsize. Their contents are not returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "integer",
+            "description": "The Freshservice ticket's display number."
+          },
+          "include_conversations": {
+            "type": "boolean",
+            "description": "Include the most recent conversation/reply history. Defaults to true."
+          },
+          "include_tasks": {
+            "type": "boolean",
+            "description": "Include the ticket's tasks. Defaults to true."
+          },
+          "include_requester": {
+            "type": "boolean",
+            "description": "Include the requester's and department's names. Defaults to true."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "Freshservice_ListTickets",
+      "description": "Narrow the Freshservice ticket queue to what is actionable.\n\nListings span every workspace the signed-in user can access, not only the\naccount's primary workspace, and each ticket reports its workspace_id when\nFreshservice provides one.\n\nNEW_AND_MINE lives on a predefined-view endpoint that rejects status and\npriority filters, so combining them is rejected rather than silently\nresolved; use ALL, UNASSIGNED, or BREACHING with a status/priority filter\ninstead. UNASSIGNED and BREACHING compose with status and priority.\nBREACHING excludes tickets already resolved or closed unless a status is\nexplicitly given, since a past-due ticket that is already resolved or\nclosed no longer needs anyone's attention.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "all",
+              "new_and_mine",
+              "unassigned",
+              "breaching"
+            ],
+            "description": "Which slice of the queue to return. ALL is every ticket, NEW_AND_MINE is the caller's own new and open tickets, UNASSIGNED has no assignee, BREACHING is past due and, unless status is also given, still open or pending (already resolved or closed tickets are excluded). Defaults to ALL."
+          },
+          "status": {
+            "type": "string",
+            "description": "Only include tickets in this status: one of open, pending, resolved, closed, or a tenant-customized status's numeric code (visible in this tenant's Freshservice admin settings) for a status beyond those four defaults. Defaults to empty, which applies no status filter."
+          },
+          "priority": {
+            "type": "string",
+            "description": "Only include tickets at this priority: one of low, medium, high, urgent, or a tenant-customized priority's numeric code for a value beyond those four defaults. Defaults to empty, which applies no priority filter."
+          },
+          "requester_email": {
+            "type": "string",
+            "description": "Only include tickets raised by this exact email address. Defaults to empty, which allows any requester."
+          },
+          "updated_since": {
+            "type": "string",
+            "description": "Only include tickets updated on or after this date (YYYY-MM-DD). Defaults to empty, which applies no lower bound."
+          },
+          "order_by": {
+            "type": "string",
+            "enum": [
+              "updated_at",
+              "created_at",
+              "due_by",
+              "status"
+            ],
+            "description": "Sort field, only applied on the unfiltered ALL and NEW_AND_MINE views. Defaults to UPDATED_AT."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum tickets to return (1-50). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshservice_SearchArticles",
+      "description": "Search the Freshservice knowledge base, or fetch one article in full by id.\n\nExactly one of search_term or article_id must be given; supplying both or\nneither is rejected. Articles come back with their body text, not just a\ntitle, so a single call is normally enough to answer the question.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_term": {
+            "type": "string",
+            "description": "Free-text term to search the knowledge base for. The term is sent as typed to Freshservice's own article search, which matches it against article titles and bodies; how Freshservice combines several words is its rule, so a single specific word or short phrase is the most reliable query. Defaults to empty; leave it empty when looking up a specific article by article_id."
+          },
+          "article_id": {
+            "type": "integer",
+            "description": "The internal id of one article to fetch in full. 0 means no article lookup. Defaults to 0."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum articles to return (1-20). Defaults to 5."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshservice_SearchKnownCauses",
+      "description": "Find the change or known problem that already explains a wave of tickets about one system.\n\nSearches recent changes and tracked problems together and ranks them as one\nmost-recent-first list, so a caller asking \"what explains this\" makes one\ncall instead of two and does not have to merge the answers itself. Changes\nand problems stay in their own fields of the response, since a change that\nwent out and a problem being tracked call for different next steps.\n\nGive change_id or problem_id on its own to fetch that one record with its\nfull description; combining either with the other, or with any filter, is\nrejected rather than silently resolved one way or the other.\n\nA filtered search covers a bounded, most-recent working set rather than the\nentire history, so an empty result is not proof that no such change or\nproblem exists; the response states how far the scan actually reached. The\nworking set spans every workspace the signed-in user can access, and each\nrecord reports its workspace_id when Freshservice provides one.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "A free-text term naming the affected system, matched case-insensitively against each change's and problem's subject and description. Every whitespace-separated word must appear in the same field, in any order, so 'vpn gateway' and 'gateway vpn' match the same records and a word that appears nowhere excludes the record. Defaults to empty, which returns recent causes unnarrowed."
+          },
+          "status": {
+            "type": "string",
+            "description": "Only include causes in this status. Changes use open, planning, approval, pending_release, pending_review, or closed; problems use open, change_requested, or closed. A status only one of the two defines narrows the search to that kind. A tenant-customized status's numeric code applies to both. Defaults to empty, which applies no status filter."
+          },
+          "change_id": {
+            "type": "integer",
+            "description": "The internal id of one change to fetch, e.g. one a ticket linked to. 0 searches rather than fetches one. Defaults to 0."
+          },
+          "problem_id": {
+            "type": "integer",
+            "description": "The internal id of one problem to fetch, e.g. one a ticket linked to. 0 searches rather than fetches one. Defaults to 0."
+          },
+          "planned_after": {
+            "type": "string",
+            "description": "Only include changes planned on or after this date (YYYY-MM-DD). Narrows the search to changes, since problems carry no planned window. Defaults to empty, which applies no lower bound."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum causes to return (1-50). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshservice_SearchRequesters",
+      "description": "Find a Freshservice requester by internal id, exact email, or name.\n\nExactly one of requester_id, email, or name must be given; supplying none\nor more than one is rejected.\n\nAn email lookup matches character-for-character, so a guessed or\nslightly-off address returns nothing even when the person is in the\ndirectory. Retry by name when an email guess comes back empty.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requester_id": {
+            "type": "integer",
+            "description": "The internal requester id a ticket carries. 0 means no id lookup. Defaults to 0."
+          },
+          "email": {
+            "type": "string",
+            "description": "Exact email address of the requester to look up; an email that does not match a record character-for-character returns no results even if the person exists under a different address. Defaults to empty, meaning no email lookup."
+          },
+          "name": {
+            "type": "string",
+            "description": "A first or last name to search for among requesters, matched case-insensitively against each requester's full name. Every whitespace-separated word must appear somewhere in the name, in any order, so 'Ada Lovelace', 'Lovelace Ada', and 'Ada' all match the same person. Defaults to empty, meaning no name lookup."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum requesters to return (1-50). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Freshservice_SearchServiceItems",
+      "description": "Search the Freshservice service catalog for an item that covers an ask.\n\nThe catalog can be searched by term only and cannot be listed or browsed\nin full under this grant: Freshservice gates the catalog's list and detail\nendpoints behind a write scope this toolkit refuses to declare.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_term": {
+            "type": "string",
+            "description": "Free-text term to search the service catalog for. Required and must not be blank. The term is sent as typed to Freshservice's own catalog search, which matches it against item names and descriptions; how Freshservice combines several words is its rule, so a single specific word such as 'laptop' is the most reliable query, and a second call with another word beats one long phrase."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum items to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0."
+          }
+        },
+        "required": [
+          "search_term"
+        ]
+      }
+    }
+  ]
+}

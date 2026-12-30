@@ -1,0 +1,590 @@
+{
+  "app": "MicrosoftPowerpoint",
+  "version": "4.1.0",
+  "tools": [
+    {
+      "name": "MicrosoftPowerpoint_CreatePresentation",
+      "description": "Create a new PowerPoint presentation in OneDrive.\n\nThe presentation will be created with a title slide containing the specified title.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The title for the new presentation."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "The folder to create the presentation in. Defaults to the root of the drive."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the folder, from the folder's drive_id. Defaults to the user's own OneDrive."
+          },
+          "conflict_behavior": {
+            "type": "string",
+            "enum": [
+              "fail",
+              "replace",
+              "rename"
+            ],
+            "description": "On a name conflict, fail creates nothing, rename creates the presentation under a new name, and replace overwrites the existing file. Ask the user before replace. Defaults to fail."
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_CreatePresentationComment",
+      "description": "Add a review comment to a slide of a PowerPoint deck, as the signed-in user; it is not a speaker note. The comment attaches to the whole slide, not to a word or shape. Returns the new comment_id and the deck's new etag. Works on decks up to 10 MB. To answer an existing comment, reply to it instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The PowerPoint deck."
+          },
+          "slide_index": {
+            "type": "integer",
+            "description": "Slide number from 1."
+          },
+          "text": {
+            "type": "string",
+            "description": "The comment."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "slide_index",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_CreatePresentationFromTemplate",
+      "description": "Derive a new on-brand PowerPoint deck from an existing branded deck: the copy keeps the template's theme, layouts and slides, with the text you name replaced. Speaker notes, masters and layouts are not changed. Returns the new deck and each replacement's count, so a zero shows text that was not found. The template is not modified, and its version history and sharing do not carry over. Works on templates up to 10 MB.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "template_item_id": {
+            "type": "string",
+            "description": "The branded .pptx deck to start from."
+          },
+          "title": {
+            "type": "string",
+            "description": "Name for the new deck's file; .pptx is added if missing. Slide text changes only through replacements."
+          },
+          "template_drive_id": {
+            "type": "string",
+            "description": "The drive that holds the template, from its drive_id. Defaults to the user's own OneDrive."
+          },
+          "replacements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "find": {
+                  "type": "string",
+                  "description": "Exact text to find."
+                },
+                "replace": {
+                  "type": "string",
+                  "description": "Text to put in its place."
+                }
+              },
+              "required": [
+                "find",
+                "replace"
+              ]
+            },
+            "description": "Text to replace in the new deck. Each find matches literal text on the slides, every occurrence, case-sensitive, even where PowerPoint split it into pieces. Defaults to a plain copy."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "The folder to create the presentation in. Defaults to the root of the drive."
+          },
+          "folder_path": {
+            "type": "string",
+            "description": "The folder to create the presentation in, as its path from the drive root without the library name (Documents, My files). Use it when the user names the folder instead of folder_id. Defaults to the root of the drive."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the folder, from the folder's drive_id. Defaults to the user's own OneDrive."
+          },
+          "conflict_behavior": {
+            "type": "string",
+            "enum": [
+              "fail",
+              "replace",
+              "rename"
+            ],
+            "description": "On a name conflict, fail creates nothing, rename creates the presentation under a new name, and replace overwrites the existing file. Ask the user before replace. Defaults to fail."
+          }
+        },
+        "required": [
+          "template_item_id",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_CreateSlide",
+      "description": "Append a new slide to the end of an existing PowerPoint presentation in OneDrive.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the PowerPoint presentation to add a slide to."
+          },
+          "slide_title": {
+            "type": "string",
+            "description": "The title for the new slide. Supports markdown: **bold**, *italic*, and __underline__. Defaults to no title."
+          },
+          "slide_body": {
+            "type": "string",
+            "description": "The body content for the new slide. Supports markdown: **bold**, *italic*, __underline__, [links](url), `inline code`, # headers, ``` code fences, and bullet points (- item, use spaces for nesting). Defaults to no body content."
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "TITLE",
+              "TITLE_AND_CONTENT",
+              "SECTION_HEADER",
+              "TITLE_ONLY",
+              "BLANK",
+              "CONTENT_WITH_CAPTION",
+              "PICTURE_WITH_CAPTION",
+              "TITLE_AND_VERTICAL_TEXT",
+              "VERTICAL_TITLE_AND_TEXT"
+            ],
+            "description": "The layout to use for the slide. The TWO_CONTENT layout, with separate left and right content areas, is not available here. Defaults to TITLE_AND_CONTENT."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_CreateTwoContentSlide",
+      "description": "Append a TWO_CONTENT slide with side-by-side content areas to a PowerPoint presentation.\n\nThis layout is useful for comparisons, pros/cons lists, or any content that\nbenefits from a two-column layout.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the PowerPoint presentation to add a slide to."
+          },
+          "slide_title": {
+            "type": "string",
+            "description": "The title for the new slide. Supports markdown: **bold**, *italic*, and __underline__. Defaults to no title."
+          },
+          "left_body": {
+            "type": "string",
+            "description": "Content for the left side of the slide. Supports markdown: **bold**, *italic*, __underline__, [links](url), `inline code`, # headers, ``` code fences, and bullet points (- item, use spaces for nesting). Defaults to an empty left side."
+          },
+          "right_body": {
+            "type": "string",
+            "description": "Content for the right side of the slide. Supports markdown: **bold**, *italic*, __underline__, [links](url), `inline code`, # headers, ``` code fences, and bullet points (- item, use spaces for nesting). Defaults to an empty right side."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_GetPresentation",
+      "description": "Get a PowerPoint deck's content as Markdown: the whole deck, one slide, or a range of slides. Text, tables and chart data are kept; images and other media appear as placeholders and are not downloaded, so photo-heavy decks can be read. Slides are numbered from 1 in deck order, and hidden slides are included and marked (hidden). slide_count gives the deck's total. Not for speaker notes or review comments, which are read separately.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the PowerPoint presentation to read."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          },
+          "start_slide": {
+            "type": "integer",
+            "description": "First slide to read, from 1. Alone, reads only that slide. Defaults to the first slide when end_slide is given, otherwise to the whole deck."
+          },
+          "end_slide": {
+            "type": "integer",
+            "description": "Last slide to read, inclusive; past the last slide, reads up to the last one. Defaults to start_slide, or to the last slide when start_slide is omitted."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_GetSlideNote",
+      "description": "Get the speaker notes from a specific slide in a PowerPoint presentation.\n\nSpeaker notes are returned in markdown format, preserving basic formatting\nlike bold, italic, and bullet points.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the PowerPoint presentation."
+          },
+          "slide_index": {
+            "type": "integer",
+            "description": "The 1-based index of the slide to get notes from."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "slide_index"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_ListPresentationComments",
+      "description": "List the comment threads reviewers left on a PowerPoint deck, with their replies, slide number, and the text each points at; these are review comments, not speaker notes. Threads come in slide order, and within a slide in the order they are saved in the file. Comments typed while the deck is open in PowerPoint reach the file only after it is closed. Comments made in PowerPoint versions before 2021 are not read; the response counts them.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The PowerPoint deck."
+          },
+          "include_resolved": {
+            "type": "boolean",
+            "description": "Include resolved threads, each marked resolved. Defaults to true."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_ListSlideNotes",
+      "description": "Get all speaker notes from every slide in a PowerPoint presentation.\n\nReturns notes for all slides in one call, which is more efficient than\nfetching each slide's notes individually. Notes are returned\nin markdown format.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the PowerPoint presentation."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_ReplyToPresentationComment",
+      "description": "Reply to a comment thread on a PowerPoint deck, as the signed-in user. Replying to a resolved thread reopens it, and the response says so. Returns the reply's comment_id and the deck's new etag. Works on decks up to 10 MB.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The PowerPoint deck."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "A comment_id from the deck's comments: the thread's first comment or any reply in it. The reply goes to the end of that thread."
+          },
+          "text": {
+            "type": "string",
+            "description": "The reply."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "comment_id",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_ResolvePresentationComment",
+      "description": "Resolve or reopen a comment thread on a PowerPoint deck. A thread already in the requested state is left as it is. Returns the thread's state and the deck's new etag. Works on decks up to 10 MB. To add a reply to the thread, reply instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The PowerPoint deck."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "A comment_id from the deck's comments; any comment in the thread."
+          },
+          "resolved": {
+            "type": "boolean",
+            "description": "True resolves the thread, false reopens it. Defaults to true."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "comment_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_SearchPresentations",
+      "description": "Search PowerPoint presentations (.pptx) the user can open in OneDrive and SharePoint by words in their name or text, most recently modified first. Not needed when the user gave the presentation's ID. The order follows the modified date saved inside each presentation, which for uploaded or copied files can differ from when the file last changed in OneDrive. Each result carries item_id and drive_id to open the presentation, and where it is stored. Only the first 500 matches are reachable, and new files can take 15 minutes to appear.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "Words to match in file names and contents. Defaults to an empty string, which lists by the filters alone."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "my_files",
+              "shared_with_me",
+              "sharepoint_libraries",
+              "all_accessible"
+            ],
+            "description": "Where to search. shared_with_me covers files in other people's OneDrive shared with the user, not SharePoint; a share from the last 15 minutes may not appear yet, and results do not say who shared a file or when. Defaults to all_accessible."
+          },
+          "modified_after": {
+            "type": "string",
+            "description": "Only include files changed on or after this date, as YYYY-MM-DD or an ISO 8601 date and time. Defaults to no lower bound."
+          },
+          "modified_before": {
+            "type": "string",
+            "description": "Only include files changed before this date, as YYYY-MM-DD or an ISO 8601 date and time. Defaults to no upper bound."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Items per page (1 to 50). Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Where the page starts; pass next_offset from the previous page. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_SetSlideNote",
+      "description": "Set or update the speaker notes on a specific slide in a PowerPoint presentation.\n\nReplaces any notes the slide already has.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The ID of the PowerPoint presentation."
+          },
+          "slide_index": {
+            "type": "integer",
+            "description": "The 1-based index of the slide to set notes on."
+          },
+          "notes": {
+            "type": "string",
+            "description": "The speaker notes in markdown format. Supports **bold**, *italic*, __underline__, and bullet points (- or *); indent with spaces to nest bullets."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "slide_index",
+          "notes"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_UpdatePresentation",
+      "description": "Edit an existing PowerPoint deck's slides in one batch: replace text, set a slide's title or body, delete, move or duplicate slides, and add an image or a table. Find and replace looks at text on slides, including tables and grouped shapes, not speaker notes, masters or layouts; it matches text PowerPoint split into pieces and tolerates markdown marks copied from a Markdown view. If any edit cannot apply, nothing is saved and the error names it. Returns each edit's result, the slide list after the batch, and the deck's new etag. Works on decks up to 10 MB, with at most 10 images per call. New slides and speaker notes are added with other tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The PowerPoint deck to edit."
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "replace_text",
+                    "set_title",
+                    "set_body",
+                    "delete_slide",
+                    "move_slide",
+                    "duplicate_slide",
+                    "add_image",
+                    "add_table"
+                  ],
+                  "description": "What the edit does; it decides which other fields apply."
+                },
+                "slide_index": {
+                  "type": "integer",
+                  "description": "Slide number from 1, as numbered before the batch, so take every number from one read. If omitted for replace_text, the replacement covers every slide."
+                },
+                "find": {
+                  "type": "string",
+                  "description": "For replace_text: exact text to find, every occurrence, case-sensitive."
+                },
+                "replace": {
+                  "type": "string",
+                  "description": "For replace_text: the text to put in its place."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "For set_title and set_body: the new plain text; new lines start new paragraphs."
+                },
+                "to_position": {
+                  "type": "integer",
+                  "description": "For move_slide: the old slide number whose place this slide takes. Moving down puts it after that slide, and moving up puts it before. The last slide number means last, even if this batch deletes that slide."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "For duplicate_slide: the copy's new title. If omitted, the copy keeps the source slide's title."
+                },
+                "body": {
+                  "type": "string",
+                  "description": "For duplicate_slide: the copy's new body text. If omitted, the copy keeps the source slide's body."
+                },
+                "replacements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "find": {
+                        "type": "string",
+                        "description": "Exact text to find."
+                      },
+                      "replace": {
+                        "type": "string",
+                        "description": "Text to put in its place."
+                      }
+                    },
+                    "required": [
+                      "find",
+                      "replace"
+                    ]
+                  },
+                  "description": "For duplicate_slide: text changes applied to the copy only, matching its text after this batch's other text edits. The copy goes right after its source."
+                },
+                "image_url": {
+                  "type": "string",
+                  "description": "For add_image: a public https address of a PNG, JPEG, GIF or BMP image."
+                },
+                "image_item_id": {
+                  "type": "string",
+                  "description": "For add_image: a OneDrive image file's item_id, as a file search returns it, instead of a web address."
+                },
+                "image_drive_id": {
+                  "type": "string",
+                  "description": "For add_image: the drive that holds image_item_id. Defaults to the user's own OneDrive."
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "cells": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "The row's cells, left to right."
+                      }
+                    },
+                    "required": [
+                      "cells"
+                    ]
+                  },
+                  "description": "For add_table: the table's rows, top to bottom; the first row is the header."
+                },
+                "left": {
+                  "type": "number",
+                  "description": "For add_image and add_table: distance from the slide's left edge in points. If omitted, the item fills an empty placeholder when the slide has one, otherwise it is fitted to the content area."
+                },
+                "top": {
+                  "type": "number",
+                  "description": "For add_image and add_table: distance from the slide's top edge in points. If omitted, set the same way as left."
+                },
+                "width": {
+                  "type": "number",
+                  "description": "For add_image and add_table: width in points. If omitted, set the same way as left."
+                },
+                "height": {
+                  "type": "number",
+                  "description": "For add_image and add_table: height in points. If omitted, set the same way as left."
+                }
+              }
+            },
+            "description": "The edits to make, applied together (1 to 50)."
+          },
+          "etag": {
+            "type": "string",
+            "description": "The deck's etag from the read these edits were planned from. If the deck changed since, the edit is refused. Defaults to no check."
+          },
+          "drive_id": {
+            "type": "string",
+            "description": "The drive that holds the file, from the file's drive_id. Defaults to the user's own OneDrive."
+          }
+        },
+        "required": [
+          "item_id",
+          "edits"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerpoint_WhoAmI",
+      "description": "Get information about the current user and their PowerPoint environment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

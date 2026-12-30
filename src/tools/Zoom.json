@@ -1,0 +1,228 @@
+{
+  "app": "Zoom",
+  "version": "4.1.0",
+  "tools": [
+    {
+      "name": "Zoom_GetMeetingInvitation",
+      "description": "Retrieve the invitation note for a specific Zoom meeting.\n\nThe note is Zoom's own wording and is ready to paste into a message. A meeting\nZoom holds no invitation for -- one started instantly or ad hoc, which is\ntypically the meeting that just ended -- is reported as a normal result\ncarrying the reason, so it is not mistaken for a meeting that never happened.\nAn identifier matching no meeting at all still raises.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The meeting's numeric id, or the uuid a meeting listing reported. A pasted Zoom join link or a meeting number written with spaces is accepted and reduced to that id."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "Zoom_GetMeetingRecording",
+      "description": "Get a past Zoom meeting's cloud recording as links that can be forwarded.\n\nUse this when someone missed a meeting and wants to watch it, rather than\nreading its transcript: it returns the share link and passcode to send them,\nalongside the per-file play and download urls. A meeting with no recording is\nreported as a normal result carrying the reason, while an identifier matching no\nmeeting raises. An occurrence uuid is answered about that occurrence and no\nother, so an identifier that leaves the occurrence open is refused rather than\nanswered with whichever run happened most recently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The meeting's numeric id, the uuid a meeting listing reported, or the uuid an occurrence listing reported; a pasted Zoom join link is accepted too. Whichever is given is resolved to the occurrence that holds the recording."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "Zoom_GetMeetingSummary",
+      "description": "Read the AI Companion meeting summary of a past Zoom meeting.\n\nA meeting with no summary is reported as a normal result carrying the reason,\nso the caller can say so plainly, or reach for the meeting's transcript or its\nattendance, instead of treating it as a failure. An identifier matching no\nmeeting raises instead, so \"no summary\" is never claimed about a meeting that\ndoes not exist. An occurrence uuid is answered about that occurrence and no\nother, so an identifier that leaves the occurrence open is refused rather than\nanswered with whichever run happened most recently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The meeting's numeric id, the uuid a meeting listing reported, or the uuid an occurrence listing reported; a pasted Zoom join link is accepted too. Whichever is given is resolved to the occurrence Zoom summarized."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "Zoom_GetMeetingTranscript",
+      "description": "Read the transcript of a past Zoom meeting.\n\nThe transcript comes from the meeting's cloud recording when one exists, and\notherwise from the AI Companion transcript Zoom keeps when the account's meeting\ntranscript setting is on, with or without a meeting summary, so a meeting that\nwas never cloud-recorded is still readable; source says which was read. That\nmakes it worth calling for any past meeting the user asks about, whether or not a\nlisting showed a recording for it. A meeting with no transcript to read is\nreported as a normal result carrying the reason, so the caller can say so\nplainly, or reach for the meeting's summary or its attendance, instead of\ntreating it as a failure. An identifier matching no meeting raises instead, so\n\"never recorded\" is never claimed about a meeting that does not exist. An\noccurrence uuid is answered about that occurrence and no other, so an identifier\nthat leaves the occurrence open is refused rather than answered with whichever\nrun happened most recently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The meeting's numeric id, the uuid a meeting listing reported, or the uuid an occurrence listing reported; a pasted Zoom join link is accepted too. Whichever is given is resolved to the occurrence that holds the recording."
+          },
+          "max_transcript_chars": {
+            "type": "integer",
+            "description": "Maximum characters of transcript text to return (1000-500000). The default fits a typical one-hour meeting. A longer transcript is cut at a cue boundary and transcript_truncated is then true; raise this limit to read more of a long meeting when the extra context is affordable. Defaults to 60000."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "Zoom_GetMyNote",
+      "description": "Read one Zoom My Notes note and its available transcript.\n\nUse this when the user provides a My Notes link or selects a search result.\nIf Zoom returns a too_large transcript status, open the note in Zoom.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "description": "The My Notes ID, a link copied from My Notes, or the file_id from a My Notes search. A Canvas link works when its URL contains the My Notes ID."
+          },
+          "max_transcript_chars": {
+            "type": "integer",
+            "description": "Maximum transcript characters to return (1000-500000). Raise this limit if transcript_truncated is true to read more whole lines. Defaults to 60000."
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      }
+    },
+    {
+      "name": "Zoom_ListMyMeetingNotes",
+      "description": "Read the authenticated user's own Zoom My Notes for a meeting, with the transcript.\n\nMy Notes holds each attendee's personal AI Companion notes, typed notes and\ntranscript, so this covers meetings the user attended but did not host.\nIf a search returns candidates, ask the user to choose or narrow the search before reading\na transcript. A too_large transcript must be opened in Zoom.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The meeting occurrence UUID, numeric meeting ID, or Zoom join link. For a specific run of a recurring meeting, use its occurrence UUID or provide a date window. For a personal-room link with an alias, provide a title and date or a My Notes link."
+          },
+          "max_transcript_chars": {
+            "type": "integer",
+            "description": "Maximum characters of transcript text to return across the page's notes (1000-500000). A longer transcript is cut at a line boundary and transcript_truncated is then true on that note; raise this limit to read more of a long meeting. Defaults to 60000."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The zero-based position of the first note to read. To continue, pass next_offset and use the returned occurrence_uuid as meeting_id when present. Otherwise, keep the same meeting reference and date window. Defaults to 0 for the first page."
+          },
+          "meeting_title": {
+            "type": "string",
+            "description": "The meeting topic or note title to search if the meeting reference finds no note. Provide date_from and date_to to use the title fallback. Defaults to an empty string, which skips the title search."
+          },
+          "date_from": {
+            "type": "string",
+            "description": "Start of the meeting's date window as an ISO 8601 timestamp with timezone. Provide both date bounds. Matches meeting start times. If Zoom cannot identify a single occurrence, the tool uses note creation times. Defaults to no date window."
+          },
+          "date_to": {
+            "type": "string",
+            "description": "End of the meeting's date window as an ISO 8601 timestamp with timezone. Provide both date bounds. Matches meeting start times. If Zoom cannot identify a single occurrence, the tool uses note creation times. Defaults to no date window."
+          },
+          "note_link": {
+            "type": "string",
+            "description": "A link copied from the My Notes note. A Canvas link works when its URL contains the My Notes ID. The tool checks the link before searching by title. Defaults to an empty string, which skips the link fallback."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum notes per page (1-3). Defaults to 3."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      }
+    },
+    {
+      "name": "Zoom_SearchMeetings",
+      "description": "Find the Zoom meetings a user means, from a phrase, a period, or a meeting id.\n\nUse this single call for every \"which meeting\" question rather than listing\nhistory and matching topics yourself. It reads all three of the records Zoom\nsplits a meeting across -- meetings scheduled ahead of time, meetings it knows\nonly through their cloud recording, and the runs of meetings that recur with no\nfixed time -- so a standing 1:1 is as findable as a scheduled one.\n\nFor what is on the user's calendar or whether they are free, set when to\nUPCOMING: the window is the next 24 hours by default, or any window up to 90\ndays ahead. Zoom lists meetings the user is merely invited to only 24 hours\nahead, so a window past that reports invited_coverage_end, and fixed-time\nrecurring series are named in recurring_series; an empty stretch past that\nboundary, or beside a named series, is not a free calendar. Only the signed-in\nuser's own meetings can be read: Zoom does not let this connection read another\nuser's calendar.\n\nA call started ad hoc or from a personal meeting room is listed only when it was\ncloud-recorded, because Zoom keeps no listing of the others; for one of those,\nask the user for the meeting id or join link, which the transcript and summary\ntools take directly. A row's has_transcript speaks for its cloud recording alone: a meeting\nwith no recording, or a recording with no transcript file, can still have an AI\nCompanion transcript, so a transcript request keeps only_recorded false and asks\nthe transcript tool rather than that flag.\nEvery candidate strong enough to act on is reported rather than one being picked\nsilently, so an ambiguous or weak phrase can be taken back to the user, and a\nperiod in which nothing ran is an empty listing rather than a failure.\n\nGive a phrase to rank the account's meetings against it, a meeting_id to list one\nmeeting's past runs, or neither to list the whole period. Results are paginated:\nwhile next_cursor is non-empty it is passed back verbatim to reach the rest. A\nperiod too wide for one call is covered from its newest end, and next_to_date is\nthen the to_date to call again with to reach the older part.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The phrase the user used for the meeting, matched word by word against meeting topics, so a partial reference still finds the meeting. Words that name a period rather than a meeting are ignored, so passing the phrase as the user said it works better than stripping it down first, and a meeting that recurs with no fixed time is also reachable by the words people use for its kind rather than its topic. Defaults to an empty string, which lists the period rather than searching it."
+          },
+          "meeting_id": {
+            "type": "string",
+            "description": "A meeting to list the past runs of, as its numeric id or the uuid a listing reported; a pasted Zoom join link or a meeting number written with spaces is accepted and reduced to that id. An identifier matching no meeting raises rather than reporting a meeting that has never met. Defaults to an empty string, which lists or searches a period instead."
+          },
+          "when": {
+            "type": "string",
+            "enum": [
+              "past",
+              "upcoming",
+              "all"
+            ],
+            "description": "Which direction in time to cover. Defaults to PAST."
+          },
+          "from_date": {
+            "type": "string",
+            "description": "Only include meetings starting on or after this date (YYYY-MM-DD), read as a whole day in the account's own timezone. Defaults to an empty string, which means 30 days before to_date; when when is UPCOMING, leave empty to start from right now, and a date already past starts the window at right now, since a meeting that has already begun is not still to come."
+          },
+          "to_date": {
+            "type": "string",
+            "description": "Only include meetings starting on or before the end of this date (YYYY-MM-DD), read as a whole day in the account's own timezone. Defaults to an empty string, which means today; when when is UPCOMING, leave empty for 24 hours after the start of the window, which may then span at most 90 days."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA timezone name (Area/Location) to read from_date and to_date in. Supply it when the user's timezone is known from the conversation and may differ from their Zoom profile, and when Zoom reports no timezone for the account, since dates ahead are then refused until one is given. Defaults to an empty string, which uses the account's Zoom profile timezone."
+          },
+          "only_recorded": {
+            "type": "boolean",
+            "description": "Keep only the meetings that hold a cloud recording. Set it when the user wants recordings, the files to share or download. Keep it false when the user asks for transcripts, notes, or what was said: a meeting without a cloud recording can still have an AI Companion transcript, which the transcript tool reads, and this filter drops that meeting. Defaults to false, which covers every meeting the account holds a record of."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum meetings to return per page (1-300). Defaults to 30."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination token from a prior call's next_cursor; it must be passed back verbatim and never constructed. Defaults to an empty string, which fetches the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Zoom_SearchMyNotes",
+      "description": "Find the signed-in user's own Zoom My Notes by keyword or note creation time.\n\nThe result follows Zoom's search order. It contains Canvas file IDs and links to open\nthe notes in Zoom. Creation filters describe the notes' creation time.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search titles and searchable content for these words. Set a keyword if both created_from and created_to are omitted. Defaults to an empty string, which adds no keyword filter."
+          },
+          "created_from": {
+            "type": "string",
+            "description": "Include notes created at or after this ISO 8601 timestamp with a timezone. Defaults to no lower bound."
+          },
+          "created_to": {
+            "type": "string",
+            "description": "Include notes created at or before this ISO 8601 timestamp with a timezone. Defaults to no upper bound."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results per page (1-50). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The next_cursor returned by the previous page. Pass it unchanged with the same filters and limit. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Zoom_WhoAmI",
+      "description": "Identify the Zoom user the connection is authenticated as.\n\nCall this to ground a possessive reference like \"my meetings\" before acting\non it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

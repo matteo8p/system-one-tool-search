@@ -1,0 +1,2099 @@
+{
+  "app": "Github",
+  "version": "7.3.3",
+  "tools": [
+    {
+      "name": "Github_AddAssigneeToPullRequest",
+      "description": "Assign a user to a pull request with intelligent search and fuzzy matching.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "pull_request_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "assignee_identifier": {
+            "type": "string",
+            "description": "The user identifier: username, email, name, or ID."
+          },
+          "search_mode": {
+            "type": "string",
+            "enum": [
+              "username",
+              "email",
+              "name",
+              "id"
+            ],
+            "description": "How to interpret the assignee_identifier."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_request_number",
+          "assignee_identifier",
+          "search_mode"
+        ]
+      }
+    },
+    {
+      "name": "Github_CheckMergeStatus",
+      "description": "Check if a pull request is ready to merge without attempting the merge.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "pull_request_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "include_check_details": {
+            "type": "boolean",
+            "description": "Include individual check run details in the response. Defaults to False."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_request_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_CountStargazers",
+      "description": "Count the number of stargazers (stars) for a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The owner of the repository"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the repository"
+          }
+        },
+        "required": [
+          "owner",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Github_CreateBranch",
+      "description": "Create a new branch in a repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "branch": {
+            "type": "string",
+            "description": "The name of the new branch."
+          },
+          "from_branch": {
+            "type": "string",
+            "description": "The name of the branch to branch off of. Defaults to the repository's default branch."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "branch"
+        ]
+      }
+    },
+    {
+      "name": "Github_CreateFile",
+      "description": "Create a new file or overwrite an existing file in a repository.\n\nThe explicit mode parameter reduces accidental data loss: the default CREATE mode refuses to\ntouch existing files, while OVERWRITE must be chosen intentionally.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "path": {
+            "type": "string",
+            "description": "The content path."
+          },
+          "content": {
+            "type": "string",
+            "description": "The content of the file."
+          },
+          "message": {
+            "type": "string",
+            "description": "The commit message."
+          },
+          "branch": {
+            "type": "string",
+            "description": "The branch name."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "create",
+              "overwrite"
+            ],
+            "description": "How to handle existing files. Defaults to create."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "path",
+          "content",
+          "message",
+          "branch"
+        ]
+      }
+    },
+    {
+      "name": "Github_CreateIssue",
+      "description": "Create an issue in a GitHub repository.\n\nOptionally add the created issue to a project by specifying add_to_project_number\nand add_to_project_scope.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the issue."
+          },
+          "body": {
+            "type": "string",
+            "description": "The contents of the issue. Defaults to no body."
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Logins for Users to assign to this issue. Defaults to no assignees."
+          },
+          "milestone": {
+            "type": "integer",
+            "description": "The number of the milestone to associate this issue with. Defaults to no milestone."
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Labels to associate with this issue. Defaults to no labels."
+          },
+          "add_to_project_number": {
+            "type": "integer",
+            "description": "Project number to add this issue to. Defaults to no project."
+          },
+          "add_to_project_scope": {
+            "type": "string",
+            "enum": [
+              "all",
+              "organization",
+              "user"
+            ],
+            "description": "Project scope. Required when add_to_project_number is set. Defaults to no project."
+          },
+          "add_to_project_owner": {
+            "type": "string",
+            "description": "Project owner. Defaults to the repository owner."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "Github_CreateIssueComment",
+      "description": "Create a comment on an issue in a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "issue_number": {
+            "type": "integer",
+            "description": "The number that identifies the issue."
+          },
+          "body": {
+            "type": "string",
+            "description": "The contents of the comment."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "issue_number",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "Github_CreatePullRequest",
+      "description": "Create a pull request in a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the pull request."
+          },
+          "head": {
+            "type": "string",
+            "description": "The name of the branch where your changes are implemented. For cross-repository PRs, use format: username:branch."
+          },
+          "base": {
+            "type": "string",
+            "description": "The name of the branch you want the changes pulled into."
+          },
+          "body": {
+            "type": "string",
+            "description": "The contents/description of the pull request. Defaults to no body."
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "Create as a draft pull request. Defaults to False."
+          },
+          "maintainer_can_modify": {
+            "type": "boolean",
+            "description": "Allow repository maintainers to modify the pull request branch. Defaults to True."
+          },
+          "issue": {
+            "type": "integer",
+            "description": "Issue number to auto-link. Will prepend 'Closes #{issue}' to the PR body. Defaults to no linked issue."
+          },
+          "reviewers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of user logins to request reviews from. Defaults to no user reviewers."
+          },
+          "team_reviewers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of team slugs to request reviews from. Defaults to no team reviewers."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "title",
+          "head",
+          "base"
+        ]
+      }
+    },
+    {
+      "name": "Github_CreateReview",
+      "description": "Submit a review for a pull request.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "pull_request_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REQUEST_CHANGES",
+              "COMMENT"
+            ],
+            "description": "The review action to perform."
+          },
+          "body": {
+            "type": "string",
+            "description": "The body text of the review. Required when event is REQUEST_CHANGES or COMMENT. Defaults to no body."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_request_number",
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "Github_CreateReviewComment",
+      "description": "Create a review comment for a pull request in a GitHub repository.\n\nIMPORTANT: Line numbers must be part of the diff (changed lines only).\nGitHub's API requires line numbers that exist in the pull request diff, not just any line\nin the file. If the line wasn't changed in the PR, the comment will fail with 422 error.\n\nLine comments require start_line and end_line. When subject_type is omitted, providing either\nline parameter selects a line comment; otherwise the comment applies to the whole file.\nFile comments cannot include line-specific parameters.\nIf the commit_id is not provided, the latest commit SHA from the PR will be used.\n\nTIP: Use subject_type='file' to comment on the entire file if unsure about line positions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "body": {
+            "type": "string",
+            "description": "The text of the review comment."
+          },
+          "path": {
+            "type": "string",
+            "description": "The relative path to the file that necessitates a comment."
+          },
+          "commit_id": {
+            "type": "string",
+            "description": "The SHA of the commit needing a comment. Defaults to the latest commit of the PR."
+          },
+          "start_line": {
+            "type": "integer",
+            "description": "The start line of the range of lines in the pull request diff that the comment applies to. Required unless 'subject_type' is 'file'. Defaults to no line, which only a file comment accepts."
+          },
+          "end_line": {
+            "type": "integer",
+            "description": "The end line of the range of lines in the pull request diff that the comment applies to. Required unless 'subject_type' is 'file'. Defaults to no line, which only a file comment accepts."
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "LEFT",
+              "RIGHT"
+            ],
+            "description": "The side of the diff that the pull request's changes appear on. Use LEFT for deletions that appear in red. Use RIGHT for additions that appear in green or unchanged lines that appear in white and are shown for context. Defaults to RIGHT."
+          },
+          "start_side": {
+            "type": "string",
+            "enum": [
+              "LEFT",
+              "RIGHT"
+            ],
+            "description": "The starting side of the diff that the comment applies to. Defaults to the value of side."
+          },
+          "subject_type": {
+            "type": "string",
+            "enum": [
+              "file",
+              "line"
+            ],
+            "description": "The type of subject that the comment applies to. Defaults to a line comment when line inputs are given, otherwise a file comment."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number",
+          "body",
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "Github_DownloadFile",
+      "description": "Get the contents of a file in a repository.\n\nReturns the decoded content (if text) along with metadata like SHA, size, and line count.\nFor large files, use start_line and end_line to retrieve specific line ranges.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "path": {
+            "type": "string",
+            "description": "Path within the repository relative to its root; omit owner/repo prefixes."
+          },
+          "ref": {
+            "type": "string",
+            "description": "The name of the commit/branch/tag. Defaults to the repository's default branch."
+          },
+          "start_line": {
+            "type": "integer",
+            "description": "First line to retrieve (1-indexed). Defaults to the first line."
+          },
+          "end_line": {
+            "type": "integer",
+            "description": "Last line to retrieve (1-indexed, inclusive). Defaults to the end of the file."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "Github_GetIssue",
+      "description": "Get a specific issue from a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "issue_number": {
+            "type": "integer",
+            "description": "The number that identifies the issue."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "issue_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_GetMyOpenWork",
+      "description": "Get user's currently open pull requests and issues across all repositories.\n\nReturns open PRs and issues authored by the authenticated user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Number of items per category (PRs and issues), max 100. Defaults to 30."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Github_GetMyRecentActivity",
+      "description": "Get the authenticated user's recent pull requests, reviews, issues, and commits.\n\nReturns PRs they authored, merged PRs, PRs they reviewed, issues they opened, and commits pushed",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "description": "Number of days to look back. Defaults to 30."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of items per category (PRs and issues), max 50. Defaults to 10."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Github_GetMyReviewWorkload",
+      "description": "Get pull requests awaiting review by the authenticated user.\n\nReturns PRs where user is requested as reviewer and PRs user has recently reviewed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Github_GetProjectItem",
+      "description": "Search for a specific item in a Projects V2 project.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_search_mode": {
+            "type": "string",
+            "enum": [
+              "number",
+              "name"
+            ],
+            "description": "Select project lookup by number or name"
+          },
+          "project_identifier": {
+            "type": "string",
+            "description": "Project number or title"
+          },
+          "item_search_mode": {
+            "type": "string",
+            "enum": [
+              "id",
+              "title"
+            ],
+            "description": "Select item lookup by ID or title"
+          },
+          "item_identifier": {
+            "type": "string",
+            "description": "Item ID or title"
+          },
+          "scope_target": {
+            "type": "string",
+            "enum": [
+              "all",
+              "organization",
+              "user"
+            ],
+            "description": "Where the project lives"
+          },
+          "scope_identifier": {
+            "type": "string",
+            "description": "Owner reference"
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "project_search_mode",
+          "project_identifier",
+          "item_search_mode",
+          "item_identifier",
+          "scope_target",
+          "scope_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Github_GetPullRequest",
+      "description": "Get details of a pull request in a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "include_diff_content": {
+            "type": "boolean",
+            "description": "If true, return the diff content of the pull request. Defaults to False."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_GetRepository",
+      "description": "Get a repository.\n\nRetrieves detailed information about a repository using the GitHub API.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListIssues",
+      "description": "List issues in a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "description": "Indicates the state of the issues to return. Defaults to open."
+          },
+          "labels": {
+            "type": "string",
+            "description": "Only include issues that have every one of these labels, given as comma-separated label names. Defaults to any labels."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated",
+              "comments"
+            ],
+            "description": "What to sort results by. Defaults to created."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The direction to sort the results by. Defaults to desc."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only include issues updated after this time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ. Defaults to any time."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of issues to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first issue to return. When search_org_wide is true, GitHub limits searchable results to offsets 0-999. Defaults to 0."
+          },
+          "search_org_wide": {
+            "type": "boolean",
+            "description": "Search across all organization repositories instead of just one repository. Defaults to False."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListOrganizationRepositories",
+      "description": "List repositories for the specified organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "org": {
+            "type": "string",
+            "description": "The organization name. The name is not case sensitive"
+          },
+          "repo_type": {
+            "type": "string",
+            "enum": [
+              "all",
+              "public",
+              "private",
+              "forks",
+              "sources",
+              "member"
+            ],
+            "description": "The types of repositories you want returned. Defaults to all repositories."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated",
+              "pushed",
+              "full_name"
+            ],
+            "description": "The property to sort the results by. Defaults to created."
+          },
+          "sort_direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The order to sort by. Defaults to asc."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of repositories to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first repository to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "org"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListProjectFields",
+      "description": "List fields for a Projects V2 project.\n\nReturns all custom fields configured for the project, including field types\nand available options for select/iteration fields.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_search_mode": {
+            "type": "string",
+            "enum": [
+              "number",
+              "name"
+            ],
+            "description": "Select project lookup by number or name"
+          },
+          "project_identifier": {
+            "type": "string",
+            "description": "Project number or title"
+          },
+          "scope_target": {
+            "type": "string",
+            "enum": [
+              "all",
+              "organization",
+              "user"
+            ],
+            "description": "Where the project lives"
+          },
+          "scope_identifier": {
+            "type": "string",
+            "description": "Owner reference"
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "project_search_mode",
+          "project_identifier",
+          "scope_target",
+          "scope_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListProjectItems",
+      "description": "List items for a Projects V2 project with optional filtering.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_search_mode": {
+            "type": "string",
+            "enum": [
+              "number",
+              "name"
+            ],
+            "description": "Select project lookup by number or name"
+          },
+          "project_identifier": {
+            "type": "string",
+            "description": "Project number or title"
+          },
+          "scope_target": {
+            "type": "string",
+            "enum": [
+              "all",
+              "organization",
+              "user"
+            ],
+            "description": "Where the project lives"
+          },
+          "scope_identifier": {
+            "type": "string",
+            "description": "Owner reference"
+          },
+          "filter_assignee": {
+            "type": "string",
+            "description": "Only include items assigned to this user, given as a username, or '@me' for the authenticated user. Defaults to any assignee."
+          },
+          "filter_status": {
+            "type": "string",
+            "description": "Only include items whose status field has this value. Defaults to any status."
+          },
+          "filter_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only include items that have these labels. Defaults to any labels."
+          },
+          "filter_is_open": {
+            "type": "boolean",
+            "description": "Only include open items when true, or closed items when false. Defaults to open and closed items."
+          },
+          "advanced_query": {
+            "type": "string",
+            "description": "Advanced query (overrides filters). Defaults to the filters above."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of items to return (max 100). Defaults to 30."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor for next page. Defaults to the first page."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "project_search_mode",
+          "project_identifier",
+          "scope_target",
+          "scope_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListProjects",
+      "description": "List Projects V2 across organization or user scopes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_mode": {
+            "type": "string",
+            "enum": [
+              "number",
+              "name"
+            ],
+            "description": "Select search by number or name"
+          },
+          "scope_target": {
+            "type": "string",
+            "enum": [
+              "all",
+              "organization",
+              "user"
+            ],
+            "description": "Where the project lives"
+          },
+          "scope_identifier": {
+            "type": "string",
+            "description": "Owner reference (org name or username)"
+          },
+          "project_identifier": {
+            "type": "string",
+            "description": "Project number or title. Required when searching by number. Defaults to all projects."
+          },
+          "query_filter": {
+            "type": "string",
+            "description": "Only include projects that match this search text. Defaults to no filter."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "description": "Only include projects in this state. Defaults to any state."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of items to return (max 100). Defaults to 30."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor for next page. Defaults to the first page."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "search_mode",
+          "scope_target",
+          "scope_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListPullRequestChangedFiles",
+      "description": "List files changed in a pull request, sorted by file path.\n\nGitHub returns at most 3000 files. Patches, when included, may be absent for binary or\nlarge files. Pagination stops at this cap and truncated is true when the cap is reached.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of files to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first file to return. Defaults to 0."
+          },
+          "include_patch": {
+            "type": "boolean",
+            "description": "If true, include each file's diff patch. Defaults to False, which omits patches."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListPullRequestCommits",
+      "description": "List commits (from oldest to newest) on a pull request in a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of commits to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first commit to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListPullRequestConversationComments",
+      "description": "List pull request conversation comments, from oldest to newest.\n\nReturn comments from the main PR conversation. Review bodies are not included; list the\npull request's reviews to read them. Inline review comments are not included either; list\nthe pull request's review comments to read them.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of comments to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first comment to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListPullRequestReviewComments",
+      "description": "List review comments on a pull request in a GitHub repository.\n\nReturns newest comments first by default, with thread resolution, diff\nlocation, outdated status, and reply IDs. Fetches full comment details only\nfor the requested window. Totals reflect the applied filters.\nRaises an error if fetching threads or a thread's comments exceeds 50 pages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated"
+            ],
+            "description": "The property to sort the results by. Defaults to created."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The direction to sort results. Defaults to desc."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only show results updated after this time. Supports: relative dates ('today', 'yesterday', 'last_week', 'last_30_days'), ISO 8601 date-times (YYYY-MM-DDTHH:MM:SSZ), or dates (YYYY-MM-DD). Defaults to any time."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of review comments to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first review comment to return. Defaults to 0."
+          },
+          "show_resolved": {
+            "type": "boolean",
+            "description": "Only include resolved comments when true, or unresolved comments when false. Defaults to all comments."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListPullRequests",
+      "description": "List pull requests in a GitHub repository.\n\nBy default returns newest pull requests first (direction=DESC).\nOrganization-wide search returns GitHub's reduced issue-search summary. It preserves the\nmerged timestamp but does not include repository-list details such as head/base metadata or\ndetailed mergeability and reviewer data.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive. When search_org_wide is true, this is the organization whose repositories are searched."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive. Ignored when search_org_wide is true."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "description": "The state of the pull requests to return. Defaults to open."
+          },
+          "head": {
+            "type": "string",
+            "description": "Only include pull requests whose head branch is this branch. For repository search, use user:ref-name or organization:ref-name. Organization-wide search accepts only an unqualified branch prefix because GitHub Search does not support owner-qualified head filters. Defaults to any head branch."
+          },
+          "base": {
+            "type": "string",
+            "description": "Only include pull requests whose base branch has this name. Defaults to any base branch."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated",
+              "popularity",
+              "long-running"
+            ],
+            "description": "The property to sort the results by. Defaults to created."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The direction of the sort. Defaults to desc."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of pull requests to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first pull request to return. Defaults to 0."
+          },
+          "search_org_wide": {
+            "type": "boolean",
+            "description": "Search across all organization repositories instead of just one repository. When true, repo is ignored and results may come from any repository in the organization; each result names its own repository. Defaults to False."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListRepositoryActivities",
+      "description": "List repository activities.\n\nRetrieves a detailed history of changes to a repository, such as pushes, merges,\nforce pushes, and branch changes, and associates these changes with commits and users.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The direction to sort the results by. Defaults to desc."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of activities to return (max 100). Defaults to 30."
+          },
+          "before": {
+            "type": "string",
+            "description": "A cursor (unique ID, e.g., a SHA of a commit) to search for results before this cursor. Defaults to no cursor."
+          },
+          "after": {
+            "type": "string",
+            "description": "A cursor (unique ID, e.g., a SHA of a commit) to search for results after this cursor. Defaults to no cursor."
+          },
+          "ref": {
+            "type": "string",
+            "description": "The Git reference for the activities you want to list. The ref for a branch can be formatted either as refs/heads/BRANCH_NAME or BRANCH_NAME, where BRANCH_NAME is the name of your branch. Defaults to all refs."
+          },
+          "actor": {
+            "type": "string",
+            "description": "Only include activities performed by the GitHub user with this username. Defaults to any actor."
+          },
+          "time_period": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "quarter",
+              "year"
+            ],
+            "description": "Only include activities from within this period before now. Defaults to any time."
+          },
+          "activity_type": {
+            "type": "string",
+            "enum": [
+              "push",
+              "force_push",
+              "branch_creation",
+              "branch_deletion",
+              "pr_merge",
+              "merge_queue_merge"
+            ],
+            "description": "Only include activities of this type. Defaults to all activity types."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListRepositoryCollaborators",
+      "description": "List collaborators for a repository.\n\nReturns users who have access to the repository and can be requested as reviewers\nfor pull requests. Useful for discovering who can review your PR.\n\nDetail levels:\n- basic: Only explicit collaborators (fast, minimal API calls)\n- include_org_members: Add all org members (default, moderate API calls)\n- full_profiles: Add org members + enrich with names/emails (slow, many API calls)",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "affiliation": {
+            "type": "string",
+            "enum": [
+              "outside",
+              "direct",
+              "all"
+            ],
+            "description": "Only include explicit collaborators with this affiliation to the repository. Organization members added by detail_level are not filtered. Defaults to all."
+          },
+          "permission": {
+            "type": "string",
+            "enum": [
+              "pull",
+              "triage",
+              "push",
+              "maintain",
+              "admin"
+            ],
+            "description": "Only include explicit collaborators with this permission level on the repository. Organization members added by detail_level are not filtered. Defaults to all permission levels."
+          },
+          "detail_level": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "include_org_members",
+              "full_profiles"
+            ],
+            "description": "Detail level to include when listing collaborators. Defaults to include_org_members."
+          },
+          "include_teams": {
+            "type": "boolean",
+            "description": "Include teams that have access to the repository. Teams can be requested as reviewers using their slug. Defaults to True."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of collaborators to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first collaborator to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListRepositoryConversationComments",
+      "description": "List conversation comments on every issue and pull request in a GitHub repository.\n\nEach comment names the issue or pull request it is on. Review bodies and inline review\ncomments are not included; list the repository's review comments to read inline ones.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated"
+            ],
+            "description": "The property to sort the results by. Defaults to created."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The direction to sort results. Defaults to desc."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only include comments updated after this time. Supports: relative dates ('today', 'yesterday', 'last_week', 'last_30_days'), ISO 8601 date-times (YYYY-MM-DDTHH:MM:SSZ), or dates (YYYY-MM-DD). Defaults to any time."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of comments to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first comment to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListRepositoryLabels",
+      "description": "List all labels defined in a repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of labels to return (max 100). Defaults to 100."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first label to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListRepositoryReviewComments",
+      "description": "List review comments in a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated"
+            ],
+            "description": "The property to sort the results by. Defaults to created."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The direction to sort results. Defaults to desc."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only show results updated after this time. Supports: relative dates ('today', 'yesterday', 'last_week', 'last_30_days'), ISO 8601 date-times (YYYY-MM-DDTHH:MM:SSZ), or dates (YYYY-MM-DD). Defaults to any time."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of review comments to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first review comment to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListReviews",
+      "description": "List reviews on a pull request, from oldest to newest.\n\nReturn review decisions and bodies, including pending and dismissed reviews.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of reviews to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first review to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_ListStargazers",
+      "description": "List the stargazers for a GitHub repository.\n\nGitHub restricts access to individual stargazer listings to repository\nadmins and collaborators. The aggregate star count remains public.\n\nReturns stargazers in chronological order (oldest first).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The owner of the repository"
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of stargazers to return (max 100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first stargazer to return. Defaults to 0."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "Github_MergePullRequest",
+      "description": "Merge a pull request in a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "pull_request_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "merge_method": {
+            "type": "string",
+            "enum": [
+              "merge",
+              "squash",
+              "rebase"
+            ],
+            "description": "The merge method to use. Defaults to merge."
+          },
+          "commit_title": {
+            "type": "string",
+            "description": "Title for the merge commit. Defaults to GitHub's default title."
+          },
+          "commit_message": {
+            "type": "string",
+            "description": "Extra detail for the merge commit message. Defaults to GitHub's default message."
+          },
+          "sha": {
+            "type": "string",
+            "description": "Expected head SHA to ensure merge safety. Merge fails if SHA doesn't match. Defaults to merging without a head SHA check."
+          },
+          "delete_branch": {
+            "type": "boolean",
+            "description": "Delete the head branch after successful merge. Defaults to False."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_request_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_QueryIssues",
+      "description": "Search issues, never pull requests, in GitHub search syntax across the repositories this\nGitHub connection can read; use it for questions that span repositories or need search\nqualifiers, and list a single repository's issues instead when a plain filtered list is all\nyou need. A query without repo:, org:, user:, or an @me qualifier also matches public\nrepositories anywhere on GitHub. Each result names its repository, says why a closed issue\nwas closed, and carries at most 500 characters from the start of its body, so get the issue\nfor the full text. Repositories the connection cannot reach are left out without notice, so\nan empty result does not prove that nothing matches, and total_count stops at 1000 even when\nmore match.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Find issues matching this query, in GitHub search syntax: free text plus qualifiers such as repo:, org:, label:, state:, assignee:@me, mentions:@me, involves:@me, or updated:>=YYYY-MM-DD. The tool adds is:issue; a query for pull requests is refused, including one with a qualifier only pull requests have, such as review-requested: or is:merged."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "best-match",
+              "created",
+              "updated",
+              "comments",
+              "reactions",
+              "interactions"
+            ],
+            "description": "What to rank the results by. Defaults to best-match."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The sort direction. Ignored for best-match. Defaults to desc."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first result to return (0-999). GitHub search serves only the first 1000 results of a query. Defaults to 0."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Github_QueryPullRequests",
+      "description": "Search pull requests, never issues, in GitHub search syntax across the repositories this\nGitHub connection can read; use it for questions that span repositories or need search\nqualifiers, and list a single repository's pull requests instead when a plain filtered list\nis all you need. A query without repo:, org:, user:, or an @me qualifier also matches public\nrepositories anywhere on GitHub. Each result is GitHub's search summary: its repository,\nstate, draft and merged status, labels, assignees, comment count, and at most 500 characters\nfrom the start of its body, but no branches, reviewers, mergeability, or size, so get the\npull request for those. Repositories the connection cannot reach are left out without\nnotice, so an empty result does not prove that nothing matches, and total_count stops at\n1000 even when more match.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Find pull requests matching this query, in GitHub search syntax: free text plus qualifiers such as repo:, org:, author:@me, review-requested:@me, reviewed-by:@me, mentions:@me, is:merged, or updated:>=YYYY-MM-DD. The tool adds is:pull-request; a query for issues is refused, including one with a qualifier only issues have, such as type:Bug or reason:completed."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "best-match",
+              "created",
+              "updated",
+              "comments",
+              "reactions",
+              "interactions"
+            ],
+            "description": "What to rank the results by. Defaults to best-match."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "The sort direction. Ignored for best-match. Defaults to desc."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first result to return (0-999). GitHub search serves only the first 1000 results of a query. Defaults to 0."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Github_ReplyToReviewComment",
+      "description": "Create a reply to a review comment for a pull request.\n\nOptionally resolve the conversation thread after replying by setting resolve_thread=True\nand providing the thread_id (GraphQL Node ID).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "comment_id": {
+            "type": "integer",
+            "description": "The unique identifier of the comment."
+          },
+          "body": {
+            "type": "string",
+            "description": "The text of the review comment."
+          },
+          "thread_id": {
+            "type": "string",
+            "description": "GraphQL Node ID of the review thread to resolve after replying. Required when resolve_thread is true. Defaults to no thread."
+          },
+          "resolve_thread": {
+            "type": "boolean",
+            "description": "Whether to resolve the thread after replying. Defaults to False."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number",
+          "comment_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "Github_ResolveReviewThread",
+      "description": "Resolve or unresolve a pull request review conversation thread.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "The GraphQL Node ID of the review thread."
+          },
+          "resolved": {
+            "type": "boolean",
+            "description": "Whether to resolve or unresolve the thread. Defaults to True."
+          }
+        },
+        "required": [
+          "thread_id"
+        ]
+      }
+    },
+    {
+      "name": "Github_SearchCode",
+      "description": "Search code across the authorized GitHub scope.\n\nReturns matching files with the matched fragments inlined so the caller\ncan read each match in context without a follow-up file fetch.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "GitHub code-search query string (raw GitHub search syntax)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-100). Defaults to 30."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position of the first result to return (0-999). GitHub's code search exposes at most 1000 results per query, so any offset at or beyond 1000 is rejected. Defaults to 0 (first result)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Github_SearchMyRepositories",
+      "description": "Search repositories accessible to the authenticated user with fuzzy matching.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Repository name or partial name to search for"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "all",
+              "personal",
+              "organization"
+            ],
+            "description": "Where to search. Defaults to all."
+          },
+          "organization": {
+            "type": "string",
+            "description": "Organization name when scope is 'organization'. Defaults to all of your organizations."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          },
+          "include_recent_branches": {
+            "type": "integer",
+            "description": "Include up to this many recent branches per repository (0 disables, max 30). Defaults to 10."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Github_SetRepositoryStarStatus",
+      "description": "Star or un-star a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The owner of the repository"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the repository"
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Whether to star the repository or not. Defaults to True."
+          }
+        },
+        "required": [
+          "owner",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Github_UpdateFileLines",
+      "description": "Replace a block of lines within a file (1-indexed, inclusive). Set mode=FileUpdateMode.APPEND\nto add new content to the end of the file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "path": {
+            "type": "string",
+            "description": "The content path."
+          },
+          "branch": {
+            "type": "string",
+            "description": "The branch to update."
+          },
+          "new_content": {
+            "type": "string",
+            "description": "The replacement lines (no need to include trailing newline)."
+          },
+          "message": {
+            "type": "string",
+            "description": "The commit message describing the change."
+          },
+          "start_line": {
+            "type": "integer",
+            "description": "First line to replace (1-indexed). Required when mode is FileUpdateMode.REPLACE; ignored when mode is FileUpdateMode.APPEND. Defaults to no line, which only append mode accepts."
+          },
+          "end_line": {
+            "type": "integer",
+            "description": "Last line to replace (1-indexed, inclusive). Required when mode is FileUpdateMode.REPLACE; ignored when mode is FileUpdateMode.APPEND. Defaults to no line, which only append mode accepts."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "replace",
+              "append"
+            ],
+            "description": "How to apply the change. Defaults to replace."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "path",
+          "branch",
+          "new_content",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "Github_UpdateIssue",
+      "description": "Update an issue in a GitHub repository.\n\nParameters that are not provided (None) will not be updated or cleared.\nUpdates apply to the issue in the repository. If the issue is in a project,\nthe project item will automatically reflect these changes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository"
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository"
+          },
+          "issue_number": {
+            "type": "integer",
+            "description": "The number that identifies the issue"
+          },
+          "title": {
+            "type": "string",
+            "description": "The new title. Defaults to leaving the title unchanged."
+          },
+          "body": {
+            "type": "string",
+            "description": "The new contents. Defaults to leaving the contents unchanged."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "description": "New state for the issue. Defaults to leaving the state unchanged."
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Labels to set (replaces existing). Defaults to leaving the labels unchanged."
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Assignees to set (replaces existing). Defaults to leaving the assignees unchanged."
+          },
+          "milestone": {
+            "type": "integer",
+            "description": "Number of the milestone to set on the issue. Defaults to leaving the milestone unchanged."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "issue_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_UpdateIssueLabels",
+      "description": "Add or remove labels from an issue or pull request.\n\nSupports fuzzy matching for typo tolerance. Both issues and pull requests\nsupport labels through the same API. You can add and remove labels in a\nsingle operation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "number": {
+            "type": "integer",
+            "description": "The number that identifies the issue or pull request."
+          },
+          "add_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of label names to add. Supports fuzzy matching for typo tolerance. Defaults to adding no labels."
+          },
+          "remove_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of label names to remove. Supports fuzzy matching for typo tolerance. Defaults to removing no labels."
+          },
+          "auto_accept_matches": {
+            "type": "boolean",
+            "description": "Auto-accept fuzzy matches above 0.9 confidence. Defaults to False."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "number"
+        ]
+      }
+    },
+    {
+      "name": "Github_UpdatePullRequest",
+      "description": "Update a pull request in a GitHub repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository. The name is not case sensitive."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension. The name is not case sensitive."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "title": {
+            "type": "string",
+            "description": "New title for the pull request. Defaults to leaving the title unchanged."
+          },
+          "body": {
+            "type": "string",
+            "description": "New body text for the pull request. It replaces the existing body unless append_body is true. Defaults to leaving the body unchanged."
+          },
+          "append_body": {
+            "type": "boolean",
+            "description": "If True, append to existing body instead of replacing it. Defaults to False."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "description": "New state for the pull request. Defaults to leaving the state unchanged."
+          },
+          "base": {
+            "type": "string",
+            "description": "Change the pull request's base to the branch with this name, the branch the changes are pulled into. Defaults to leaving the base unchanged."
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "Convert the pull request to a draft (true) or mark it ready for review (false). Only an open pull request can change, and not in a call that also closes it; asking for the state it is already in changes nothing. Defaults to leaving the draft state unchanged."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_UpdateReviewers",
+      "description": "Manage reviewers for a pull request.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The account owner of the repository."
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository without the .git extension."
+          },
+          "pull_request_number": {
+            "type": "integer",
+            "description": "The number that identifies the pull request."
+          },
+          "add_reviewers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of user logins to add as reviewers. Defaults to adding no one."
+          },
+          "add_team_reviewers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of team slugs to add as reviewers. Defaults to adding no team."
+          },
+          "remove_reviewers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of user logins to remove as reviewers. Defaults to removing no one."
+          },
+          "remove_team_reviewers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of team slugs to remove as reviewers. Defaults to removing no team."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_request_number"
+        ]
+      }
+    },
+    {
+      "name": "Github_WhoAmI",
+      "description": "Get information about the authenticated GitHub user.\n\nReturns profile, organizations, and teams.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

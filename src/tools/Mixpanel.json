@@ -1,0 +1,503 @@
+{
+  "app": "Mixpanel",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Mixpanel_AggregateProperty",
+      "description": "Sum or average a numeric event property over time.\n\nUse this for value metrics -- revenue, order size, duration -- where the answer\nis a total or a mean rather than a count of events.\n\nAggregates one event at a time, so a project-wide total needs one call per\nevent carrying the property.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "Exact name of the event carrying the property, matching how the event is tracked in Mixpanel. Mixpanel aggregates one event at a time."
+          },
+          "expression": {
+            "type": "string",
+            "description": "Numeric property to aggregate. A bare property name is wrapped automatically; a full arithmetic expression over properties[\"NAME\"] terms is also accepted."
+          },
+          "aggregation": {
+            "type": "string",
+            "enum": [
+              "sum",
+              "average"
+            ],
+            "description": "How to combine the values. Defaults to 'sum'."
+          },
+          "from_date": {
+            "type": "string",
+            "description": "Start of the window. Accepts an absolute date (YYYY-MM-DD), an offset (-Nd, -Nw, -Nm, -Ny), or a named range (last N days/weeks/months, this or last week/month/quarter/year, month to date, year to date, today, yesterday). An offset here opens a window of that length ending at to_date, so -7d with to_date 'today' is the seven days ending today; as an end bound the same offset names that day itself. A named range sets both ends of the window and to_date is ignored. Defaults to 'last 30 days'."
+          },
+          "to_date": {
+            "type": "string",
+            "description": "End of the window, inclusive (YYYY-MM-DD, 'today', 'yesterday', or an offset back from today such as -1d or -2w, which names that day itself). Ignored when the start names a whole range. Defaults to today."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "description": "Bucket size. Defaults to 'day'."
+          }
+        },
+        "required": [
+          "event",
+          "expression"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_ComparePeriods",
+      "description": "Compare one event's volume between two periods, matched in length.\n\nReports the absolute change, the percentage change, and the direction, so the\n\"is this up or down\" question is answered directly rather than left as\narithmetic over two payloads. A comparison window given explicitly can end up\nshorter when it runs into today, and notes says so when it does.\n\nThis is also how to get one whole-window figure for unique_users or\naverage_events_per_user: each window is measured as a single span rather\nthan per bucket. It takes no breakdown, so it cannot answer a per-segment\nquestion, and it fails rather than answering if Mixpanel does not reduce a\nwindow to one figure.\n\nCosts two of the 60 Mixpanel queries available per hour.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "Exact event name, matching how the event is tracked in Mixpanel."
+          },
+          "from_date": {
+            "type": "string",
+            "description": "Start of the current window. Accepts an absolute date (YYYY-MM-DD), an offset (-Nd, -Nw, -Nm, -Ny), or a named range (last N days/weeks/months, this or last week/month/quarter/year, month to date, year to date, today, yesterday). An offset here opens a window of that length ending at to_date, so -7d with to_date 'today' is the seven days ending today; as an end bound the same offset names that day itself. A named range sets both ends of the window and to_date is ignored. Defaults to 'last 7 days'."
+          },
+          "to_date": {
+            "type": "string",
+            "description": "End of the window, inclusive (YYYY-MM-DD, 'today', 'yesterday', or an offset back from today such as -1d or -2w, which names that day itself). Ignored when the start names a whole range. Defaults to today."
+          },
+          "compare_from_date": {
+            "type": "string",
+            "description": "First day of the comparison window (YYYY-MM-DD, 'yesterday', or an offset back from today such as -60d, which names that day itself). The window runs forward from it for as long as the current one, clipped at today. Defaults to the period immediately before the current window, which is almost always what is wanted."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "hour",
+              "day",
+              "month"
+            ],
+            "description": "Bucket size for both series. Applies to total_events only; unique_users and average_events_per_user are measured over each window as a whole and ignore this. Defaults to 'day'."
+          },
+          "count_type": {
+            "type": "string",
+            "enum": [
+              "total_events",
+              "unique_users",
+              "average_events_per_user"
+            ],
+            "description": "How occurrences are counted. Defaults to 'total_events'."
+          },
+          "filter_expression": {
+            "type": "string",
+            "description": "Only count events, in both windows, that match this Mixpanel filter expression over event properties. Write it in the form properties[\"NAME\"] OPERATOR VALUE. Supports ==, !=, >, >=, <, <=, in, and/or/not, and defined(properties[\"NAME\"]). Defaults to no filtering."
+          }
+        },
+        "required": [
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_GetEngagementFrequency",
+      "description": "Get how habitually users perform an event.\n\nBuckets users by how many distinct periods they were active in, separating\none-time users from a habitual core. Answers how sticky a feature is, which a\nplain event count cannot. Buckets are cumulative thresholds, so they overlap\nand do not sum to the user base.\n\nMixpanel measures each unit cohort separately and cannot dedupe users across\nthem, so total_users is a distinct headcount only when the window resolves to\none cohort and is null otherwise -- which the defaults produce, since a\n30-day window holds four or five weekly cohorts. Quote peak_users_per_cohort\nfor scale, or query a window of one unit for a distinct total.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "Exact event name, matching how the event is tracked in Mixpanel."
+          },
+          "from_date": {
+            "type": "string",
+            "description": "Start of the window. Accepts an absolute date (YYYY-MM-DD), an offset (-Nd, -Nw, -Nm, -Ny), or a named range (last N days/weeks/months, this or last week/month/quarter/year, month to date, year to date, today, yesterday). An offset here opens a window of that length ending at to_date, so -7d with to_date 'today' is the seven days ending today; as an end bound the same offset names that day itself. A named range sets both ends of the window and to_date is ignored. Defaults to 'last 30 days'."
+          },
+          "to_date": {
+            "type": "string",
+            "description": "End of the window, inclusive (YYYY-MM-DD, 'today', 'yesterday', or an offset back from today such as -1d or -2w, which names that day itself). Ignored when the start names a whole range. Defaults to today."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ],
+            "description": "Length of each analysis cohort. Defaults to 'week'."
+          },
+          "activity_period": {
+            "type": "string",
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "description": "The period a user is counted as active in. Defaults to 'day'."
+          },
+          "filter_expression": {
+            "type": "string",
+            "description": "Only count events that match this Mixpanel filter expression over event properties. Write it in the form properties[\"NAME\"] OPERATOR VALUE. Supports ==, !=, >, >=, <, <=, in, and/or/not, and defined(properties[\"NAME\"]). Defaults to no filtering."
+          }
+        },
+        "required": [
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_GetEventTrend",
+      "description": "Get a time series for one event, optionally split by a property.\n\nA window-wide total comes back for total_events. Unique users and per-user\naverages are counted within each bucket, so they report no window total\nunless the window resolves to a single bucket.\n\nSplitting by a property answers \"which segment drove this\" in one query.\nMixpanel allows only 60 queries per hour, so a single split query is\nsubstantially cheaper than one filtered query per segment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "Exact event name, matching how the event is tracked in Mixpanel."
+          },
+          "from_date": {
+            "type": "string",
+            "description": "Start of the window. Accepts an absolute date (YYYY-MM-DD), an offset (-Nd, -Nw, -Nm, -Ny), or a named range (last N days/weeks/months, this or last week/month/quarter/year, month to date, year to date, today, yesterday). An offset here opens a window of that length ending at to_date, so -7d with to_date 'today' is the seven days ending today; as an end bound the same offset names that day itself. A named range sets both ends of the window and to_date is ignored. Defaults to 'last 30 days'."
+          },
+          "to_date": {
+            "type": "string",
+            "description": "End of the window, inclusive (YYYY-MM-DD, 'today', 'yesterday', or an offset back from today such as -1d or -2w, which names that day itself). Ignored when the start names a whole range. Defaults to today."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "hour",
+              "day",
+              "month"
+            ],
+            "description": "Bucket size for the time series. Defaults to 'day'."
+          },
+          "count_type": {
+            "type": "string",
+            "enum": [
+              "total_events",
+              "unique_users",
+              "average_events_per_user"
+            ],
+            "description": "How occurrences are counted. Only total_events adds up across buckets and segments, so it is the only one that reports a window-wide grand_total; for the other two grand_total is null unless the window resolves to a single bucket. Defaults to 'total_events'."
+          },
+          "segment_by_property": {
+            "type": "string",
+            "description": "Property name to split the series by, giving one series per value. Defaults to a single combined series."
+          },
+          "filter_expression": {
+            "type": "string",
+            "description": "Only count events that match this Mixpanel filter expression over event properties. Write it in the form properties[\"NAME\"] OPERATOR VALUE. Supports ==, !=, >, >=, <, <=, in, and/or/not, and defined(properties[\"NAME\"]). Defaults to no filtering."
+          },
+          "segment_limit": {
+            "type": "integer",
+            "description": "Maximum segments to request when splitting by a property (1-1000). Defaults to 50."
+          }
+        },
+        "required": [
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_GetFunnel",
+      "description": "Get step-by-step conversion for a saved Mixpanel funnel.\n\nTakes the funnel's name or its numeric ID and resolves a name against the\nproject's saved funnels, so there is no need to list them first.\n\nSteps are aggregated across the whole window rather than split into per-date\nsub-funnels.\n\nCosts two of the 60 Mixpanel queries available per hour.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "funnel": {
+            "type": "string",
+            "description": "The saved funnel to query, given either as its name or its numeric ID. Names are resolved against the project's saved funnels, and a unique partial name is accepted."
+          },
+          "from_date": {
+            "type": "string",
+            "description": "Start of the window. Accepts an absolute date (YYYY-MM-DD), an offset (-Nd, -Nw, -Nm, -Ny), or a named range (last N days/weeks/months, this or last week/month/quarter/year, month to date, year to date, today, yesterday). An offset here opens a window of that length ending at to_date, so -7d with to_date 'today' is the seven days ending today; as an end bound the same offset names that day itself. A named range sets both ends of the window and to_date is ignored. Defaults to 'last 30 days'."
+          },
+          "to_date": {
+            "type": "string",
+            "description": "End of the window, inclusive (YYYY-MM-DD, 'today', 'yesterday', or an offset back from today such as -1d or -2w, which names that day itself). Ignored when the start names a whole range. Defaults to today."
+          },
+          "conversion_window_days": {
+            "type": "integer",
+            "description": "Days a user has to finish the funnel after entering it (1-90). Defaults to the conversion window saved with the funnel in Mixpanel."
+          }
+        },
+        "required": [
+          "funnel"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_GetRetention",
+      "description": "Get a cohort retention table with retention percentages computed.\n\nThe size-weighted average curve across cohorts is the figure usually meant by\n\"our day-7 retention\".\n\nIntervals are indexed as Mixpanel buckets them: index 0 holds users who came\nback within the first period and runs close to 100%, and index N is retention\nN periods out. first_time retention reports a window-wide headcount in\ntotal_cohort_size; recurring re-enrols a user in every period they act in, so\nthe cohorts overlap and that field comes back null.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "born_event": {
+            "type": "string",
+            "description": "Exact name of the event that starts the cohort clock, such as a signup or activation event."
+          },
+          "return_event": {
+            "type": "string",
+            "description": "Exact name of the event that counts as returning. Defaults to an empty string, which reuses born_event to measure whether users repeat it."
+          },
+          "from_date": {
+            "type": "string",
+            "description": "Start of the cohort window. Accepts an absolute date (YYYY-MM-DD), an offset (-Nd, -Nw, -Nm, -Ny), or a named range (last N days/weeks/months, this or last week/month/quarter/year, month to date, year to date, today, yesterday). An offset here opens a window of that length ending at to_date, so -7d with to_date 'today' is the seven days ending today; as an end bound the same offset names that day itself. A named range sets both ends of the window and to_date is ignored. Defaults to 'last 8 weeks'."
+          },
+          "to_date": {
+            "type": "string",
+            "description": "End of the window, inclusive (YYYY-MM-DD, 'today', 'yesterday', or an offset back from today such as -1d or -2w, which names that day itself). Ignored when the start names a whole range. Defaults to today."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ],
+            "description": "Length of each retention interval. Defaults to 'day'."
+          },
+          "retention_kind": {
+            "type": "string",
+            "enum": [
+              "first_time",
+              "recurring"
+            ],
+            "description": "Which retention question to ask. Defaults to 'first_time'."
+          },
+          "intervals": {
+            "type": "integer",
+            "description": "Number of retention intervals to return (1-90). Defaults to 14."
+          },
+          "filter_expression": {
+            "type": "string",
+            "description": "Only count return events that match this Mixpanel filter expression over event properties. Write it in the form properties[\"NAME\"] OPERATOR VALUE. Supports ==, !=, >, >=, <, <=, in, and/or/not, and defined(properties[\"NAME\"]). Defaults to no filtering."
+          }
+        },
+        "required": [
+          "born_event"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_GetSavedReport",
+      "description": "Read the data behind a saved Mixpanel Insights report.\n\nThis is Mixpanel's supported way to query a report whose definition already\nlives in the product, including breakdown and funnel report types that have no\ndirect API of their own.\n\nThe report's own saved date range and filters apply and cannot be overridden\nthrough the API. Nested breakdowns are flattened to one series per segment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "type": "integer",
+            "description": "Numeric ID of the saved Insights report. It appears in the report's URL as the digits in the editor card reference, formatted report-<ID>."
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_GetUserActivity",
+      "description": "Get one user's chronological event history, newest first.\n\nUse this to trace an individual journey -- reproducing a support report, or\nseeing what a user did before churning.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "distinct_id": {
+            "type": "string",
+            "description": "The user's Mixpanel distinct_id, the unique profile identifier."
+          },
+          "from_date": {
+            "type": "string",
+            "description": "Start of the window. Accepts an absolute date (YYYY-MM-DD), an offset (-Nd, -Nw, -Nm, -Ny), or a named range (last N days/weeks/months, this or last week/month/quarter/year, month to date, year to date, today, yesterday). An offset here opens a window of that length ending at to_date, so -7d with to_date 'today' is the seven days ending today; as an end bound the same offset names that day itself. A named range sets both ends of the window and to_date is ignored. Defaults to 'last 7 days'."
+          },
+          "to_date": {
+            "type": "string",
+            "description": "End of the window, inclusive (YYYY-MM-DD, 'today', 'yesterday', or an offset back from today such as -1d or -2w, which names that day itself). Ignored when the start names a whole range. Defaults to today."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum events to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0 (most recent event)."
+          }
+        },
+        "required": [
+          "distinct_id"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_ListCohorts",
+      "description": "List the saved cohorts in this Mixpanel project, largest first.\n\nCohorts are created in the Mixpanel UI; they cannot be created here.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum cohorts to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0 (first result)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Mixpanel_ListEventProperties",
+      "description": "List the property names recorded on an event, most frequent first.\n\nThese names are the valid inputs for segmenting or filtering this event in the\nanalytics tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "Exact event name, matching how the event is tracked in Mixpanel."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum properties to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0 (first result)."
+          }
+        },
+        "required": [
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_ListEvents",
+      "description": "List the event names tracked in this Mixpanel project, ranked by volume.\n\nEvent names must be given to analytics tools exactly as tracked -- they are\ncase- and punctuation-sensitive, so \"Sign Up\" and \"sign_up\" are different\nevents. Returns the highest-volume events first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ranking_window": {
+            "type": "string",
+            "enum": [
+              "today",
+              "last_31_days"
+            ],
+            "description": "Window to rank event volume over. 'today' also reports each event's percent change against yesterday. Defaults to 'last_31_days'."
+          },
+          "count_type": {
+            "type": "string",
+            "enum": [
+              "total_events",
+              "unique_users",
+              "average_events_per_user"
+            ],
+            "description": "How occurrences are counted. Defaults to 'total_events'."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum events to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0 (first result)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Mixpanel_ListFunnels",
+      "description": "List the saved funnels in this Mixpanel project, with their IDs.\n\nMixpanel can only report on funnels that were saved in its UI; there is no way\nto define an ad-hoc funnel over arbitrary events through the API.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum funnels to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0 (first result)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Mixpanel_ListProfiles",
+      "description": "Find Mixpanel user profiles by property filter or cohort membership.\n\nA cohort is given by name or numeric ID and a name is resolved here, so there\nis no need to list cohorts first.\n\nPages hold up to 1000 profiles; to read further ones, pass back the returned\nsession_id with an incremented page number.\n\nProfile properties are a separate namespace from event properties; a filter\nwritten against an event property will not match anything here.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "match_mode": {
+            "type": "string",
+            "enum": [
+              "filter",
+              "cohort"
+            ],
+            "description": "Whether to select profiles by a property filter or by membership of a saved cohort. Defaults to 'filter'."
+          },
+          "filter_expression": {
+            "type": "string",
+            "description": "Only return profiles that match this Mixpanel filter expression over *profile* properties. Used only when selecting by filter. Write it in the form properties[\"NAME\"] OPERATOR VALUE. Supports ==, !=, >, >=, <, <=, in, and/or/not, and defined(properties[\"NAME\"]). Defaults to all profiles."
+          },
+          "cohort": {
+            "type": "string",
+            "description": "The saved cohort whose members to return, given as its name or numeric ID. Required when match_mode is 'cohort', ignored otherwise. Defaults to no cohort."
+          },
+          "output_properties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Exact profile property names to return. A long explicit list makes responses substantially larger and slower. Defaults to a compact identity set covering email, name, creation and last-seen dates, and location."
+          },
+          "page": {
+            "type": "integer",
+            "description": "0-indexed page number. Mixpanel pages profiles in fixed blocks of 1000 rather than by arbitrary offset. Defaults to 0 (first page)."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "The session_id returned by a previous call. Required for any page after the first, and makes paging much faster by reusing Mixpanel's cached result set. Defaults to a new result set, which only works for page 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Mixpanel_ListPropertyValues",
+      "description": "List the values observed for one property of an event.\n\nUse this to get filter values exactly right: a filter on a value that does not\nexist returns zero rows, which is indistinguishable from a genuine absence of\nactivity.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "Exact event name, matching how the event is tracked in Mixpanel."
+          },
+          "property_name": {
+            "type": "string",
+            "description": "Exact property name as recorded on that event."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum values to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0 (first result)."
+          }
+        },
+        "required": [
+          "event",
+          "property_name"
+        ]
+      }
+    },
+    {
+      "name": "Mixpanel_WhoAmI",
+      "description": "Verify the Mixpanel connection and list the projects it can reach.\n\nConfirms the service account authenticates, reports the configured region and\nproject, and checks that the configured project is one the service account can\nactually read -- the usual cause of empty results or permission errors.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

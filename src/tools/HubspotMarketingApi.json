@@ -1,0 +1,2165 @@
+{
+  "app": "HubspotMarketingApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "HubspotMarketingApi_AddCampaignBudgetItem",
+      "description": "Add a new budget item to a marketing campaign.\n\nUse this tool to add a budget item to an existing campaign in HubSpot Marketing. Ideal for updating campaign financials.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "budget_amount": {
+            "type": "number",
+            "description": "The monetary amount for the budget item. It should be a numeric value denoting the budget amount to add to the campaign."
+          },
+          "budget_item_name": {
+            "type": "string",
+            "description": "Name of the budget item to be added to the campaign. It should be descriptive and concise."
+          },
+          "budget_item_order": {
+            "type": "integer",
+            "description": "The position or priority of the budget item in the list. Provide as an integer."
+          },
+          "campaign_id": {
+            "type": "string",
+            "description": "Unique identifier for the campaign in HubSpot Marketing."
+          },
+          "budget_item_description": {
+            "type": "string",
+            "description": "A brief description of the budget item being added to the campaign. This can include details about what the budget will be used for and any other relevant information."
+          }
+        },
+        "required": [
+          "budget_amount",
+          "budget_item_name",
+          "budget_item_order",
+          "campaign_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_ArchiveCampaignsBatch",
+      "description": "Delete a batch of marketing campaigns.\n\nUse this tool to delete multiple marketing campaigns in a single batch request (up to 50\ncampaigns). The response will indicate if the request was processed, but it won't specify the\nsuccess of individual deletions.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_ArchiveMarketingForm",
+      "description": "Archive a marketing form in HubSpot.\n\nUse this tool to archive a form in HubSpot Marketing, preventing new submissions. The form will be permanently deleted after 3 months.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The ID of the form to archive in HubSpot. This is required to process the archive request."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_AssociateAssetWithCampaign",
+      "description": "Associate a specified asset with a HubSpot campaign.\n\nThis tool is used to link various asset types such as forms, lists, or emails with a specific HubSpot campaign. It's useful for managing and organizing marketing efforts across different platforms.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "description": "The unique identifier for the asset to be associated with a campaign. This should be provided as a string."
+          },
+          "asset_type": {
+            "type": "string",
+            "description": "Specify the asset type to associate with the campaign. Allowed values are FORM, OBJECT_LIST, and EXTERNAL_WEB_URL."
+          },
+          "campaign_unique_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the campaign, formatted as a UUID. Essential for associating an asset with the correct campaign."
+          }
+        },
+        "required": [
+          "asset_id",
+          "asset_type",
+          "campaign_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_AssociateListWithMarketingEvent",
+      "description": "Associate a list with a marketing event by their IDs.\n\nThis tool associates a specific list with a marketing event using the marketing event ID and the list ID. It is used when you need to connect a list of contacts to a marketing event for tracking and management purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The ILS ID of the list to associate with the marketing event."
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The internal ID of the marketing event in HubSpot for association."
+          }
+        },
+        "required": [
+          "list_id",
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CancelMarketingEvent",
+      "description": "Cancel a HubSpot marketing event.\n\nUse this tool to mark a specific HubSpot marketing event as cancelled by providing the external event ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID associated with the marketing event in the external event application."
+          },
+          "external_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external event application. Required to identify the event to be cancelled."
+          }
+        },
+        "required": [
+          "external_account_id",
+          "external_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CloneHubspotEmail",
+      "description": "Clone an existing HubSpot marketing email.\n\nUse this tool to create a copy of an existing email in HubSpot's marketing platform. Ideal for reusing email templates and maintaining consistency in marketing campaigns.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "original_email_id": {
+            "type": "string",
+            "description": "The unique identifier of the email you wish to clone in HubSpot."
+          },
+          "cloned_email_name": {
+            "type": "string",
+            "description": "The new name for the cloned email. This should be a descriptive string to identify the copy."
+          },
+          "email_language": {
+            "type": "string",
+            "description": "Specify the language for the cloned email, e.g., 'en' for English, 'fr' for French."
+          }
+        },
+        "required": [
+          "original_email_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CreateAbTestEmailVariation",
+      "description": "Create a new variation for an email A/B test.\n\nUse this tool to generate a new variation of an existing email for conducting A/B tests in your marketing campaigns. This is useful for testing different email content to optimize engagement and performance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_content_id": {
+            "type": "string",
+            "description": "ID of the email content to create a variation for A/B testing."
+          },
+          "variation_name": {
+            "type": "string",
+            "description": "The name of the new email variation for the A/B test. Provide a descriptive name to easily identify this variation."
+          }
+        },
+        "required": [
+          "email_content_id",
+          "variation_name"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CreateCampaignSpend",
+      "description": "Create a new campaign spend item for a marketing campaign.\n\nThis tool creates a new spend item for a specified marketing campaign. It should be called when you need to add or track expenditures related to a specific campaign.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_id": {
+            "type": "string",
+            "description": "Unique identifier for the marketing campaign to add the spend item to."
+          },
+          "spend_amount": {
+            "type": "number",
+            "description": "The monetary value of the spend item to be added to the campaign. This should be a numerical value representing the amount in the currency used by the campaign."
+          },
+          "spend_item_name": {
+            "type": "string",
+            "description": "The name of the spend item to be created for the campaign. This should be a descriptive title or label for the expenditure."
+          },
+          "spend_item_order": {
+            "type": "integer",
+            "description": "The order of the spend item in the campaign. Use an integer to specify the sequence."
+          },
+          "spend_description": {
+            "type": "string",
+            "description": "A brief description of the campaign spend item, detailing the nature or purpose of the expenditure."
+          }
+        },
+        "required": [
+          "campaign_id",
+          "spend_amount",
+          "spend_item_name",
+          "spend_item_order"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CreateMarketingCampaign",
+      "description": "Create a marketing campaign and retrieve its details.\n\nThis tool creates a marketing campaign using provided properties and returns the campaign\nobject, including essential details like campaignGuid and created properties.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CreateMarketingCampaignBatch",
+      "description": "Create a batch of marketing campaigns in HubSpot.\n\nThis tool is used to batch create up to 50 marketing campaigns in HubSpot Marketing. The\ncampaigns in the response may not be in the same order as they were submitted in the request.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CreateMarketingEmail",
+      "description": "Create a new marketing email in HubSpot.\n\nUse this tool to create a new marketing email through HubSpot's marketing platform, allowing for\neffective email campaigns.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CreateMarketingEvent",
+      "description": "Create a new marketing event in HubSpot.\n\nThis tool is used to create a new marketing event within the HubSpot platform. It should be\ncalled when a new event needs to be added to HubSpot's marketing event system.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CreateMarketingForm",
+      "description": "Create a new marketing form in HubSpot.\n\nThis tool is used to add a new form to HubSpot's marketing systems. It should be called whenever\nyou need to create a new form for collecting marketing data.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_CreateSmtpApiToken",
+      "description": "Creates a SMTP API token for transaction emails.\n\nThis tool is used to create a new SMTP API token for sending transactional emails through HubSpot's marketing service. It should be called when a new token is needed for email operations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_name": {
+            "type": "string",
+            "description": "The name of the campaign associated with the SMTP API token."
+          },
+          "create_contact_for_recipients": {
+            "type": "boolean",
+            "description": "Indicates whether a contact should be created for email recipients. Set to true to create a contact."
+          }
+        },
+        "required": [
+          "campaign_name",
+          "create_contact_for_recipients"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DeleteCampaignBudgetItem",
+      "description": "Delete a specific campaign budget item by ID.\n\nUse this tool to delete a specific budget item from a campaign using the campaignGuid and budgetId. Useful for managing or updating campaign budgets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "budget_item_id": {
+            "type": "integer",
+            "description": "Unique identifier for the budget item to be deleted."
+          },
+          "campaign_guid": {
+            "type": "string",
+            "description": "Unique identifier for the campaign to delete the budget item from."
+          }
+        },
+        "required": [
+          "budget_item_id",
+          "campaign_guid"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DeleteMarketingCampaign",
+      "description": "Delete a specified marketing campaign.\n\nUse this tool to delete a marketing campaign from the system by providing the campaign's GUID. A 204 No Content response is returned, indicating the request was processed, regardless of whether the campaign existed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_guid": {
+            "type": "string",
+            "description": "Unique identifier for the campaign, formatted as a UUID."
+          }
+        },
+        "required": [
+          "campaign_guid"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DeleteMarketingEmail",
+      "description": "Delete an existing marketing email by ID.\n\nUse this tool to remove a specific marketing email from the HubSpot system by providing its unique email ID. This is useful for managing email lists and ensuring outdated or incorrect emails are removed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_id": {
+            "type": "string",
+            "description": "The unique ID of the marketing email to be deleted."
+          }
+        },
+        "required": [
+          "email_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DeleteMarketingEvent",
+      "description": "Deletes a specified HubSpot marketing event.\n\nUse this tool to delete an existing marketing event in HubSpot by specifying the externalEventId. The event must have been created by the same app requesting the deletion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID associated with the marketing event to be deleted in the external event application."
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external event application to be deleted."
+          }
+        },
+        "required": [
+          "external_account_id",
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DeleteMarketingEvents",
+      "description": "Delete multiple marketing events by object ID.\n\nThis tool deletes specified marketing events based on their object IDs. Use it to clean up\nevents from the portal. It returns a status indicating whether all or only some events were\nsuccessfully deleted.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DeleteSmtpToken",
+      "description": "Delete an SMTP token by ID in HubSpot Marketing.\n\nUse this tool to delete a specific SMTP token from HubSpot Marketing by providing the token ID.\nThis is useful for managing and revoking access tokens when they are no longer needed or for\nsecurity reasons.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "smtp_token_id": {
+            "type": "string",
+            "description": "The unique identifier of the SMTP token to be deleted, provided during token creation."
+          }
+        },
+        "required": [
+          "smtp_token_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DisassociateCampaignAsset",
+      "description": "Disassociate an asset from a HubSpot marketing campaign.\n\nUse this tool to remove a specified asset from a marketing campaign. Supported asset types include Forms, Static lists, and External website pages.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "description": "Unique identifier for the asset to be disassociated from the campaign."
+          },
+          "asset_type": {
+            "type": "string",
+            "description": "Specify the type of asset to disassociate, limited to FORM, OBJECT_LIST, or EXTERNAL_WEB_URL."
+          },
+          "campaign_unique_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the campaign, formatted as a UUID."
+          }
+        },
+        "required": [
+          "asset_id",
+          "asset_type",
+          "campaign_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DisassociateListFromMarketingEvent",
+      "description": "Disassociate a list from a marketing event using event and list IDs.\n\nUse this tool to remove the association between a specific list and a marketing event by providing the marketing event ID and the list ID. It ensures that the list is no longer linked to the specified marketing event.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "list_identifier": {
+            "type": "string",
+            "description": "The ILS ID of the list to be disassociated from the marketing event."
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The internal ID of the marketing event in HubSpot to disassociate the list from."
+          }
+        },
+        "required": [
+          "list_identifier",
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_DisassociateMarketingEventList",
+      "description": "Disassociate a list from a HubSpot marketing event using IDs.\n\nUse this tool to disassociate a list from a specific marketing event in HubSpot by providing the external account ID, external event ID, and list ID. This action is useful when you need to update or manage your marketing event associations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID linked to the marketing event in the external application."
+          },
+          "list_id": {
+            "type": "string",
+            "description": "The ILS ID of the list to be disassociated from the marketing event."
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "ID of the marketing event in the external application to be disassociated."
+          }
+        },
+        "required": [
+          "external_account_id",
+          "list_id",
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_FetchCampaignContactIds",
+      "description": "Fetch contact IDs for a specific campaign and contact type.\n\nUse this tool to obtain the contact IDs associated with a particular marketing campaign and specified contact type in HubSpot. It is useful for analyzing campaign reach and engagement with specific contact demographics.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the campaign formatted as a UUID."
+          },
+          "contact_type_filter": {
+            "type": "string",
+            "description": "Specifies the type of metric for filtering contacts. Options: contactFirstTouch, contactLastTouch, influencedContacts."
+          },
+          "contact_fetch_limit": {
+            "type": "integer",
+            "description": "Specify the maximum number of contact IDs to retrieve, with a default of 100."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "A string cursor for pagination to start results after the given point. Example: NTI1Cg%3D%3D"
+          },
+          "report_end_date": {
+            "type": "string",
+            "description": "The end date for the report data in YYYY-MM-DD format. Defaults to the current date if not specified."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "The start date for the report data in YYYY-MM-DD format. Default is 2006-01-01."
+          }
+        },
+        "required": [
+          "campaign_identifier",
+          "contact_type_filter"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_FetchEmailStatistics",
+      "description": "Fetch aggregated email statistics in specified intervals.\n\nThis tool retrieves aggregated email statistics over specified time intervals, providing insights into email performance during each period.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_FetchEventDetails",
+      "description": "Fetch details of a marketing event by its object ID.\n\nUse this tool to retrieve detailed information about a specific marketing event by providing its object ID. This can be useful for gaining insights into the event's specifics and managing marketing activities.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "marketing_event_object_id": {
+            "type": "string",
+            "description": "The internal ID of the marketing event in HubSpot. Used to fetch specific event details."
+          }
+        },
+        "required": [
+          "marketing_event_object_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_FetchMarketingCampaignBatches",
+      "description": "Retrieve a batch of HubSpot marketing campaigns and assets.\n\n    Use this tool to read a batch of marketing campaigns from HubSpot, along with their associated\n    assets. The tool allows for processing up to 50 campaigns per request. Note that the campaigns\n    returned may not be in the order requested, and duplicate campaign IDs will be handled by\n    returning only unique entries.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires query\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "fetch_start_date": {
+            "type": "string",
+            "description": "Start date to fetch asset metrics, formatted as YYYY-MM-DD. Determines the period for asset metrics. Optional.  Only used when mode is 'execute'."
+          },
+          "end_date_for_asset_metrics": {
+            "type": "string",
+            "description": "End date to fetch asset metrics, formatted as YYYY-MM-DD. If not provided, no asset metrics will be fetched.  Only used when mode is 'execute'."
+          },
+          "requested_properties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Comma-separated list of properties to return in the response. Ignored if values are empty, resulting in an empty properties map if not specified.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_FindHubspotMarketingEvents",
+      "description": "Fetch HubSpot marketing events by externalEventId.\n\nUse this tool to retrieve marketing events from HubSpot where the externalEventId matches the given request parameter. It only returns events created by the app making the request, excluding those made by other apps.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external application (externalEventId) to search for."
+          }
+        },
+        "required": [
+          "external_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetAllMarketingEvents",
+      "description": "Retrieve all marketing events from the portal.\n\nThis tool fetches all available marketing events, including manually created ones and those generated through the application. The events are sorted by objectId.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cursor_position_after": {
+            "type": "string",
+            "description": "The cursor indicating the position of the last retrieved item for pagination purposes."
+          },
+          "response_limit": {
+            "type": "integer",
+            "description": "Sets the maximum number of marketing events to retrieve, between 10 and 100."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetCampaignAttributionMetrics",
+      "description": "Retrieve attribution metrics for a specific campaign.\n\nRetrieves key attribution metrics for a specified campaign, including sessions, new contacts, and influenced contacts. Use this tool to analyze campaign performance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_unique_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the campaign, formatted as a UUID. Required to retrieve specific campaign metrics."
+          },
+          "report_end_date": {
+            "type": "string",
+            "description": "Set the end date for the report data in YYYY-MM-DD format. Defaults to the current date if not specified."
+          },
+          "start_date_for_report": {
+            "type": "string",
+            "description": "The start date for the report data, formatted as YYYY-MM-DD. Default is 2006-01-01."
+          }
+        },
+        "required": [
+          "campaign_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetCampaignBudget",
+      "description": "Retrieve details of a specific marketing campaign budget item.\n\nThis tool is used to obtain information about a specific budget item within a marketing campaign by providing the campaign GUID and budget ID. Use this tool to access detailed budget data for analysis or reporting purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "budget_item_id": {
+            "type": "integer",
+            "description": "Unique identifier for the budget item to retrieve details."
+          },
+          "campaign_guid": {
+            "type": "string",
+            "description": "The unique identifier for the marketing campaign to access its budget details."
+          }
+        },
+        "required": [
+          "budget_item_id",
+          "campaign_guid"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetCampaignBudgetDetails",
+      "description": "Retrieve detailed budget and spend details for a campaign.\n\nThis tool retrieves detailed information regarding the budget and spending for a specific marketing campaign, including total budget, total spend, and remaining budget. It's useful for understanding financial aspects of a campaign.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_unique_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the campaign, formatted as a UUID."
+          }
+        },
+        "required": [
+          "campaign_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetCampaignDetails",
+      "description": "Retrieve details and metrics for a specific marketing campaign.\n\nUse this tool to get detailed information about a marketing campaign using its campaignGuid. It also provides information about associated assets, and if start and end dates are given, metrics for those assets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_guid": {
+            "type": "string",
+            "description": "Unique identifier for the campaign, formatted as a UUID."
+          },
+          "end_date_for_asset_metrics": {
+            "type": "string",
+            "description": "End date to fetch asset metrics, formatted as YYYY-MM-DD. If omitted, no metrics will be retrieved."
+          },
+          "metrics_start_date": {
+            "type": "string",
+            "description": "Start date for fetching asset metrics. Format as YYYY-MM-DD. Metrics are only retrieved if both start and end dates are provided."
+          },
+          "properties_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List specific properties to return in the response. Leave empty for an empty properties map."
+          }
+        },
+        "required": [
+          "campaign_guid"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetCampaignRevenueReport",
+      "description": "Fetch revenue attribution report for a specific campaign.\n\nThis tool retrieves the revenue attribution report data for a specified marketing campaign using its unique campaign GUID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_unique_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the campaign, formatted as a UUID."
+          },
+          "attribution_model": {
+            "type": "string",
+            "description": "The revenue attribution model to be used. Allowed values: LINEAR, FIRST_INTERACTION, LAST_INTERACTION, FULL_PATH, U_SHAPED, W_SHAPED, TIME_DECAY, J_SHAPED, INVERSE_J_SHAPED. Defaults to LINEAR."
+          },
+          "report_end_date": {
+            "type": "string",
+            "description": "End date for the report data in YYYY-MM-DD format. Defaults to the current date."
+          },
+          "report_start_date": {
+            "type": "string",
+            "description": "The start date for the report data in the format YYYY-MM-DD. Default is 2006-01-01."
+          }
+        },
+        "required": [
+          "campaign_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetCampaignSpendItem",
+      "description": "Retrieve details of a specific campaign spend item.\n\nUse this tool to get information about a campaign spend item by providing its spendId and campaignGuid.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_guid": {
+            "type": "string",
+            "description": "Unique identifier for the marketing campaign to retrieve the spend item from."
+          },
+          "spend_item_identifier": {
+            "type": "integer",
+            "description": "Unique identifier for the spend item in the campaign."
+          }
+        },
+        "required": [
+          "campaign_guid",
+          "spend_item_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetContactParticipationsBreakdown",
+      "description": "Retrieve a contact's event participation details by ID or email.\n\nThis tool retrieves participation details for a specific contact in marketing events using their email or internal ID. It is useful for analyzing a contact's engagement in various events.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_identifier": {
+            "type": "string",
+            "description": "The identifier of the contact, which can be either an email or an internal ID."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "Cursor for the last retrieved item to manage pagination."
+          },
+          "participation_state": {
+            "type": "string",
+            "description": "The participation state for the contact. Options: REGISTERED, CANCELLED, ATTENDED, NO_SHOW."
+          },
+          "response_size_limit": {
+            "type": "integer",
+            "description": "Specify the maximum number of participation records to return. The default is 10, and the maximum is 100."
+          }
+        },
+        "required": [
+          "contact_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetEmailAbTestVariation",
+      "description": "Retrieve the variation of an A/B test marketing email.\n\nUse this tool to get the opposite variation of a specified A/B marketing email. Ideal for determining the alternative version presented in a marketing email campaign.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the marketing email to obtain its A/B test variation."
+          }
+        },
+        "required": [
+          "email_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetEmailRevisions",
+      "description": "Retrieve all versions of a marketing email.\n\nUse this tool to get a comprehensive list of all versions of a specified marketing email, each containing the full state of that version.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_id": {
+            "type": "string",
+            "description": "The unique identifier of the marketing email to retrieve revisions for."
+          }
+        },
+        "required": [
+          "email_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetEmailStatistics",
+      "description": "Get aggregated email statistics in a specified time span.\n\nUse this tool to obtain aggregated statistics for emails sent within a specific time period. It also provides a list of all emails sent during that period.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetEventParticipationCounters",
+      "description": "Retrieve participation counters for a specific marketing event.\n\nThis tool fetches participation metrics for a marketing event using the externalAccountId and externalEventId. It should be called when you need detailed participation statistics for a specific event in HubSpot's marketing platform.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The unique identifier for the marketing event in the external application. Required to retrieve participation data."
+          },
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID associated with the marketing event in the external application."
+          }
+        },
+        "required": [
+          "event_id",
+          "external_account_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetFormById",
+      "description": "Retrieve a marketing form by its ID.\n\nUse this tool to get detailed information about a specific marketing form by providing its unique form ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific marketing form to retrieve. This ID is required to fetch the form details."
+          },
+          "return_archived_only": {
+            "type": "boolean",
+            "description": "Set to true to return only archived forms."
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingCampaigns",
+      "description": "Retrieve a page of marketing campaigns with optional filters.\n\nThis tool allows retrieval of a page of marketing campaigns based on query parameters such as name filtering, sorting, and pagination. You can also control the properties included in the response.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_name_filter": {
+            "type": "string",
+            "description": "A substring to filter campaigns by name. Returns campaigns containing this substring. Optional: returns all if not provided."
+          },
+          "max_results_limit": {
+            "type": "integer",
+            "description": "Maximum number of campaigns to return (1-100). Default is 50."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "A cursor for pagination. If provided, results start after the given cursor. Example: NTI1Cg%3D%3D"
+          },
+          "requested_properties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of properties to be included in the response. Comma-separate values are required. If any specified property is empty, it will be ignored."
+          },
+          "sort_by": {
+            "type": "string",
+            "description": "Specify the field to sort results by. Use '-' to denote descending order. Options are hs_name, createdAt, updatedAt. Default is hs_name."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingEmailDetails",
+      "description": "Retrieve details for a specific marketing email.\n\nUse this tool to get comprehensive information about a marketing email by specifying its email ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific marketing email. Required to retrieve email details."
+          }
+        },
+        "required": [
+          "email_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingEmailRevision",
+      "description": "Retrieve a specific revision of a marketing email.\n\nUse this tool to get details about a specific revision of a marketing email by providing the email and revision IDs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_id": {
+            "type": "string",
+            "description": "The unique identifier for the marketing email. This ID is required to specify which email's revision details to retrieve."
+          },
+          "email_revision_id": {
+            "type": "string",
+            "description": "The unique ID of the specific email revision to retrieve. Provide the revisionId for accessing the exact version."
+          }
+        },
+        "required": [
+          "email_id",
+          "email_revision_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingEventAssociatedLists",
+      "description": "Retrieve lists associated with a specific marketing event.\n\nCall this tool to get lists associated with a marketing event using external account and event IDs. Useful for accessing participant or attendee lists linked to specific marketing events.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID associated with the marketing event in the external application."
+          },
+          "external_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event from the external event application."
+          }
+        },
+        "required": [
+          "external_account_id",
+          "external_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingEventDetails",
+      "description": "Retrieve details of a specific marketing event.\n\nFetches details of a marketing event using its externalEventId. Only events created by the requesting app can be accessed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_account_id": {
+            "type": "string",
+            "description": "The accountId associated with this marketing event in the external event application."
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The unique identifier of the marketing event in the external application."
+          }
+        },
+        "required": [
+          "external_account_id",
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingEventLists",
+      "description": "Retrieve lists associated with a specific marketing event.\n\nThis tool fetches all lists associated with a given marketing event using the marketing event ID. It should be called when you need to obtain lists connected to a particular marketing event for analysis or reporting purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The internal ID of the marketing event in HubSpot to retrieve associated lists."
+          }
+        },
+        "required": [
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingEventParticipationBreakdown",
+      "description": "Retrieve the participation breakdown for a marketing event.\n\nThis tool fetches the participation breakdown for a specified marketing event, filtered by externalAccountId and externalEventId. It provides detailed insights on event participation metrics.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_account_id": {
+            "type": "string",
+            "description": "The ID associated with the marketing event's account in the external application."
+          },
+          "external_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external event application."
+          },
+          "contact_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the contact, such as an email or internal ID."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "The cursor indicating the position of the last retrieved item, used for pagination."
+          },
+          "participation_state_filter": {
+            "type": "string",
+            "description": "The participation state to filter results. Possible values: REGISTERED, CANCELLED, ATTENDED, NO_SHOW."
+          },
+          "response_size_limit": {
+            "type": "integer",
+            "description": "Maximum number of participations to retrieve. Default is 10, maximum is 100."
+          }
+        },
+        "required": [
+          "external_account_id",
+          "external_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingEventParticipationCounters",
+      "description": "Retrieve participation counters for a marketing event.\n\nThis tool fetches the participation statistics for a specified marketing event using its internal identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "marketing_event_id": {
+            "type": "integer",
+            "description": "The internal ID of the marketing event in HubSpot, required to fetch participation counters."
+          }
+        },
+        "required": [
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetMarketingEventParticipationsBreakdown",
+      "description": "Retrieve participations breakdown for a specific marketing event.\n\nThis tool fetches a detailed breakdown of participations for a specific marketing event identified by marketingEventId. It can be used to analyze participation metrics and insights for a given event.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "marketing_event_id": {
+            "type": "integer",
+            "description": "The internal id of the marketing event in HubSpot."
+          },
+          "contact_identifier": {
+            "type": "string",
+            "description": "The identifier of the Contact. It can be an email or internal ID."
+          },
+          "last_retrieved_position_cursor": {
+            "type": "string",
+            "description": "The cursor indicating the position of the last retrieved item for pagination."
+          },
+          "participation_state": {
+            "type": "string",
+            "description": "The participation state filter, which can be REGISTERED, CANCELLED, ATTENDED, or NO_SHOW."
+          },
+          "response_size_limit": {
+            "type": "integer",
+            "description": "Set the maximum number of records to return. Default is 10, maximum is 100."
+          }
+        },
+        "required": [
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_GetSmtpTokenById",
+      "description": "Retrieve details of an SMTP token using its ID.\n\nThis tool is used to query a specific SMTP token by its ID within the HubSpot Marketing platform.\nCall this tool when you need to access detailed information about a particular SMTP transactional token.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "smtp_token_id": {
+            "type": "string",
+            "description": "The unique identifier of the SMTP token to be queried."
+          }
+        },
+        "required": [
+          "smtp_token_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_HubspotMarketingEmailFilter",
+      "description": "Retrieve and filter HubSpot marketing emails.\n\nUse this tool to retrieve and filter marketing emails from HubSpot. It allows you to apply various filters to find specific sets of emails based on your criteria.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_LinkListToEvent",
+      "description": "Associates a marketing list with an event in HubSpot.\n\nThis tool associates a list with a marketing event using the external account ID, external event ID, and ILS list ID. It should be called when you need to link a specific list to a marketing event for tracking or organizational purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID associated with the marketing event in the external event application."
+          },
+          "external_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external event application. Used to specify which event to associate with the list."
+          },
+          "ils_list_id": {
+            "type": "string",
+            "description": "The ILS ID of the list to associate with the marketing event."
+          }
+        },
+        "required": [
+          "external_account_id",
+          "external_event_id",
+          "ils_list_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_ListCampaignAssets",
+      "description": "Retrieve all assets of a specified type for a campaign.\n\nThis tool lists all assets of a particular type within a specified marketing campaign. It can also fetch asset metrics if start and end dates are provided, allowing for detailed analysis of campaign performance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "asset_type": {
+            "type": "string",
+            "description": "The type of asset to fetch for the campaign, e.g., 'email', 'webpage'."
+          },
+          "campaign_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the campaign in UUID format."
+          },
+          "end_date_for_asset_metrics": {
+            "type": "string",
+            "description": "End date to fetch asset metrics, formatted as YYYY-MM-DD. Used for fetching metrics of assets within a specified period. Optional parameter."
+          },
+          "maximum_results_limit": {
+            "type": "string",
+            "description": "The maximum number of asset results to return. Default is 10."
+          },
+          "metrics_start_date": {
+            "type": "string",
+            "description": "Start date to fetch asset metrics, formatted as YYYY-MM-DD. Used to fetch metrics for a specified period. If not provided, no metrics will be fetched."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "A cursor for pagination. If provided, results start after this cursor. Example: NTI1Cg%3D%3D"
+          }
+        },
+        "required": [
+          "asset_type",
+          "campaign_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_ListHubspotForms",
+      "description": "Retrieve a list of HubSpot marketing forms.\n\nCall this tool to obtain a list of marketing forms from HubSpot. It applies search filters if provided, otherwise returns the first 20 forms by default.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "included_form_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of form types to include in results, e.g., 'hubspot', 'workflow', etc."
+          },
+          "paging_cursor_token": {
+            "type": "string",
+            "description": "The token indicating the cursor position for paginated results. Use `paging.next.after` from the previous response to fetch more results."
+          },
+          "results_per_page": {
+            "type": "integer",
+            "description": "Specify the maximum number of forms to retrieve per page."
+          },
+          "return_only_archived_forms": {
+            "type": "boolean",
+            "description": "Set to true to return only archived forms in the results."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_MarkMarketingEventCompleted",
+      "description": "Mark a marketing event as completed in HubSpot.\n\nUse this tool to mark a marketing event as completed in HubSpot, identified by its externalEventId. This confirms that the specified event has been finalized.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_end_datetime": {
+            "type": "string",
+            "description": "The date and time when the marketing event ended. Expected in ISO 8601 format."
+          },
+          "event_start_date_time": {
+            "type": "string",
+            "description": "The start date and time of the marketing event, formatted as an ISO 8601 string."
+          },
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID associated with the marketing event in the external application."
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The unique ID of the marketing event in the external event application."
+          }
+        },
+        "required": [
+          "event_end_datetime",
+          "event_start_date_time",
+          "external_account_id",
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_ModifyEventInformation",
+      "description": "Update details of a specific marketing event.\n\n    Use this tool to update the details of an existing marketing event by providing the object's ID.\n    It confirms whether the update was successful.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "event_internal_id": {
+            "type": "string",
+            "description": "The internal ID of the marketing event in HubSpot to be updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_PublishHubspotEmail",
+      "description": "Publish a HubSpot marketing email.\n\nUse this tool to publish a marketing email in HubSpot by specifying the email ID. This should be called when you need to make an email live as part of a marketing campaign.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hubspot_email_id": {
+            "type": "string",
+            "description": "The unique identifier for the HubSpot marketing email to publish."
+          }
+        },
+        "required": [
+          "hubspot_email_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_QuerySmtpTokens",
+      "description": "Retrieve SMTP API tokens by campaign name or emailCampaignId.\n\nUse this tool to query multiple SMTP API tokens associated with a campaign by its name, or to retrieve a single token using an emailCampaignId. This is useful for managing email campaigns and accessing specific token information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_name": {
+            "type": "string",
+            "description": "Name of the campaign tied to the SMTP API token to query tokens."
+          },
+          "email_campaign_id": {
+            "type": "string",
+            "description": "Identifier assigned to the campaign provided during the token creation. Used to retrieve a specific SMTP API token."
+          },
+          "maximum_tokens_to_return": {
+            "type": "integer",
+            "description": "Specify the maximum number of SMTP API tokens to return in the response."
+          },
+          "result_pagination_start": {
+            "type": "string",
+            "description": "Specify a starting point for retrieving the next set of results. Use this for paginating through results."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RecordEventAttendance",
+      "description": "Record participation of HubSpot contacts in a marketing event.\n\n    Use this tool to record the attendance of multiple HubSpot contacts at a marketing event using\n    their HubSpot contact IDs. This also adds a timeline event to each contact's record. The tool is\n    applicable for the \"attend\" state with optional properties like \"joinedAt\" and \"leftAt\".\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The internal ID of the marketing event in HubSpot for which attendance is being recorded.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "attendance_state": {
+            "type": "string",
+            "description": "Specifies the attendance state of the contact: 'register', 'attend', or 'cancel'.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RecordEventParticipationHubspot",
+      "description": "Record participation of contacts in a HubSpot marketing event.\n\n    Use this tool to record the attendance of HubSpot contacts in a marketing event using their\n    email addresses. It can automatically create contacts if they do not exist and adds a timeline\n    event for them. This is particularly useful for logging who attended or participated in specific\n    marketing events.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "external_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external event application.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "subscriber_state": {
+            "type": "string",
+            "description": "The new subscriber state for HubSpot contacts in the specified event. Options: 'register', 'attend', 'cancel'.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID linked to the marketing event in the external event application.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RecordHubspotSubscriberState",
+      "description": "Record subscriber state for HubSpot contacts and events.\n\n    Record a subscriber state between multiple HubSpot contacts and a marketing event using HubSpot\n    contact IDs. Note: Contacts must already exist in HubSpot.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID associated with this marketing event in the external event application.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "event_id_in_external_app": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external application.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "subscriber_state": {
+            "type": "string",
+            "description": "The new subscriber state for the HubSpot contacts and the specified marketing event, such as 'register', 'attend', or 'cancel'.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RecordMarketingEventAttendance",
+      "description": "Record participation of HubSpot contacts in a Marketing Event.\n\n    Use this tool to mark multiple HubSpot contacts as having participated in a specific marketing\n    event. It is useful for updating contact records and timelines when contacts attend an event.\n    The tool supports additional properties like 'joinedAt' and 'leftAt' for the 'attend' state.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "external_event_id": {
+            "type": "string",
+            "description": "The identifier for the marketing event in the external event application.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "new_subscriber_state": {
+            "type": "string",
+            "description": "Specifies the new state of the contact in relation to the marketing event, such as 'register', 'attend', or 'cancel'.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "external_account_id": {
+            "type": "string",
+            "description": "The ID identifying the account associated with the marketing event in the external application.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RecordSubscriberState",
+      "description": "Record a subscriber's state for a marketing event using email.\n\n    This tool records the subscriber state of a HubSpot contact in relation to a specific marketing\n    event using the contact's email. Note: the contact must already exist in HubSpot.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID linked to the marketing event in the external application, required for identifying events.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The unique identifier for the marketing event in the external application. Required to record subscriber state.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "subscriber_state": {
+            "type": "string",
+            "description": "The new subscriber state for a HubSpot contact in the specified marketing event. Options include 'register', 'attend', or 'cancel'.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RegisterEventParticipation",
+      "description": "Logs event participation for contacts using email addresses.\n\n    Records participation of HubSpot contacts in a marketing event using emails. Automatically\n    creates non-existing contacts and logs the event on their timeline. Applicable for 'attend'\n    state, with optional 'joinedAt' and 'leftAt' properties.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The internal ID of the marketing event in HubSpot. It is required to log participation for contacts.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "attendance_state": {
+            "type": "string",
+            "description": "The attendance state for the contact in the event. Options: 'register', 'attend', or 'cancel'.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RemoveCampaignSpendItem",
+      "description": "Deletes a specific campaign spend item by ID.\n\nUse this tool to delete a specific spend item from a marketing campaign using its ID. This is useful for managing and updating campaign expenses in HubSpot Marketing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the specific marketing campaign."
+          },
+          "spend_item_id": {
+            "type": "integer",
+            "description": "Unique identifier for the specific spend item to be deleted from the campaign."
+          }
+        },
+        "required": [
+          "campaign_identifier",
+          "spend_item_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RemoveMarketingEvent",
+      "description": "Deletes a specified marketing event by objectId.\n\nUse this tool to delete an existing marketing event in HubSpot Marketing using its objectId. Call this tool when you need to remove a marketing event from the system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "marketing_event_id": {
+            "type": "string",
+            "description": "The internal ID of the marketing event to be deleted in HubSpot."
+          }
+        },
+        "required": [
+          "marketing_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RemoveMarketingEvents",
+      "description": "Delete multiple HubSpot marketing events by specific IDs.\n\nThis tool deletes multiple HubSpot marketing events based on provided external account, event,\nand app IDs. It is used to remove events created by the calling app, ensuring events from other\napps remain unaffected.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_ResetEmailDraftToLive",
+      "description": "Reset an email draft to match the live version.\n\nUse this tool to reset an email draft to a copy of its currently live version in HubSpot Marketing. This is useful when you want to discard changes made to a draft and revert to the original published version.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_id": {
+            "type": "string",
+            "description": "The unique identifier for the email draft to be reset. This is a string value used to specify which draft to revert."
+          }
+        },
+        "required": [
+          "email_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_ResetPasswordForToken",
+      "description": "Resets the password for a specified token.\n\nThis tool allows you to create a new password for a specified token, invalidating the old password. Use it when you need to reset the password associated with a specific SMTP token in HubSpot's marketing system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "token_identifier": {
+            "type": "string",
+            "description": "The unique string identifier for the token, used to reset its password."
+          }
+        },
+        "required": [
+          "token_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RestoreEmailRevision",
+      "description": "Restore a previous revision of a marketing email.\n\nUse this tool to revert a marketing email to a specified previous revision. The current version is archived, and the restored revision is assigned a new version number.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_id": {
+            "type": "string",
+            "description": "The unique identifier for the marketing email you want to restore. This ID is required to specify which email's revision needs restoration."
+          },
+          "revision_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific revision of the email to be restored."
+          }
+        },
+        "required": [
+          "email_id",
+          "revision_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RestoreEmailRevisionToDraft",
+      "description": "Restore a previous email revision to draft state.\n\nUse this tool to revert a marketing email back to a previous revision, setting it to DRAFT. This will overwrite any current content in the draft for that email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the marketing email whose revision is to be restored to draft. This should match the specific email ID format used by HubSpot."
+          },
+          "revision_id": {
+            "type": "string",
+            "description": "The unique identifier of the email revision to be restored to draft state."
+          }
+        },
+        "required": [
+          "email_identifier",
+          "revision_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_RetrieveEmailDraft",
+      "description": "Retrieve the draft version of a specified email.\n\nThis tool retrieves the draft version of a specified email by its ID from HubSpot Marketing. If no draft exists, the published version is returned instead. It should be used when you need to access the current draft or latest version of an email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_id": {
+            "type": "string",
+            "description": "The unique identifier of the email to retrieve the draft for. This ID is used to specify which email's draft or published version should be accessed."
+          }
+        },
+        "required": [
+          "email_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_SearchMarketingEventsByExternalId",
+      "description": "Search for marketing events by external ID.\n\nThis tool retrieves all marketing events whose externalEventId matches the provided value. It returns object IDs and additional details for each matching event. Useful for finding all marketing events linked to a specific external ID after creation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "external_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external event application used to search for matching events."
+          }
+        },
+        "required": [
+          "external_event_id"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_SendMarketingEmail",
+      "description": "Send a template email to a specific recipient.\n\nThis tool sends a marketing email using a predefined template to a specified recipient via\nHubSpot. It's useful for automating email campaigns and reaching target audiences efficiently.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_SendTransactionalEmail",
+      "description": "Send a transactional email asynchronously.\n\nUse this tool to send a transactional email asynchronously and obtain the status of the email\nsend with a statusId, which can be queried further using the Email Send Status API.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UnpublishMarketingEmail",
+      "description": "Unpublish a HubSpot marketing email.\n\nThis tool is used to unpublish a specific email in HubSpot Marketing. It should be called when you want to deactivate or withdraw an email from being publicly available.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the email you wish to unpublish in HubSpot Marketing."
+          }
+        },
+        "required": [
+          "email_identifier"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateCampaignBatch",
+      "description": "Update a batch of marketing campaigns efficiently.\n\nUse this tool to update multiple marketing campaigns in a single request. The tool handles up to\n50 campaigns per request, and can reset property values when an empty string is provided.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateCampaignBudget",
+      "description": "Update a specific campaign budget item by ID.\n\nUse this tool to update a particular budget item in a marketing campaign by providing the campaign GUID and the budget ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "budget_amount": {
+            "type": "number",
+            "description": "The amount to set for the budget item. This is a numerical value representing the budget in the specified currency."
+          },
+          "budget_id": {
+            "type": "integer",
+            "description": "Unique identifier for the budget item to be updated."
+          },
+          "budget_item_name": {
+            "type": "string",
+            "description": "The new name for the budget item. It should be a descriptive label that clearly identifies the budget item within the campaign."
+          },
+          "campaign_guid": {
+            "type": "string",
+            "description": "A unique identifier for the campaign. Use this to specify which campaign's budget item to update."
+          },
+          "priority_order": {
+            "type": "integer",
+            "description": "Specify the order in which the budget item appears. Accepted values are integers."
+          },
+          "budget_item_description": {
+            "type": "string",
+            "description": "A string to describe the budget item. Provide a brief explanation of what this budget is for."
+          }
+        },
+        "required": [
+          "budget_amount",
+          "budget_id",
+          "budget_item_name",
+          "campaign_guid",
+          "priority_order"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateCampaignProperties",
+      "description": "Update properties of a HubSpot marketing campaign.\n\n    Use this tool to perform a partial update of a marketing campaign in HubSpot by providing the\n    campaignGuid and the new property values. Note that only existing, mutable properties can be\n    updated; read-only and non-existent properties will cause an error. Passing an empty string will\n    reset a property's value.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "campaign_uuid": {
+            "type": "string",
+            "description": "Unique identifier for the campaign, formatted as a UUID.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateCampaignSpend",
+      "description": "Update a specific campaign spend item by ID.\n\nUse this tool to modify the details of a particular spend item in a marketing campaign by providing the campaign and spend identifiers.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_guid": {
+            "type": "string",
+            "description": "Unique identifier for the campaign."
+          },
+          "spend_amount": {
+            "type": "number",
+            "description": "The new amount value for the campaign spend. Specify this as a number representing the monetary value."
+          },
+          "spend_identifier": {
+            "type": "integer",
+            "description": "Unique identifier for the spend item in the campaign to be updated."
+          },
+          "spend_item_name": {
+            "type": "string",
+            "description": "The new name for the campaign spend item. This should be a descriptive string defining the spend item."
+          },
+          "spend_order": {
+            "type": "integer",
+            "description": "The order or sequence number of the spend item within the campaign. It determines the priority or arrangement of the spend items."
+          },
+          "spend_item_description": {
+            "type": "string",
+            "description": "Details or notes about the campaign spend item."
+          }
+        },
+        "required": [
+          "campaign_guid",
+          "spend_amount",
+          "spend_identifier",
+          "spend_item_name",
+          "spend_order"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateEmailDraft",
+      "description": "Create or update the draft version of a marketing email.\n\n    This tool creates or updates the draft version of a marketing email. If no draft exists, it\n    creates a draft from the current live email and applies changes. Use this tool to modify email\n    drafts before finalizing them.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "email_id": {
+            "type": "string",
+            "description": "The unique identifier of the marketing email to update or create a draft for. This is required to specify which email draft you are modifying.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateHubspotForm",
+      "description": "Update all fields of a HubSpot form.\n\n    Use this tool to update every field in a specified HubSpot form by replacing the current form\n    definition.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "hubspot_form_id": {
+            "type": "string",
+            "description": "The unique identifier for the HubSpot form to update. This ID specifies which form's fields will be replaced.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateHubspotMarketingForm",
+      "description": "Update components of a HubSpot marketing form.\n\n    Use this tool to modify specific components of an existing marketing form in HubSpot by\n    providing the form ID. Ideal for updating form details without creating a new form.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "The unique identifier for the form to update. Must be provided to specify which form's components to update.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateMarketingEmailProperties",
+      "description": "Change properties of a marketing email.\n\n    Use this tool to update properties of an existing marketing email by specifying the email ID. It\n    helps in modifying content or settings of your marketing campaigns.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "email_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the marketing email to be updated. Required to specify which email's properties are being changed.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateMarketingEventDetails",
+      "description": "Update details of an existing marketing event.\n\n    Use this tool to update the details of an existing marketing event identified by its external\n    event ID. It is applicable only for events created by the same app.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "external_account_id": {
+            "type": "string",
+            "description": "The account ID associated with this marketing event in the external event application.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "external_event_id": {
+            "type": "string",
+            "description": "The unique identifier of the marketing event in the external event application.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpdateMarketingEventsBatch",
+      "description": "Update multiple marketing events by objectId.\n\nThis tool updates multiple marketing events in the HubSpot portal based on their objectId, if\nthey exist. It should be called when you need to batch update event details efficiently.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpsertMarketingEvent",
+      "description": "Upsert a marketing event in HubSpot.\n\n    Upserts a marketing event using the provided external event ID. If an event with that ID exists,\n    it updates the event; otherwise, it creates a new one.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path\n    parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "external_event_id": {
+            "type": "string",
+            "description": "The ID of the marketing event in the external application. Used to upsert the event in HubSpot.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMarketingApi_UpsertMarketingEvents",
+      "description": "Upsert multiple marketing events in HubSpot.\n\nUpserts multiple marketing events. Updates existing events with the same ID or creates new ones\nif they don't exist. Only events created by the same app can be updated.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

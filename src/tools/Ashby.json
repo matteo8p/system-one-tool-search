@@ -1,0 +1,234 @@
+{
+  "app": "Ashby",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "Ashby_ArchiveApplication",
+      "description": "Archive (reject) an application, recording why.\n\nThis is how Ashby rejects a candidate for a job: the application moves to its\ninterview plan's archived stage with an archive reason. Resolves the reason name\nto the organization's configured reason id for you — an unknown name errors with\nthe available reasons, and an ambiguous one errors rather than guessing. Does NOT\nemail the candidate. The application's data is preserved, and it can later be\nmoved back to an active stage to un-archive it — though anything the rejection\nalready triggered (notifications, a status visible to humans) is not undone.\nRequires the Candidates write, Interviews read, and hiring-process-metadata read\npermissions on the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "description": "The id of the application to archive (reject)."
+          },
+          "reason": {
+            "type": "string",
+            "description": "The NAME of the archive reason to record, e.g. 'Candidate withdrew' or 'Not enough experience'. Resolved to the organization's configured reason id for you; if it doesn't match, the error lists the available reasons."
+          }
+        },
+        "required": [
+          "application_id",
+          "reason"
+        ]
+      }
+    },
+    {
+      "name": "Ashby_CreateCandidateNote",
+      "description": "Add a plain-text note to a candidate (e.g. an agent handoff or summary).\n\nCreates a new note each time it runs. Requires the Candidates write permission\non the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "description": "The id of the candidate to add the note to."
+          },
+          "note": {
+            "type": "string",
+            "description": "The note text to add. Sent as plain text; do not pass HTML markup."
+          },
+          "send_notifications": {
+            "type": "boolean",
+            "description": "Whether users subscribed to the candidate are notified of the note. Defaults to False."
+          }
+        },
+        "required": [
+          "candidate_id",
+          "note"
+        ]
+      }
+    },
+    {
+      "name": "Ashby_GetCandidate",
+      "description": "Get a candidate's profile and the ids of their applications.\n\nUse the returned application ids with feedback or application tools; the Ashby\nAPI does not list a candidate's applications directly. Requires the Candidates\nread permission on the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "description": "The id of the candidate to fetch."
+          }
+        },
+        "required": [
+          "candidate_id"
+        ]
+      }
+    },
+    {
+      "name": "Ashby_GetCandidateDebrief",
+      "description": "Gather everything about a candidate for a debrief in one call.\n\nPulls the candidate's profile, the notes on file, and the interview feedback and\nscorecards across each of their applications, then returns them together — you do\nnot chain the candidate, note, and feedback reads yourself. Feedback covers up to\nthe candidate's first applications when there are many; an application whose\nfeedback can't be read is counted in `feedback_failed` rather than failing the\nwhole call. Requires the Candidates read permission on the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "description": "The id of the candidate to gather a debrief for."
+          }
+        },
+        "required": [
+          "candidate_id"
+        ]
+      }
+    },
+    {
+      "name": "Ashby_ListApplicationFeedback",
+      "description": "Read the feedback and interview scorecards submitted on an application.\n\nUseful for synthesizing what reviewers said about a candidate before a debrief.\nRequires the Candidates read permission on the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "description": "The id of the application whose feedback and interview scorecards to read."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a previous call's next_cursor. Defaults to the first page."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of feedback items to return on this page (1-100). Defaults to 50."
+          }
+        },
+        "required": [
+          "application_id"
+        ]
+      }
+    },
+    {
+      "name": "Ashby_ListApplications",
+      "description": "List the organization's applications, optionally filtered by job and/or status.\n\nThe Ashby API does not filter applications by candidate; to find a specific\ncandidate's applications, read the candidate first and use its application ids.\nRequires the Candidates read permission on the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Return only applications to this job. Defaults to all jobs."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Active",
+              "Hired",
+              "Archived",
+              "Lead"
+            ],
+            "description": "Return only applications in this status. Defaults to any status."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a previous call's next_cursor. Defaults to the first page."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of applications to return on this page (1-100). Defaults to 50."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Ashby_ListCandidateNotes",
+      "description": "Read the notes recorded on a candidate, paginated via the cursor.\n\nRequires the Candidates read permission on the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "description": "The id of the candidate whose notes to read."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a previous call's next_cursor. Defaults to the first page."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of notes to return on this page (1-100). Defaults to 50."
+          }
+        },
+        "required": [
+          "candidate_id"
+        ]
+      }
+    },
+    {
+      "name": "Ashby_ListJobs",
+      "description": "List the organization's jobs (roles), optionally filtered by status.\n\nA job is the role record; headcount slots (\"openings\") are a separate concept\nnot exposed here. Requires the Jobs read permission on the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "Closed",
+                "Archived",
+                "Draft"
+              ]
+            },
+            "description": "Filter to jobs with these statuses. Defaults to every status."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a previous call's next_cursor. Defaults to the first page."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of jobs to return on this page (1-100). Defaults to 50."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Ashby_SearchCandidates",
+      "description": "Search the organization's candidates by name and/or email.\n\nIntended for narrowing to a small set of known candidates (e.g. re-engaging a\npast applicant). Returns at most 100 matches; provide at least one of name or\nemail, each at least 3 characters. Requires the Candidates read permission on\nthe API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Full or partial candidate name to match. Combined with email using AND when both are given. Defaults to searching by email only."
+          },
+          "email": {
+            "type": "string",
+            "description": "Candidate email address to match. Combined with name using AND when both are given. Defaults to searching by name only."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Ashby_TransitionApplication",
+      "description": "Move an application to a named interview stage, in either direction.\n\nResolves the stage name to its id inside the application's own interview plan,\nthen moves the application — you do not look up stage ids yourself. Works to\nadvance or to move a candidate back; if the name does not match, the error lists\nthe plan's available stage names, and an ambiguous name (two stages share it)\nerrors rather than guessing. Records a transition each time it runs. It cannot\nmove an application into an archived/rejected stage (Ashby requires an archive\nreason this tool does not collect). Requires the Candidates write and Interviews\nread permissions on the API key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "description": "The id of the application to move."
+          },
+          "to_stage": {
+            "type": "string",
+            "description": "The NAME of the destination interview stage, e.g. 'Onsite'. Resolved to the stage id for you within the application's interview plan."
+          }
+        },
+        "required": [
+          "application_id",
+          "to_stage"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "app": "CursorAgents",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "CursorAgents_ArchiveAgent",
+      "description": "Archive a cloud agent so it stops accepting new runs (reversible).\n\nThe archive is committed once accepted; if the follow-up read of the agent\nfails, the result carries only the agent id with an empty status, and reading\nthe agent again returns the refreshed state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_CancelRun",
+      "description": "Cancel an active run; cancelling an already-terminal run returns an error.\n\nCancellation is accepted asynchronously: the returned status reflects the run's\nstate at the moment of the call and may still be non-terminal even though the\ncancel was accepted. Poll the run afterward to confirm it settles to CANCELLED;\ndo not treat a non-terminal status here as a failed cancel. If the post-cancel\nread of the run fails, the result carries an empty status instead of an error.\nUpstream failures carry a stable bracketed code before the message when Cursor\nsupplies one (an open set; the most common here is ``[run_not_cancellable]``,\nreturned when the run is already terminal).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "The active run identifier to cancel."
+          }
+        },
+        "required": [
+          "agent_id",
+          "run_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_DeleteAgent",
+      "description": "Permanently delete a cloud agent. This cannot be undone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_GenerateArtifactUrl",
+      "description": "Get a time-limited download link for one uploaded artifact file.\n\nArtifacts are Cursor \"background composer\" uploads, not an agent's code changes;\nfor code output read the run's branch and PR instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          },
+          "path": {
+            "type": "string",
+            "description": "The artifact's path, as returned when listing artifacts."
+          }
+        },
+        "required": [
+          "agent_id",
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_GetAgent",
+      "description": "Get a cloud agent's configuration and latest run pointer.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_GetAgentUsage",
+      "description": "Get token usage for an agent, summed and broken down per run.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Scope usage to a single run. Defaults to an empty string, which totals usage across all of the agent's runs."
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_GetRun",
+      "description": "Get a run's current status, and its result, branches, and PR once terminal.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "The run identifier to read."
+          }
+        },
+        "required": [
+          "agent_id",
+          "run_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_ListAgents",
+      "description": "List your cloud agents, newest first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_archived": {
+            "type": "boolean",
+            "description": "Include archived agents in the results. Defaults to true."
+          },
+          "pr_url": {
+            "type": "string",
+            "description": "Only return agents associated with this pull request url. Defaults to an empty string, which applies no filter."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum agents to return (1-100; values outside the range are clamped). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a previous call. Defaults to an empty string, which returns the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "CursorAgents_ListArtifacts",
+      "description": "List the artifact files a cloud agent explicitly uploaded.\n\nArtifacts are Cursor \"background composer\" uploads. Code an agent writes to a repo\nlands on the run's branch and PR (see the run's ``branches``), not here, so this is\nempty for typical fix-a-repo / open-a-PR tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_ListModels",
+      "description": "List the LLM models available to launch a cloud agent with.\n\nReturns the model ids (e.g. Claude, GPT, and Gemini family models) accepted\nby the launch tool's model parameter, with display names and aliases.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "CursorAgents_ListRepositories",
+      "description": "List every GitHub repository Cursor can reach, as repository urls.\n\nThe upstream returns the full set in one response, so this is always the\ncomplete list and never a partial page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "CursorAgents_ListRuns",
+      "description": "List an agent's runs, newest first.\n\nListing omits each run's final result text; read an individual run to get it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum runs to return (1-100; values outside the range are clamped). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a previous call. Defaults to an empty string, which returns the first page."
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_RestoreAgent",
+      "description": "Restore an archived cloud agent to active.\n\nThe restore is committed once accepted; if the follow-up read of the agent\nfails, the result carries only the agent id with an empty status, and reading\nthe agent again returns the refreshed state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>)."
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_StartAgent",
+      "description": "Launch a Cursor cloud agent on a repository or named environment.\n\nThis single call starts the agent and its first run; follow it to completion\nwith the run tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The coding task for the agent, in natural language."
+          },
+          "repository_url": {
+            "type": "string",
+            "description": "GitHub repository the agent works on (https://github.com/org/repo; the schemeless github.com/org/repo form that repository listings return is also accepted). Defaults to an empty string; leave it empty when launching into a named environment, which already pins its repository."
+          },
+          "starting_ref": {
+            "type": "string",
+            "description": "Branch, tag, or commit to start from. Only valid with a repository url; a named environment pins its own repository and ref. Defaults to an empty string, which starts from the repository default branch."
+          },
+          "environment": {
+            "type": "string",
+            "description": "Named cloud environment to run in. Cannot be combined with a repository url. Defaults to an empty string, which runs on the given repository."
+          },
+          "model": {
+            "type": "string",
+            "description": "Model id to use. Defaults to an empty string, which uses the account default model."
+          },
+          "mcp_servers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "headers": {
+                  "type": "object"
+                },
+                "command": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "env": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "MCP servers to pre-wire into the agent. Each item is an object with fields: name (str, required); type (str: \"http\", \"sse\", or \"stdio\"); url (str, for http/sse servers); headers (object of str to str, optional, for http/sse servers); command (str, for stdio servers, run inside the agent VM); args (list of str, optional, for stdio servers); env (object of str to str, optional, for stdio servers). Defaults to no MCP servers."
+          },
+          "env_vars": {
+            "type": "object",
+            "description": "Environment variables injected into the agent shell, as name/value pairs. At most 50 entries; names cannot start with CURSOR_. Defaults to no variables."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "plan"
+            ],
+            "description": "Whether the agent edits code or only produces a plan. Defaults to AGENT."
+          },
+          "auto_create_pr": {
+            "type": "boolean",
+            "description": "Open a pull request with the agent's changes when it finishes. Defaults to false."
+          },
+          "work_on_current_branch": {
+            "type": "boolean",
+            "description": "Commit to the starting branch instead of a new branch. Defaults to false."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name for the agent (max 100 characters). Defaults to an empty string, which lets Cursor auto-name it."
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_StartRun",
+      "description": "Send a follow-up prompt to an existing agent, starting a new run.\n\nAn agent runs one turn at a time. Upstream failures carry a stable bracketed\ncode before the message when Cursor supplies one (an open set; the most\ncommon here is ``[agent_busy]``). If this returns ``[agent_busy]``, the agent\nalready has an active run: poll that run until is_terminal, then resend the\nfollow-up.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent identifier (bc-<uuid>) to steer."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Follow-up instructions for the agent, in natural language."
+          },
+          "mcp_servers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "headers": {
+                  "type": "object"
+                },
+                "command": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "env": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "MCP servers scoped to this run only. Each item is an object with fields: name (str, required); type (str: \"http\", \"sse\", or \"stdio\"); url (str, for http/sse servers); headers (object of str to str, optional, for http/sse servers); command (str, for stdio servers, run inside the agent VM); args (list of str, optional, for stdio servers); env (object of str to str, optional, for stdio servers). Defaults to no MCP servers."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "plan"
+            ],
+            "description": "Whether the agent edits code or only produces a plan. Defaults to AGENT."
+          }
+        },
+        "required": [
+          "agent_id",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "CursorAgents_WhoAmI",
+      "description": "Return the Cursor account the API key authenticates as.\n\nCall this first in a session to confirm which account you are acting on\nbefore launching or managing any cloud agents.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

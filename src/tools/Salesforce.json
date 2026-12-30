@@ -1,0 +1,690 @@
+{
+  "app": "Salesforce",
+  "version": "2.5.0",
+  "tools": [
+    {
+      "name": "Salesforce_ConvertLead",
+      "description": "Convert a lead into a Contact (and optionally Account + Opportunity).\n\nThis is the canonical lead-to-deal transition in Salesforce. The lead record\nis marked as converted and new Contact/Account/Opportunity records are created.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "description": "The Salesforce ID of the lead to convert."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Existing Account ID to link the converted lead to. Defaults to a new Account created from the lead's Company."
+          },
+          "opportunity_name": {
+            "type": "string",
+            "description": "Name for the new opportunity created during conversion. Defaults to the lead's company name."
+          },
+          "converted_status": {
+            "type": "string",
+            "description": "The lead status to set upon conversion. Defaults to the first converted status configured in the org."
+          },
+          "skip_opportunity": {
+            "type": "boolean",
+            "description": "If true, no opportunity is created during conversion. Defaults to False."
+          }
+        },
+        "required": [
+          "lead_id"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_CreateContact",
+      "description": "Create a contact in Salesforce.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "The ID of the account to create the contact for."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "The last name of the contact."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "The first name of the contact. Defaults to no first name."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email of the contact. Defaults to no email."
+          },
+          "phone": {
+            "type": "string",
+            "description": "The phone number of the contact. Defaults to no phone number."
+          },
+          "mobile_phone": {
+            "type": "string",
+            "description": "The mobile phone number of the contact. Defaults to no mobile phone number."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the contact. E.g. 'CEO', 'Sales Director', 'CTO', etc. Defaults to no title."
+          },
+          "department": {
+            "type": "string",
+            "description": "The department of the contact. E.g. 'Marketing', 'Sales', 'IT', etc. Defaults to no department."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the contact. Defaults to no description."
+          }
+        },
+        "required": [
+          "account_id",
+          "last_name"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_CreateLead",
+      "description": "Create a new lead in Salesforce.\n\nUse this when someone is a potential customer but isn't yet associated with\nan existing account. For someone at an existing account, create a contact instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "last_name": {
+            "type": "string",
+            "description": "The last name of the lead."
+          },
+          "company": {
+            "type": "string",
+            "description": "The company the lead works for."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "The first name of the lead. Defaults to no first name."
+          },
+          "email": {
+            "type": "string",
+            "description": "The lead's email address. Defaults to no email."
+          },
+          "phone": {
+            "type": "string",
+            "description": "The lead's phone number. Defaults to no phone number."
+          },
+          "title": {
+            "type": "string",
+            "description": "The lead's job title. Defaults to no title."
+          },
+          "status": {
+            "type": "string",
+            "description": "Initial lead status. Must match the org's configured values. Defaults to the org's default status if not provided."
+          },
+          "lead_source": {
+            "type": "string",
+            "description": "How this lead originated. Must match the org's configured lead source values. Defaults to no lead source."
+          },
+          "industry": {
+            "type": "string",
+            "description": "The lead's industry. Defaults to no industry."
+          },
+          "description": {
+            "type": "string",
+            "description": "Notes about the lead. Defaults to no notes."
+          },
+          "website": {
+            "type": "string",
+            "description": "The lead's company website. Defaults to no website."
+          }
+        },
+        "required": [
+          "last_name",
+          "company"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_CreateOpportunity",
+      "description": "Create a new opportunity (deal) in Salesforce.\n\nRequires an account, name, stage, and close date. Validates stage, lead source,\nand type against the org's configured picklist values.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "The Salesforce ID of the Account to associate with."
+          },
+          "name": {
+            "type": "string",
+            "description": "A descriptive name for the opportunity."
+          },
+          "stage": {
+            "type": "string",
+            "description": "The initial pipeline stage. Must match one of the org's configured stage names."
+          },
+          "close_date": {
+            "type": "string",
+            "description": "Expected close date in ISO format (YYYY-MM-DD)."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Deal amount in the org's default currency. Defaults to no amount."
+          },
+          "description": {
+            "type": "string",
+            "description": "Free-text description or notes about the deal. Defaults to no description."
+          },
+          "next_step": {
+            "type": "string",
+            "description": "The immediate next action to advance this deal. Defaults to no next step."
+          },
+          "lead_source": {
+            "type": "string",
+            "description": "How this opportunity originated. Must match the org's configured lead source values. Defaults to no lead source."
+          },
+          "opportunity_type": {
+            "type": "string",
+            "description": "The opportunity type. Must match the org's configured opportunity type values. Defaults to no type."
+          }
+        },
+        "required": [
+          "account_id",
+          "name",
+          "stage",
+          "close_date"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_CreateTask",
+      "description": "Create a task (follow-up, reminder, to-do) in Salesforce.\n\nUse this for future actions like reminders, follow-ups, or to-do items.\nTo record a phone call that already happened, log it as a call instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Short description of the task."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "When the task is due, in ISO format (YYYY-MM-DD). Defaults to no due date."
+          },
+          "priority": {
+            "type": "string",
+            "description": "Task priority. Allowed values: High, Normal, Low. Defaults to Normal."
+          },
+          "status": {
+            "type": "string",
+            "description": "Initial task status. Valid values are org-specific. Defaults to the org's default."
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed notes or context for the task. Defaults to no description."
+          },
+          "account_or_opportunity_id": {
+            "type": "string",
+            "description": "Salesforce ID of the Account or Opportunity this task is related to. Defaults to no related record."
+          },
+          "contact_or_lead_id": {
+            "type": "string",
+            "description": "Salesforce ID of the Contact or Lead this task is about. Defaults to no contact or lead."
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Salesforce User ID to assign this task to. Defaults to the current user."
+          }
+        },
+        "required": [
+          "subject"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_GetAccountDataById",
+      "description": "Get the account with related info: contacts, leads, notes, calls, opportunities, tasks,\nemails, and events (up to 10 items of each type).\n\nAn account is an organization (such as a customer, supplier, or partner, though more commonly\na customer). In some Salesforce account setups, an account can also represent a person.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "The ID of the account to get data for."
+          }
+        },
+        "required": [
+          "account_id"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_GetAccountDataByKeywords",
+      "description": "Search for accounts in Salesforce and return them with related info: contacts, leads,\nnotes, calls, opportunities, tasks, emails, and events (up to 10 items of each type).\n\nAn account is an organization (such as a customer, supplier, or partner, though more commonly\na customer). In some Salesforce account setups, an account can also represent a person.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The query to search for accounts. MUST be longer than one character. It will match the keywords against all account fields, such as name, website, phone, address, etc. E.g. 'Acme'"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of accounts to return. Maximum allowed is 10. Defaults to 10."
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page number to return. Defaults to 1 (first page of results)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_GetOpportunityById",
+      "description": "Get a single opportunity with enriched related data: contact roles, line items,\nopen tasks, and recent notes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "opportunity_id": {
+            "type": "string",
+            "description": "The Salesforce ID of the opportunity."
+          }
+        },
+        "required": [
+          "opportunity_id"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_GetRecord",
+      "description": "Get one record of any Salesforce object, custom objects included, by its ID.\n\nReturns the record's fields keyed by field API name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The API name of the Salesforce object, standard or custom, such as 'Opportunity', 'Case' or 'Onboarding__c'. Use the API name, not the label."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "The Salesforce ID of the record (15 or 18 characters)."
+          },
+          "field_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only return these fields, given as field API names such as 'Status__c'. Defaults to every field the signed-in user can read."
+          }
+        },
+        "required": [
+          "object_type",
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_ListMyTasks",
+      "description": "List tasks assigned to you in Salesforce with optional filters.\n\nExcludes call logs and email activities — only shows actionable tasks.\nUse overdue_only=true to see just tasks past their due date.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Only include tasks in this status. Values are org-specific. Defaults to any status."
+          },
+          "due_date_from": {
+            "type": "string",
+            "description": "Only return tasks due on or after this date (YYYY-MM-DD). Defaults to no lower bound."
+          },
+          "due_date_to": {
+            "type": "string",
+            "description": "Only return tasks due on or before this date (YYYY-MM-DD). Defaults to no upper bound."
+          },
+          "overdue_only": {
+            "type": "boolean",
+            "description": "If true, only return tasks that are past due and not yet completed. Defaults to False."
+          },
+          "account_or_opportunity_id": {
+            "type": "string",
+            "description": "Only return tasks linked to this Account or Opportunity. Defaults to any record."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 20."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for pagination. Defaults to 1 (first page)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Salesforce_LogACall",
+      "description": "Log a completed phone call as an activity in Salesforce.\n\nUse this to record calls that already happened. For future follow-up actions,\ncreate a task instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Short description of the call."
+          },
+          "description": {
+            "type": "string",
+            "description": "Call notes, summary, or key takeaways. Defaults to no notes."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "How long the call lasted, in minutes. Defaults to no duration."
+          },
+          "account_or_opportunity_id": {
+            "type": "string",
+            "description": "Salesforce ID of the Account or Opportunity this call was about. Defaults to no related record."
+          },
+          "contact_or_lead_id": {
+            "type": "string",
+            "description": "Salesforce ID of the Contact or Lead who was on the call. Defaults to no contact or lead."
+          },
+          "call_result": {
+            "type": "string",
+            "description": "The outcome of the call. Defaults to no outcome."
+          }
+        },
+        "required": [
+          "subject"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_SearchContacts",
+      "description": "Search for contacts in Salesforce with optional filters.\n\nAt least one filter (query, account_id, or title) must be provided.\nUse this to find people at specific accounts or with specific roles.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword search against contact name, email, title, and account name. Defaults to no keyword filter."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Only return contacts belonging to this Account. Defaults to any account."
+          },
+          "title": {
+            "type": "string",
+            "description": "Only include contacts whose job title contains this text. Defaults to any title."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 20."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for pagination. Defaults to 1 (first page)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Salesforce_SearchLeads",
+      "description": "Search for leads in Salesforce with optional filters.\n\nAlways excludes already-converted leads. Use owner='me' (default) for your leads,\nor owner='all' for all leads in the org.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword search against lead name, company, title, and email. Defaults to no keyword filter."
+          },
+          "status": {
+            "type": "string",
+            "description": "Only include leads in this status. Must match one of the org's configured status values. Defaults to any status."
+          },
+          "owner": {
+            "type": "string",
+            "description": "Only include leads owned by the Salesforce user with this ID. Pass 'all' to search across all owners. Defaults to the current user."
+          },
+          "lead_source": {
+            "type": "string",
+            "description": "Only include leads from this lead source. Must match the org's configured lead source values. Defaults to any lead source."
+          },
+          "created_after": {
+            "type": "string",
+            "description": "Only return leads created on or after this date (YYYY-MM-DD). Defaults to any creation date."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 20."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for pagination. Defaults to 1 (first page)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Salesforce_SearchOpportunities",
+      "description": "Search for opportunities (deals) in Salesforce with optional filters.\n\nReturns a paginated list of opportunities with key fields like stage, amount,\nclose date, and associated account. Use owner='me' (default) to see your deals,\nor owner='all' for the whole pipeline.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword search against opportunity name. Defaults to no keyword filter."
+          },
+          "stage": {
+            "type": "string",
+            "description": "Only include opportunities in this pipeline stage. Must match one of the org's configured stage names. Defaults to any stage."
+          },
+          "close_date_from": {
+            "type": "string",
+            "description": "Only return opportunities closing on or after this date. ISO format (YYYY-MM-DD). Defaults to no lower bound."
+          },
+          "close_date_to": {
+            "type": "string",
+            "description": "Only return opportunities closing on or before this date. ISO format (YYYY-MM-DD). Defaults to no upper bound."
+          },
+          "owner": {
+            "type": "string",
+            "description": "Only include opportunities owned by the Salesforce user with this ID. Pass 'all' to search across all owners. Defaults to the current user."
+          },
+          "min_amount": {
+            "type": "number",
+            "description": "Minimum deal amount filter. Defaults to any amount."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 20."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for pagination. Defaults to 1 (first page)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Salesforce_UpdateLead",
+      "description": "Update fields on an existing lead. Only provided fields are changed.\n\nIf the lead has already been converted, returns an error with the converted\nrecord IDs so the agent can redirect to the correct contact/account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "description": "The Salesforce ID of the lead to update."
+          },
+          "status": {
+            "type": "string",
+            "description": "New lead status. Must match the org's configured values. Defaults to leaving the status unchanged."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "Updated first name. Defaults to leaving it unchanged."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "Updated last name. Defaults to leaving it unchanged."
+          },
+          "email": {
+            "type": "string",
+            "description": "Updated email address. Defaults to leaving it unchanged."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Updated phone number. Defaults to leaving it unchanged."
+          },
+          "title": {
+            "type": "string",
+            "description": "Updated job title. Defaults to leaving it unchanged."
+          },
+          "company": {
+            "type": "string",
+            "description": "Updated company name. Defaults to leaving it unchanged."
+          },
+          "description": {
+            "type": "string",
+            "description": "Updated notes. Defaults to leaving them unchanged."
+          },
+          "lead_source": {
+            "type": "string",
+            "description": "Updated lead source. Must match the org's configured lead source values. Defaults to leaving it unchanged."
+          },
+          "rating": {
+            "type": "string",
+            "description": "Updated lead rating. Allowed values: Hot, Warm, Cold. Defaults to leaving it unchanged."
+          }
+        },
+        "required": [
+          "lead_id"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_UpdateOpportunity",
+      "description": "Update fields on an existing opportunity. Only provided fields are changed.\n\nReturns a success indicator and any warnings (e.g., amount ignored due to line items).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "opportunity_id": {
+            "type": "string",
+            "description": "The Salesforce ID of the opportunity to update."
+          },
+          "stage": {
+            "type": "string",
+            "description": "New pipeline stage. Must match one of the org's configured stage names. Defaults to leaving the stage unchanged."
+          },
+          "close_date": {
+            "type": "string",
+            "description": "New expected close date (YYYY-MM-DD). Defaults to leaving it unchanged."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Updated deal amount. May be ignored if the opportunity has line items. Defaults to leaving the amount unchanged."
+          },
+          "next_step": {
+            "type": "string",
+            "description": "Updated next action to advance the deal. Defaults to leaving it unchanged."
+          },
+          "description": {
+            "type": "string",
+            "description": "Updated description or notes. Defaults to leaving it unchanged."
+          },
+          "name": {
+            "type": "string",
+            "description": "Updated opportunity name. Defaults to leaving it unchanged."
+          },
+          "probability": {
+            "type": "number",
+            "description": "Override win probability (0-100). Defaults to leaving it unchanged."
+          },
+          "forecast_category": {
+            "type": "string",
+            "enum": [
+              "Pipeline",
+              "Best Case",
+              "Commit",
+              "Most Likely",
+              "Omitted",
+              "Closed"
+            ],
+            "description": "Override forecast category. Defaults to leaving it unchanged."
+          }
+        },
+        "required": [
+          "opportunity_id"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_UpdateRecord",
+      "description": "Update named fields on one record of any Salesforce object, custom objects included.\n\nOnly the fields given are sent to Salesforce; every other field keeps its value.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "The API name of the Salesforce object, standard or custom, such as 'Opportunity', 'Case' or 'Onboarding__c'. Use the API name, not the label."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "The Salesforce ID of the record (15 or 18 characters)."
+          },
+          "fields": {
+            "type": "object",
+            "description": "The fields to change, keyed by field API name, such as {'Status__c': 'Complete'}. Each value is text, a number, true or false, or null to clear the field. Fields not named here are left unchanged."
+          }
+        },
+        "required": [
+          "object_type",
+          "record_id",
+          "fields"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_UpdateTask",
+      "description": "Update fields on an existing task. Only provided fields are changed.\n\nUse status='Completed' to mark a task as done.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The Salesforce ID of the task to update."
+          },
+          "status": {
+            "type": "string",
+            "description": "New task status. Valid values are org-specific. Defaults to leaving it unchanged."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "New due date (YYYY-MM-DD). Defaults to leaving it unchanged."
+          },
+          "priority": {
+            "type": "string",
+            "description": "New priority. Allowed values: High, Normal, Low. Defaults to leaving it unchanged."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Updated task subject. Defaults to leaving it unchanged."
+          },
+          "description": {
+            "type": "string",
+            "description": "Updated description. Defaults to leaving it unchanged."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "Salesforce_WhoAmI",
+      "description": "Get information about the currently authenticated Salesforce user.\n\nThis is typically the first tool called to establish user context.\nReturns the user's profile details and organization information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "app": "Datadog",
+  "version": "2.1.5",
+  "tools": [
+    {
+      "name": "Datadog_AggregateEvents",
+      "description": "Aggregate log events or spans over a window, optionally grouped and bucketed by time.\n\nUse this single call for triage questions like which service errors most, whether an\nerror rate is rising, or whether a span's latency percentile is climbing (set\naggregation to a percentile with measure '@duration' and an interval), instead of\npaginating raw events. For spans, group_by facets, query filters, and the returned\nbucket labels all use the same field names span results expose ('resource',\n'operation'); the Datadog resource_name/operation_name facets are handled internally.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "logs",
+              "spans"
+            ],
+            "description": "Whether to count log events or APM spans."
+          },
+          "query": {
+            "type": "string",
+            "description": "Datadog search query using facet syntax, e.g. 'status:error'. Only indexed facets are filterable; a filter on a non-indexed field silently matches nothing rather than erroring. Defaults to an empty string, which counts everything in the window."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start of the time window as Datadog date math (now-1h), ISO-8601 (YYYY-MM-DDTHH:MM:SSZ), or Unix epoch milliseconds. Defaults to now-1h."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of the time window, in the same formats as start_time. Defaults to now."
+          },
+          "group_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Facets to break the count down by, e.g. 'service' or 'status'. Multiple facets nest the grouping. Only configured facets are groupable; grouping by a non-facet field yields an empty bucket set (surfaced in warnings), not an error. Defaults to an empty list, which returns a single total for the window."
+          },
+          "interval": {
+            "type": "string",
+            "description": "Bucket the counts into a time series with this rollup, e.g. '5m' or '1h'. Defaults to an empty string, which returns a single total per group with no time buckets."
+          },
+          "group_limit": {
+            "type": "integer",
+            "description": "Maximum number of groups to return per facet (1-1000). Defaults to 20."
+          },
+          "aggregation": {
+            "type": "string",
+            "enum": [
+              "count",
+              "avg",
+              "min",
+              "max",
+              "sum",
+              "p50",
+              "p75",
+              "p90",
+              "p95",
+              "p99"
+            ],
+            "description": "How to aggregate matching events. COUNT tallies events; the other values compute a statistic of the measure facet. Defaults to COUNT."
+          },
+          "measure": {
+            "type": "string",
+            "description": "Numeric facet the statistic is computed over when aggregation is not COUNT, e.g. '@duration' for span latency (the value is then in nanoseconds). Ignored when aggregation is COUNT. Defaults to '@duration'."
+          }
+        },
+        "required": [
+          "dataset"
+        ]
+      }
+    },
+    {
+      "name": "Datadog_GetTrace",
+      "description": "Retrieve a single trace assembled with a summary, bounding the span list.\n\nPages through the trace's spans internally; an unknown trace id returns an\nempty trace. Use this single call to inspect a trace end to end without\nrisking an oversized response on large traces.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "description": "The Datadog trace id to inspect."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start of the window to search for the trace's spans, as Datadog date math (now-1h), ISO-8601 (YYYY-MM-DDTHH:MM:SSZ), or Unix epoch milliseconds. Defaults to now-1h."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of the window, in the same formats as start_time. Defaults to now."
+          },
+          "max_spans": {
+            "type": "integer",
+            "description": "Upper bound on spans to include in the response (1-500). The returned set is further auto-fit to a token-safe size, so the default call is always safe; the summary covers every span the call assembled (summary_complete is false on the rare trace too large to assemble in full), and the kept spans are every error span plus the slowest, with the result marked truncated when any are dropped. Defaults to 100."
+          }
+        },
+        "required": [
+          "trace_id"
+        ]
+      }
+    },
+    {
+      "name": "Datadog_ListFacets",
+      "description": "Probe which standard facets are groupable and filterable for a dataset in a window.\n\nCall this before grouping or filtering when the right facet name is uncertain,\ninstead of guessing a name and reading an empty bucket set back: it returns the\nfacets that actually have data to break down by right now, each with sample\nvalues. This resolves environment-specific naming (e.g. whether HTTP status is\nexposed as @http.status_code or @http.status) empirically rather than by guess.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "logs",
+              "spans"
+            ],
+            "description": "Whether to probe log facets or APM span facets."
+          },
+          "query": {
+            "type": "string",
+            "description": "Datadog search query scoping the probe, e.g. 'status:error'. For spans, filter on 'resource'/'operation' with the same names span results expose; they are mapped to Datadog's facets automatically. Defaults to an empty string, which probes against everything in the window (the widest, most reliable signal)."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start of the time window as Datadog date math (now-1h), ISO-8601 (YYYY-MM-DDTHH:MM:SSZ), or Unix epoch milliseconds. Defaults to now-1h."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of the time window, in the same formats as start_time. Defaults to now."
+          }
+        },
+        "required": [
+          "dataset"
+        ]
+      }
+    },
+    {
+      "name": "Datadog_QueryMetrics",
+      "description": "Query Datadog metrics as a time series over a window.\n\nUse this for numbers Datadog already records as metrics: request rates, latency,\nerror counts, host and container resource usage, queue depth, and custom metrics.\nReturns series highest peak first. Each series has at most 100 points, so the rollup\ngrows with the window, and comes with its average, minimum, maximum, sum, and last\nvalue. The sum adds the interval values, so it is a total only for a count metric\nqueried with .as_count().",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "queries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Run these classic Datadog metric queries, each of the form <aggregation>:<metric.name>{<scope>}, optionally followed by 'by {<tag>}' for one series per tag value, as Datadog's metric explorer writes them. Formulas name the queries by position: a for the first, b for the second, and so on."
+          },
+          "formulas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Return these formulas over the named queries instead of the queries' own series, using Datadog formula syntax, such as a ratio of two queries times 100 for an error rate. Defaults to an empty list, which returns every query's own series."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start of the time window as Datadog date math (now-1h), ISO-8601 (YYYY-MM-DDTHH:MM:SSZ), or Unix epoch milliseconds. Defaults to now-1h."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of the time window, in the same formats as start_time. Defaults to now."
+          },
+          "series_limit": {
+            "type": "integer",
+            "description": "Maximum number of series to return (1-20), keeping those with the highest peak. More series means fewer points per series. Defaults to 5."
+          }
+        },
+        "required": [
+          "queries"
+        ]
+      }
+    },
+    {
+      "name": "Datadog_SearchLogs",
+      "description": "Search Datadog log events matching a query over a time window.\n\nReturns one page of log events. Its count is the number of events on that page, not\nthe number that matched; to learn how many events match, count them with an\naggregation over the same query and window instead of listing them.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Datadog logs search query using facet syntax, e.g. 'service:checkout status:error'. Empty matches all logs in the window. Only indexed facets are filterable: an attribute that merely appears in a result (e.g. an http status under a log's attributes) is not necessarily a queryable facet, and a filter on a non-indexed field silently matches nothing rather than erroring."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start of the time window as Datadog date math (now-1h), ISO-8601 (YYYY-MM-DDTHH:MM:SSZ), or Unix epoch milliseconds. Defaults to now-15m."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of the time window, in the same formats as start_time. Defaults to now."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of log events to return (1-1000). Defaults to 50."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "description": "Order results by event timestamp. Defaults to NEWEST."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a previous result's next_cursor. Defaults to an empty string, which fetches the first page."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Datadog_SearchSpans",
+      "description": "Search Datadog APM spans matching a query over a time window.\n\nReturns one page of spans. Its count is the number of spans on that page, not the\nnumber that matched; to learn how many spans match, count them with an aggregation\nover the same query and window instead of listing them.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Datadog spans search query using facet syntax, e.g. 'service:api-gateway status:error'. Filter on an endpoint or operation with the same field names that span results expose ('resource', 'operation'); they are mapped to Datadog's facets automatically. Quote values containing spaces or dots, e.g. resource:\"GET /v1/auth\". Bound span latency with @duration in nanoseconds (e.g. @duration:>500000000 for >500ms, or @duration:<60000000000 to exclude long-lived streaming spans when sorting by LONGEST). Empty matches all spans in the window. Only indexed facets are filterable: an attribute that merely appears in a span's meta is not necessarily a queryable facet, and a filter on a non-indexed field silently matches nothing rather than erroring."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start of the time window as Datadog date math (now-1h), ISO-8601 (YYYY-MM-DDTHH:MM:SSZ), or Unix epoch milliseconds. Defaults to now-15m."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End of the time window, in the same formats as start_time. Defaults to now."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of spans to return (1-1000). Defaults to 50."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest",
+              "longest"
+            ],
+            "description": "Order results by start time or duration. Use LONGEST to surface the slowest spans first. Defaults to NEWEST."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a previous result's next_cursor. Defaults to an empty string, which fetches the first page."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

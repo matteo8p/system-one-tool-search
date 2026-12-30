@@ -1,0 +1,526 @@
+{
+  "app": "Asana",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Asana_AttachFileToTask",
+      "description": "Attach a file to an Asana task\n\nProvide exactly one of file_content_str, file_content_base64, or file_content_url, never more\nthan one.\n\n- Use file_content_str for text files (will be encoded using file_encoding)\n- Use file_content_base64 for binary files like images, PDFs, etc.\n- Use file_content_url if the file is hosted on an external URL",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The ID of the task to attach the file to."
+          },
+          "file_name": {
+            "type": "string",
+            "description": "The name of the file to attach with format extension. E.g. 'Image.png' or 'Report.pdf'."
+          },
+          "file_content_str": {
+            "type": "string",
+            "description": "The string contents of the file to attach. Use this if the file is a text file. Defaults to using another content source."
+          },
+          "file_content_base64": {
+            "type": "string",
+            "description": "The base64-encoded binary contents of the file. Use this for binary files like images or PDFs. Defaults to using another content source."
+          },
+          "file_content_url": {
+            "type": "string",
+            "description": "The URL of the file to attach. Use this if the file is hosted on an external URL. Defaults to using another content source."
+          },
+          "file_encoding": {
+            "type": "string",
+            "description": "The encoding of the file to attach. Only used with file_content_str. Defaults to 'utf-8'."
+          }
+        },
+        "required": [
+          "task_id",
+          "file_name"
+        ]
+      }
+    },
+    {
+      "name": "Asana_CreateTag",
+      "description": "Create a tag in Asana",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the tag to create. Length must be between 1 and 100."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the tag to create. Defaults to no description."
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "dark-green",
+              "dark-red",
+              "dark-blue",
+              "dark-purple",
+              "dark-pink",
+              "dark-orange",
+              "dark-teal",
+              "dark-brown",
+              "dark-warm-gray",
+              "light-green",
+              "light-red",
+              "light-blue",
+              "light-purple",
+              "light-pink",
+              "light-orange",
+              "light-teal",
+              "light-brown",
+              "light-warm-gray"
+            ],
+            "description": "The color of the tag to create. Defaults to no color."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the workspace to create the tag in. If the user has multiple workspaces, omitting it raises an error. Defaults to the user's only workspace."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Asana_CreateTask",
+      "description": "Create a task in Asana\n\nThe task must be associated to at least one of the following: parent_task_id, project, or\nworkspace_id. If none of these are provided and the account has only one workspace, the task\nwill be associated to that workspace. If the account has multiple workspaces, an error will\nbe raised with a list of available workspaces.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the task"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "The start date of the task in the format YYYY-MM-DD. Defaults to no start date."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "The due date of the task in the format YYYY-MM-DD. Defaults to no due date."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the task. Defaults to no description."
+          },
+          "parent_task_id": {
+            "type": "string",
+            "description": "The ID of the parent task. Defaults to no parent task."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the workspace to associate the task to. Defaults to the workspace of the project or parent task, or to the user's only workspace."
+          },
+          "project": {
+            "type": "string",
+            "description": "The ID or name of the project to associate the task to. Defaults to no project."
+          },
+          "assignee_id": {
+            "type": "string",
+            "description": "The ID of the user to assign the task to. An empty string leaves the task unassigned. Defaults to 'me', which assigns the task to the current user."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The tags to associate with the task. Multiple tags can be provided in the list. Each item in the list can be a tag name (e.g. 'My Tag') or a tag ID (e.g. '1234567890'). If a tag name does not exist, it will be automatically created with the new task. Defaults to no tags."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Asana_GetProject",
+      "description": "Get an Asana project by its ID",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "The ID of the project."
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      }
+    },
+    {
+      "name": "Asana_GetTag",
+      "description": "Get an Asana tag by its ID",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_id": {
+            "type": "string",
+            "description": "The ID of the Asana tag to get"
+          }
+        },
+        "required": [
+          "tag_id"
+        ]
+      }
+    },
+    {
+      "name": "Asana_GetTask",
+      "description": "Get a task by its ID",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The ID of the task to get."
+          },
+          "max_subtasks": {
+            "type": "integer",
+            "description": "The maximum number of subtasks to return. Min of 0 (no subtasks), max of 100. Defaults to 100."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "Asana_GetTeam",
+      "description": "Get an Asana team by its ID",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "description": "The ID of the Asana team to get"
+          }
+        },
+        "required": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "Asana_GetUser",
+      "description": "Get a user by ID",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The user ID to get."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "Asana_GetWorkspace",
+      "description": "Get an Asana workspace by its ID",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the Asana workspace to get"
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "Asana_ListMyTeams",
+      "description": "List teams in Asana that the current user is a member of",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace ID to list teams from. If the user has multiple workspaces, omitting it raises an error. Defaults to the user's only workspace."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of teams to return. Min is 1, max is 100. Defaults to 100."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to retrieve the next page of teams. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Asana_ListProjects",
+      "description": "List projects in Asana",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "description": "The team ID to get projects from. Defaults to all teams in the workspace."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace ID to get projects from. If the user has multiple workspaces, omitting it raises an error listing the available workspaces. Defaults to the user's only workspace."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of projects to return. Min is 1, max is 100. Defaults to 100."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to retrieve the next page of projects. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Asana_ListSubtasks",
+      "description": "Get the subtasks of a task",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The ID of the task to get the subtasks of."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of subtasks to return. Min of 1, max of 100. Defaults to 100."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to retrieve the next page of subtasks. Defaults to the first page."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "Asana_ListTags",
+      "description": "List tags in an Asana workspace",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace ID to retrieve tags from. If the user has multiple workspaces, omitting it raises an error listing the available workspaces. Defaults to the user's only workspace."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of tags to return. Min is 1, max is 100. Defaults to 100."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to retrieve the next page of tags. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Asana_ListTeams",
+      "description": "List teams in an Asana workspace",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace ID to list teams from. If the user has multiple workspaces, omitting it raises an error listing the available workspaces. Defaults to the user's only workspace."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of teams to return. Min is 1, max is 100. Defaults to 100."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to retrieve the next page of teams. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Asana_ListUsers",
+      "description": "List users in Asana",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace ID to list users from. If the user has multiple workspaces, omitting it raises an error. Defaults to the user's only workspace."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of users to retrieve. Min is 1, max is 100. Defaults to 100."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to retrieve the next page of users. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Asana_ListWorkspaces",
+      "description": "List workspaces in Asana that are visible to the authenticated user",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of workspaces to return. Min is 1, max is 100. Defaults to 100."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to retrieve the next page of workspaces. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Asana_SearchTasks",
+      "description": "Search for tasks",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for tasks. Matches against the task name and description. Defaults to no keywords."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace ID to search for tasks. If the user has multiple workspaces, omitting it raises an error listing the available workspaces. Defaults to the user's only workspace."
+          },
+          "assignee_id": {
+            "type": "string",
+            "description": "Only include tasks assigned to the user with this ID. Defaults to any assignee."
+          },
+          "project": {
+            "type": "string",
+            "description": "Only include tasks in the project with this ID or name. Defaults to any project."
+          },
+          "team_id": {
+            "type": "string",
+            "description": "Restricts the search to tasks associated to the given team ID. Defaults to any team."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Restricts the search to tasks associated to the given tags. Each item in the list can be a tag name (e.g. 'My Tag') or a tag ID (e.g. '1234567890'). Defaults to any tags."
+          },
+          "due_on": {
+            "type": "string",
+            "description": "Match tasks that are due exactly on this date. Format: YYYY-MM-DD. Defaults to any due date."
+          },
+          "due_on_or_after": {
+            "type": "string",
+            "description": "Match tasks that are due on OR AFTER this date. Format: YYYY-MM-DD. Defaults to no lower bound."
+          },
+          "due_on_or_before": {
+            "type": "string",
+            "description": "Match tasks that are due on OR BEFORE this date. Format: YYYY-MM-DD. Defaults to no upper bound."
+          },
+          "start_on": {
+            "type": "string",
+            "description": "Match tasks that started on this date. Format: YYYY-MM-DD. Defaults to any start date."
+          },
+          "start_on_or_after": {
+            "type": "string",
+            "description": "Match tasks that started on OR AFTER this date. Format: YYYY-MM-DD. Defaults to no lower bound."
+          },
+          "start_on_or_before": {
+            "type": "string",
+            "description": "Match tasks that started on OR BEFORE this date. Format: YYYY-MM-DD. Defaults to no upper bound."
+          },
+          "completed": {
+            "type": "boolean",
+            "description": "Only include completed tasks when true, or incomplete tasks when false. Defaults to both completed and incomplete tasks."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of tasks to return. Min of 1, max of 100. Defaults to 100."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "due_date",
+              "created_at",
+              "completed_at",
+              "modified_at",
+              "likes"
+            ],
+            "description": "The field to sort the tasks by. Defaults to TaskSortBy.MODIFIED_AT."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "ascending",
+              "descending"
+            ],
+            "description": "The order to sort the tasks by. Defaults to SortOrder.DESCENDING."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Asana_UpdateTask",
+      "description": "Update a task in Asana",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The ID of the task to update."
+          },
+          "name": {
+            "type": "string",
+            "description": "The new name of the task. Defaults to leaving the name unchanged."
+          },
+          "completed": {
+            "type": "boolean",
+            "description": "The new completion status of the task. Provide True to mark the task as completed, False to mark it as not completed. Defaults to leaving the completion status unchanged."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "The new start date of the task in the format YYYY-MM-DD. Defaults to leaving the start date unchanged."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "The new due date of the task in the format YYYY-MM-DD. Defaults to leaving the due date unchanged."
+          },
+          "description": {
+            "type": "string",
+            "description": "The new description of the task. Defaults to leaving the description unchanged."
+          },
+          "assignee_id": {
+            "type": "string",
+            "description": "The ID of the new user to assign the task to. Provide 'me' to assign the task to the current user. Defaults to leaving the assignee unchanged."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    }
+  ]
+}

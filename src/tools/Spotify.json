@@ -1,0 +1,190 @@
+{
+  "app": "Spotify",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Spotify_GetPlaybackState",
+      "description": "Get what is playing now on the user's Spotify account: the track or episode, the progress\ninto it, and whether it is playing, along with the active device.\nThis tool does not perform any actions. Use other tools to control playback.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Spotify_GetTrack",
+      "description": "Get information about a track",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "track_id": {
+            "type": "string",
+            "description": "The Spotify ID of the track"
+          }
+        },
+        "required": [
+          "track_id"
+        ]
+      }
+    },
+    {
+      "name": "Spotify_ListDevices",
+      "description": "Get the available devices",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Spotify_PausePlayback",
+      "description": "Pause the currently playing track, if any",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Spotify_PlayArtist",
+      "description": "Play a song by an artist and queue four more songs by the same artist",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the artist to play"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Spotify_PlayTrack",
+      "description": "Play a song by name",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "track_name": {
+            "type": "string",
+            "description": "The name of the track to play"
+          },
+          "artist_name": {
+            "type": "string",
+            "description": "The name of the artist of the track. Defaults to any artist."
+          }
+        },
+        "required": [
+          "track_name"
+        ]
+      }
+    },
+    {
+      "name": "Spotify_PlayTracks",
+      "description": "Start playback of a list of tracks (songs)",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "track_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of Spotify track (song) IDs to play. Order of execution is not guarenteed."
+          },
+          "position_ms": {
+            "type": "integer",
+            "description": "The position in milliseconds to start the first track from. Defaults to 0 (the start)."
+          }
+        },
+        "required": [
+          "track_ids"
+        ]
+      }
+    },
+    {
+      "name": "Spotify_ResumePlayback",
+      "description": "Resume the currently playing track, if any",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Spotify_SearchItems",
+      "description": "Search Spotify catalog information\n\nExplanation of the q parameter:\n    You can narrow down your search using field filters.\n    Available filters are album, artist, track, year, upc, tag:hipster, tag:new, isrc, and\n    genre. Each field filter only applies to certain result types.\n\n    The artist and year filters can be used while searching albums, artists and tracks.\n    You can filter on a single year or a range (e.g. 1955-1960).\n    The album filter can be used while searching albums and tracks.\n    The genre filter can be used while searching artists and tracks.\n    The isrc and track filters can be used while searching tracks.\n    The upc, tag:new and tag:hipster filters can only be used while searching albums.\n    The tag:new filter will return albums released in the past two weeks and tag:hipster\n    can be used to return only albums with the lowest 10% popularity.\n\n    Example: q=\"remaster track:Doxy artist:Miles Davis\"",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "The search query"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "album",
+                "artist",
+                "playlist",
+                "track",
+                "show",
+                "episode",
+                "audiobook"
+              ]
+            },
+            "description": "The types of results to return"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of results to return. Defaults to 1."
+          }
+        },
+        "required": [
+          "q",
+          "types"
+        ]
+      }
+    },
+    {
+      "name": "Spotify_SetPlaybackPosition",
+      "description": "Adjust the playback position within the currently playing track.\n\nKnowledge of the current playback state is NOT needed to use this tool as it handles\nclamping the position to valid start/end boundaries to prevent overshooting or negative values.\n\nThis tool allows you to seek to a specific position within the currently playing track.\nYou can either provide an absolute position in milliseconds or a relative position from\nthe current playback position in milliseconds.\n\nNote:\n    Either absolute_position_ms or relative_position_ms must be provided, but not both.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "absolute_position_ms": {
+            "type": "integer",
+            "description": "The absolute position in milliseconds to seek to. Defaults to seeking by relative_position_ms instead."
+          },
+          "relative_position_ms": {
+            "type": "integer",
+            "description": "The relative position from the current playback position in milliseconds to seek to. Defaults to seeking by absolute_position_ms instead."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Spotify_SkipToNextTrack",
+      "description": "Skip to the next track in the user's queue, if any",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Spotify_SkipToPreviousTrack",
+      "description": "Skip to the previous track in the user's queue, if any",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

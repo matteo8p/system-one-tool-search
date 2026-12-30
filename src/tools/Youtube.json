@@ -1,0 +1,58 @@
+{
+  "app": "Youtube",
+  "version": "4.0.2",
+  "tools": [
+    {
+      "name": "Youtube_GetVideo",
+      "description": "Get details about a YouTube video.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "description": "The ID of the YouTube video to get details about. E.g. 'dQw4w9WgXcQ'."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "2-character language code to search for. E.g. 'en' for English. Defaults to 'en'."
+          },
+          "country_code": {
+            "type": "string",
+            "description": "2-character country code to search for. E.g. 'us' for United States. Defaults to no country, which leaves the region to YouTube."
+          }
+        },
+        "required": [
+          "video_id"
+        ]
+      }
+    },
+    {
+      "name": "Youtube_SearchVideos",
+      "description": "Search for YouTube videos related to the query.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "The keywords to search for. E.g. 'Python tutorial'."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "2-character language code to search for. E.g. 'en' for English. Defaults to 'en'."
+          },
+          "country_code": {
+            "type": "string",
+            "description": "2-character country code to search for. E.g. 'us' for United States. Defaults to no country, which leaves the region to YouTube."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The next page token to use for pagination. Defaults to the first page."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    }
+  ]
+}

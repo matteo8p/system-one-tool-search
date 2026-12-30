@@ -1,0 +1,547 @@
+{
+  "app": "OutlookMail",
+  "version": "2.6.0",
+  "tools": [
+    {
+      "name": "OutlookMail_CreateAndSendEmail",
+      "description": "Create and immediately send a new email in Outlook to the specified recipients",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The subject of the email to create"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the email to create"
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the recipients of the email"
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the CC recipients of the email."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the BCC recipients of the email."
+          },
+          "body_type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "html"
+            ],
+            "description": "The content type of the email body. Defaults to 'text'"
+          }
+        },
+        "required": [
+          "subject",
+          "body",
+          "to_recipients"
+        ]
+      }
+    },
+    {
+      "name": "OutlookMail_CreateDraftEmail",
+      "description": "Compose a new draft email in Outlook",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The subject of the draft email to create"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the draft email to create"
+          },
+          "to_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the recipients of the draft email"
+          },
+          "cc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the CC recipients of the draft email."
+          },
+          "bcc_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The email addresses that will be the BCC recipients of the draft email."
+          },
+          "body_type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "html"
+            ],
+            "description": "The content type of the email body. Defaults to 'text'"
+          }
+        },
+        "required": [
+          "subject",
+          "body",
+          "to_recipients"
+        ]
+      }
+    },
+    {
+      "name": "OutlookMail_GetEmail",
+      "description": "Retrieve a single email message by its ID.\n\nReturns email metadata and body content. By default, the body is returned\nas plain text (HTML tags stripped) and capped at 5000 characters. Set\nbody_format to HTML to get the original markup. Use body_offset to\ncontinue reading long emails, or set max_body_characters to None for the\nfull body.\n\nUse this tool to read the full content of an email after finding it via\nsearch_emails or any listing tool.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email message to retrieve."
+          },
+          "body_format": {
+            "type": "string",
+            "enum": [
+              "plain_text",
+              "html"
+            ],
+            "description": "Format for the returned email body. PLAIN_TEXT strips HTML tags for clean reading. HTML returns the original markup. Defaults to PLAIN_TEXT."
+          },
+          "max_body_characters": {
+            "type": "integer",
+            "description": "Maximum number of characters to return from the email body. Defaults to 5000. Set to None to return the full body without a cap."
+          },
+          "body_offset": {
+            "type": "integer",
+            "description": "Character offset to start reading the body from. Use this to continue reading a long email body that was previously capped. Defaults to 0 (start of body)."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "OutlookMail_ListEmailAttachments",
+      "description": "List attachment metadata for an email message.\n\nReturns metadata only (name, size, type, etc.). Attachment content is not included.\nUse this tool when the user wants to know what files are attached to an email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email message to list attachments for."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of attachments to return. Max is 100. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request"
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "OutlookMail_ListEmails",
+      "description": "List emails in the user's mailbox across all folders.\n\nResults are sorted by sort_by in the sort_order direction.\nDefaults to newest first (receivedDateTime descending).\n\nSince this tool lists email across all folders, it may return sent items,\ndrafts, and other items that are not in the inbox.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "receivedDateTime",
+              "subject",
+              "sender_email_address",
+              "importance"
+            ],
+            "description": "Property to sort results by. Defaults to received date."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "ascending",
+              "descending"
+            ],
+            "description": "Sort direction. Defaults to descending."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of messages to return. Max is 100. Defaults to 10."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "OutlookMail_ListEmailsByProperty",
+      "description": "List emails in the user's mailbox across all folders filtering by a property.\n\nResults are sorted by sort_by in the sort_order direction.\nDefaults to newest first (receivedDateTime descending).\n\nSorting by RECEIVED_DATE_TIME works with any filter property. Sorting by\na different property (SUBJECT, SENDER, IMPORTANCE) while filtering by an\nunrelated property may fail due to a Microsoft Graph API restriction. If\nthis happens, either sort by RECEIVED_DATE_TIME, or use list_emails (no\nfilter) with the desired sort_by.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "enum": [
+              "subject",
+              "conversationId",
+              "receivedDateTime",
+              "sender/emailAddress/address",
+              "isRead",
+              "hasAttachments",
+              "importance",
+              "flag/flagStatus"
+            ],
+            "description": "The property to filter the emails by."
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "eq",
+              "ne",
+              "gt",
+              "ge",
+              "lt",
+              "le",
+              "startsWith",
+              "endsWith",
+              "contains"
+            ],
+            "description": "The operator to use for the filter."
+          },
+          "value": {
+            "type": "string",
+            "description": "The value to filter the emails by"
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "receivedDateTime",
+              "subject",
+              "sender_email_address",
+              "importance"
+            ],
+            "description": "Property to sort results by. Defaults to received date. Sorting by received date works with any filter property. Sorting by a different property while filtering by another may not be supported — if the combination fails, use sort_by=RECEIVED_DATE_TIME or use list_emails with the desired sort_by instead."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "ascending",
+              "descending"
+            ],
+            "description": "Sort direction. Defaults to descending."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of messages to return. Max is 100. Defaults to 10."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request"
+          }
+        },
+        "required": [
+          "property",
+          "operator",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "OutlookMail_ListEmailsInFolder",
+      "description": "List the user's emails in the specified folder.\n\nExactly one of `well_known_folder_name` or `folder_id` MUST be provided.\n\nResults are sorted by sort_by in the sort_order direction.\nDefaults to newest first (receivedDateTime descending).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "well_known_folder_name": {
+            "type": "string",
+            "enum": [
+              "deleteditems",
+              "drafts",
+              "inbox",
+              "junkemail",
+              "sentitems",
+              "starred",
+              "tasks"
+            ],
+            "description": "The name of the folder to list emails from. Defaults to None."
+          },
+          "folder_id": {
+            "type": "string",
+            "description": "The ID of the folder to list emails from if the folder is not a well-known folder. Defaults to None."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "receivedDateTime",
+              "subject",
+              "sender_email_address",
+              "importance"
+            ],
+            "description": "Property to sort results by. Defaults to received date."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "ascending",
+              "descending"
+            ],
+            "description": "Sort direction. Defaults to descending."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The number of messages to return. Max is 100. Defaults to 10."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "OutlookMail_ListMailFolders",
+      "description": "List mail folders in the user's mailbox.\n\nReturns folder names, IDs, unread counts, and total item counts.\nUse the folder ID in follow-up calls to list_emails_in_folder.\nOmit parent_folder_id to list top-level folders, or provide a folder ID\nto list its child folders.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parent_folder_id": {
+            "type": "string",
+            "description": "ID of a parent folder to list child folders of. When omitted, lists top-level mailbox folders."
+          },
+          "include_hidden": {
+            "type": "boolean",
+            "description": "Whether to include hidden folders in the response. Defaults to False."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of folders to return. Max is 100. Defaults to 25."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "OutlookMail_ReplyToEmail",
+      "description": "Reply to an existing email in Outlook.\n\nUse this tool to reply to the sender or all recipients of the email.\nSpecify the reply_type to determine the scope of the reply.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the email to reply to"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the reply to the email"
+          },
+          "reply_type": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "reply_all"
+            ],
+            "description": "Specify ReplyType.REPLY to reply only to the sender or ReplyType.REPLY_ALL to reply to all recipients. Defaults to ReplyType.REPLY."
+          }
+        },
+        "required": [
+          "message_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "OutlookMail_SearchEmails",
+      "description": "Search emails across the user's entire mailbox.\n\nCombines full-text keyword search with structured filters for sender,\nread status, attachments, importance, and more. All provided parameters\nare combined with AND. Results are ordered by date sent (most recent first).\n\nEmail bodies are truncated to 255 characters for efficient skimming.\nUse get_email with the message_id to retrieve the full email content.\n\nUse this tool when the user wants to find emails by content, topic, sender,\nor a combination of criteria. For exact property filtering (e.g., by\nconversationId or flag status), use list_emails_by_property instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words or phrases to search for across email subject, body, and sender fields. All terms must match (AND operator). Defaults to None."
+          },
+          "sender": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter by sender email address, display name, or alias. When multiple values are provided, emails from any of the senders are returned (OR operator). Defaults to None."
+          },
+          "recipient": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter by To-recipient email address or display name. When multiple values are provided, emails to any of the recipients are returned (OR operator). Defaults to None."
+          },
+          "attachment_name": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter by attachment filename. When multiple values are provided, emails with any of the attachment names are returned (OR operator). Defaults to None."
+          },
+          "has_attachments": {
+            "type": "boolean",
+            "description": "Filter for emails with or without attachments. Defaults to None (no filter)."
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "Filter by email importance level. Defaults to None (no filter)."
+          },
+          "is_read": {
+            "type": "boolean",
+            "description": "Filter by read status. True for read emails, False for unread. Defaults to None (no filter)."
+          },
+          "category": {
+            "type": "string",
+            "description": "Filter by email category name. Categories are user-defined. Defaults to None (no filter)."
+          },
+          "received_after": {
+            "type": "string",
+            "description": "Filter for emails received on or after this date (YYYY-MM-DD). Dates are interpreted in UTC. Defaults to None (no filter)."
+          },
+          "received_before": {
+            "type": "string",
+            "description": "Filter for emails received on or before this date (YYYY-MM-DD). Dates are interpreted in UTC. Defaults to None (no filter)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of search results to return. Max is 25. Defaults to 10."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The pagination token to continue a previous request."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "OutlookMail_SendDraftEmail",
+      "description": "Send an existing draft email in Outlook\n\nThis tool can send any un-sent email:\n    - draft\n    - reply-draft\n    - reply-all draft\n    - forward draft",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the draft email to send"
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "OutlookMail_UpdateDraftEmail",
+      "description": "Update an existing draft email in Outlook.\n\nThis tool overwrites the subject and body of a draft email (if provided),\nand modifies its recipient lists by selectively adding or removing email addresses.\n\nThis tool can update any un-sent email:\n    - draft\n    - reply-draft\n    - reply-all draft\n    - forward draft",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "The ID of the draft email to update"
+          },
+          "subject": {
+            "type": "string",
+            "description": "The new subject of the draft email. If provided, the existing subject will be overwritten"
+          },
+          "body": {
+            "type": "string",
+            "description": "The new body of the draft email. If provided, the existing body will be overwritten"
+          },
+          "to_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to add as 'To' recipients."
+          },
+          "to_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to remove from the current 'To' recipients."
+          },
+          "cc_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to add as 'CC' recipients."
+          },
+          "cc_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to remove from the current 'CC' recipients."
+          },
+          "bcc_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to add as 'BCC' recipients."
+          },
+          "bcc_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses to remove from the current 'BCC' recipients."
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "OutlookMail_WhoAmI",
+      "description": "Get comprehensive user profile and Outlook Mail environment information.\n\nThis tool provides detailed information about the authenticated user including\ntheir name, email, mailbox settings, automatic replies configuration, and other\nimportant profile details from Outlook Mail services.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

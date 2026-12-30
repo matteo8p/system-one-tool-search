@@ -1,0 +1,246 @@
+{
+  "app": "Reddit",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Reddit_CheckSubredditAccess",
+      "description": "Check whether the specified subreddit exists and also if it is accessible\nto the authenticated user.\n\nReturns:\n    {\"exists\": True, \"accessible\": True} if the subreddit exists and is accessible.\n    {\"exists\": True, \"accessible\": False} if the subreddit exists but is private or restricted.\n    {\"exists\": False, \"accessible\": False} if the subreddit does not exist.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subreddit": {
+            "type": "string",
+            "description": "The name of the subreddit to check access for"
+          }
+        },
+        "required": [
+          "subreddit"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_CreatePostComment",
+      "description": "Comment on a Reddit post",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "post_identifier": {
+            "type": "string",
+            "description": "The identifier of the Reddit post. The identifier may be a reddit URL, a permalink, a fullname, or a post id."
+          },
+          "text": {
+            "type": "string",
+            "description": "The body of the comment in markdown format"
+          }
+        },
+        "required": [
+          "post_identifier",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_CreateTextPost",
+      "description": "Submit a text-based post to a subreddit",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subreddit": {
+            "type": "string",
+            "description": "The name of the subreddit to which the post will be submitted"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the submission"
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the post in markdown format. Should never be the same as the title. Defaults to no body."
+          },
+          "nsfw": {
+            "type": "boolean",
+            "description": "Indicates if the submission has content that is 'Not Safe For Work' (NSFW). Defaults to False."
+          },
+          "spoiler": {
+            "type": "boolean",
+            "description": "Indicates if the post is marked as a spoiler. Defaults to False."
+          },
+          "send_replies": {
+            "type": "boolean",
+            "description": "If true, sends replies to the user's inbox. Defaults to True."
+          }
+        },
+        "required": [
+          "subreddit",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_GetPost",
+      "description": "Get the content (body) of a Reddit post by its identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "post_identifier": {
+            "type": "string",
+            "description": "The identifier of the Reddit post. The identifier may be a reddit URL to the post, a permalink to the post, a fullname for the post, or a post id."
+          }
+        },
+        "required": [
+          "post_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_ListMyPosts",
+      "description": "Get posts that were created by the authenticated user sorted by newest first",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of posts to fetch, up to 100. Defaults to 10."
+          },
+          "include_body": {
+            "type": "boolean",
+            "description": "Whether to include the body (content) of the posts. Defaults to True."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The pagination token from a previous call. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Reddit_ListPostComments",
+      "description": "List the first page of a Reddit post's top-level comments, without their replies.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "post_identifier": {
+            "type": "string",
+            "description": "The identifier of the Reddit post to fetch comments from. The identifier may be a reddit URL, a permalink, a fullname, or a post id."
+          }
+        },
+        "required": [
+          "post_identifier"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_ListPosts",
+      "description": "Get the content (body) of multiple Reddit posts by their identifiers.\n\nEfficiently retrieve the content of multiple posts in a single request.\nAlways use this tool to retrieve more than one post's content.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "post_identifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of Reddit post identifiers. The identifiers may be reddit URLs to the posts, permalinks to the posts, fullnames for the posts, or post ids. Must be less than or equal to 100 identifiers."
+          }
+        },
+        "required": [
+          "post_identifiers"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_ListRules",
+      "description": "Get the rules of the specified subreddit",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subreddit": {
+            "type": "string",
+            "description": "The name of the subreddit for which to fetch rules"
+          }
+        },
+        "required": [
+          "subreddit"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_ListSubredditPosts",
+      "description": "Get posts titles, links, and other metadata in the specified subreddit\n\nThe time_range is required if the listing type is 'top' or 'controversial'.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subreddit": {
+            "type": "string",
+            "description": "The name of the subreddit to fetch posts from"
+          },
+          "listing": {
+            "type": "string",
+            "enum": [
+              "hot",
+              "new",
+              "rising",
+              "top",
+              "controversial"
+            ],
+            "description": "The type of listing to fetch. For simple listings such as 'hot', 'new', or 'rising', the 'time_range' parameter is ignored. For time-based listings such as 'top' or 'controversial', the 'time_range' parameter is required. Defaults to hot."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of posts to fetch, up to 100. Defaults to 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The pagination token from a previous call. Defaults to the first page."
+          },
+          "time_range": {
+            "type": "string",
+            "enum": [
+              "NOW",
+              "TODAY",
+              "THIS_WEEK",
+              "THIS_MONTH",
+              "THIS_YEAR",
+              "ALL_TIME"
+            ],
+            "description": "The time range for filtering posts. Must be provided if the listing type is top or controversial. Otherwise, it is ignored. Defaults to TODAY."
+          }
+        },
+        "required": [
+          "subreddit"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_ReplyToComment",
+      "description": "Reply to a Reddit comment",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "comment_identifier": {
+            "type": "string",
+            "description": "The identifier of the Reddit comment to reply to. The identifier may be a comment ID, a reddit URL to the comment, a permalink to the comment, or the fullname of the comment."
+          },
+          "text": {
+            "type": "string",
+            "description": "The body of the reply in markdown format"
+          }
+        },
+        "required": [
+          "comment_identifier",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "Reddit_WhoAmI",
+      "description": "Get the Reddit username of the authenticated user",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1240 @@
+{
+  "app": "CalendlyApi",
+  "version": "0.3.1",
+  "tools": [
+    {
+      "name": "CalendlyApi_CancelScheduledEvent",
+      "description": "Cancels a specified scheduled event on Calendly.\n\nUse this tool to cancel a scheduled event by providing its unique identifier. It should be called when you need to remove an event from your calendar.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the event to be canceled."
+          },
+          "cancellation_reason": {
+            "type": "string",
+            "description": "The reason for canceling the event. Provide a clear and concise explanation."
+          }
+        },
+        "required": [
+          "event_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_CreateCustomShareLink",
+      "description": "Create a shareable link for a customized event.\n\nUse this tool to generate a customized shareable link for one-on-one event types on Calendly. This tool should be called when you want to tailor event details for a specific invitee without creating a new event type. Note: Any details not specified will be inherited from the existing event.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_CreateEventInvitee",
+      "description": "Create a new event invitee on Calendly.\n\nThis tool is used to create a new event invitee on Calendly. It triggers standard notifications, calendar invites, reschedules, and workflows as if booked via the Calendly interface. Note that only users on paid Calendly plans can access this feature.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_CreateEventType",
+      "description": "Create a new one-on-one event type in Calendly.\n\nThis tool is used to create a new one-on-one event type in Calendly. It is useful when scheduling personalized meetings or appointments.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_CreateOneOffEvent",
+      "description": "Create a one-off event type in Calendly.\n\nThis tool is used to create a one-off event type in Calendly, allowing users to schedule unique events not linked to recurring event types.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_CreateSchedulingLink",
+      "description": "Creates a single-use scheduling link for appointments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "maximum_event_count": {
+            "type": "number",
+            "description": "The maximum number of events that can be scheduled using this link. Currently, only '1' is supported."
+          },
+          "resource_owner_link": {
+            "type": "string",
+            "description": "A link to the resource owning this scheduling link, typically an Event Type URL."
+          },
+          "resource_type": {
+            "type": "string",
+            "description": "Resource type for the scheduling link. This is always 'EventType'."
+          }
+        },
+        "required": [
+          "maximum_event_count",
+          "resource_owner_link",
+          "resource_type"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_CreateWebhookSubscription",
+      "description": "Create a webhook subscription for events in Calendly.\n\nUse this tool to set up a webhook subscription for either an organization, user, or group. It triggers on specified events like invitee creation or cancellation. Useful for integrating Calendly events with other applications or systems.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "callback_url": {
+            "type": "string",
+            "description": "The endpoint URL to receive POST requests for subscribed events in Calendly."
+          },
+          "event_subscriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of user events to subscribe to. Examples include 'invitee.created', 'invitee.canceled', etc."
+          },
+          "organization_reference": {
+            "type": "string",
+            "description": "The unique reference identifier for the organization associated with the webhook."
+          },
+          "webhook_subscription_scope": {
+            "type": "string",
+            "description": "Specifies the scope of the webhook subscription: \"organization\", \"user\", or \"group\"."
+          },
+          "group_reference": {
+            "type": "string",
+            "description": "The unique reference to the group that the webhook will be tied to."
+          },
+          "user_reference": {
+            "type": "string",
+            "description": "The unique reference or ID of the user for whom the webhook will be tied."
+          },
+          "webhook_signing_key": {
+            "type": "string",
+            "description": "Optional secret key shared between your application and Calendly for verifying webhook signatures. Useful for ensuring webhook messages' authenticity."
+          }
+        },
+        "required": [
+          "callback_url",
+          "event_subscriptions",
+          "organization_reference",
+          "webhook_subscription_scope"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_DeleteInviteeData",
+      "description": "Request removal of invitee data from all booked events.\n\nUse this tool to submit a request for deleting an invitee's data from all previously booked events within your organization. It requires an Enterprise subscription and can take up to 7 days to complete.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invitee_email_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of invitee emails to remove data for from all booked events. Each entry should be a valid email address."
+          }
+        },
+        "required": [
+          "invitee_email_list"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_DeleteScheduledEventsData",
+      "description": "Delete scheduled events data within a past time range.\n\nUse this tool to request the deletion of scheduled events data for your organization within a specified past time range, up to 24 months. Completion may take up to 7 days. Requires an Enterprise subscription.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deletion_start_time_utc": {
+            "type": "string",
+            "description": "The UTC timestamp to start deleting scheduled events data. Must be in the past and not older than 24 months."
+          },
+          "end_time_utc": {
+            "type": "string",
+            "description": "The UTC timestamp marking the end of the time range for data deletion, in the past, no greater than 24 months ago."
+          }
+        },
+        "required": [
+          "deletion_start_time_utc",
+          "end_time_utc"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_DeleteWebhookSubscription",
+      "description": "Delete a webhook subscription on Calendly.\n\nUse this tool to delete a specific webhook subscription from Calendly by providing the webhook UUID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "webhook_uuid": {
+            "type": "string",
+            "description": "The unique identifier for the webhook subscription to be deleted. This is required to specify which subscription will be removed."
+          }
+        },
+        "required": [
+          "webhook_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_FetchEventTypeHosts",
+      "description": "Fetches a list of event type hosts from Calendly.\n\nUse this tool to retrieve a list of hosts for event types on Calendly. This can be useful to determine availability or to manage event type assignments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_type_uri": {
+            "type": "string",
+            "description": "The URI associated with the event type to identify the hosts."
+          },
+          "number_of_rows_to_return": {
+            "type": "number",
+            "description": "Specify the number of rows to fetch from the list of event type hosts. This determines the size of the dataset returned."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token for fetching the next or previous portion of the event type host list."
+          }
+        },
+        "required": [
+          "event_type_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_FetchOutgoingCommunications",
+      "description": "Retrieve outgoing SMS and email communications.\n\nFetches a list of outgoing SMS and email communications for users with an Enterprise subscription.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_uri": {
+            "type": "string",
+            "description": "Return outgoing communications from the organization associated with this URI. This should be a valid URI string."
+          },
+          "created_before": {
+            "type": "string",
+            "description": "Include outgoing communications created before this time in UTC format (e.g., \"2020-01-02T03:04:05.678Z\")."
+          },
+          "number_of_records_to_return": {
+            "type": "integer",
+            "description": "The maximum number of outgoing communications records to retrieve."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token for fetching the next set of outgoing communications."
+          },
+          "start_time_utc": {
+            "type": "string",
+            "description": "Include communications created after this UTC time (e.g. \"2020-01-02T03:04:05.678Z\")."
+          }
+        },
+        "required": [
+          "organization_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetCalendlyUserInfo",
+      "description": "Retrieve user information from Calendly.\n\nCall this tool to get detailed information about a specific Calendly user using their UUID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the user. Use 'me' to reference the caller."
+          }
+        },
+        "required": [
+          "user_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetEventAvailability",
+      "description": "Retrieve availability for a specific event type.\n\nThis tool returns the availability schedule for a given event type. It should be called when you need to check open time slots for booking or planning purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_type_uri": {
+            "type": "string",
+            "description": "The URI associated with the specific event type to retrieve availability."
+          }
+        },
+        "required": [
+          "event_type_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetEventDetails",
+      "description": "Retrieve information about a specified scheduled event.\n\nUse this tool to get details about a specific event scheduled in Calendly, using the event's unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the event to retrieve details."
+          }
+        },
+        "required": [
+          "event_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetEventInviteeInfo",
+      "description": "Fetch information about a specific event invitee.\n\nUse this tool to obtain detailed information about an invitee for a particular scheduled event on Calendly. Call this when you need specifics about a person invited to an event, identified by event and invitee UUIDs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the specific Calendly event. Use this to specify which event's invitee details to retrieve."
+          },
+          "invitee_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the invitee for a specific event."
+          }
+        },
+        "required": [
+          "event_unique_identifier",
+          "invitee_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetEventTypeInfo",
+      "description": "Retrieve information about a specified event type on Calendly.\n\nUse this tool to obtain detailed information about a specific event type by providing its unique identifier (UUID). It's useful for understanding the configuration and settings of different event types in your Calendly account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_type_uuid": {
+            "type": "string",
+            "description": "The unique identifier (UUID) for the event type to be retrieved."
+          }
+        },
+        "required": [
+          "event_type_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetGroupInfo",
+      "description": "Retrieve information about a specified group in Calendly.\n\nUse this tool to get detailed information about a specific group in Calendly by providing the group's UUID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_unique_identifier": {
+            "type": "string",
+            "description": "A unique identifier for the group whose information is to be retrieved from Calendly."
+          }
+        },
+        "required": [
+          "group_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetGroupList",
+      "description": "Retrieve a list of groups from Calendly.\n\nUse this tool to obtain information about the various groups available in Calendly. It returns a list detailing these groups.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_uri": {
+            "type": "string",
+            "description": "URI for the organization to return associated groups from Calendly."
+          },
+          "number_of_rows": {
+            "type": "number",
+            "description": "Specify the number of rows (groups) to return from the query. Used to limit results."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token for retrieving the next or previous set of groups in the list."
+          }
+        },
+        "required": [
+          "organization_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetGroupRelationshipByUuid",
+      "description": "Retrieve group relationship details using a UUID.\n\nThis tool fetches the details of a group relationship in Calendly by using the unique identifier (UUID). Use it when you need to access specific group relationship information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_relationship_uuid": {
+            "type": "string",
+            "description": "The unique identifier (UUID) of the group relationship to retrieve details for. Use this to specify which relationship to fetch."
+          }
+        },
+        "required": [
+          "group_relationship_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetInviteeNoShowDetails",
+      "description": "Fetch details of a specified invitee no-show.\n\nUse this tool to retrieve detailed information about an invitee who did not show up for a scheduled event. This is helpful for managing scheduling follow-ups or analyzing attendance patterns.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invitee_uuid": {
+            "type": "string",
+            "description": "The unique identifier for the invitee whose no-show information is being requested."
+          }
+        },
+        "required": [
+          "invitee_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetOrganizationDetails",
+      "description": "Retrieve details of a specified organization using UUID.\n\nCall this tool to obtain comprehensive information about an organization by providing its unique UUID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_uuid": {
+            "type": "string",
+            "description": "The unique identifier for the organization to retrieve details."
+          }
+        },
+        "required": [
+          "organization_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetOrganizationInvitation",
+      "description": "Fetches details of an organization's invitation.\n\nUse this tool to retrieve information about an invitation sent within an organization to its members. This can help track invitation status and details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_invitation_uuid": {
+            "type": "string",
+            "description": "The unique identifier of the organization's invitation. Provide this to retrieve specific invitation details."
+          },
+          "organization_unique_id": {
+            "type": "string",
+            "description": "The unique identifier for the organization."
+          }
+        },
+        "required": [
+          "organization_invitation_uuid",
+          "organization_unique_id"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetOrganizationMembershipInfo",
+      "description": "Retrieve details about a user's organization membership in Calendly.\n\nUse this tool to get information about a specific user's membership within an organization on Calendly. This tool can be called when you need detailed membership data for a given user, identified by their unique UUID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_membership_uuid": {
+            "type": "string",
+            "description": "The unique identifier for the organization's membership to retrieve details for a user."
+          }
+        },
+        "required": [
+          "organization_membership_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetOrganizationMemberships",
+      "description": "Retrieve organization memberships and related details.\n\nUse this tool to list the organization memberships for all users in an organization. You can also retrieve your organization's URI using this endpoint.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter_by_email": {
+            "type": "string",
+            "description": "A specific email address to filter the organization memberships by. Only memberships associated with this email will be returned."
+          },
+          "filter_by_organization": {
+            "type": "string",
+            "description": "Filter the results by organization. Provide the organization's unique identifier or name to retrieve specific memberships."
+          },
+          "filter_by_role": {
+            "type": "string",
+            "description": "Filter the results by role. Options: 'owner', 'admin', 'user'."
+          },
+          "filter_by_user": {
+            "type": "string",
+            "description": "Filter the results by a specific user. Provide the user's identifier to narrow the search."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Token used to retrieve the next or previous set of results for paginated data."
+          },
+          "number_of_rows_to_return": {
+            "type": "number",
+            "description": "Specify the number of rows to return in the response."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "CalendlyApi_GetRoutingForm",
+      "description": "Retrieve details of a specified routing form.\n\nCall this tool to obtain information about a specific routing form using its UUID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "routing_form_uuid": {
+            "type": "string",
+            "description": "A unique identifier for the routing form to be retrieved."
+          }
+        },
+        "required": [
+          "routing_form_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetRoutingFormSubmission",
+      "description": "Retrieve a specified Routing Form Submission by UUID.\n\nThis tool retrieves information about a specific routing form submission identified by its unique UUID. Use it to access details of a specific form submission in Calendly.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "submission_uuid": {
+            "type": "string",
+            "description": "Unique identifier for the routing form submission to be retrieved."
+          }
+        },
+        "required": [
+          "submission_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetSampleWebhookData",
+      "description": "Retrieve sample webhook data for testing integrations.\n\nUse this tool to obtain a sample webhook payload from Calendly for testing your webhook subscription integration. This is useful for developers who want to ensure their systems can properly handle the data structure and content sent by Calendly webhooks before going live.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the organization. It specifies which organization the sample webhook data belongs to."
+          },
+          "webhook_event_type": {
+            "type": "string",
+            "description": "Specify the type of webhook event to simulate, such as 'invitee.created' or 'invitee.canceled'."
+          },
+          "webhook_scope": {
+            "type": "string",
+            "description": "Specify the scope for the sample webhook data. Options are 'user', 'organization', or 'group'."
+          },
+          "user_identifier": {
+            "type": "string",
+            "description": "The unique identifier for a user in Calendly whose webhook data you want to test."
+          },
+          "webhook_event_group": {
+            "type": "string",
+            "description": "Specify the group for the webhook event to categorize and filter data. Typically used for organizing related webhooks."
+          }
+        },
+        "required": [
+          "organization_identifier",
+          "webhook_event_type",
+          "webhook_scope"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetUserAccountInfo",
+      "description": "Retrieve basic information about the current Calendly user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "CalendlyApi_GetUserAvailabilitySchedule",
+      "description": "Retrieve a user's availability schedule using their UUID.\n\nUse this tool to obtain the availability schedule for a specific user identified by their UUID. It provides the details of available time slots.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_uuid": {
+            "type": "string",
+            "description": "The UUID of the availability schedule you want to retrieve."
+          }
+        },
+        "required": [
+          "user_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetUserAvailabilitySchedules",
+      "description": "Fetch a user's availability schedules.\n\nUse this tool to get the availability schedules of a specified user, assisting in planning or checking user availability.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_uri_reference": {
+            "type": "string",
+            "description": "A URI reference to the specified user whose availability schedules are to be retrieved."
+          }
+        },
+        "required": [
+          "user_uri_reference"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetUserLocationInfo",
+      "description": "Retrieve configured location details for a specific user.\n\nThis tool is used to obtain the location information that a user has configured in their account. It can be called when location details are needed for scheduling or meeting purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_uri": {
+            "type": "string",
+            "description": "The URI identifying the specific user to retrieve location information for."
+          }
+        },
+        "required": [
+          "user_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_GetWebhookSubscription",
+      "description": "Retrieve details of a specific webhook subscription.\n\nUse this tool to get detailed information about a specific webhook subscription by providing its unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "webhook_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the webhook subscription to retrieve."
+          }
+        },
+        "required": [
+          "webhook_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_InviteUserToOrganization",
+      "description": "Invite a user to join an organization.\n\nThis tool sends an invitation to a user to join a specific organization on Calendly. Use it when you need to add a new member to an organization by sending them an invitation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the organization to which the user is being invited."
+          },
+          "user_email": {
+            "type": "string",
+            "description": "The email address of the user to be invited to the organization."
+          }
+        },
+        "required": [
+          "organization_unique_identifier",
+          "user_email"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_ListActivityLogEntries",
+      "description": "Fetch a list of activity log entries.\n\nThis tool retrieves a list of activity log entries from Calendly, requiring an Enterprise subscription. It is useful for accessing detailed logs of various activities.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_uri": {
+            "type": "string",
+            "description": "URI of the organization to filter activity log entries."
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify one or more actions associated with the log entries. Accepts an array of strings."
+          },
+          "entry_categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify the categories of log entries to filter the results. This is an array of strings, each representing a category."
+          },
+          "filter_by_search_term": {
+            "type": "string",
+            "description": "Filters entries using supported operators: `|`, `+`, `\"`, `-`, `()`, `*`. For example, `this | that` or `(email) + (signup)`."
+          },
+          "include_entries_after": {
+            "type": "string",
+            "description": "Include entries that occurred after this time. Use format: \"YYYY-MM-DDTHH:MM:SS.sssZ\" (UTC)."
+          },
+          "max_occurred_at_time": {
+            "type": "string",
+            "description": "Include entries that occurred prior to this UTC time in the format \"YYYY-MM-DDTHH:MM:SS.SSSZ\"."
+          },
+          "number_of_rows_to_return": {
+            "type": "integer",
+            "description": "Specifies the number of activity log entries to return in the response."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token to get the next portion of the activity log collection."
+          },
+          "sort_order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify the field and direction to sort results. Use format {field}:{direction}."
+          },
+          "user_associated_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Return entries from the user(s) associated with the provided URIs. This should be an array of strings representing the URIs of users."
+          }
+        },
+        "required": [
+          "organization_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_ListAvailableEventTimes",
+      "description": "Retrieve available times for an event type within a date range.\n\nReturns available times for a specified event type within a maximum 7-day date range. Useful for scheduling and planning events.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "availability_end_time": {
+            "type": "string",
+            "description": "End time for the availability range, must be after the start time."
+          },
+          "availability_start_time": {
+            "type": "string",
+            "description": "The start time for the availability range. Must be a future date, not in the past."
+          },
+          "event_type_uri": {
+            "type": "string",
+            "description": "The URI associated with the event type to retrieve its available times."
+          }
+        },
+        "required": [
+          "availability_end_time",
+          "availability_start_time",
+          "event_type_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_ListEventInvitees",
+      "description": "Retrieve a list of invitees for a given event.\n\nUse this tool to obtain details about all invitees for a specific event. The tool is suitable when you need to see who has been invited to an event using its unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_uuid": {
+            "type": "string",
+            "description": "The unique identifier for the event whose invitees are being retrieved."
+          },
+          "filter_by_email": {
+            "type": "string",
+            "description": "Specify an email address to filter invitees by email."
+          },
+          "invitee_status": {
+            "type": "string",
+            "description": "Filter invitees by their status: 'active' for current invitees or 'canceled' for those who have canceled."
+          },
+          "number_of_invitees_to_return": {
+            "type": "number",
+            "description": "Specifies the number of invitee rows to return in the response."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "A token to retrieve the next or previous page of invitees. Useful for paginated responses."
+          },
+          "sort_order_by_created_at": {
+            "type": "string",
+            "description": "Specify the order of results based on the creation date as 'asc' for ascending or 'desc' for descending."
+          }
+        },
+        "required": [
+          "event_uuid"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_ListEventTypes",
+      "description": "Fetches event types for a specified user or organization.\n\nThis tool retrieves all event types associated with a specified user or organization in Calendly. Use it when you need to get a list of event types for scheduling or management purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "number_of_event_types_to_return": {
+            "type": "number",
+            "description": "The number of event types to return. Specify the desired count of returned rows."
+          },
+          "only_admin_managed": {
+            "type": "boolean",
+            "description": "Return only admin managed event types if true, exclude them if false, or include all if omitted."
+          },
+          "organization_uri": {
+            "type": "string",
+            "description": "URI to view available personal, team, and organization event types."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token to retrieve the next or previous set of event types in pagination."
+          },
+          "return_active_event_types_only": {
+            "type": "boolean",
+            "description": "Set to true to return only active event types, false for only inactive, or omit to include all event types."
+          },
+          "sort_event_types_by": {
+            "type": "string",
+            "description": "Specify field and direction to order results. Use {field}:{asc/desc}. Fields: name, position, created_at, updated_at."
+          },
+          "user_availability_schedule_filter": {
+            "type": "string",
+            "description": "Filters event types by the given primary availability schedule when used with the 'user' parameter."
+          },
+          "user_uri": {
+            "type": "string",
+            "description": "The user's URI to view associated personal, team, and organization event types."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "CalendlyApi_ListGroupRelationships",
+      "description": "Retrieve a list of group relationships for a given owner.\n\nUse this tool to get group relationship records, including one membership and multiple admin records for an owner.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter_by_group": {
+            "type": "string",
+            "description": "Filter results by a specific group using a group identifier."
+          },
+          "filter_by_organization": {
+            "type": "string",
+            "description": "Filter results by organization. Provide the organization ID or URI to narrow down the list of group relationships."
+          },
+          "filter_by_owner_uri": {
+            "type": "string",
+            "description": "The URI to filter results by owner, either an Organization Membership URI or Organization Invitation URI."
+          },
+          "number_of_rows": {
+            "type": "number",
+            "description": "Specify the number of rows to return in the response."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token to navigate to the next or previous portion of the collection."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "CalendlyApi_ListOrganizationInvitations",
+      "description": "Retrieve organization invitations sent to members.\n\nUse this tool to get a list of invitations that have been sent to members of a specific organization. This tool is useful for tracking pending or accepted invitations within the organization.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the organization to retrieve invitations for."
+          },
+          "filter_by_email": {
+            "type": "string",
+            "description": "Email address to filter the results of organization invitations."
+          },
+          "filter_by_status": {
+            "type": "string",
+            "description": "Filter results by invitation status: 'pending', 'accepted', or 'declined'."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token for fetching the next or previous set of organization invitations."
+          },
+          "rows_to_return": {
+            "type": "number",
+            "description": "Specify the number of organization invitation records to retrieve in the request."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Specify the field and direction (ascending or descending) for sorting results. Use a comma-separated list for multiple criteria."
+          }
+        },
+        "required": [
+          "organization_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_ListRoutingFormSubmissions",
+      "description": "Get a list of Routing Form Submissions for a specified form.\n\nUse this tool to retrieve submissions from a specific routing form in your Calendly account. Ideal for accessing user responses collected through these forms.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "routing_form_uri": {
+            "type": "string",
+            "description": "The URI of the routing form to view its submissions. This specifies which form's submissions to retrieve."
+          },
+          "number_of_rows_to_return": {
+            "type": "number",
+            "description": "Specify the number of routing form submissions to return."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token for retrieving the next or previous set of form submissions."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Specify field and direction to sort results (e.g., 'created_at:asc')."
+          }
+        },
+        "required": [
+          "routing_form_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_ListRoutingForms",
+      "description": "Retrieve routing forms for a specified organization.\n\nUse this tool to obtain a list of all routing forms associated with a specific organization. It should be called when there is a need to access routing forms data for organizational purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_uri": {
+            "type": "string",
+            "description": "The URI of the organization to view its routing forms. It should be a valid string representing the organization's endpoint."
+          },
+          "number_of_rows": {
+            "type": "number",
+            "description": "The number of routing form entries to return for the request."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token for fetching the next or previous portion of the routing forms collection."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Specify the order of results using field and direction. Supports 'created_at' with 'asc' or 'desc'. Use comma for multiple fields."
+          }
+        },
+        "required": [
+          "organization_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_ListScheduledEvents",
+      "description": "Retrieve a list of scheduled events from Calendly.\n\nUse this tool to get scheduled events based on specific criteria. Pass the 'organization' parameter to fetch events for an organization, 'user' for personal or specific user events, and 'group' for group events. Admins or owners have additional privileges for broader queries.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_status": {
+            "type": "string",
+            "description": "Indicate if the event is 'active' or 'canceled'."
+          },
+          "events_sort_order": {
+            "type": "string",
+            "description": "Specify sorting order for events. Use 'start_time:asc' or 'start_time:desc'."
+          },
+          "group_uri": {
+            "type": "string",
+            "description": "URI of the group to fetch scheduled events for. Requires admin/owner or group admin privilege."
+          },
+          "invitee_email": {
+            "type": "string",
+            "description": "Email address of the invitee to filter and return related scheduled events."
+          },
+          "max_start_time_utc": {
+            "type": "string",
+            "description": "Include events with start times prior to this UTC time. Format: YYYY-MM-DDTHH:MM:SS.ssssssZ"
+          },
+          "min_start_time": {
+            "type": "string",
+            "description": "Include events starting after this UTC time. Format: \"2020-01-02T03:04:05.678123Z\"."
+          },
+          "number_of_rows_to_return": {
+            "type": "number",
+            "description": "Specify the number of event entries to retrieve."
+          },
+          "organization_uri": {
+            "type": "string",
+            "description": "URI of the organization to retrieve scheduled events for. Requires admin/owner privileges."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "Token for navigating to the next or previous set of scheduled events."
+          },
+          "user_uri": {
+            "type": "string",
+            "description": "URI identifying the user for whom to return scheduled events. Use alone for personal events or with 'organization' for specific user events within an organization."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "CalendlyApi_ListUserBusyTimes",
+      "description": "Retrieve user's scheduled events within a specific date range.\n\nUse this tool to obtain an ascending list of all internal and external events scheduled for a user within a specified date range, up to 7 days. External events are returned only if calendars are set to \"Check for conflicts.\" This tool is helpful for checking availability or scheduling new events based on the user's current commitments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "availability_start_time": {
+            "type": "string",
+            "description": "Start time for the availability range. The date must not be in the past."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End time for the requested availability range, must be after the start_time."
+          },
+          "user_uri": {
+            "type": "string",
+            "description": "The URI associated with the user to retrieve busy times for."
+          }
+        },
+        "required": [
+          "availability_start_time",
+          "end_time",
+          "user_uri"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_ListWebhookSubscriptions",
+      "description": "Retrieve webhook subscriptions for an organization or user.\n\nUse this tool to obtain a list of webhook subscriptions associated with a specified organization or user on Calendly.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter_scope": {
+            "type": "string",
+            "description": "Filter the list by organization, user, or group. Acceptable values are 'organization', 'user', or 'group'."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "The ID of the organization that owns the subscriptions being returned. This field is always required."
+          },
+          "filter_by_group": {
+            "type": "string",
+            "description": "Optional; filters the results by group when scope is set to 'group'."
+          },
+          "filter_by_user": {
+            "type": "string",
+            "description": "Filter results by user when 'scope' is set to 'user'."
+          },
+          "number_of_rows_to_return": {
+            "type": "number",
+            "description": "Specify the number of rows to be returned in the result set."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The token to retrieve the next or previous portion of the collection."
+          },
+          "sort_by_field_and_direction": {
+            "type": "string",
+            "description": "Specify the field and direction to order results. Use 'created_at:asc' or 'created_at:desc'."
+          }
+        },
+        "required": [
+          "filter_scope",
+          "organization_id"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_MarkInviteeNoShow",
+      "description": "Mark an invitee as a no show in Calendly.\n\nUse this tool to mark an invitee as a no show in Calendly. It should be called when you need to record that an invitee did not attend a scheduled event.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invitee_id": {
+            "type": "string",
+            "description": "The unique identifier for the invitee to be marked as a no show. This is required to specify which invitee did not attend."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "CalendlyApi_RemoveUserFromOrganization",
+      "description": "Remove a user from an organization with admin rights.\n\nThis tool removes a user from an organization in Calendly. It requires the caller to have admin rights and cannot be used to remove an organization owner.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_membership_unique_id": {
+            "type": "string",
+            "description": "The unique identifier for the organization membership to be removed."
+          }
+        },
+        "required": [
+          "organization_membership_unique_id"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_RevokeOrganizationInvitation",
+      "description": "Revoke an organization invitation in Calendly.\n\nUse this tool to revoke an organization invitation in Calendly, rendering the invitation link invalid.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invitation_unique_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the organization invitation to be revoked."
+          },
+          "organization_unique_identifier": {
+            "type": "string",
+            "description": "The organization's unique identifier required to revoke the invitation."
+          }
+        },
+        "required": [
+          "invitation_unique_identifier",
+          "organization_unique_identifier"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_UndoInviteeNoShowStatus",
+      "description": "Undo the no-show status for a Calendly invitee.\n\nThis tool removes the no-show status previously assigned to an invitee in Calendly. Use it to correct any erroneous no-show markings.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invitee_unique_id": {
+            "type": "string",
+            "description": "The unique identifier for the invitee whose no-show status is to be undone."
+          }
+        },
+        "required": [
+          "invitee_unique_id"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_UpdateEventAvailability",
+      "description": "Update an event type availability schedule.\n\n    Use this tool to modify the availability schedule of an existing calendar event type, such as updating times or days available.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "event_type_uri": {
+            "type": "string",
+            "description": "URI of the event type to update the availability schedule for.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "CalendlyApi_UpdateEventType",
+      "description": "Update details of an existing event type with Calendly.\n\n    Use this tool to update an existing one-on-one event type in Calendly. This tool is specifically for modifying event types categorized as 'solo' or one-on-one.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "event_type_uuid": {
+            "type": "string",
+            "description": "The unique identifier for the event type to be updated. This is essential for specifying which one-on-one event type you intend to modify.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

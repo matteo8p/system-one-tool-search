@@ -1,0 +1,371 @@
+{
+  "app": "MicrosoftPowerbi",
+  "version": "3.0.2",
+  "tools": [
+    {
+      "name": "MicrosoftPowerbi_CheckDatasetGatewayHealth",
+      "description": "Report whether each of a dataset's gateway-bound data sources is currently\nreachable.\n\nPoint this at a dataset whose refresh failed to tell whether the gateway path is\nhealthy before escalating. Stored credentials are never returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id (or a pasted app.powerbi.com link) of the dataset to check."
+          },
+          "dataset_id": {
+            "type": "string",
+            "description": "A dataset id (or pasted link) whose gateway-bound data sources should be probed for connectivity."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "dataset_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_GetDataset",
+      "description": "Inspect one dataset in a single call: where it pulls data from, what parameters\ndrive it, when it refreshes, and its core detail (owner, storage mode, refreshable).\n\nUse this to diagnose a dataset that \"looks wrong\" without three separate calls.\nStored credentials are never returned for any data source.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id (or a pasted app.powerbi.com link) containing the dataset."
+          },
+          "dataset_id": {
+            "type": "string",
+            "description": "The dataset (semantic model) id, or a pasted app.powerbi.com link to it."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "dataset_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_GetReport",
+      "description": "Get a single Power BI report's detail, including the semantic model (dataset) it is\nbuilt on.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace (group) id containing the report."
+          },
+          "report_id": {
+            "type": "string",
+            "description": "The report id to read."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "report_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_GetSchema",
+      "description": "Get the full structure of a Power BI semantic model.\n\nReturns each table with its columns and measures and the relationships between tables,\nso a caller can compose valid DAX that references real table and column names. Each\nmeasure carries its DAX expression when the model exposes it; a read-only caller may\nnot receive measure formulas, in which case expression_available is false.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id containing the semantic model."
+          },
+          "dataset_id": {
+            "type": "string",
+            "description": "The semantic model (dataset) id to inspect."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "dataset_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_ListDatasetRefreshes",
+      "description": "Get the most recent refresh runs of a semantic model, with status and timing.\n\nReturns each run newest first with its status, type, start/end time, and any error.\nPower BI reports a run's status as 'Unknown' while it is still in progress or its\noutcome is not yet known, so each run also carries `is_terminal`: false while the run\nis still running (status 'Unknown'), true once it has settled ('Completed', 'Failed',\nor 'Disabled'). Re-poll this tool while the newest run is not terminal to obtain its\nfinal status.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id containing the semantic model."
+          },
+          "dataset_id": {
+            "type": "string",
+            "description": "The semantic model (dataset) id."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many recent refresh runs to return (max 50). Defaults to 20."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "dataset_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_ListDatasets",
+      "description": "List the Power BI semantic models (datasets) in a workspace.\n\nResults are paginated: when next_cursor is non-empty, pass it back verbatim to fetch\nthe next page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace (group) id to list datasets in."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum datasets to return (max 50). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination token from a prior call's next_cursor. Defaults to the first page."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_ListGateways",
+      "description": "List the data gateways the caller administers, with the id needed to reference\neach one.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_ListReports",
+      "description": "List the Power BI reports in a workspace, each with the semantic model (dataset) it is\nbuilt on.\n\nResults are paginated: when next_cursor is non-empty, pass it back verbatim to fetch\nthe next page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace (group) id to list reports in."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum reports to return (max 50). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination token from a prior call's next_cursor. Defaults to the first page."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_ListWorkspaceMembers",
+      "description": "List who can access a workspace and the role each principal holds, for an\naccess review.\n\nA single call returns one consistent snapshot of the page it serves, in a stable\nsorted order (by principal identifier) so pages are deterministic. The default limit\nis the maximum (50), so a definitive access review should fit in one page; when\nnext_cursor is non-empty the listing was truncated and multi-page reads are best-effort\n(membership changes between pages can skip or duplicate principals) -- the warning field\nflags this. Only what the Power BI portal itself shows for a member is returned; no\nsecrets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id, or a pasted app.powerbi.com link to the workspace."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum members to return (max 50). The default is the maximum so a typical access review fits in one page. Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination token from a prior call's next_cursor. Defaults to the first page."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_ListWorkspaces",
+      "description": "List the Power BI workspaces (groups) the calling user can access.\n\nReturns each workspace's id and name. Results are paginated: when next_cursor is\nnon-empty, pass it back verbatim to fetch the next page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum workspaces to return (max 50). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination token from a prior call's next_cursor. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_QueryRows",
+      "description": "Run a DAX query against a semantic model and return the rows as structured data.\n\nThe query must be a DAX EVALUATE statement, for example:\n  EVALUATE TOPN(100, 'Sales')\n  EVALUATE SUMMARIZECOLUMNS('Date'[Year], \"Revenue\", SUM('Sales'[Amount]))\n  EVALUATE FILTER('Product', 'Product'[Category] = \"Bikes\")\nResults are capped at max_rows and a size budget; when capped, truncated is true,\nso narrow the query rather than assume the rows are complete. columns lists the full\nprojection the query returned even when a wide row is size-trimmed, so a column may\nappear in columns without a matching key in every returned row. Invalid DAX is\nreported as a clear error.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id containing the semantic model."
+          },
+          "dataset_id": {
+            "type": "string",
+            "description": "The semantic model (dataset) id to query."
+          },
+          "dax_query": {
+            "type": "string",
+            "description": "A DAX query beginning with EVALUATE."
+          },
+          "max_rows": {
+            "type": "integer",
+            "description": "Maximum rows to return (capped at 100). Defaults to 100."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "dataset_id",
+          "dax_query"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_StartDatasetRefresh",
+      "description": "Start an on-demand refresh of a semantic model.\n\nA refresh can take a long time (minutes or more for a large model), so this\nreturns as soon as the refresh is accepted rather than waiting for it to finish.\nThe run's progress and final success or failure are recorded in the model's\nrefresh history.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id containing the semantic model."
+          },
+          "dataset_id": {
+            "type": "string",
+            "description": "The semantic model (dataset) id to refresh."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "dataset_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_UpdateDatasetSettings",
+      "description": "Repoint a dataset's parameters and/or change its refresh timing in one request.\n\nUpsert/patch semantics: only the fields supplied are applied; everything else is\nleft untouched. Setting a parameter the dataset does not define is refused with the\nlist of parameter names it actually exposes, rather than reported as a false success.\nPower BI ignores day/time edits while scheduled refresh is disabled, so set\nrefresh_enabled=true in the same call when you want new times to take effect.\nEach applied parameter is returned with the previous_value observed just before the\nwrite, so the change is auditable and the prior value can be restored. A committed\nparameter change only updates the model definition; refresh the dataset afterwards\nso query and report results reflect the new values.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id (or a pasted app.powerbi.com link) containing the dataset."
+          },
+          "dataset_id": {
+            "type": "string",
+            "description": "The dataset (semantic model) id, or a pasted app.powerbi.com link to it."
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ]
+            },
+            "description": "Parameter values to set. Only the listed parameters change; the rest are left untouched. Defaults to changing no parameters."
+          },
+          "refresh_days": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ]
+            },
+            "description": "Days the refresh runs on. Provide to replace the scheduled days. Defaults to leaving the days unchanged."
+          },
+          "refresh_times": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Times the refresh runs at, each as HH:MM on the hour or half-hour (e.g. 08:00, 08:30). Provide to replace the scheduled times. Defaults to leaving the times unchanged."
+          },
+          "refresh_enabled": {
+            "type": "boolean",
+            "description": "Whether scheduled refresh is on. Provide to toggle it. Defaults to leaving it unchanged."
+          },
+          "refresh_local_time_zone_id": {
+            "type": "string",
+            "description": "The schedule's time zone, as a Windows time zone id (<Region> Standard Time) or UTC. Provide to change it. Defaults to leaving the time zone unchanged."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "dataset_id"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_ValidateDax",
+      "description": "Check whether a DAX query is valid for a semantic model without returning its rows.\n\nReturns valid=true when the query is accepted, or valid=false with a short error\nwhen it is not. Transient, auth, and server errors are raised (not reported as\ninvalid) so the caller retries rather than rewriting valid DAX.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace id containing the semantic model."
+          },
+          "dataset_id": {
+            "type": "string",
+            "description": "The semantic model (dataset) id to validate against."
+          },
+          "dax_query": {
+            "type": "string",
+            "description": "The DAX query to validate, beginning with EVALUATE."
+          }
+        },
+        "required": [
+          "workspace_id",
+          "dataset_id",
+          "dax_query"
+        ]
+      }
+    },
+    {
+      "name": "MicrosoftPowerbi_WhoAmI",
+      "description": "Report the Microsoft account the toolkit is acting as: id, name, UPN, and tenant.\n\nUse this to confirm which user the current connection authenticates as before\nreading or changing anything. Identity is read from the signed-in user's own Power\nBI access token (Power BI has no current-user endpoint); it is for display and\nconfirmation only, not an authorization decision, and the fields are best-effort.\nBecause identity is derived from the token's claims, it is unavailable when Microsoft\nissues an opaque or encrypted (non-JWT) access token -- Microsoft is rolling out\nencrypted access tokens for Microsoft-owned APIs -- in which case this tool fails with\na clear error while every other Power BI tool keeps working.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

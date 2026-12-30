@@ -1,0 +1,103 @@
+{
+  "app": "GoogleContacts",
+  "version": "4.2.1",
+  "tools": [
+    {
+      "name": "GoogleContacts_CreateContact",
+      "description": "Create a new contact record in Google Contacts.\n\nExamples:\n```\ncreate_contact(given_name=\"Alice\")\ncreate_contact(given_name=\"Alice\", family_name=\"Smith\")\ncreate_contact(given_name=\"Alice\", email=\"user1@example.com\")\ncreate_contact(given_name=\"Alice\", phone_number=\"+1234567890\")\ncreate_contact(\n    given_name=\"Alice\",\n    family_name=\"Smith\",\n    email=\"user1@example.com\",\n    phone_number=\"+1234567890\",\n)\n```",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "given_name": {
+            "type": "string",
+            "description": "The given name of the contact"
+          },
+          "family_name": {
+            "type": "string",
+            "description": "The optional family name of the contact"
+          },
+          "email": {
+            "type": "string",
+            "description": "The optional email address of the contact"
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "The optional phone number of the contact"
+          }
+        },
+        "required": [
+          "given_name"
+        ]
+      }
+    },
+    {
+      "name": "GoogleContacts_SearchContacts",
+      "description": "Search the user's contacts in Google Contacts by name, email address or phone number.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Return the contacts whose name, nickname, email address, phone number or organization has a word starting with this text, such as a full or partial name, an email address or a phone number."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of contacts to return (30 is the max allowed by Google API). Defaults to 30."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "GoogleContacts_SearchDirectoryPeople",
+      "description": "Search the user's Google Workspace organization directory by name or email, or list it.\nA listing returns people in Google's order.\nUse this to resolve a colleague's email address when they are not in the\nuser's personal Contacts (e.g. someone elsewhere in the same company).\nOnly Google Workspace accounts have a directory; a personal Google account has none.\n\nReturns one page of people. When has_next_page is true, call again with the same\nquery and limit plus the returned next_page_token to fetch the next page — Google\nrejects a continuation whose query or limit differs from the original call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Find people in the organization's directory whose name or email matches this text. Leave it empty to list the directory instead. Defaults to empty."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of people to return per page (1-100). Keep this value unchanged across paginated calls. Defaults to 30."
+          },
+          "page_token": {
+            "type": "string",
+            "description": "Token from a previous response's next_page_token to fetch the next page. Defaults to an empty string, which fetches the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleContacts_SearchOtherContacts",
+      "description": "Search or list the user's other contacts: people Google saved automatically because the user\ninteracted with them, for example by emailing them, sharing with them, or being in events\nor groups with them. Google returns at most 30 matches per search and no further pages, so\na search that matches more people than that returns at most Google's first 30. A listing\nreturns contacts in Google's order.\n\nGmail also suggests these addresses as the user types. Use this to find the address of\nsomeone the user has written to, for example before inviting them to a meeting. It does\nnot search saved contacts or an organization's directory, so when the user hasn't said\nwhere the person is, search those too; an empty result here does not mean the person does\nnot exist. Someone who only ever emailed the user is usually not here.\n\nReturns each match that has an email address, with its name and addresses, in the order\nGoogle returns them. The other person, not the user, chose these names, so show the user\nthe address before inviting or emailing it, and when more than one person or address\nmatches, ask which one they mean; never guess an address. When more_may_match is true, follow\nthe returned message before saying no one else matches.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Find people whose name or email address has a word starting with each word of this text, in any order, such as a first name, a full name, the start of their address, or a word from its domain. A word found in neither their name nor their address, or text from the middle of a word, matches no one. Leave it empty to list other contacts instead, up to the first 200 Google returns. Defaults to empty."
+          },
+          "wait_for_recent_contacts": {
+            "type": "boolean",
+            "description": "Wait about 3 seconds so people the user emailed moments ago are included. Only applies with a query. Defaults to true."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "GoogleContacts_WhoAmI",
+      "description": "Get comprehensive user profile and Google Contacts environment information.\n\nThis tool provides detailed information about the authenticated user including\ntheir name, email, profile picture, Google Contacts access permissions, and other\nimportant profile details from Google services.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

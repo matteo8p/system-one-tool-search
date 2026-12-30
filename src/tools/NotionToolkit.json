@@ -1,0 +1,202 @@
+{
+  "app": "NotionToolkit",
+  "version": "2.0.0",
+  "tools": [
+    {
+      "name": "NotionToolkit_AppendContentToEndOfPage",
+      "description": "Append markdown content to the end of a Notion page by its ID or title",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_id_or_title": {
+            "type": "string",
+            "description": "ID or title of the page to append content to"
+          },
+          "content": {
+            "type": "string",
+            "description": "The markdown content to append to the end of the page"
+          }
+        },
+        "required": [
+          "page_id_or_title",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "NotionToolkit_CreatePage",
+      "description": "Create a new Notion page by the title of the new page's parent.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parent_title": {
+            "type": "string",
+            "description": "Title of an existing page/database within which the new page will be created. "
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the new page"
+          },
+          "content": {
+            "type": "string",
+            "description": "The content of the new page"
+          }
+        },
+        "required": [
+          "parent_title",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "NotionToolkit_GetObjectLocation",
+      "description": "Find the breadcrumb path for one page or database.\n\nA `complete` path starts at a workspace root. An incomplete path is still the real prefix\nof the object's location: `stop_reason` says what ended the walk, and for a rate limit\n`retry_after_seconds` carries Notion's own backoff.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_id": {
+            "type": "string",
+            "description": "The ID or Notion URL of the page or database to locate. Titles are not accepted."
+          }
+        },
+        "required": [
+          "object_id"
+        ]
+      }
+    },
+    {
+      "name": "NotionToolkit_GetObjectMetadata",
+      "description": "Get the metadata of a Notion object (page or database) from its title or ID.\n\nOne of `object_title` or `object_id` MUST be provided, but both cannot be provided.\nPrefer `object_id` for exact lookup; use `object_title` (with optional `object_type`)\nwhen only a name is known. The title is case-insensitive and outer whitespace is ignored.\n\nReturns all exact title matches in a bounded search window, or a one-item list by ID.\nObject metadata includes its ID, timestamps, properties, URL, and more.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_title": {
+            "type": "string",
+            "description": "Title of the page or database whose metadata to get"
+          },
+          "object_id": {
+            "type": "string",
+            "description": "ID of either a page or a database. Object type is detected automatically. Prefer this over object_title when the exact ID is known (unambiguous, no search)."
+          },
+          "object_type": {
+            "type": "string",
+            "enum": [
+              "page",
+              "database"
+            ],
+            "description": "The type of object to match title to. Only used if `object_title` is provided (ignored when `object_id` is provided). Defaults to both."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "NotionToolkit_GetPageContentById",
+      "description": "Get the content of a Notion page as markdown with the page's ID",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "description": "ID of the page to get content from"
+          }
+        },
+        "required": [
+          "page_id"
+        ]
+      }
+    },
+    {
+      "name": "NotionToolkit_GetPageContentByTitle",
+      "description": "Get the content of a Notion page as markdown with the page's title",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the page to get content from"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "NotionToolkit_GetWorkspaceStructure",
+      "description": "Get up to 100 recently edited pages and databases as a tree.\n\nThe 100 counts pages and databases only: database rows are skipped (they are not sidebar\nstructure) and reported as omitted_database_rows. This is a recency-limited sample, not a\ncomplete listing: a specific object you are looking for may not appear here at all — search\nfor it by name and get its location instead. A truncated response means more workspace\nobjects exist. When sampled_objects is 0 while omitted_database_rows is high, the workspace\nis busy with database row edits rather than empty — search by title instead of concluding\nthe workspace has no content. Unplaced objects are not transitively reachable from a\nworkspace root in this sample — for example block-nested objects, objects whose parent was\nomitted from the sample, or descendants of those. They are not attached under a possibly\nincorrect workspace root. Navigate an unplaced object by passing its own `id` (not\n`parent_id` or `containing_block_id`) to GetObjectLocation or ListChildObjects.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "NotionToolkit_ListChildObjects",
+      "description": "List direct child pages and databases without counting an entire subtree.\n\nPage children of the requested object come first, then children nested inside its\ncontainers (toggles, columns, callouts). Continue by passing `next_cursor` back; when\n`next_cursor` is null there is nothing further to fetch.\n\n`truncated` means the walk stopped before enumerating everything, with `stop_reason` saying\nwhy. If `next_cursor` is also set, continue from it. If `next_cursor` is null, more windows\ncannot recover what was missed — every call re-walks the same bounded budget — so do not\nkeep paging: call this tool again on a narrower parent (a specific child page), or use\nGetObjectLocation for one object you already know about. For a rate limit, wait\n`retry_after_seconds` before retrying.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "description": "The ID or Notion URL of the page or database whose direct children to list. Titles are not accepted."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum children to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The `next_cursor` from a previous call for this same parent. Omit to start at the first child. Cursors are not interchangeable between parents."
+          }
+        },
+        "required": [
+          "parent_id"
+        ]
+      }
+    },
+    {
+      "name": "NotionToolkit_SearchByTitle",
+      "description": "Search for similar titles of pages, databases, or both within the user's workspace.\nDoes not include content.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A substring to search for within page and database titles. If not provided (default), all pages and/or databases are returned."
+          },
+          "select": {
+            "type": "string",
+            "enum": [
+              "page",
+              "database"
+            ],
+            "description": "Limit the results to either only pages or only databases. Defaults to both."
+          },
+          "order_by": {
+            "type": "string",
+            "enum": [
+              "ascending",
+              "descending"
+            ],
+            "description": "The direction to sort search results by last edited time. Defaults to 'descending'."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of results to return. Defaults to 100. Set to -1 for no limit."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "NotionToolkit_WhoAmI",
+      "description": "Get information about the current user and their Notion workspace.\n\nThis tool provides detailed information about the authenticated user's\nNotion workspace including workspace statistics, user context, and\nintegration details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

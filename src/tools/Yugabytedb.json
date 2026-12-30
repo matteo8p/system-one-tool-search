@@ -1,0 +1,36 @@
+{
+  "app": "Yugabytedb",
+  "version": "1.0.4",
+  "tools": [
+    {
+      "name": "Yugabytedb_RunReadOnlyQuery",
+      "description": "Run a read-only SQL query against YugabyteDB and return results as JSON.\n\nThe query is executed inside a READ ONLY transaction so writes are rejected.\nResults are returned as a JSON array where each element is a row object\nwith column names as keys.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "SQL query to execute (must be read-only)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Yugabytedb_SummarizeDatabase",
+      "description": "List all tables in a YugabyteDB database, including column schemas and row counts.\n\nCALL THIS FIRST to understand the database structure before writing queries.\nReturns every table in the given schema with: table name, column definitions\n(name and data type), and total row count.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "db_schema": {
+            "type": "string",
+            "description": "Database schema to summarize. Defaults to 'public'."
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

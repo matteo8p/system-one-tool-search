@@ -1,0 +1,193 @@
+[
+  {
+    "name": "Asana - Create task",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add a task in Asana to review the pull requests by Friday."
+      }
+    ],
+    "expected_tools": [
+      "Asana_CreateTask"
+    ],
+    "acceptable_tools": [
+      "Asana_ListWorkspaces",
+      "Asana_ListProjects",
+      "Asana_ListUsers"
+    ]
+  },
+  {
+    "name": "Vague - Let a coworker know",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Can you let my coworker Dana know I'm running ten minutes late?"
+      }
+    ],
+    "expected_tools": [
+      [
+        "Slack_SendMessage",
+        "Gmail_SendEmail"
+      ]
+    ],
+    "acceptable_tools": [
+      "Slack_SearchUsers",
+      "Slack_ListUsers",
+      "Slack_GetUserProfile",
+      "Slack_ListConversations"
+    ],
+    "mock_results": {
+      "Slack_SearchUsers": {
+        "users": [
+          {
+            "id": "U04DANA",
+            "name": "dana.lee",
+            "real_name": "Dana Lee"
+          }
+        ]
+      },
+      "Slack_ListUsers": {
+        "users": [
+          {
+            "id": "U04DANA",
+            "name": "dana.lee",
+            "real_name": "Dana Lee"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Asana and Slack - Create a task, then announce it",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create an Asana task called 'Update onboarding docs', then post in the #team channel on Slack that it's been created."
+      }
+    ],
+    "expected_tools": [
+      "Asana_CreateTask",
+      "Slack_SendMessage"
+    ],
+    "acceptable_tools": [
+      "Asana_ListWorkspaces",
+      "Asana_ListProjects",
+      "Slack_ListConversations"
+    ],
+    "mock_results": {
+      "Asana_ListWorkspaces": {
+        "workspaces": [
+          {
+            "id": "1201",
+            "name": "Acme"
+          }
+        ]
+      },
+      "Asana_ListProjects": {
+        "projects": [
+          {
+            "id": "3301",
+            "name": "Onboarding"
+          }
+        ]
+      },
+      "Asana_CreateTask": {
+        "task": {
+          "id": "9001",
+          "name": "Update onboarding docs",
+          "permalink_url": "https://app.asana.com/0/3301/9001"
+        }
+      },
+      "Slack_ListConversations": {
+        "conversations": [
+          {
+            "id": "C01TEAM",
+            "name": "team"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Asana and Gmail - Email the owner of an overdue task",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find the overdue task about the billing migration in Asana and email whoever it's assigned to, asking for an update."
+      }
+    ],
+    "expected_tools": [
+      "Asana_SearchTasks",
+      "Gmail_SendEmail"
+    ],
+    "acceptable_tools": [
+      "Asana_GetTask",
+      "Asana_GetUser",
+      "Asana_ListUsers",
+      "Asana_ListWorkspaces",
+      "Asana_ListProjects"
+    ],
+    "mock_results": {
+      "Asana_SearchTasks": {
+        "tasks": [
+          {
+            "id": "9002",
+            "name": "Billing migration",
+            "due_on": "2026-12-01",
+            "completed": false,
+            "assignee": {
+              "id": "7701",
+              "name": "Sam Ortiz"
+            }
+          }
+        ]
+      },
+      "Asana_GetTask": {
+        "task": {
+          "id": "9002",
+          "name": "Billing migration",
+          "due_on": "2026-12-01",
+          "completed": false,
+          "assignee": {
+            "id": "7701",
+            "name": "Sam Ortiz"
+          }
+        }
+      },
+      "Asana_GetUser": {
+        "user": {
+          "id": "7701",
+          "name": "Sam Ortiz",
+          "email": "sam.ortiz@example.com"
+        }
+      },
+      "Asana_ListUsers": {
+        "users": [
+          {
+            "id": "7701",
+            "name": "Sam Ortiz",
+            "email": "sam.ortiz@example.com"
+          }
+        ]
+      },
+      "Asana_ListWorkspaces": {
+        "workspaces": [
+          {
+            "id": "1201",
+            "name": "Acme"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "No tool - Rewrite a sentence",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make this sentence friendlier: 'Send me the report today.'"
+      }
+    ],
+    "expected_tools": []
+  }
+]

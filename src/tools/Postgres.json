@@ -1,0 +1,103 @@
+{
+  "app": "Postgres",
+  "version": "2.0.3",
+  "tools": [
+    {
+      "name": "Postgres_ListColumns",
+      "description": "Get the schema/structure of a postgres table in the postgres database\nwhen the schema is not known, and the name of the table is provided.\n\nThis tool should ALWAYS be used before executing any query.\nAll tables in the query must be discovered first,\nso that their exact names are known.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "schema_name": {
+            "type": "string",
+            "description": "The database schema to get the table schema of"
+          },
+          "table_name": {
+            "type": "string",
+            "description": "The table to get the schema of"
+          }
+        },
+        "required": [
+          "schema_name",
+          "table_name"
+        ]
+      }
+    },
+    {
+      "name": "Postgres_ListSchemas",
+      "description": "Discover all the schemas in the postgres database.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Postgres_ListTables",
+      "description": "Discover all the tables in the postgres database when the list of tables is not known.\n\nALWAYS use this tool before any other tool that requires a table name.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "schema_name": {
+            "type": "string",
+            "description": "The database schema to discover tables in. Defaults to public."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Postgres_QueryRows",
+      "description": "You have a connection to a postgres database.\nExecute a SELECT query and return the results against the postgres database.\nNo other queries (INSERT, UPDATE, DELETE, etc.) are allowed.\n\nONLY use this tool if you have already loaded the schema of the tables you need to query.\n\nThe final query will be constructed as follows:\nSELECT {select_query_part} FROM {from_clause} JOIN {join_clause}\nWHERE {where_clause} HAVING {having_clause}\nORDER BY {order_by_clause} LIMIT {limit} OFFSET {offset}\n\nWhen running queries, follow these rules which will help avoid errors:\n* Never \"select *\" from a table. Always select the columns you need.\n* Always order your results. Use the most important columns or the primary key if you're unsure.\n* Always use case-insensitive queries to match strings in the query.\n* Always trim strings in the query.\n* Prefer LIKE queries over direct string matches or regex queries.\n* Only join on columns that are indexed or the primary key. Do not join on arbitrary columns.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "select_clause": {
+            "type": "string",
+            "description": "This is the part of the SQL query that comes after the SELECT keyword with a comma separated list of columns you wish to return. Do not include the SELECT keyword."
+          },
+          "from_clause": {
+            "type": "string",
+            "description": "This is the part of the SQL query that comes after the FROM keyword. Do not include the FROM keyword."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of rows to return. This is the LIMIT clause of the query. Defaults to 100."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The number of rows to skip. This is the OFFSET clause of the query. Defaults to 0."
+          },
+          "join_clause": {
+            "type": "string",
+            "description": "This is the part of the SQL query that comes after the JOIN keyword. Do not include the JOIN keyword. Defaults to no JOIN clause."
+          },
+          "where_clause": {
+            "type": "string",
+            "description": "This is the part of the SQL query that comes after the WHERE keyword. Do not include the WHERE keyword. Defaults to no WHERE clause."
+          },
+          "having_clause": {
+            "type": "string",
+            "description": "This is the part of the SQL query that comes after the HAVING keyword. Do not include the HAVING keyword. Defaults to no HAVING clause."
+          },
+          "group_by_clause": {
+            "type": "string",
+            "description": "This is the part of the SQL query that comes after the GROUP BY keyword. Do not include the GROUP BY keyword. Defaults to no GROUP BY clause."
+          },
+          "order_by_clause": {
+            "type": "string",
+            "description": "This is the part of the SQL query that comes after the ORDER BY keyword. Do not include the ORDER BY keyword. Defaults to no ORDER BY clause."
+          },
+          "with_clause": {
+            "type": "string",
+            "description": "This is the part of the SQL query that comes after the WITH keyword when basing the query on a virtual table. Defaults to no WITH clause."
+          }
+        },
+        "required": [
+          "select_clause",
+          "from_clause"
+        ]
+      }
+    }
+  ]
+}

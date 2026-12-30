@@ -1,0 +1,2620 @@
+{
+  "app": "AirtableApi",
+  "version": "0.4.1",
+  "tools": [
+    {
+      "name": "AirtableApi_AddBaseCollaborator",
+      "description": "Add a collaborator to an Airtable base.\n\n    Use this tool to add a new collaborator to a specified Airtable base. It facilitates inviting one collaborator at a time.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_id": {
+            "type": "string",
+            "description": "The ID of the Airtable base to which the collaborator will be added.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_AddCollaboratorToAirtableInterface",
+      "description": "Add a collaborator to an Airtable interface.\n\n    This tool is used to add a new collaborator to a specific interface in Airtable. Call this when you need to give a user access to an interface within a particular base.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base where the interface is located. This helps specify which base the collaborator will be added to.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "page_bundle_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific interface page bundle where the collaborator will be added.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_AddRecordComment",
+      "description": "Creates a comment on a specified record.\n\n    Use this tool to add a comment on a specific record in Airtable. Supports mentioning users within the comment.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable base where the record is located. This is required to specify which base contains the record you want to comment on.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "table_identifier": {
+            "type": "string",
+            "description": "The ID or name of the table where the record is located.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "record_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the record where the comment will be added. This value specifies which record in Airtable will receive the comment.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_AddWorkspaceCollaborator",
+      "description": "Add a collaborator to an Airtable workspace.\n\n    Use this tool to add a single collaborator to a specified Airtable workspace. This function is called when you need to invite someone to join your workspace as a collaborator.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable workspace where the collaborator will be added.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_AirtableGetRecord",
+      "description": "Retrieve a single record from an Airtable table.\n\nThis tool is used to fetch a specific record from an Airtable table using its Record ID. It will return the record if it can be located within the table or elsewhere in the same base.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base containing the table from which to retrieve the record. This ID is required to locate the correct base and perform the record search."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "The unique identifier for the record you wish to retrieve from the Airtable table. This ID should be valid and correspond to a record within the specified base."
+          },
+          "table_identifier": {
+            "type": "string",
+            "description": "Specify the table's ID or name from which to retrieve the record."
+          },
+          "cell_format": {
+            "type": "string",
+            "description": "Specify how cell values should be formatted. Options may include 'json' or 'string'."
+          },
+          "return_fields_by_field_id": {
+            "type": "boolean",
+            "description": "If true, fields are returned by Field ID instead of names."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "record_id",
+          "table_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_BatchManageEnterpriseUsers",
+      "description": "Batch manage users in enterprise accounts.\n\n    Use this tool to manage enterprise account users by ID or email. Ideal for updates or changing user emails. Best suited for handling up to 10 users per batch to optimize performance and avoid timeouts.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account to manage users within. This must be provided as a string.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_BatchManageUserMembership",
+      "description": "Batch manage user membership in enterprise accounts.\n\n    This tool allows changing a user's membership status between unmanaged and organization member in an enterprise account. It handles membership updates in batches and returns outcomes for each user processed, including any errors encountered. Use when managing user roles within organizations.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier of the enterprise account in which user membership will be managed.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_BatchMoveUserGroupsBetweenAccounts",
+      "description": "Batch move user groups between enterprise accounts.\n\n    Use this tool to transfer user groups between two enterprise accounts within the same organization, provided the accounts have the Enterprise Hub feature enabled. The tool ensures compliance with organizational invite settings, potentially removing non-org unit members during the move.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "target_enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the target enterprise account to which user groups are being moved. Must belong to the same organization and have the Enterprise Hub feature enabled.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_BulkUpdateAirtable",
+      "description": "Update or upsert multiple records in an Airtable table.\n\n    Use this tool to perform a destructive update on multiple records in an Airtable table. Provide up to 10 record objects, each with an ID and fields to update. Optionally, perform upserts by including fields to merge on, allowing records to be created if no matching records are found. The response will specify which records were updated or created.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_id": {
+            "type": "string",
+            "description": "The unique ID of the Airtable base containing the records to update. This is required to specify the target base.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "table_identifier": {
+            "type": "string",
+            "description": "The table ID or name in Airtable where the records will be updated. Use the table ID to avoid changes if the name changes.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateAirtableBase",
+      "description": "Create a new Airtable base with specified tables and schema.\n\nThis tool creates a new base in Airtable with the provided tables and returns the schema for the newly created base. At least one table and field must be specified, with fields having unique names within the table. A default grid view is created for each table.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateAirtableField",
+      "description": "Creates a new column in an Airtable table and returns its schema.\n\n\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base containing the table.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "table_id": {
+            "type": "string",
+            "description": "The unique identifier of the table where the new column will be created.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateAirtableRecords",
+      "description": "Create multiple records in an Airtable base.\n\n    Use this tool to create up to 10 records in a specified Airtable base and table. Utilize table IDs for stability, and include record objects with cell values. Returns a unique array of newly created record IDs if successful.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base where records will be created.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "table_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the Airtable table where records will be created. Using the table ID is recommended for consistency.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateAirtableTable",
+      "description": "Create a new table in Airtable and return its schema.\n\n    This tool creates a new table in Airtable and provides the schema for the newly created table. At least one field must be specified, and fields must have unique, case-insensitive names within the table. The first field serves as the primary field. A default view with all fields visible is created.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The identifier for the Airtable base where the table will be created. Must be a string.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateAirtableWebhook",
+      "description": "Create a new webhook in a specified Airtable base.\n\n    Use this tool to create a webhook in a specified Airtable base with the option to receive payload notifications. Note that webhooks are limited to 10 per base, and OAuth integrations can create up to 2. Webhooks expire in 7 days but can be refreshed if still active. Creator level permissions are required.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_id": {
+            "type": "string",
+            "description": "The ID of the Airtable base where the webhook will be created. It should be a string.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateAirtableWorkspace",
+      "description": "Create a new workspace in Airtable.\n\nThis tool creates a new workspace in Airtable within a specified enterprise account. It returns the ID of the newly created workspace. The user must be an active admin of the enterprise account to successfully create the workspace.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateAuditLogRequest",
+      "description": "Initiate the creation of an audit log request.\n\n    Starts the processing necessary to retrieve audit logs and returns an ID to track and download the logs later. For new cases, prefer using the audit log events API.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the enterprise account for which the audit log is being requested. Necessary to initiate the log request process.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateDescendantEnterpriseAccount",
+      "description": "Create a descendant enterprise account in Airtable.\n\n    This tool creates a descendant enterprise (organizational unit) account under a root enterprise account in Airtable. It should be called when you need to organize accounts hierarchically within the Enterprise Hub. Ensure the root account supports descendant creation.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the root enterprise account for which to create a descendant. This account must have Enterprise Hub enabled.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateEdiscoveryExport",
+      "description": "Initiate an eDiscovery export request.\n\n    Use this tool to create an eDiscovery export request in Airtable. It returns an ID to check the status and download the export.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account. Required for creating an eDiscovery export.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateScimGroup",
+      "description": "Create a new SCIM group with no members.\n\nThis tool creates a new SCIM group without any members. It should be called when there's a need to set up a new group structure. To add members, use patch or put group endpoints.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_CreateScimUser",
+      "description": "Create a new user using SCIM protocol.\n\nThis tool creates a new SCIM user, marking them as active and assigning an email matching the username. It's intended for SSO environments only. Beware of potential conflicts with existing non-enterprise users.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteAirtableBase",
+      "description": "Delete a specified Airtable base.\n\nUse this tool to delete an Airtable base by specifying the base ID. Deleted bases can be restored by workspace owners within the retention period set by the billing plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier of the base you want to delete. This ID is required to perform the deletion."
+          }
+        },
+        "required": [
+          "base_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteAirtableBlockInstallation",
+      "description": "Delete a block installation in Airtable, recoverable later.\n\nUse this tool when you need to delete a block installation from an Airtable base. The deletion is not permanent and can be recovered if needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base from which the block installation will be deleted."
+          },
+          "block_installation_id": {
+            "type": "string",
+            "description": "The unique identifier of the block installation to be deleted. This is required to specify which block installation to remove."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "block_installation_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteAirtableRecord",
+      "description": "Deletes a single record from an Airtable base and table.\n\nUse this tool to delete a specific record from a specified table within an Airtable base by providing the base ID, table ID or name, and record ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base from which the record will be deleted. This ID is required to specify the correct base."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "The unique identifier of the record to be deleted from the specified table in Airtable."
+          },
+          "table_identifier": {
+            "type": "string",
+            "description": "The ID or name of the Airtable table from which the record should be deleted. This specifies which table within the base to target."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "record_id",
+          "table_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteAirtableShare",
+      "description": "Permanently delete a share from an Airtable base.\n\nThis tool permanently deletes a share from an Airtable base. It should be used when you need to remove a share entirely, with no recovery option available.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable base from which the share will be deleted. This value is required."
+          },
+          "share_id": {
+            "type": "string",
+            "description": "The unique identifier of the share to delete from an Airtable base."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "share_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteAirtableView",
+      "description": "Deletes a specific view in Airtable by ID.\n\nUse this tool to delete a specific view from an Airtable base. Provide the base ID and view ID to perform the deletion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The ID of the Airtable base from which the view will be deleted. Must be a valid string identifier."
+          },
+          "view_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable view to delete. Required to specify which view to remove."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "view_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteAirtableWebhook",
+      "description": "Deletes a webhook in Airtable with required permissions.\n\nUse this tool to delete an existing webhook in Airtable. Requires creator level permissions to perform the action.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique ID of the Airtable base where the webhook is to be deleted. This is required to specify the target base."
+          },
+          "webhook_id": {
+            "type": "string",
+            "description": "The unique identifier for the webhook to be deleted. This string is required to specify which webhook will be removed."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "webhook_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteBaseInvite",
+      "description": "Delete an outstanding base invite.\n\nUse this tool to delete an outstanding base invite by specifying the base and invite IDs. It is useful for managing and revoking access invitations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier of the base from which the invite should be deleted."
+          },
+          "invite_id": {
+            "type": "string",
+            "description": "The unique identifier for the invite to be deleted. Ensure this is an outstanding invite."
+          }
+        },
+        "required": [
+          "base_id",
+          "invite_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteCommentFromRecord",
+      "description": "Delete a comment from a record in Airtable.\n\nUse this tool to delete a specific comment from a record in Airtable. Non-admin users can only delete their own comments, while Enterprise Admins can delete any comment. Call this when you need to manage comments on records.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The ID of the Airtable base. This is required to identify which base the comment belongs to."
+          },
+          "comment_id_to_delete": {
+            "type": "string",
+            "description": "The unique identifier of the comment to be deleted. Required for deletion."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "The unique identifier for the record from which the comment will be deleted."
+          },
+          "table_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the table containing the record from which the comment will be deleted."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "comment_id_to_delete",
+          "record_id",
+          "table_id_or_name"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteEnterpriseUser",
+      "description": "Deletes an enterprise user by ID.\n\nUse this tool to delete users from an enterprise account, including both internal and managed users. Provide the specific enterprise account ID and user ID for successful deletion.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account containing the user to be deleted. This is required for specifying the account context of the user."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier of the user to be deleted from the enterprise account."
+          }
+        },
+        "required": [
+          "enterprise_account_id",
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteInterfaceInvite",
+      "description": "Delete an outstanding interface invite in Airtable.\n\nDelete an interface invite that is still outstanding in Airtable using the specified base ID, interface ID, and invite ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base from which the invite will be deleted."
+          },
+          "invite_id": {
+            "type": "string",
+            "description": "The identifier of the outstanding interface invite to be deleted. Must be a valid string representing the invite ID."
+          },
+          "page_bundle_id": {
+            "type": "string",
+            "description": "The unique ID of the interface page bundle to identify which interface's invite to delete."
+          }
+        },
+        "required": [
+          "base_identifier",
+          "invite_id",
+          "page_bundle_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteMultipleRecords",
+      "description": "Delete multiple records from an Airtable table.\n\nUse this tool to delete multiple records in an Airtable table by providing an array of record IDs. It's useful for batch operations where several entries need to be removed simultaneously.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable base containing the records to be deleted."
+          },
+          "table_identifier": {
+            "type": "string",
+            "description": "The unique identifier or name of the Airtable table from which records are to be deleted."
+          },
+          "record_ids_to_delete": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of record IDs to delete from the table. Each ID should be a string."
+          }
+        },
+        "required": [
+          "base_id",
+          "table_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteRecordsByPrimaryKeys",
+      "description": "Delete records from a HyperDB table using primary keys.\n\n    Use this tool to delete records from a HyperDB table by providing the primary keys. It should be called when you need to remove entries from the table based on specific key matches.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account. Required to access the correct HyperDB table.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "data_table_id": {
+            "type": "string",
+            "description": "The unique identifier for the target HyperDB table from which records will be deleted.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteScimGroup",
+      "description": "Delete a SCIM Group from Airtable.\n\nThis tool deletes a specified SCIM Group in Airtable, useful for managing group memberships and access control.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "description": "The unique identifier of the SCIM Group to be deleted from Airtable."
+          }
+        },
+        "required": [
+          "group_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteScimUser",
+      "description": "Delete a SCIM user from the system.\n\nThe tool deletes a single SCIM user, except the admin owning the token or the sole owner of a multi-collaborator workspace. Refer to the SCIM specification for more details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "scim_user_id": {
+            "type": "string",
+            "description": "Unique identifier for the SCIM user to delete. Cannot be the admin using the authentication token or the sole owner of a multi-collaborator workspace."
+          }
+        },
+        "required": [
+          "scim_user_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteUsersByEmail",
+      "description": "Delete multiple users identified by their email addresses.\n\nThis tool deletes multiple users by their email addresses within a specified enterprise account. Use it when you need to remove several users efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique ID of the enterprise account from which users will be deleted. Required for specifying the target enterprise."
+          },
+          "email_addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of email addresses of users to be deleted. Each email must be a valid string."
+          }
+        },
+        "required": [
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteWorkspace",
+      "description": "Deletes a specified Airtable workspace.\n\nUse this tool to delete a specific Airtable workspace. Ensure there are no important bases in the workspace before deletion or transfer them to another workspace. Deleted workspaces can be restored within the retention period from the Trash UI if the user is the workspace owner.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The unique identifier of the workspace to delete. Ensure no important data is lost before proceeding."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_DeleteWorkspaceInvite",
+      "description": "Delete a workspace invite.\n\nUse this tool to delete an invitation to a workspace by specifying the workspace and invite IDs. This is useful for revoking access that has been granted but not yet accepted.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invite_id": {
+            "type": "string",
+            "description": "The unique identifier of the workspace invite to delete."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The ID of the workspace from which the invite will be deleted. This is required to specify which workspace's invite is being revoked."
+          }
+        },
+        "required": [
+          "invite_id",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ExtendWebhookExpiration",
+      "description": "Extend the expiration time of an active webhook.\n\nUse this tool to extend the life of an active webhook in Airtable by 7 days. Requires Creator level permissions and applies only to active webhooks with an expiration time.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base containing the webhook. Required for extending the webhook's expiration."
+          },
+          "webhook_identifier": {
+            "type": "string",
+            "description": "The ID of the webhook to extend. This must be a string representing the specific webhook you wish to refresh."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "webhook_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_FetchScimGroup",
+      "description": "Retrieve details of a specific SCIM Group by ID.\n\nThis tool retrieves details of a specific group as a SCIM Group object using the group's ID. It should be called when there's a need to access or display information about a specific group managed within the SCIM system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "scim_group_id": {
+            "type": "string",
+            "description": "The unique identifier of the SCIM Group to retrieve."
+          }
+        },
+        "required": [
+          "scim_group_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetAirtableBaseSchema",
+      "description": "Retrieve the schema of tables in an Airtable base.\n\nUse this tool to get the schema details of all tables within a specific Airtable base. It is useful for understanding the structure and fields of the tables in the specified base.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base whose schema is being requested. This ID can be found in the URL of the base when accessed in Airtable."
+          },
+          "fields_to_include": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of specific fields to include in the schema response. Each field should be a string representing the field name."
+          }
+        },
+        "required": [
+          "airtable_base_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetAirtableChangeEvents",
+      "description": "Retrieve change events for Airtable enterprise bases.\n\nUse this tool to get change events for enterprise bases in Airtable. These events are accessible for 14 days and require change event features to be enabled in your account settings.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account. This ID is required to retrieve the change events specific to the account."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "The end time for retrieving change events in ISO 8601 format (e.g., '2023-01-01T23:59:59Z')."
+          },
+          "page_size_limit": {
+            "type": "number",
+            "description": "Specifies the maximum number of change events returned in a single request. Use a number to limit the size."
+          },
+          "pagination_offset": {
+            "type": "string",
+            "description": "String used to specify the starting point for the next page of results. Useful for pagination."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "The starting timestamp for retrieving change events. Format is ISO 8601 (e.g., '2023-10-05T12:00:00Z')."
+          }
+        },
+        "required": [
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetAirtableUserInfo",
+      "description": "Fetch user details from Airtable by ID or email.\n\nUse this tool to retrieve basic information for internal or external Airtable users based on their ID or email address.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the enterprise account associated with the user. Used to target specific enterprise-level user data."
+          },
+          "include_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify fields to include in the response. Provide an array of field names (strings)."
+          },
+          "user_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of user email addresses to fetch information for. Provide one or more email strings."
+          },
+          "user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of user IDs to fetch details for. Each ID should be a string."
+          }
+        },
+        "required": [
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetAirtableViewMetadata",
+      "description": "Get basic information about an Airtable base view.\n\nUse this tool to obtain metadata for a specific view within an Airtable base, including details like name and structure. Ideal for retrieving details necessary to understand the view's configuration.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_identifier": {
+            "type": "string",
+            "description": "The unique ID of the Airtable base. This is required to retrieve view metadata."
+          },
+          "view_identifier": {
+            "type": "string",
+            "description": "A unique identifier for the Airtable view. Used to specify which view's metadata to retrieve."
+          },
+          "include_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of field names to include in the view metadata response. Specify specific fields if required."
+          }
+        },
+        "required": [
+          "base_identifier",
+          "view_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetAuditLogEvents",
+      "description": "Retrieve audit log events for an enterprise.\n\nUse this tool to get audit log events related to an enterprise account. It provides access to historical and ongoing log data to track activities and changes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account to retrieve audit log events for."
+          },
+          "end_time": {
+            "type": "string",
+            "description": "The end time for retrieving audit log events. The format is ISO 8601 (e.g., '2023-10-15T10:00:00Z')."
+          },
+          "event_category": {
+            "type": "string",
+            "description": "Filter audit log events by specific categories. Accepts string values like 'security', 'compliance', etc."
+          },
+          "event_type": {
+            "type": "string",
+            "description": "Specify the type of event to filter the audit logs. Use a string representing the event category."
+          },
+          "filter_by_originating_user_id": {
+            "type": "string",
+            "description": "Filter audit log events by the ID of the originating user."
+          },
+          "model_identifier": {
+            "type": "string",
+            "description": "A string that specifies the model ID related to the audit log event."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Token to retrieve the next page of results when paginating through a large set of audit log events."
+          },
+          "page_size": {
+            "type": "number",
+            "description": "Number of log events to retrieve per page. It determines the size of the data fetched in a single API call."
+          },
+          "previous_event_marker": {
+            "type": "string",
+            "description": "A string marker to paginate backwards through audit log events, indicating the last event seen."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Defines the order in which results are sorted. Use 'ascending' or 'descending'."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Specify the starting point for retrieving audit logs. Use ISO 8601 format (e.g., '2023-01-01T00:00:00Z')."
+          }
+        },
+        "required": [
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetBaseCollaborators",
+      "description": "Retrieve information on base collaborators.\n\nFetches details about active collaborators and outstanding invites for a specified Airtable base, excluding deleted users.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable base to fetch collaborators from. This is a required string value."
+          },
+          "fields_to_include": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of fields to include in the response. Specify as an array of strings such as ['email', 'name']."
+          }
+        },
+        "required": [
+          "base_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetEdiscoveryExportStatus",
+      "description": "Retrieve the status and result of an eDiscovery export.\n\nUse this tool to check the status and obtain results of an eDiscovery export for a specific enterprise account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the enterprise account for which to retrieve the eDiscovery export status and results."
+          },
+          "enterprise_task_id": {
+            "type": "string",
+            "description": "The unique identifier for the eDiscovery export task. Required to check the status and get results."
+          }
+        },
+        "required": [
+          "enterprise_account_id",
+          "enterprise_task_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetEdiscoveryExportsStatus",
+      "description": "Retrieve status and results of all eDiscovery exports.\n\nUse this tool to get the current status and results for all eDiscovery exports within an enterprise account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the enterprise account for which to retrieve eDiscovery export status and results."
+          },
+          "ediscovery_export_state": {
+            "type": "string",
+            "description": "Filter exports by state: 'pending', 'processing', 'error', or 'done'."
+          },
+          "pagination_offset": {
+            "type": "number",
+            "description": "The number of records to skip for pagination. Useful for accessing data beyond initial pages."
+          },
+          "result_page_size": {
+            "type": "number",
+            "description": "Specify the number of eDiscovery export results to return per page."
+          }
+        },
+        "required": [
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetEnterpriseInfo",
+      "description": "Retrieve basic information about an enterprise account.\n\nThis tool returns fundamental details regarding a specified enterprise account, which can be useful for understanding account characteristics and status.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the target enterprise account. This is required to fetch the relevant account information."
+          },
+          "fields_to_include": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify an array of field names as strings to include in the response. Leaving this empty includes all default fields."
+          }
+        },
+        "required": [
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetInterfaceInfo",
+      "description": "Retrieve information about a specified interface.\n\nThis tool fetches general details about a specified Airtable interface, excluding any deleted collaborators and including only outstanding invites. Use it when you need to access interface information via the interface ID (`pageBundleId`).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable base. This ID specifies which base the interface information belongs to."
+          },
+          "interface_id": {
+            "type": "string",
+            "description": "The ID of the Airtable interface to retrieve information for. This is found in the `interfaces` object from the `get base collaborators` endpoint."
+          },
+          "include_elements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify elements to include in the response. Provide as an array of strings representing the element names or IDs."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "interface_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetRecordComments",
+      "description": "Retrieve comments for a specific record in Airtable.\n\nUse this tool to get a list of comments for a record in Airtable, ordered from newest to oldest. This can be useful for tracking discussions or updates related to a specific record.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base containing the record."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "Unique identifier for the record in Airtable whose comments are to be retrieved."
+          },
+          "table_identifier": {
+            "type": "string",
+            "description": "The unique ID or name of the table containing the record. Specify either the ID or name to locate the table."
+          },
+          "pagination_offset": {
+            "type": "string",
+            "description": "A string used for pagination to fetch the next set of comments. Generally returned from a previous API call."
+          },
+          "results_page_size": {
+            "type": "number",
+            "description": "Number of comments to return per page. Useful for pagination."
+          }
+        },
+        "required": [
+          "base_id",
+          "record_id",
+          "table_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetScimUser",
+      "description": "Get details of a single SCIM User by userId.\n\nUse this tool to retrieve information about a specific user as a SCIM User object, using their unique userId.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier of the SCIM User to retrieve details for."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetUserGroupInfo",
+      "description": "Retrieve basic information about a specific user group.\n\nUse this tool to obtain key details for a specific user group by providing the group ID. It is useful when you need to display or process user group information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_group_id": {
+            "type": "string",
+            "description": "Provide the identifier for the user group to retrieve its basic information."
+          },
+          "include_additional_info": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of strings specifying additional data to be included in the response, such as 'members' or 'permissions'."
+          }
+        },
+        "required": [
+          "user_group_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetUserInformation",
+      "description": "Fetch user information by ID from Airtable Enterprise.\n\nUse this tool to retrieve basic information for an internal or external user in an Airtable Enterprise account by providing the user's ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the Airtable Enterprise account associated with the user. This is required to fetch user data."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier for the user whose information is to be retrieved. Provide the user ID as a string."
+          },
+          "include_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify the list of fields to include in the user information response. Provide as an array of field names."
+          }
+        },
+        "required": [
+          "enterprise_account_id",
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GetWorkspaceCollaborators",
+      "description": "Retrieve information about workspace collaborators and invites.\n\nThis tool retrieves basic information about collaborators in a specific workspace, excluding deleted collaborators and including only outstanding invites. Useful for managing or reviewing current workspace memberships and pending invitations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_identifier": {
+            "type": "string",
+            "description": "The unique identifier of the workspace to retrieve collaborators and outstanding invites for. Provide the ID as a string."
+          },
+          "include_additional_information": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of additional fields to include in the response. Specify field names as strings, like 'email' or 'role'."
+          }
+        },
+        "required": [
+          "workspace_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_GrantAdminAccess",
+      "description": "Grant admin access to specified users.\n\n    This tool grants admin access to users via their ID or email. It should be called when an admin needs to grant elevated privileges to users on an enterprise account. If both ID and email are provided, email is ignored. The result includes successful grants and any errors encountered.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the enterprise account to which admin access will be granted. Required for processing the request.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ListAirtableBaseViews",
+      "description": "Retrieve information on Airtable base views.\n\nThis tool is used to obtain basic information about the views within a specified Airtable base. It should be called when you need details about the different views available in a particular base in Airtable.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The ID of the Airtable base for which you want to list views."
+          },
+          "fields_to_include": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of specific fields to include in the response. It filters the fields returned for each view."
+          }
+        },
+        "required": [
+          "airtable_base_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ListAirtableBases",
+      "description": "Retrieve a list of accessible Airtable bases.\n\nUse this tool to obtain a list of Airtable bases that the token has access to. The tool returns up to 1000 bases at a time, along with pagination information if more results are available.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pagination_offset": {
+            "type": "string",
+            "description": "A string token to fetch the next set of Airtable bases if more results are available. Use the token from the last response to continue pagination."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "AirtableApi_ListAirtableRecords",
+      "description": "Retrieve records from a specified Airtable table.\n\nThis tool retrieves records from a specified table in Airtable, supporting pagination and filtering options. Use table IDs to avoid modifying requests when table names change. Supports offset for pagination and maxRecords to limit the results.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base where the table is located."
+          },
+          "table_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the Airtable table to retrieve records from. Using table IDs is recommended for consistency."
+          },
+          "cell_format_method": {
+            "type": "string",
+            "description": "Defines how cell values are returned. Specify 'json' for unformatted or 'string' for formatted values."
+          },
+          "filter_by_formula": {
+            "type": "string",
+            "description": "A formula string to filter records. Use Airtable's formula syntax where functions and operators will be applied to fields."
+          },
+          "maximum_records": {
+            "type": "number",
+            "description": "Specify the maximum number of records to retrieve from the Airtable table."
+          },
+          "output_time_zone": {
+            "type": "string",
+            "description": "Specifies the time zone for datetimes returned in records. Use IANA time zone format (e.g., 'America/Los_Angeles')."
+          },
+          "page_size": {
+            "type": "number",
+            "description": "Number of records per page to fetch. Default is 100."
+          },
+          "pagination_offset": {
+            "type": "string",
+            "description": "A string used for pagination to fetch the next set of records. Use the offset provided in the previous response to continue retrieving records."
+          },
+          "record_metadata_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of strings specifying which metadata fields to include for each record."
+          },
+          "return_fields_by_field_id": {
+            "type": "boolean",
+            "description": "Return fields by their field ID instead of field name when set to true."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Specifies the order of records. Use a JSON string with fields and directions (asc or desc)."
+          },
+          "specific_fields": {
+            "type": "string",
+            "description": "Comma-separated list of field names to be included in the response. If omitted, all fields are returned."
+          },
+          "specified_view": {
+            "type": "string",
+            "description": "Specifies the view in the table to be used for record retrieval. Provide the name or ID of the view."
+          },
+          "user_locale": {
+            "type": "string",
+            "description": "Specify the user locale to determine the language and regional settings for the records."
+          }
+        },
+        "required": [
+          "base_id",
+          "table_id_or_name"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ListBaseBlockInstallations",
+      "description": "Retrieve basic info of block installations for a specific base.\n\nUse this tool to get a list of block installations within a specified base in Airtable. It provides basic information about each block installation, useful for managing and understanding block deployments in a base.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier for a specific Airtable base to retrieve block installations from."
+          }
+        },
+        "required": [
+          "base_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ListBaseShares",
+      "description": "Lists basic information of base shares.\n\nCall this tool to retrieve a list of shared base information for a given base in Airtable.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_identifier": {
+            "type": "string",
+            "description": "The unique ID of the Airtable base to list shares for. Required to retrieve base share information."
+          }
+        },
+        "required": [
+          "base_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ListScimGroups",
+      "description": "Retrieve a list of SCIM groups from Airtable.\n\nThis tool calls Airtable's API to retrieve a list of groups formatted as SCIM Group objects. It should be used when you need to obtain detailed group information in compliance with the SCIM specification.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filter_criteria": {
+            "type": "string",
+            "description": "Defines a string-based filter to query specific SCIM groups in Airtable. Use SCIM filtering syntax to specify criteria."
+          },
+          "group_count": {
+            "type": "number",
+            "description": "Specify the maximum number of SCIM groups to list. It is an integer that determines how many groups the API should return."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "AirtableApi_ListScimUsers",
+      "description": "Retrieve a list of SCIM users from Airtable.\n\nUse this tool to get a list of users represented as SCIM User objects, following the SCIM specification for list responses.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_index": {
+            "type": "number",
+            "description": "The starting index for the list of SCIM users to retrieve. Use a positive integer to specify where to start listing from."
+          },
+          "user_count_limit": {
+            "type": "number",
+            "description": "The maximum number of SCIM user objects to return in the response. This should be a positive integer."
+          },
+          "user_filter": {
+            "type": "string",
+            "description": "Apply a filter string to narrow down the list of SCIM users. Uses SCIM standard filtering syntax."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "AirtableApi_ListWebhookPayloads",
+      "description": "Retrieve update messages for a specified Airtable webhook.\n\nThis tool retrieves the update messages that a client can consume for a specific webhook. It should be called after a webhook ping is received. Using this tool will also extend the webhook's expiration by setting it to 7 days from the call.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "Identifier for the Airtable base from which to list webhook payloads."
+          },
+          "webhook_id": {
+            "type": "string",
+            "description": "The unique identifier for the webhook to retrieve update messages. This should be a string and should match the webhook set up in Airtable."
+          },
+          "maximum_number_of_messages": {
+            "type": "number",
+            "description": "The maximum number of update messages to retrieve for the webhook."
+          },
+          "pagination_cursor": {
+            "type": "number",
+            "description": "A numerical position indicating where to begin retrieving messages from the webhook payload list. Use this for pagination to continue from a previous list retrieval."
+          }
+        },
+        "required": [
+          "base_id",
+          "webhook_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ListWebhooksForBase",
+      "description": "Retrieve registered webhooks and their statuses for a base.\n\nUse this tool to list all webhooks registered for a specific base, including their statuses. Requires read-level permissions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the base whose webhooks you want to list."
+          }
+        },
+        "required": [
+          "base_identifier"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_LogoutUserEnterpriseAccount",
+      "description": "Logs out an enterprise account user.\n\nThis tool logs out a user from an enterprise account. Applicable for ELA and FLA internal enterprise account users and managed claiming enterprise users.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account. Required for logging out a user from the account."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier of the user to log out from the enterprise account."
+          }
+        },
+        "required": [
+          "enterprise_account_id",
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ManageAirtableBlockInstallation",
+      "description": "Manages the installation state of an Airtable block.\n\n    This tool modifies the installation state of a specified block in a given Airtable base. It should be called when there is a need to update the status or settings of a block installation.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base where the block is installed. It is required to specify the base for the block installation.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "block_installation_id": {
+            "type": "string",
+            "description": "The unique identifier for the block installation to be managed.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ManageAirtableSharing",
+      "description": "Update and manage the share state of an Airtable base.\n\n    Use this tool to modify the sharing configuration for a specific Airtable base. It's useful for changing user access or permissions associated with the base.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base to manage its share state.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "share_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the share configuration to modify in Airtable. It specifies which share state needs to be managed.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ManageEnterpriseAccountUser",
+      "description": "Manage users in enterprise accounts.\n\nUse this tool to update details of users within an enterprise account. It is suitable for modifying user information associated with managed users.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account. Required to manage users within the account."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier for the user to be managed within the enterprise account."
+          },
+          "update_user_email": {
+            "type": "string",
+            "description": "New email for the user. Ensure enterprise account owns both original and destination domains. Follow SSO steps if applicable."
+          },
+          "user_first_name": {
+            "type": "string",
+            "description": "The new first name of the user in the enterprise account."
+          },
+          "user_last_name": {
+            "type": "string",
+            "description": "The last name of the user to be updated in the enterprise account."
+          },
+          "user_state": {
+            "type": "string",
+            "description": "Specify the user's state as 'provisioned' or 'deactivated'. Only applicable for managed users."
+          }
+        },
+        "required": [
+          "enterprise_account_id",
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ModifyAirtableEntry",
+      "description": "Update a specific record in an Airtable table.\n\n    This tool updates a single record in an Airtable table. Only specified fields are updated, leaving others unchanged. Use table IDs to avoid modifying requests when table names change. Automatic data conversion can be enabled with the typecast parameter for better integration with third-party data sources.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base. This specifies which base the record belongs to.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "table_identifier": {
+            "type": "string",
+            "description": "The unique identifier or name of the Airtable table where the record resides. Prefer using table IDs to avoid changes when table names are updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "record_identifier": {
+            "type": "string",
+            "description": "Unique identifier for the Airtable record to update.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_MoveAirtableBase",
+      "description": "Move a base between Airtable workspaces.\n\n    Use this tool to move a base from one workspace to another within the same Airtable enterprise account.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "target_workspace_id": {
+            "type": "string",
+            "description": "The ID of the target workspace where the base will be moved. It should be a valid string ID of an existing workspace within the same Airtable enterprise.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_MoveWorkspacesBetweenEnterpriseAccounts",
+      "description": "Move workspaces between enterprise accounts within the same organization.\n\n    Use this tool to batch move workspaces from one enterprise account to another within the same organization, provided the Enterprise Hub feature is enabled. Note that non-org unit collaborators might be removed if the target account's invite settings are restricted.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier of the enterprise account to which workspaces are being moved. Ensure it belongs to the same organization.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ReadHyperdbTableRecords",
+      "description": "Retrieve records from a specified HyperDB table.\n\nUse this tool to fetch records from a HyperDB table by specifying the enterprise account ID and data table ID. Ideal for accessing or reviewing data stored in HyperDB tables.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "data_table_id": {
+            "type": "string",
+            "description": "The identifier of the HyperDB table from which records are to be retrieved. It is required to specify the correct table ID to access the corresponding data."
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account. Required to access records from the specified HyperDB table."
+          },
+          "fields_to_retrieve": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of field names to retrieve from the HyperDB table records. Specify as an array of strings."
+          },
+          "maximum_records_to_retrieve": {
+            "type": "number",
+            "description": "The maximum number of records to retrieve from the HyperDB table. Specify an integer value to limit the number of records returned."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "A string representing the position within the dataset to start retrieving records from. Use for paginated data retrieval."
+          },
+          "primary_keys_to_retrieve": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of primary key strings to specify which records to retrieve from the HyperDB table."
+          }
+        },
+        "required": [
+          "data_table_id",
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_RemoveBaseCollaborator",
+      "description": "Remove a collaborator from a base.\n\nUse this tool to delete a collaborator from a specific base in Airtable. It should be called when you want to remove access for a user or group to a base.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier for the base from which the collaborator will be removed. This is a required field."
+          },
+          "collaborator_id": {
+            "type": "string",
+            "description": "The unique identifier for the user or group to be removed from the base."
+          }
+        },
+        "required": [
+          "base_id",
+          "collaborator_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_RemoveInterfaceCollaborator",
+      "description": "Remove a collaborator from an interface.\n\nUse this tool to delete an interface collaborator. Base collaborator access is needed to remove others, but it can also be used for self-removal with interface-only access.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base. This is required to specify which base the collaborator will be removed from."
+          },
+          "collaborator_id": {
+            "type": "string",
+            "description": "The ID of the user or group to be removed as an interface collaborator. Must be a valid identifier."
+          },
+          "interface_page_bundle_id": {
+            "type": "string",
+            "description": "The ID of the page bundle within the interface from which the collaborator is being removed."
+          }
+        },
+        "required": [
+          "base_id",
+          "collaborator_id",
+          "interface_page_bundle_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_RemoveUserFromEnterprise",
+      "description": "Unshare a user from all enterprise assets and revoke admin access.\n\n    This tool removes a user's access from all enterprise workspaces, bases, interfaces, and user groups. It also revokes admin access if applicable. It returns lists detailing the unsharing and sharing actions that were executed.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The ID of the enterprise account from which the user will be removed. Required to specify the enterprise context for user unsharing.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier of the user to be removed from the enterprise. It is a required string value.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_RemoveWorkspaceCollaborator",
+      "description": "Remove a collaborator from an Airtable workspace.\n\nUse this tool to remove a collaborator, identified by user or group ID, from a specified Airtable workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collaborator_identifier": {
+            "type": "string",
+            "description": "The ID of the user or group to be removed from the workspace."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable workspace from which to remove a collaborator."
+          }
+        },
+        "required": [
+          "collaborator_identifier",
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_RetrieveAuditLog",
+      "description": "Retrieve a specific audit log request.\n\nFetches details of a specified audit log request using the enterprise account and audit log task IDs. This tool is not recommended for new use cases; consider using the audit log events API instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "audit_log_task_id": {
+            "type": "string",
+            "description": "The unique identifier for the specific audit log task to retrieve. This is required to fetch the log details."
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account. This ID is required to retrieve the specific audit log request."
+          }
+        },
+        "required": [
+          "audit_log_task_id",
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_RetrieveAuditLogRequests",
+      "description": "Retrieve all audit log requests for an enterprise account.\n\nThis tool retrieves all the audit log requests for a given enterprise account. It's meant for accessing historical log records. Note that using this API is discouraged for new use cases; consider using the audit log events API instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account to retrieve audit log requests for."
+          },
+          "audit_log_page_size": {
+            "type": "number",
+            "description": "Specify the number of audit log requests to return per page. Use this to control pagination."
+          },
+          "pagination_offset": {
+            "type": "number",
+            "description": "A number indicating the starting point for retrieving audit log requests. Used for pagination."
+          }
+        },
+        "required": [
+          "enterprise_account_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_RetrieveUserIdAndScopes",
+      "description": "Retrieve user's ID, associated scopes, and email if available.\n\nThis tool retrieves the user's ID and the associated scopes with the OAuth token used. If the token has the `user.email:read` scope, the tool also returns the user's email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "AirtableApi_RevokeAdminAccess",
+      "description": "Revoke admin access from specified users.\n\n    Use this tool to revoke admin access from users by providing either their user ID or email. Only directly assigned admin access can be revoked. If both ID and email are provided, only the ID is used. Errors for unprocessed users are included in the response.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The unique identifier for the enterprise account. Required to target the specific account for admin access revocation.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_ToggleWebhookNotifications",
+      "description": "Enable or disable webhook notification pings.\n\n    Use this tool to enable or disable notification pings for a specific webhook in Airtable. Requires creator-level permissions.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base. This specifies which database to target for enabling or disabling webhook notifications.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "webhook_id": {
+            "type": "string",
+            "description": "The unique identifier for the webhook to be modified. Required for specifying which webhook's notifications you want to enable or disable.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateAirtableFieldDetails",
+      "description": "Updates the name or description of an Airtable field.\n\nThis tool updates the name and/or description of a specified field in an Airtable base. It requires at least one of the name or description to be provided. Use this when you need to change field metadata in Airtable.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique ID of the Airtable base containing the field to update."
+          },
+          "airtable_table_id": {
+            "type": "string",
+            "description": "The ID of the table in which the field's metadata is to be updated."
+          },
+          "field_column_id": {
+            "type": "string",
+            "description": "The unique identifier for the field (column) to be updated in the Airtable base."
+          },
+          "new_field_description": {
+            "type": "string",
+            "description": "The new description for the field. Optional, max 20,000 characters."
+          },
+          "new_field_name": {
+            "type": "string",
+            "description": "The new name for the field in Airtable. This is optional but must be provided if no new description is given."
+          }
+        },
+        "required": [
+          "airtable_base_id",
+          "airtable_table_id",
+          "field_column_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateAirtableRecord",
+      "description": "Update a single Airtable record with specified fields.\n\n    This tool updates a single record in Airtable using either table names or IDs. Use it when you need to modify specific fields of a record without altering the rest. Supports automatic data conversion with the typecast parameter.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_id": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable base where the record exists. This ID is required to specify which base to update.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "table_id_or_name": {
+            "type": "string",
+            "description": "The identifier or name of the Airtable table where the record resides. Using table IDs is recommended for stability.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "airtable_record_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable record you want to update. It is required to specify which record to modify.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateAirtableRecords",
+      "description": "Update or upsert multiple records in an Airtable table.\n\n    Use this tool to update up to 10 records in an Airtable table, or to upsert them by setting the `performUpsert` option. The tool is ideal when you want to make changes to specific fields without affecting others. By default, only included fields are updated. Use `PUT` instead of `PATCH` for destructive updates, which clear unincluded fields. Upserts enable the creation of new records if no match is found or update them if a match is found. Typecasting can be enabled to convert strings to appropriate cell values.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base where the records will be updated or upserted.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "airtable_table_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the Airtable table where records will be updated or upserted. Using the table ID is recommended for less disruption if the table name changes.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateAirtableTable",
+      "description": "Update the properties of an Airtable table.\n\n    Use this tool to update the name, description, or date dependency settings of a specific Airtable table identified by its base ID and table ID or name.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base containing the table to update.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "table_id_or_name": {
+            "type": "string",
+            "description": "The identifier or name of the table to update in Airtable.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateCollaboratorPermission",
+      "description": "Update a collaborator's permission level on a base.\n\n    Use this tool to modify the permission level of a specific collaborator on a designated base. Ideal for managing user access and ensuring appropriate permissions.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the base to update permission. Required as a string.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "collaborator_id": {
+            "type": "string",
+            "description": "The unique identifier for the user or group whose permission level is being updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateCollaboratorPermissions",
+      "description": "Update permissions for an interface-only collaborator.\n\n    This tool updates the permissions for a specific collaborator associated with an interface in Airtable. Use it to modify access levels for collaborators on a specific base and interface.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base where the collaborator's permissions are being updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "interface_page_bundle_id": {
+            "type": "string",
+            "description": "The unique identifier for the page bundle associated with the interface in Airtable. Required to specify which interface the permissions are being updated for.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "collaborator_id": {
+            "type": "string",
+            "description": "The unique ID of the user or group whose permissions are to be updated. This is required for specifying which collaborator's access level should be modified.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateGroupAttributes",
+      "description": "Replace a group's attributes with new values.\n\n    Use this tool to update all attributes of a specified group with new values in Airtable. Call this when a complete group update is necessary.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "group_id": {
+            "type": "string",
+            "description": "The unique identifier for the group whose attributes need to be replaced.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateGroupDetails",
+      "description": "Update group details using SCIM patch operations.\n\n    This tool allows you to apply a series of SCIM patch operations to update a group's details on Airtable. It applies the operations sequentially, following the SCIM specification.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "group_id": {
+            "type": "string",
+            "description": "A string representing the unique identifier of the group to be updated using SCIM patch operations.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateRecordComment",
+      "description": "Update a comment on a specific record.\n\n    Use this tool to update a comment you've created on a specific record in Airtable. Ensure the comment belongs to you before attempting to update.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "base_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable base containing the record.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "table_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the Airtable table where the record with the comment is located.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "record_id": {
+            "type": "string",
+            "description": "The unique identifier of the record whose comment you want to update.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "comment_id": {
+            "type": "string",
+            "description": "The unique identifier of the comment to update. Ensure it belongs to the authorized user.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateScimUserRecord",
+      "description": "Apply SCIM patch operations to update user details.\n\n    Use this tool to perform a sequence of SCIM patch operations on an existing user. Suitable for updating user attributes according to SCIM specification.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier for the user to be updated. It should match the user's existing SCIM record.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateUserAttributes",
+      "description": "Replace a user's attributes with new values.\n\n    Use this tool to update all attributes for a specific user in the SCIM system. It allows setting the 'active' status to true or false, and requires full replacement of existing attributes.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier of the user whose attributes are to be replaced.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateWorkspaceCollaboratorPermission",
+      "description": "Modify a collaborator's permission level in a workspace.\n\n    Use this tool to update the permission level of a collaborator within a specified workspace, adjusting their access rights as needed.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The unique identifier of the workspace where the collaborator's permissions will be updated. This is required to specify which workspace is being modified.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "collaborator_id": {
+            "type": "string",
+            "description": "The identifier for the user or group whose permissions are being updated in the workspace.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpdateWorkspaceRestrictions",
+      "description": "Updates sharing restrictions for an Airtable workspace.\n\nUse this tool to modify the sharing restrictions settings of a specific Airtable workspace by providing the workspace ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The unique identifier for the Airtable workspace to update restrictions."
+          },
+          "invite_creation_restriction": {
+            "type": "string",
+            "description": "Defines who can create invites in the workspace. Choose between 'unrestricted' or 'onlyOwners'."
+          },
+          "share_creation_restriction": {
+            "type": "string",
+            "description": "Specify the sharing creation restriction. Choose between 'unrestricted' or 'onlyOwners'."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UploadAttachmentToAirtable",
+      "description": "Upload attachments to an Airtable record's cell.\n\n    Use this tool to upload an attachment directly into a specified record and cell in Airtable, with a file size limit of 5 MB. For larger files, consider using a public URL method.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "airtable_base_id": {
+            "type": "string",
+            "description": "The unique identifier of the Airtable base where the attachment will be uploaded.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "airtable_record_id": {
+            "type": "string",
+            "description": "The unique string identifier for the Airtable record to which the attachment will be uploaded.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "attachment_field_id_or_name": {
+            "type": "string",
+            "description": "The ID or name of the field where the attachment will be uploaded. This specifies the target field in the Airtable record.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "AirtableApi_UpsertAirtableRecords",
+      "description": "Update or insert records in an Airtable HyperDB table.\n\n    Use this tool to update or insert records in an Airtable HyperDB table by matching primary keys. Ideal for syncing data or ensuring records are up-to-date without manual oversight.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "enterprise_account_id": {
+            "type": "string",
+            "description": "The identifier for the Airtable enterprise account. Required for accessing the HyperDB table.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "data_table_id": {
+            "type": "string",
+            "description": "The identifier for the HyperDB data table in Airtable. Required for targeting the specific table for upsert operations.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

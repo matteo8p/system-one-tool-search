@@ -1,0 +1,1808 @@
+{
+  "app": "PylonApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "PylonApi_CreateAccountActivity",
+      "description": "Creates a new activity for a specified account.\n\n    Use this tool to add a new activity to an account by providing the account's internal or external ID. It will confirm the creation of the activity.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "account_id_for_activity": {
+            "type": "string",
+            "description": "The internal or external ID of the account to create the activity for. Accepts a UUID or any string format.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateAccountHighlight",
+      "description": "Create a highlight for a specified account.\n\n    This tool is used to create a highlight for an account, using either an internal account ID in UUID format or an external ID in string format. It should be called when there is a need to add or update a highlight for an account.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "account_identifier": {
+            "type": "string",
+            "description": "The ID (UUID) or external ID (string) of the account for the highlight.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateAiResponseForIssue",
+      "description": "Generate an AI response for a specific issue.\n\n    This tool creates an AI-generated response for a given issue by specifying the issue ID. It should be called when an automated response is required for issue resolution or documentation.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "issue_id": {
+            "type": "string",
+            "description": "The unique ID or number of the issue for which an AI response is required.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateCustomField",
+      "description": "Create a new custom field in the system.\n\nUse this tool to add a custom field to your database or application configuration. It allows for extending the available data fields to include additional, personalized information.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateIssueNote",
+      "description": "Creates a note on an issue to track additional details.\n\n    This tool should be called when there's a need to add a note or comment to an existing issue to provide further information or updates.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "issue_id": {
+            "type": "string",
+            "description": "The unique identifier of the issue to which the note will be added.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateIssueReply",
+      "description": "Create a reply to an existing issue.\n\n    Use this tool to add a comment or response to an existing issue when interaction or follow-up is required.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "issue_id": {
+            "type": "string",
+            "description": "The unique identifier of the issue to which you want to reply.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateIssueThread",
+      "description": "Create an issue thread for an existing issue.\n\nUse this tool to initiate a discussion thread related to a specific issue by providing the issue ID. This helps in organizing conversations around particular issues efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The ID for the issue you want to create a thread for. Required to link the thread to the correct issue."
+          },
+          "thread_name": {
+            "type": "string",
+            "description": "The title or name of the thread to be created. This should be descriptive of the discussion purpose."
+          }
+        },
+        "required": [
+          "issue_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateKnowledgeBaseArticle",
+      "description": "Create and publish an article in a knowledge base.\n\n    This tool allows the creation of a new article in a specified knowledge base, including optional translations. If the article is set to publish, translations will also be published.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "knowledge_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the knowledge base where the article will be added.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateMilestone",
+      "description": "Create a new milestone in a project management system.\n\nThis tool is used to create a milestone within a project management application. It should be called when there's a need to add a new milestone to track progress or set goals in a project. The tool confirms the creation of the milestone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "milestone_name": {
+            "type": "string",
+            "description": "The name of the milestone to be created. This is the title that will be displayed for the milestone."
+          },
+          "project_id_for_milestone": {
+            "type": "string",
+            "description": "The unique identifier for the project to which this milestone belongs. Required for associating the milestone with the correct project."
+          },
+          "account_id_for_project": {
+            "type": "string",
+            "description": "Account ID for the project. This is needed to associate the milestone with the correct account."
+          },
+          "milestone_due_date": {
+            "type": "string",
+            "description": "Due date for this milestone in RFC 3339 format (e.g., 2023-12-31T23:59:59Z)."
+          }
+        },
+        "required": [
+          "milestone_name",
+          "project_id_for_milestone"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateNewAccount",
+      "description": "Creates a new user account.\n\nThis tool should be called to create a new user account when registration or account opening is requested.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateNewCollection",
+      "description": "Create a new collection in a knowledge base.\n\n    This tool is used to create a new collection within a specified knowledge base by providing the knowledge base ID.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "knowledge_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the knowledge base where the new collection will be created.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateNewContact",
+      "description": "Create a new contact in the system.\n\nThis tool creates a new contact by sending the necessary details to the endpoint. Use it when you need to add a new person's contact information to the database.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateNewIssue",
+      "description": "Create a new issue in the system.\n\nThis tool is used to create a new issue in the system. It should be called whenever there's a need to log or track a new issue or task.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateNewProject",
+      "description": "Create a new project seamlessly.\n\nThis tool is used to create a new project. It should be called when a user wants to initialize or start a new project within a system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_id_for_project": {
+            "type": "string",
+            "description": "Account ID associated with the project. This identifies the account under which the project will be created."
+          },
+          "project_name": {
+            "type": "string",
+            "description": "The name for the new project. This should be a descriptive and unique name to easily identify the project."
+          },
+          "customer_portal_visible": {
+            "type": "boolean",
+            "description": "Boolean indicating if the project should be visible in the customer portal. True makes it visible."
+          },
+          "project_description_html": {
+            "type": "string",
+            "description": "HTML formatted description for the project, including any necessary tags and formatting."
+          },
+          "project_end_date": {
+            "type": "string",
+            "description": "End date for the project in RFC 3339 format. Indicates when the project is expected to be finished."
+          },
+          "project_owner_id": {
+            "type": "string",
+            "description": "The unique identifier for the owner of the project. This is a string that specifies who will be managing or leading the project."
+          },
+          "project_template_id": {
+            "type": "string",
+            "description": "The ID of the template to be used for creating this project. It should match an existing project template ID."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date for the project in RFC 3339 format (e.g., 2023-03-10T14:00:00Z)."
+          }
+        },
+        "required": [
+          "account_id_for_project",
+          "project_name"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateNewTag",
+      "description": "Create a new tag within the system.\n\nThis tool is used to create a new tag by sending a POST request to the /tags endpoint. It should be called when a user wants to add a new tag to the system for organizational or categorization purposes.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateNewTeam",
+      "description": "Create a new team for collaboration.\n\nUse this tool to create a new team on the platform, facilitating collaboration and organization. It returns details about the newly created team.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_name": {
+            "type": "string",
+            "description": "The name to assign to the newly created team."
+          },
+          "user_ids_to_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of user IDs to include in the new team. Each user ID should be a string."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_CreateRouteRedirect",
+      "description": "Create a new route redirect for a knowledge base.\n\n    This tool is used to create a new route redirect within a specified knowledge base. It should be called when you need to add a redirect to manage or alter the routing within a knowledge base.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "knowledge_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the knowledge base where the route redirect will be added.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateTask",
+      "description": "Create a new task with specified parameters.\n\nUse this tool to create a task. It should be called when a new task needs to be added to the system, specifying necessary parameters.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "description": "The title of the task to be created. It should summarize the task clearly and concisely."
+          },
+          "account_id_for_task": {
+            "type": "string",
+            "description": "Specify the Account ID associated with this task."
+          },
+          "make_customer_portal_visible": {
+            "type": "boolean",
+            "description": "Set to true to make the task visible on the customer portal, false to hide it."
+          },
+          "milestone_id": {
+            "type": "string",
+            "description": "Unique identifier for the milestone associated with the task."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Unique identifier for the project to which this task belongs."
+          },
+          "task_assignee_id": {
+            "type": "string",
+            "description": "The ID of the user to whom the task is assigned. It should be a valid user ID in the system."
+          },
+          "task_body_html": {
+            "type": "string",
+            "description": "HTML content for the task body. Provide detailed information or instructions here using HTML formatting."
+          },
+          "task_due_date": {
+            "type": "string",
+            "description": "Due date for the task, formatted in RFC 3339. Specify the date by which the task should be completed."
+          },
+          "task_status": {
+            "type": "string",
+            "description": "Set the task's current status: 'not_started', 'in_progress', or 'completed'."
+          }
+        },
+        "required": [
+          "task_title"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_CreateTrainingDataConfig",
+      "description": "Create a new training data configuration.\n\nCall this tool to set up a new training data configuration for your application. It is used when you need to initialize or update your training data setup.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "training_data_name": {
+            "type": "string",
+            "description": "The name of the training data container to be created."
+          },
+          "training_data_visibility": {
+            "type": "string",
+            "description": "Specifies who can access the training data. Valid options: \"everyone\", \"user_only\", \"ai_agent_only\". Defaults to \"everyone\"."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_DeleteAccount",
+      "description": "Delete an existing account.\n\nThis tool deletes an existing account based on the provided account ID. Call this tool when you need to permanently remove an account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "The ID or external ID of the account to delete."
+          }
+        },
+        "required": [
+          "account_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteAccountHighlight",
+      "description": "Delete a specific highlight from an account.\n\nUse this tool to delete a specific highlight by providing the account ID and highlight ID. It should be called when a user wants to remove a highlight linked to an account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_identifier": {
+            "type": "string",
+            "description": "The ID or external ID of the account that the highlight belongs to. Can be a UUID or any string."
+          },
+          "highlight_id": {
+            "type": "string",
+            "description": "The unique ID of the highlight you intend to delete."
+          }
+        },
+        "required": [
+          "account_identifier",
+          "highlight_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteArticle",
+      "description": "Delete an existing article from a knowledge base.\n\nCall this tool to remove an article from a knowledge base by specifying the knowledge base and article IDs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "article_id": {
+            "type": "string",
+            "description": "The ID of the article that needs to be deleted from the knowledge base."
+          },
+          "knowledge_base_id": {
+            "type": "string",
+            "description": "The KnowledgeBaseID of the article to delete."
+          }
+        },
+        "required": [
+          "article_id",
+          "knowledge_base_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteContact",
+      "description": "Delete an existing contact by ID.\n\nThis tool deletes a contact by its ID. It should be called when a user needs to remove a contact from the system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The ID of the contact to be deleted."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteExistingProject",
+      "description": "Delete an existing project using its ID.\n\nUse this tool to delete an existing project by providing the project ID. It allows you to manage and remove projects that are no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "The unique identifier of the project to be deleted."
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteExistingTag",
+      "description": "Delete an existing tag by ID.\n\nUse this tool to delete an existing tag by specifying its ID. It confirms whether the deletion was successful.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_id": {
+            "type": "string",
+            "description": "The unique identifier of the tag to delete. Provide this ID to specify which tag should be removed."
+          }
+        },
+        "required": [
+          "tag_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteIssue",
+      "description": "Delete an existing issue by ID.\n\nUse this tool to delete an issue from the system by providing its ID. It is ideal for scenarios where issues need to be managed or cleaned up.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The unique identifier of the issue to delete."
+          }
+        },
+        "required": [
+          "issue_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteMilestone",
+      "description": "Delete a specific milestone using its ID.\n\nUse this tool to remove a milestone by providing its unique ID. This operation is irreversible and should be used when a milestone is no longer needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "milestone_id": {
+            "type": "string",
+            "description": "The unique ID of the milestone to be deleted. Ensure it is correct as this action is irreversible."
+          }
+        },
+        "required": [
+          "milestone_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteTask",
+      "description": "Delete an existing task by ID.\n\nUse this tool to delete a specific task by its ID. Call it when you need to remove a task permanently from the system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The unique identifier of the task to be deleted."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_DeleteTrainingDataDocuments",
+      "description": "Deletes documents from a training data configuration.\n\nUse this tool to delete documents from a specific training data configuration by providing the relevant ID. This tool is helpful when managing or updating data sets for training purposes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "training_data_id": {
+            "type": "string",
+            "description": "The ID of the training data from which documents will be deleted. Provide this to specify the exact dataset."
+          },
+          "document_ids_to_delete": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of document IDs that need to be deleted from the training data configuration."
+          },
+          "external_ids_to_delete": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of external IDs to delete from the training data configuration."
+          }
+        },
+        "required": [
+          "training_data_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_FetchAllTags",
+      "description": "Retrieve all available tags.\n\nUse this tool to obtain a comprehensive list of all tags. It is ideal for scenarios where you need to display or manage tags.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_FetchTeamList",
+      "description": "Retrieve the list of available teams.\n\nUse this tool to get a list of all teams from the service. Useful for displaying team information or selecting a team from the list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_GetAccountInfo",
+      "description": "Retrieve an account's details using its ID or external ID.\n\nCall this tool to obtain detailed information about an account by providing either the account ID or external ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "The ID or external ID of the account to fetch."
+          }
+        },
+        "required": [
+          "account_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetAccountList",
+      "description": "Retrieve a list of accounts from the service.\n\nThis tool fetches a complete list of accounts from the Pylon service. It should be called when you need to obtain account information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_fetch_limit": {
+            "type": "integer",
+            "description": "Specify the number of accounts to fetch, from 1 to 999. Defaults to 100 if not specified."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "A string representing the cursor for pagination. Use this to fetch the next set of accounts."
+          }
+        },
+        "required": [
+          "account_fetch_limit"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetAllContacts",
+      "description": "Retrieve all contacts from the service.\n\nThis tool retrieves all contacts using the Pylon service. It should be called when there's a need to fetch a complete list of contacts from the service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_GetAllCustomFields",
+      "description": "Retrieve all custom fields from the system.\n\nThis tool is used to get a complete list of custom fields. It should be called when you need information about available custom fields.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "custom_field_object_type": {
+            "type": "string",
+            "description": "Specify the object type for custom fields. Options: \"account\", \"issue\", or \"contact\"."
+          }
+        },
+        "required": [
+          "custom_field_object_type"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetCollectionById",
+      "description": "Retrieve a specific collection using its ID.\n\nUse this tool to obtain detailed information about a particular collection by supplying the collection ID. The collection belongs to a specific knowledge base. Ideal for retrieving specific datasets or information collections within larger systems.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "description": "The unique ID of the collection to be retrieved from the knowledge base."
+          },
+          "knowledge_base_id": {
+            "type": "string",
+            "description": "The ID of the knowledge base to which the collection belongs."
+          }
+        },
+        "required": [
+          "collection_id",
+          "knowledge_base_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetContactById",
+      "description": "Retrieve contact details using the contact ID.\n\nThis tool fetches and returns contact details by querying with a specified contact ID. Use it when you need to obtain specific contact information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier for the contact to fetch details."
+          },
+          "number_of_accounts_to_fetch": {
+            "type": "integer",
+            "description": "Specifies the number of accounts to fetch. Must be between 1 and 999. Defaults to 100 if not provided."
+          },
+          "pagination_cursor": {
+            "type": "string",
+            "description": "A string representing the cursor for pagination purposes, used to fetch the next set of results in a paginated response."
+          }
+        },
+        "required": [
+          "contact_id",
+          "number_of_accounts_to_fetch"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetCustomActivityTypes",
+      "description": "Retrieve a list of custom activity types.\n\nUse this tool to get a list of custom activity types that are available. It should be called when there's a need to know what custom activity types exist.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_GetCustomField",
+      "description": "Retrieve a custom field by its ID.\n\nUse this tool to obtain details of a specific custom field using its unique identifier.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "custom_field_id": {
+            "type": "string",
+            "description": "The unique identifier of the custom field to retrieve."
+          }
+        },
+        "required": [
+          "custom_field_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetIssueById",
+      "description": "Retrieve issue details using its ID or number.\n\nUse this tool to access details of an issue by providing its specific ID or number. Ideal for tasks requiring detailed issue information retrieval in issue tracking systems.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The unique ID or number of the issue you want to retrieve."
+          }
+        },
+        "required": [
+          "issue_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetIssueFollowers",
+      "description": "Get followers of a specific issue to manage participation.\n\nThis tool retrieves the list of users who are following a specified issue. Use this tool when you need to know who is engaging with or interested in updates about an issue.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The unique ID or number of the issue to retrieve followers for."
+          }
+        },
+        "required": [
+          "issue_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetIssueMessages",
+      "description": "Retrieve messages for a specific issue.\n\nThis tool is used to obtain all messages associated with a particular issue, identified by its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The unique ID of the issue for which to retrieve messages."
+          }
+        },
+        "required": [
+          "issue_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetIssueStatuses",
+      "description": "Retrieve all issue statuses from the system.\n\nUse this tool to get a complete list of issue statuses available in the project management system. This can help with tracking and managing project workflows efficiently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_GetIssueThreads",
+      "description": "Retrieve threads for a specific issue.\n\nCall this tool to get all threads associated with a particular issue using its ID. Useful for tracking conversations or discussions related to an issue.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The unique ID of the issue for which threads need to be retrieved."
+          }
+        },
+        "required": [
+          "issue_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetIssuesList",
+      "description": "Retrieve a list of issues.\n\nCall this tool to get a list of issues from the Pylon service, useful for tracking or managing tasks and bugs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "end_time_rfc3339": {
+            "type": "string",
+            "description": "The end time in RFC3339 format for the issue retrieval range, must be within 30 days of the start time."
+          },
+          "start_time_for_issue_range": {
+            "type": "string",
+            "description": "The start time in RFC3339 format to query issues. Duration with end_time must be <= 30 days."
+          }
+        },
+        "required": [
+          "end_time_rfc3339",
+          "start_time_for_issue_range"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetKnowledgeBaseById",
+      "description": "Retrieve a knowledge base using its ID.\n\nUse this tool to fetch information about a specific knowledge base by providing its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "knowledge_base_id": {
+            "type": "string",
+            "description": "The unique identifier for the knowledge base to be retrieved."
+          }
+        },
+        "required": [
+          "knowledge_base_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetKnowledgeBases",
+      "description": "Retrieve all available knowledge bases.\n\nThis tool is called to get a list of all knowledge bases from the Pylon service.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_GetOrganizationDetails",
+      "description": "Retrieve details of the current organization.\n\nUse this tool to get information about the organization linked to the given API token, like name, address, and other relevant details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_GetTagById",
+      "description": "Retrieve tag details using a specified ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_id": {
+            "type": "string",
+            "description": "The unique identifier for the tag to retrieve details."
+          }
+        },
+        "required": [
+          "tag_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetTeamById",
+      "description": "Retrieve team details using the team's ID.\n\nUse this tool to get detailed information about a team by specifying its unique ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "description": "The unique ID of the team to retrieve details for."
+          }
+        },
+        "required": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetTicketForm",
+      "description": "Retrieve detailed information about a ticket form.\n\nCall this tool to obtain detailed information for a specific ticket form by providing its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_form_id": {
+            "type": "string",
+            "description": "The unique ID of the ticket form to retrieve."
+          }
+        },
+        "required": [
+          "ticket_form_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetTicketForms",
+      "description": "Retrieve a list of ticket forms available.\n\nThis tool fetches a list of ticket forms, which can be used to understand the structure of available forms for managing tickets. It should be called when you need to review or select from ticket forms.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_GetUserById",
+      "description": "Retrieve user details using their unique ID.\n\nUse this tool to get detailed information about a user by providing their unique ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The unique ID of the user to fetch details for."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_GetUserRoles",
+      "description": "Get a list of all user roles.\n\nUse this tool to retrieve a comprehensive list of all user roles. It is useful for managing and understanding user permissions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_ImportIssue",
+      "description": "Import an issue into the system.\n\nThis tool is used to import an issue into the Pylon system. Use it when you need to add new issues by importing them through a specified format or integration.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_ImportMessagesToIssue",
+      "description": "Import messages into an existing issue.\n\n    Use this tool to import new messages onto an existing issue, facilitating better organization and tracking within issue management systems.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "issue_id": {
+            "type": "string",
+            "description": "The unique ID of the existing issue to which messages will be imported.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_ImportNewContact",
+      "description": "Import a new contact into the system.\n\nUse this tool to import a new contact into the system whenever you need to add contact information.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_LinkExternalIssue",
+      "description": "Link or unlink external issues to an internal issue.\n\n    Use this tool to link external issues to an internal issue or unlink them by specifying the operation type. Ideal for managing issue relationships between different systems.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "issue_identifier": {
+            "type": "string",
+            "description": "The unique ID or number of the internal issue to which external issues should be linked or unlinked.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_ListCollectionsInKnowledgeBase",
+      "description": "List all collections in a knowledge base.\n\nUse this tool to retrieve all collections within a specific knowledge base. Useful for accessing organized information in structured formats.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "knowledge_base_id": {
+            "type": "string",
+            "description": "The ID of the knowledge base to list the collections from."
+          }
+        },
+        "required": [
+          "knowledge_base_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_ListTrainingData",
+      "description": "Fetches all training data configurations for the organization.\n\nUse this tool to retrieve a comprehensive list of training data configurations associated with the organization. Ideal for managing or reviewing training datasets.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_ListUsers",
+      "description": "Fetches a list of users.\n\nUse this tool to retrieve a list of all users. It provides an overview of the users available in the system.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "PylonApi_RedactMessage",
+      "description": "Removes or hides the content of a specified message.\n\nUse this tool to redact (remove or hide) the content of a message identified by a specific message ID within an issue. This is useful for maintaining privacy or correcting errors.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The ID of the issue associated with the message to be redacted."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The unique identifier of the message to be redacted."
+          }
+        },
+        "required": [
+          "issue_id",
+          "message_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_RetrieveTrainingDataConfiguration",
+      "description": "Retrieve a training data configuration by ID.\n\nThis tool retrieves the details of a specific training data configuration using its unique ID. It should be called when you need to access the configuration settings or specifications for a particular training dataset.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "training_data_id": {
+            "type": "string",
+            "description": "The unique ID of the training data to retrieve its configuration."
+          }
+        },
+        "required": [
+          "training_data_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_SearchAccounts",
+      "description": "Search and filter accounts using various criteria.\n\nThis tool allows searching and filtering of accounts with specific criteria such as domains, tags, name, external IDs, and custom fields. It supports operators like 'contains', 'equals', 'in', 'not_in', and others, enabling detailed account queries.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_SearchContacts",
+      "description": "Search for contacts using various filter criteria.\n\nThis tool allows you to search for contacts by applying filters on fields such as id, email, custom fields, and account_id. Use it to find specific contacts based on these criteria.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_SearchIssuesByFilters",
+      "description": "Search for issues using various filters and criteria.\n\nUse this tool to search for issues by applying filters such as creation date, account ID, requester ID, status, tags, title, and more. Suitable for retrieving specific issues according to predefined criteria and operators.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_SearchUsersByEmail",
+      "description": "Search for users by email with filter options.\n\nUse this tool to find users by filtering their email with options such as 'equals', 'in', or 'not_in'. It should be called when there's a need to retrieve user information based on specific email criteria.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_SnoozeIssue",
+      "description": "Temporarily pause notifications for an issue.\n\n    Use this tool to snooze notifications for a specific issue temporarily. It is helpful when you want to focus elsewhere without getting alerts for the issue.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "issue_id": {
+            "type": "string",
+            "description": "The ID or number of the issue to snooze.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateAccount",
+      "description": "Update details of an existing account.\n\n    Use this tool to modify the information of an existing account by providing the account ID and new details. It should be called when account information needs to be updated.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "account_id": {
+            "type": "string",
+            "description": "The ID or external ID of the account to update.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateAccountHighlight",
+      "description": "Updates the highlight for a specified account.\n\nUse this tool to update the highlight information for a given account by specifying either the internal account ID or an external ID. Appropriate when modifications to account highlights are needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "account_identifier": {
+            "type": "string",
+            "description": "The internal account ID (UUID) or external ID (any string) of the account associated with the highlight."
+          },
+          "highlight_id": {
+            "type": "string",
+            "description": "The unique identifier of the highlight you wish to update. Ensure this accurately corresponds to the highlight needing modification."
+          },
+          "updated_expiration_timestamp": {
+            "type": "string",
+            "description": "The new expiration timestamp for the highlight in RFC3339 format."
+          },
+          "updated_html_content": {
+            "type": "string",
+            "description": "The updated HTML content for the account highlight."
+          }
+        },
+        "required": [
+          "account_identifier",
+          "highlight_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateArticle",
+      "description": "Update the content of an existing article.\n\n    Use this tool to modify the content or details of an existing article in a knowledge base when updates are needed.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "knowledge_base_id": {
+            "type": "string",
+            "description": "The identifier for the knowledge base where the article to be updated is located.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "article_id": {
+            "type": "string",
+            "description": "Specify the unique identifier of the article you want to update in the knowledge base.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateContactInfo",
+      "description": "Updates an existing contact's information.\n\n    Use this tool to update the details of an existing contact when modifications are needed.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "contact_id": {
+            "type": "string",
+            "description": "The unique identifier of the contact to be updated. This should match the existing contact's ID in the system.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateCustomField",
+      "description": "Update a custom field in a record.\n\n\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "custom_field_id": {
+            "type": "string",
+            "description": "The unique identifier for the custom field to be updated.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateExistingTag",
+      "description": "Update an existing tag's information.\n\nUse this tool to modify the details of an already existing tag. It should be called when changes to tag attributes are needed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tag_id": {
+            "type": "string",
+            "description": "The unique identifier of the tag that needs to be updated."
+          },
+          "tag_hex_color": {
+            "type": "string",
+            "description": "The hex code representing the tag's color. Must be a valid six-digit hexadecimal value prefixed with '#'."
+          },
+          "tag_name": {
+            "type": "string",
+            "description": "The new name for the tag to be updated."
+          }
+        },
+        "required": [
+          "tag_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateExistingTeam",
+      "description": "Update details of an existing team.\n\nUse this tool to modify the information of an existing team. Ideal for updating team names, members, or other details.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "description": "The ID of the team to update."
+          },
+          "team_member_user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of user IDs to set as team members. This updates the team to include only these users."
+          },
+          "team_name": {
+            "type": "string",
+            "description": "The new name for the team to be updated."
+          }
+        },
+        "required": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateIssue",
+      "description": "Update details of an existing issue.\n\n    Use this tool to modify information for an already existing issue when changes or corrections are needed.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "issue_id": {
+            "type": "string",
+            "description": "The ID of the issue to update. This should be a string representing the unique identifier for the issue.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateIssueFollowers",
+      "description": "Add or remove followers for an issue.\n\nThis tool allows you to add or remove followers to a specific issue. Use it when managing the users who should receive notifications about updates on an issue. Set the operation field to \"remove\" to remove followers.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "description": "The ID or number of the issue to add or remove followers from."
+          },
+          "contact_ids_to_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of contact IDs to add as followers to the issue. Each ID should be a string."
+          },
+          "update_operation": {
+            "type": "string",
+            "description": "Specify 'add' to add followers or 'remove' to remove them."
+          },
+          "user_ids_to_add_as_followers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of user IDs to add as followers to a specific issue."
+          }
+        },
+        "required": [
+          "issue_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateMilestone",
+      "description": "Updates the details of a specific milestone.\n\nThis tool is used to update information for a specific milestone in a project, identified by its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "milestone_id": {
+            "type": "string",
+            "description": "The unique ID of the milestone to update."
+          },
+          "milestone_due_date": {
+            "type": "string",
+            "description": "The due date for the milestone in RFC 3339 format (e.g., 2023-10-21T00:00:00Z)."
+          },
+          "milestone_name": {
+            "type": "string",
+            "description": "The new name for the milestone you want to update."
+          }
+        },
+        "required": [
+          "milestone_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateMultipleAccounts",
+      "description": "Update multiple accounts simultaneously.\n\nUse this tool to update details for multiple accounts in one request. It is helpful for batch processing of account modifications.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateProject",
+      "description": "Update the details of an existing project.\n\n    Use this tool to modify the information of an existing project by providing the project ID and necessary updates.\n\n    Note: Understanding the request schema is necessary to properly create\n    the stringified JSON input object for execution.\n\nThis operation also requires path, query parameters.\n\n    Modes:\n    - GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n      already have it. Do NOT call repeatedly if you already received\n      the schema.\n    - EXECUTE: Performs the operation with the provided request body\n      JSON.\n      Note: You must also provide the required path, query parameters when executing.\n\n    If you need the schema, call with mode='get_request_schema' ONCE, then execute.\n    ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "project_id": {
+            "type": "string",
+            "description": "The unique identifier of the project to update.  Required when mode is 'execute', ignored when mode is 'get_request_schema'."
+          },
+          "project_name": {
+            "type": "string",
+            "description": "The new name for this project. Provide a descriptive title to identify the project.  Only used when mode is 'execute'."
+          },
+          "project_description_html": {
+            "type": "string",
+            "description": "HTML formatted description for the project.  Only used when mode is 'execute'."
+          },
+          "start_date_rfc3339": {
+            "type": "string",
+            "description": "The start date for the project, formatted in RFC 3339. This specifies when the project begins.  Only used when mode is 'execute'."
+          },
+          "project_end_date": {
+            "type": "string",
+            "description": "The end date for the project in RFC 3339 format.  Only used when mode is 'execute'."
+          },
+          "project_owner_id": {
+            "type": "string",
+            "description": "The unique identifier of the owner of this project. Required to assign an owner when updating a project.  Only used when mode is 'execute'."
+          },
+          "is_customer_portal_visible": {
+            "type": "boolean",
+            "description": "Indicate if the project should be visible in the customer portal (true for visible, false for hidden).  Only used when mode is 'execute'."
+          },
+          "is_project_archived": {
+            "type": "boolean",
+            "description": "Set to True if the project is archived, False if it is active.  Only used when mode is 'execute'."
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateTask",
+      "description": "Update the details of an existing task.\n\nUse this tool to modify the information of a specific task by providing its ID. Ideal for updating any details like status, description, or due date.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The unique ID of the task you want to update."
+          },
+          "assignee_id": {
+            "type": "string",
+            "description": "The ID of the person assigned to this task. It should be a string representing a valid user ID within the system."
+          },
+          "customer_portal_visible": {
+            "type": "boolean",
+            "description": "Set to true to make the task visible on the customer portal. Accepts a boolean."
+          },
+          "milestone_identifier": {
+            "type": "string",
+            "description": "Specify the Milestone ID associated with the task to update its milestone."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "The unique identifier of the project associated with this task. Required to specify which project's task is being updated."
+          },
+          "task_body_html": {
+            "type": "string",
+            "description": "HTML content for the task's body. This defines the main description or details of the task."
+          },
+          "task_due_date": {
+            "type": "string",
+            "description": "Due date for the task in RFC 3339 format, e.g., '2023-12-31T23:59:59Z'."
+          },
+          "task_status": {
+            "type": "string",
+            "description": "Specify the task status: `not_started`, `in_progress`, or `completed`."
+          },
+          "task_title": {
+            "type": "string",
+            "description": "The new title for the task. Provide a clear and concise title for better understanding."
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "PylonApi_UpdateUserProfile",
+      "description": "Update a user's profile information.\n\nThis tool updates the information of a user identified by a specific ID. It should be called when changes to a user's profile are needed, such as updating personal details or contact information.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The unique identifier of the user to be updated."
+          },
+          "user_role_id": {
+            "type": "string",
+            "description": "The role ID to assign to the user."
+          },
+          "user_status": {
+            "type": "string",
+            "description": "The updated status for the user. Options: `active`, `away`, or `out_of_office`."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "app": "Forkable",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Forkable_CheckMealRestrictions",
+      "description": "Check whether picking this item (with the given modifier selections) would\nconflict with the signed-in user's dietary restrictions.\n\nReturns the list of conflict tags (e.g. `[\"dairy_free\"]`) — empty if the\nitem is safe. Call this before picking the item as a meal to warn the user, or\nto let the agent pick a different item.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "menu_id": {
+            "type": "string",
+            "description": "The menu the item belongs to: the `menu_id` listed with that menu item."
+          },
+          "item_id": {
+            "type": "string",
+            "description": "The menu item to check: the `item_id` of an item in a menu listing."
+          },
+          "selections": {
+            "type": "object",
+            "description": "Modifier picks as { modifier_id: [option_id, ...] }. Omit if the item has no modifiers. Defaults to no modifier picks."
+          }
+        },
+        "required": [
+          "menu_id",
+          "item_id"
+        ]
+      }
+    },
+    {
+      "name": "Forkable_ListMenuItems",
+      "description": "Fetch the full menu (sections, items, prices, modifiers) for one or more menu IDs.\n\nEach item ships with the `item_id` and `menu_id` you'll need to pick it as your meal.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "menu_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The Forkable menu IDs to fetch: the `available_menu_ids` of a delivery day in your weekly meals listing. At least one ID is required."
+          },
+          "club_id": {
+            "type": "string",
+            "description": "The meal club ID for the delivery: the `meal_club_id` of that delivery day in your weekly meals listing."
+          }
+        },
+        "required": [
+          "menu_ids",
+          "club_id"
+        ]
+      }
+    },
+    {
+      "name": "Forkable_ListMyMeals",
+      "description": "List your upcoming Forkable delivery days and what's currently picked for each.\n\nEach entry shows the delivery date, current state (open / locked / delivered),\nthe meal currently assigned to you (`my_pick`), and the menu IDs whose items you\ncan swap your pick to. Results are sorted by delivery date.\n\nAn entry whose `my_pick.piece_id` is empty has no meal allocated to you yet, so\nthere is no pick to swap on it; picking a meal only replaces an existing pick.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "from_date": {
+            "type": "string",
+            "description": "First day of the window in YYYY-MM-DD format. Defaults to an empty string, which starts the window on Monday of the current week."
+          },
+          "days": {
+            "type": "integer",
+            "description": "How many days from `from_date` to include in the window (1-31). Defaults to 7."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Forkable_SetMeal",
+      "description": "Replace your assigned meal on one delivery with a different menu item.\n\nOnly works on deliveries that already have a meal allocated to you (a\nnon-empty `my_pick.piece_id`). Forkable's `replacePiece` mutation swaps an\nexisting pick; it can't create one from nothing — initial allocation\nhappens on the Forkable side.\n\nThe mutation returns the refreshed delivery; this tool surfaces the new pick\nand the updated amount due.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "delivery_id": {
+            "type": "string",
+            "description": "The Forkable delivery ID: the `delivery_id` of a delivery day in your weekly meals listing."
+          },
+          "piece_id": {
+            "type": "string",
+            "description": "Your current piece ID for that delivery: the `my_pick.piece_id` of that delivery day in your weekly meals listing. This is what gets replaced. If `my_pick.piece_id` is empty, this delivery has no meal allocated to you yet and there is nothing to replace."
+          },
+          "item_id": {
+            "type": "string",
+            "description": "The menu item you want: the `item_id` of an item in a menu listing."
+          },
+          "menu_id": {
+            "type": "string",
+            "description": "The menu the chosen item belongs to: the `menu_id` listed with that menu item."
+          },
+          "instructions": {
+            "type": "string",
+            "description": "Free-text note to the venue (e.g. 'no onions'). Defaults to an empty string, which sends no note."
+          },
+          "selections": {
+            "type": "object",
+            "description": "Modifier picks as { modifier_id: [option_id, ...] }. Omit if the item has no modifiers. Defaults to no modifier picks."
+          }
+        },
+        "required": [
+          "delivery_id",
+          "piece_id",
+          "item_id",
+          "menu_id"
+        ]
+      }
+    },
+    {
+      "name": "Forkable_SkipMeal",
+      "description": "Skip a day — removes your assigned meal from a Forkable order.\n\nUse only when the delivery is still open for changes (`locked: false`\nand not `past_late_order_deadline`).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order ID for the delivery you want to skip: the `order_id` of that delivery day in your weekly meals listing."
+          },
+          "piece_id": {
+            "type": "string",
+            "description": "Your current piece ID for that order: the `my_pick.piece_id` of that delivery day in your weekly meals listing."
+          }
+        },
+        "required": [
+          "order_id",
+          "piece_id"
+        ]
+      }
+    }
+  ]
+}

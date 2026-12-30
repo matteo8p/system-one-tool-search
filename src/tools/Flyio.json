@@ -1,0 +1,714 @@
+{
+  "app": "Flyio",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "Flyio_CheckCertificate",
+      "description": "Check a certificate's validation status and any pending DNS records.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the certificate belongs to."
+          },
+          "hostname": {
+            "type": "string",
+            "description": "The hostname whose certificate to check."
+          }
+        },
+        "required": [
+          "app_name",
+          "hostname"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_CreateCertificate",
+      "description": "Add a TLS certificate for a hostname and return the DNS records to set.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app to add the certificate to."
+          },
+          "hostname": {
+            "type": "string",
+            "description": "The custom domain hostname to provision TLS for."
+          }
+        },
+        "required": [
+          "app_name",
+          "hostname"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_CreateIpAddress",
+      "description": "Allocate a new IP address for an app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app to allocate the IP address for."
+          },
+          "ip_type": {
+            "type": "string",
+            "enum": [
+              "v4",
+              "v6",
+              "shared_v4",
+              "private_v6"
+            ],
+            "description": "Kind of IP address to allocate (dedicated v4/v6, shared v4, or private v6)."
+          },
+          "region": {
+            "type": "string",
+            "description": "Three-letter region code for a regional address. Defaults to an empty string, which allocates a global address."
+          }
+        },
+        "required": [
+          "app_name",
+          "ip_type"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_CreateMachine",
+      "description": "Create a new Machine for an app from a container image.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app to add the Machine to."
+          },
+          "image": {
+            "type": "string",
+            "description": "Container image reference to run, including tag."
+          },
+          "region": {
+            "type": "string",
+            "description": "Three-letter region code to place the Machine in. Defaults to an empty string, which lets Fly.io choose."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name for the new Machine. Defaults to an empty string, which auto-generates one."
+          },
+          "vm_size": {
+            "type": "string",
+            "enum": [
+              "shared-cpu-1x",
+              "shared-cpu-2x",
+              "shared-cpu-4x",
+              "shared-cpu-8x",
+              "performance-1x",
+              "performance-2x",
+              "performance-4x",
+              "performance-8x",
+              "performance-16x"
+            ],
+            "description": "VM-size preset for the Machine. Defaults to the Fly.io default size."
+          },
+          "env": {
+            "type": "object",
+            "description": "Environment variables to set on the Machine, as name/value pairs. Defaults to no environment variables."
+          }
+        },
+        "required": [
+          "app_name",
+          "image"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_CreateVolume",
+      "description": "Create a new persistent volume for an app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app to create the volume for."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name for the new volume (letters, numbers, underscores)."
+          },
+          "region": {
+            "type": "string",
+            "description": "Three-letter region code to place the volume in."
+          },
+          "size_gb": {
+            "type": "integer",
+            "description": "Size of the volume in gigabytes."
+          }
+        },
+        "required": [
+          "app_name",
+          "name",
+          "region",
+          "size_gb"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_DeleteCertificate",
+      "description": "Remove a custom-domain TLS certificate from an app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the certificate belongs to."
+          },
+          "hostname": {
+            "type": "string",
+            "description": "The hostname whose certificate to remove."
+          }
+        },
+        "required": [
+          "app_name",
+          "hostname"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_DeleteIpAddress",
+      "description": "Release a dedicated IP address so it is no longer assigned to the app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the IP address belongs to."
+          },
+          "ip_address_id": {
+            "type": "string",
+            "description": "The id of the IP address to release."
+          }
+        },
+        "required": [
+          "app_name",
+          "ip_address_id"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_DeleteMachine",
+      "description": "Permanently destroy a Machine. Stop it first unless force is set.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the Machine belongs to."
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "The id of the Machine to destroy."
+          },
+          "force": {
+            "type": "boolean",
+            "description": "Destroy the Machine even if it is still running. When false, a running Machine must be stopped first. Defaults to false."
+          }
+        },
+        "required": [
+          "app_name",
+          "machine_id"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_DeleteSecrets",
+      "description": "Remove one or more app secrets, optionally rolling the change out immediately.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app to remove secrets from."
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the secrets to remove."
+          },
+          "deploy": {
+            "type": "boolean",
+            "description": "Roll the change out immediately by restarting the app's Machines so the removal takes effect. When false, the removal is applied on the next restart or deploy. Defaults to true."
+          }
+        },
+        "required": [
+          "app_name",
+          "keys"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_DeleteVolume",
+      "description": "Permanently destroy a volume and the data it holds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the volume belongs to."
+          },
+          "volume_id": {
+            "type": "string",
+            "description": "The id of the volume to destroy."
+          }
+        },
+        "required": [
+          "app_name",
+          "volume_id"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_DeployApp",
+      "description": "Roll a new container image out to all of an app's Machines.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app to roll the new image out to."
+          },
+          "image": {
+            "type": "string",
+            "description": "Container image reference to deploy, including tag."
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "immediate",
+              "rolling",
+              "canary",
+              "bluegreen"
+            ],
+            "description": "How to replace the app's Machines with the new image. Defaults to ROLLING (one Machine at a time)."
+          }
+        },
+        "required": [
+          "app_name",
+          "image"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_GetApp",
+      "description": "Get the current status of a single Fly.io app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The name of the app to inspect."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_GetMachine",
+      "description": "Get the configuration, state, and health of a single Machine.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the Machine belongs to."
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "The id of the Machine to inspect."
+          }
+        },
+        "required": [
+          "app_name",
+          "machine_id"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ListApps",
+      "description": "List Fly.io apps, optionally scoped to a single organization.\n\nApps are returned in Fly.io's own ordering, with pagination metadata so a\ncaller can tell when more apps exist beyond the returned window.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "organization_slug": {
+            "type": "string",
+            "description": "Restrict the listing to apps in this organization (its slug). Defaults to an empty string, which lists every app the configured token can access."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum apps to return (1-200). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed position in the org's app list to start from. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Flyio_ListCertificates",
+      "description": "List the custom-domain TLS certificates configured on an app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app whose certificates to list."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ListIpAddresses",
+      "description": "List the IP addresses assigned to an app, including the shared IPv4.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app whose IP addresses to list."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ListLogs",
+      "description": "Read recent historical log entries for an app, optionally filtered.\n\nReading logs requires a token granted log-read access, which is a capability\nseparate from app management; a token without it cannot read logs at all. When\nthat access is missing this returns a ``no_access`` result rather than raising,\nso prefer branching on the result's ``status`` over assuming logs are present.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app whose recent logs to read."
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "Only return logs from this Machine instance. Defaults to an empty string, which includes all Machines."
+          },
+          "region": {
+            "type": "string",
+            "description": "Only return logs from this three-letter region code. Defaults to an empty string, which includes all regions."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of log entries to return (1-500). Defaults to 100."
+          },
+          "next_token": {
+            "type": "string",
+            "description": "Opaque cursor from a previous call to fetch the next page. Defaults to an empty string, which starts from the most recent entries."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ListMachines",
+      "description": "List the Machines that belong to an app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app whose Machines to list."
+          },
+          "region": {
+            "type": "string",
+            "description": "Only include Machines in this three-letter region code. Defaults to an empty string, which includes all regions."
+          },
+          "include_deleted": {
+            "type": "boolean",
+            "description": "Include destroyed Machines in the listing. Defaults to false."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ListOrganizations",
+      "description": "List the Fly.io organizations the configured token can access.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Flyio_ListRegions",
+      "description": "List the Fly.io regions available for deploying apps and volumes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Flyio_ListReleases",
+      "description": "List an app's release history, newest first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app whose release history to list."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of releases to return (1-100). Newest releases are returned first. Defaults to 25."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ListSecrets",
+      "description": "List an app's secret names. Secret values are never returned by Fly.io.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app whose secret names to list."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ListVolumes",
+      "description": "List the persistent volumes that belong to an app.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app whose volumes to list."
+          },
+          "include_destroyed": {
+            "type": "boolean",
+            "description": "Include volumes that are being torn down or already destroyed. Defaults to false, so the listing shows only live volumes."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_RestartMachine",
+      "description": "Restart a Machine and report its settled state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the Machine belongs to."
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "The id of the Machine to restart."
+          }
+        },
+        "required": [
+          "app_name",
+          "machine_id"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ScaleMachineCount",
+      "description": "Scale an app to a target Machine count by adding or removing Machines.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app to scale."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Target number of Machines the app should run (0 or more). Machines are created or destroyed to reach this count."
+          },
+          "region": {
+            "type": "string",
+            "description": "Scale within this three-letter region code only, leaving other regions untouched. Defaults to an empty string, which scales the whole app."
+          }
+        },
+        "required": [
+          "app_name",
+          "count"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ScaleVmSize",
+      "description": "Change the VM size or memory of an app's Machines.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app whose Machines to resize."
+          },
+          "vm_size": {
+            "type": "string",
+            "enum": [
+              "shared-cpu-1x",
+              "shared-cpu-2x",
+              "shared-cpu-4x",
+              "shared-cpu-8x",
+              "performance-1x",
+              "performance-2x",
+              "performance-4x",
+              "performance-8x",
+              "performance-16x"
+            ],
+            "description": "VM-size preset to apply. Provide this, or memory_mb, or both. Defaults to keeping the current CPU configuration and only changing memory."
+          },
+          "memory_mb": {
+            "type": "integer",
+            "description": "Override the memory in megabytes, independent of the preset. Defaults to the preset's memory."
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "Resize only this Machine. Defaults to an empty string, which resizes every Machine in the app."
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_ScaleVolume",
+      "description": "Grow a volume to a larger size. Volumes cannot be shrunk.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the volume belongs to."
+          },
+          "volume_id": {
+            "type": "string",
+            "description": "The id of the volume to extend."
+          },
+          "size_gb": {
+            "type": "integer",
+            "description": "New size of the volume in gigabytes. Must be larger than the current size."
+          }
+        },
+        "required": [
+          "app_name",
+          "volume_id",
+          "size_gb"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_SetSecrets",
+      "description": "Set one or more app secrets, optionally rolling them out immediately.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app to set secrets on."
+          },
+          "secrets": {
+            "type": "object",
+            "description": "Secret name/value pairs to set. Existing names are overwritten in place."
+          },
+          "deploy": {
+            "type": "boolean",
+            "description": "Roll the change out immediately by restarting the app's Machines so the new values take effect. When false, the values are stored for the next restart or deploy. Defaults to true."
+          }
+        },
+        "required": [
+          "app_name",
+          "secrets"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_StartMachine",
+      "description": "Start a stopped Machine and report its settled state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the Machine belongs to."
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "The id of the Machine to start."
+          }
+        },
+        "required": [
+          "app_name",
+          "machine_id"
+        ]
+      }
+    },
+    {
+      "name": "Flyio_StopMachine",
+      "description": "Stop a started Machine and report its settled state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "The app the Machine belongs to."
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "The id of the Machine to stop."
+          },
+          "signal": {
+            "type": "string",
+            "enum": [
+              "SIGTERM",
+              "SIGINT",
+              "SIGKILL",
+              "SIGQUIT"
+            ],
+            "description": "Signal to send the Machine's main process. Defaults to the Fly.io default (SIGINT, then SIGKILL)."
+          }
+        },
+        "required": [
+          "app_name",
+          "machine_id"
+        ]
+      }
+    }
+  ]
+}

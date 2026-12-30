@@ -1,0 +1,547 @@
+{
+  "app": "Servicenow",
+  "version": "4.0.1",
+  "tools": [
+    {
+      "name": "Servicenow_CountRecords",
+      "description": "Count work records matching a filter, optionally broken down by a field.\n\nThe count reflects only work records the authenticated caller can see —\nthe same visibility every other tool in this toolkit applies. For\nsc_request/sc_req_item, text also matches the ordered catalog item's name,\nsince a request's own short description is otherwise structurally blank.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "incident",
+              "problem",
+              "change_request",
+              "sc_request",
+              "sc_req_item",
+              "task"
+            ],
+            "description": "The work-record type to count."
+          },
+          "text": {
+            "type": "string",
+            "description": "Only count records whose short description contains this text. For sc_request/sc_req_item, also matches the ordered catalog item's name. Defaults to an empty string, which applies no text filter."
+          },
+          "assigned_to_me": {
+            "type": "boolean",
+            "description": "Only count records assigned to the authenticated caller. Defaults to false."
+          },
+          "state": {
+            "type": "string",
+            "description": "Only count records in this state: 'new', 'in_progress', 'on_hold', 'resolved', 'closed', or 'cancelled'. Defaults to an empty string, which applies no state filter."
+          },
+          "priority": {
+            "type": "string",
+            "description": "Only count records at this priority: 'critical', 'high', 'moderate', 'low', or 'planning'. Defaults to an empty string, which applies no priority filter."
+          },
+          "active_only": {
+            "type": "boolean",
+            "description": "Exclude resolved, closed, and cancelled records. Defaults to true."
+          },
+          "opened_after": {
+            "type": "string",
+            "description": "Only count records opened on or after this date (YYYY-MM-DD). Defaults to an empty string, which sets no lower bound."
+          },
+          "group_by": {
+            "type": "string",
+            "description": "A field to break the count down by, e.g. 'priority' or 'assignment_group'. Defaults to an empty string, which returns a single total with no breakdown."
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_CreateCatalogRequest",
+      "description": "Order an item from the service catalog. Returns the request number.\n\nEvery variable marked mandatory on the item must be present in ``variables``,\nor the order is rejected before anything is submitted. A variable with a\nnon-empty set of configured options is also rejected here before submission\nif the supplied value doesn't match one of those options (by value or by\nlabel).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "item_sys_id": {
+            "type": "string",
+            "description": "The catalog item's unique identifier."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "How many to order (1 or greater). Defaults to 1."
+          },
+          "variables": {
+            "type": "object",
+            "description": "The item's required and optional options, keyed by variable name to the chosen value. Omit if the item has no variables. Defaults to no variables."
+          },
+          "requested_for": {
+            "type": "string",
+            "description": "Person to place this order for, by email or name. Resolved to a ServiceNow user before ordering; an unresolvable or ambiguous match is left unresolved (the order still proceeds for the authenticated caller, and the failure is explained in warnings) rather than blocking the order. Defaults to the authenticated caller."
+          }
+        },
+        "required": [
+          "item_sys_id"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_CreateComment",
+      "description": "Add a comment or internal work note to a work record.\n\nThe note is normally attributed to the authenticated ServiceNow user. Some\ninstances have a business rule that attributes every journal entry to a\nfixed integration/service persona regardless of which OAuth identity made\nthe write — a structural property of that instance's configuration, not a\nper-call fluke. When that happens here, ``warnings`` names the mismatched\nauthor so the discrepancy is visible on every affected write, not just\nguessed at afterward. Work notes are internal and visible only to\nfulfillers; customer-visible comments are seen by the requestor who opened\nthe record.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "The record's human-facing number or sys_id."
+          },
+          "comment": {
+            "type": "string",
+            "description": "The text of the note to add. Cannot be empty."
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "internal",
+              "customer_visible"
+            ],
+            "description": "Whether this note is internal-only (visible only to fulfillers) or visible to the requestor. Defaults to internal."
+          },
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "incident",
+              "problem",
+              "change_request",
+              "sc_request",
+              "sc_req_item",
+              "task"
+            ],
+            "description": "The record's type. Required when identifier is a sys_id. Defaults to the type inferred from the number prefix when identifier is a number."
+          }
+        },
+        "required": [
+          "identifier",
+          "comment"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_CreateIncident",
+      "description": "Open a new incident. Returns the incident number the caller can quote.\n\nThe authenticated ServiceNow user is recorded as the caller unless overridden\nwith ``caller``. A short description is required; every other field is optional.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "short_description": {
+            "type": "string",
+            "description": "One-line summary of the incident. Cannot be empty."
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of the incident. Defaults to an empty string, which omits the description."
+          },
+          "urgency": {
+            "type": "string",
+            "description": "How quickly this needs to be resolved: 'high', 'medium', or 'low'. Defaults to an empty string, which uses the instance's default."
+          },
+          "impact": {
+            "type": "string",
+            "description": "Business impact: 'high', 'medium', or 'low'. Defaults to an empty string, which uses the instance's default."
+          },
+          "category": {
+            "type": "string",
+            "description": "Incident category, e.g. 'network', 'hardware', 'software', 'database'. Defaults to an empty string, which uses the instance's default."
+          },
+          "caller": {
+            "type": "string",
+            "description": "Person this incident is being reported for, by email or name. Resolved to a ServiceNow user before creation; an unresolvable or ambiguous match is left unresolved (the incident is still created, attributed to the authenticated caller, and the failure is explained in warnings) rather than blocking creation. Defaults to the authenticated caller."
+          }
+        },
+        "required": [
+          "short_description"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_GetCatalogItem",
+      "description": "Read a catalog item's details and the options required to order it.\n\nCheck each variable's ``mandatory`` flag before submitting an order — an\norder missing a required variable is rejected before anything is submitted.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sys_id": {
+            "type": "string",
+            "description": "The catalog item's unique identifier."
+          }
+        },
+        "required": [
+          "sys_id"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_GetConfigurationItem",
+      "description": "Read a configuration item together with what it depends on and what depends on it.\n\nA missing or unreadable item returns a not-found envelope (``found`` false)\nrather than raising. When ``ci_class`` doesn't match this sys_id's real,\nmore-specific class, the base ``cmdb_ci`` class is tried automatically\nbefore concluding not-found, since every CI is reachable through it\nregardless of its specific subtype.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sys_id": {
+            "type": "string",
+            "description": "The configuration item's sys_id."
+          },
+          "ci_class": {
+            "type": "string",
+            "description": "The item's CMDB class. Defaults to 'cmdb_ci', the base class."
+          }
+        },
+        "required": [
+          "sys_id"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_GetKnowledgeArticle",
+      "description": "Read a knowledge article's full body.\n\nA missing article, or one the caller is not entitled to read, returns a\nnot-found envelope (``found`` false) rather than raising.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sys_id": {
+            "type": "string",
+            "description": "The knowledge article's unique identifier."
+          }
+        },
+        "required": [
+          "sys_id"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_GetRecord",
+      "description": "Read a work record together with its full comment and work-note history.\n\nA missing or unreadable identifier returns a not-found envelope (``found``\nfalse) rather than raising, so a stale or guessed identifier can be recovered\nwithin the same turn. When the most recent activity entry's author doesn't\nmatch the authenticated caller, that's reported in ``warnings`` too — some\ninstances attribute every journal entry to a fixed persona regardless of who\nwrote it, so ``author`` in the activity history may not name the true writer.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "The record's human-facing number (e.g. 'INC0010023') or sys_id."
+          },
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "incident",
+              "problem",
+              "change_request",
+              "sc_request",
+              "sc_req_item",
+              "task"
+            ],
+            "description": "The record's type. Required when identifier is a sys_id. Defaults to the type inferred from the number prefix (INC, PRB, CHG, REQ, RITM, TASK) when identifier is a number."
+          }
+        },
+        "required": [
+          "identifier"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_ListFieldChoices",
+      "description": "Discover the valid choice values for a work-record field on this instance.\n\nChoice lists are instance-customized, so a state or priority filter that\nanother tool rejected can be corrected by reading the values this returns.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "incident",
+              "problem",
+              "change_request",
+              "sc_request",
+              "sc_req_item",
+              "task"
+            ],
+            "description": "The work-record type the field belongs to."
+          },
+          "field": {
+            "type": "string",
+            "description": "The field name to discover valid choices for, e.g. 'state' or 'priority'."
+          }
+        },
+        "required": [
+          "record_type",
+          "field"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_SearchAssignmentGroups",
+      "description": "Find ServiceNow assignment groups by full or partial name, to route work to them.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A full or partial team name to search for."
+          },
+          "include_inactive": {
+            "type": "boolean",
+            "description": "Include inactive/deactivated groups. Defaults to false."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum groups to return (1-50). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Must be 0 or greater; if a previous call's next_offset was -1, that means stop, not restart from 0. Defaults to 0."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_SearchCatalogItems",
+      "description": "Find service catalog items matching a described need.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text describing the hardware, software, or access being requested."
+          },
+          "category": {
+            "type": "string",
+            "description": "Limit the search to a named catalog category's sys_id. Defaults to an empty string, which searches every category."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum items to return (1-50). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Must be 0 or greater; if a previous call's next_offset was -1, that means stop, not restart from 0. Defaults to 0."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_SearchConfigurationItems",
+      "description": "Find configuration items (systems) by name, optionally narrowed to a CMDB class.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text to match against a configuration item's name. Defaults to an empty string, which applies no name filter."
+          },
+          "ci_class": {
+            "type": "string",
+            "description": "Narrow the search to a CMDB class, e.g. 'cmdb_ci_server' or 'cmdb_ci_computer'. Defaults to 'cmdb_ci', the base class covering every type."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum items to return (1-50). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Must be 0 or greater; if a previous call's next_offset was -1, that means stop, not restart from 0. Defaults to 0."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Servicenow_SearchKnowledgeArticles",
+      "description": "Search the knowledge base for articles matching a described problem or topic.\n\nOnly articles the caller is entitled to read are returned; a search matching\nnothing (including everything the caller cannot read) returns an empty list,\nnot an error.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text describing the problem or topic to search for."
+          },
+          "knowledge_base": {
+            "type": "string",
+            "description": "Limit the search to a named knowledge base's sys_id. Defaults to an empty string, which searches all knowledge bases the caller can read."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum articles to return (1-50). Defaults to 10."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Must be 0 or greater; if a previous call's next_offset was -1, that means stop, not restart from 0. Defaults to 0."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_SearchRecords",
+      "description": "Find work records of one type by text, assignment, state, priority, or recency.\n\nWith no filters, returns the caller's most recently updated active records of\nthat type. A search matching nothing returns an empty list, not an error.\nFor sc_request/sc_req_item, text also matches the ordered catalog item's name,\nsince a request's own short description is otherwise structurally blank.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "incident",
+              "problem",
+              "change_request",
+              "sc_request",
+              "sc_req_item",
+              "task"
+            ],
+            "description": "The work-record type to search: incident, problem, change_request, sc_request (service catalog request), sc_req_item (a line item within a service catalog request), or task (a generic task not covered by the other types)."
+          },
+          "text": {
+            "type": "string",
+            "description": "Only include records whose short description contains this text. For sc_request/sc_req_item, also matches the ordered catalog item's name. Defaults to an empty string, which applies no text filter."
+          },
+          "assigned_to_me": {
+            "type": "boolean",
+            "description": "Only include records assigned to the authenticated caller. Defaults to false."
+          },
+          "state": {
+            "type": "string",
+            "description": "Only include records in this state: 'new', 'in_progress', 'on_hold', 'resolved', 'closed', or 'cancelled'. An instance-specific value also works. Defaults to an empty string, which applies no state filter."
+          },
+          "priority": {
+            "type": "string",
+            "description": "Only include records at this priority: 'critical', 'high', 'moderate', 'low', or 'planning'. Defaults to an empty string, which applies no priority filter."
+          },
+          "active_only": {
+            "type": "boolean",
+            "description": "Exclude resolved, closed, and cancelled records. Defaults to true."
+          },
+          "opened_after": {
+            "type": "string",
+            "description": "Only include records opened on or after this date (YYYY-MM-DD). Defaults to an empty string, which sets no lower bound."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum records to return (1-100). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Must be 0 or greater; if a previous call's next_offset was -1, that means stop, not restart from 0. Defaults to 0."
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_SearchUsers",
+      "description": "Find ServiceNow users by name or email, to assign or contact them.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A name or email to search for. An '@' in the query matches against email; otherwise it matches against name."
+          },
+          "include_inactive": {
+            "type": "boolean",
+            "description": "Include inactive/deactivated users. Defaults to false."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum people to return (1-50). Defaults to 20."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Must be 0 or greater; if a previous call's next_offset was -1, that means stop, not restart from 0. Defaults to 0."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_UpdateRecord",
+      "description": "Change one or more fields on a work record. Fields not specified are left untouched.\n\nA person or team named by ``assigned_to``/``assignment_group``/``caller`` is resolved\nto a real ServiceNow record before anything is written; if the name can't be\nresolved (no match, or more than one candidate), that field alone is left\nunchanged and explained in ``warnings`` rather than raising, while every other\nfield given in the same call is still written — so it can be retried with just\nthe corrected name. A field the instance's own business rules recalculate\nor reject after the write (e.g.\n``priority`` recomputed from ``impact``/``urgency``, or an invalid ``state``)\nis also reported in ``warnings`` when the written value didn't stick. A write\nthe instance's ACLs reject outright (e.g. a 403 tied to the record's current\nassignment) is reported in ``warnings`` the same way, instead of raising.\nChanging ``state`` away from a resolved/closed state (reopening a record)\nwithout also setting ``close_code``/``close_notes`` in the same call can\nclear those fields as a platform side effect; when that happens it is\nreported in ``warnings`` too, not left for a separate read to discover.\nWhen more than one field is given and the instance rejects the combined\nwrite atomically (some business rules abort on a specific field\ncombination), each field is retried on its own so the ones that apply\ncleanly still get written instead of the whole call failing silently.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "The record's human-facing number or sys_id."
+          },
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "incident",
+              "problem",
+              "change_request",
+              "sc_request",
+              "sc_req_item",
+              "task"
+            ],
+            "description": "The record's type. Required when identifier is a sys_id. Defaults to the type inferred from the number prefix when identifier is a number."
+          },
+          "state": {
+            "type": "string",
+            "description": "New state: 'new', 'in_progress', 'on_hold', 'resolved', 'closed', or 'cancelled', or an instance-specific value. Defaults to leaving the state unchanged."
+          },
+          "assigned_to": {
+            "type": "string",
+            "description": "Person to assign this record to, by email or name. Resolved to a ServiceNow user before the write; an unresolvable or ambiguous name is reported and nothing is written. Defaults to leaving the assignee unchanged."
+          },
+          "assignment_group": {
+            "type": "string",
+            "description": "Team to assign this record to, by name. Resolved to a ServiceNow group before the write, with the same unresolvable/ambiguous handling as assigned_to. Defaults to leaving the group unchanged."
+          },
+          "caller": {
+            "type": "string",
+            "description": "Person this record is reported for, by email or name. Resolved to a ServiceNow user before the write, with the same unresolvable/ambiguous handling as assigned_to. Some instances require this to be set before a record can transition to a resolved or closed state. Defaults to leaving the caller unchanged."
+          },
+          "priority": {
+            "type": "string",
+            "description": "New priority: 'critical', 'high', 'moderate', 'low', or 'planning'. Defaults to leaving the priority unchanged."
+          },
+          "urgency": {
+            "type": "string",
+            "description": "New urgency: 'high', 'medium', or 'low'. Defaults to leaving the urgency unchanged."
+          },
+          "impact": {
+            "type": "string",
+            "description": "New impact: 'high', 'medium', or 'low'. Defaults to leaving the impact unchanged."
+          },
+          "category": {
+            "type": "string",
+            "description": "New category, e.g. 'network', 'hardware', 'software', 'database'. Instance-specific value; an invalid value is flagged in warnings with the live list of valid options for this field. Defaults to leaving the category unchanged."
+          },
+          "description": {
+            "type": "string",
+            "description": "Replacement text for the record's detailed description. Defaults to leaving the description unchanged."
+          },
+          "close_code": {
+            "type": "string",
+            "description": "Resolution code. Some instances require this when resolving or closing a record. Defaults to leaving the resolution code unchanged."
+          },
+          "close_notes": {
+            "type": "string",
+            "description": "Resolution notes describing how the record was resolved. Some instances require this when resolving or closing a record. Defaults to leaving the notes unchanged."
+          }
+        },
+        "required": [
+          "identifier"
+        ]
+      }
+    },
+    {
+      "name": "Servicenow_WhoAmI",
+      "description": "Return the authenticated ServiceNow user's profile.\n\nUse this to verify the configured instance and OAuth authorization, and to get\nthe caller's own sys_id for \"my queue\"-style filters; it is not a required\npreamble to the other tools.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

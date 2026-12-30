@@ -1,0 +1,1430 @@
+{
+  "app": "Hubspot",
+  "version": "4.0.1",
+  "tools": [
+    {
+      "name": "Hubspot_CreateCallActivity",
+      "description": "Create a call engagement activity with required owner and associations.\nMust be associated with at least one of: contact, company, or deal.\nAssign to the current user if not specified otherwise.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Short title for the call."
+          },
+          "when_occurred": {
+            "type": "string",
+            "description": "When the call occurred (ISO date format: YYYY-MM-DDTHH:MM:SS)."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "INBOUND",
+              "OUTBOUND"
+            ],
+            "description": "Call direction (INBOUND or OUTBOUND). Defaults to no direction."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Short summary/notes of the call. Defaults to no summary."
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Call duration in seconds. Defaults to no duration."
+          },
+          "to_number": {
+            "type": "string",
+            "description": "Phone number called to. Defaults to no number."
+          },
+          "from_number": {
+            "type": "string",
+            "description": "Phone number called from. Defaults to no number."
+          },
+          "associate_to_contact_id": {
+            "type": "integer",
+            "description": "Contact ID to associate this call with. Defaults to no contact."
+          },
+          "associate_to_company_id": {
+            "type": "integer",
+            "description": "Company ID to associate this call with. Defaults to no company."
+          },
+          "associate_to_deal_id": {
+            "type": "integer",
+            "description": "Deal ID to associate this call with. Defaults to no deal."
+          }
+        },
+        "required": [
+          "title",
+          "when_occurred"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_CreateCommunicationActivity",
+      "description": "Create a communication activity for logging communications that are not done via\nemail, call, or meeting.\n\nThis includes SMS, WhatsApp, LinkedIn messages, physical mail, and custom channel\nconversations.\nMust be associated with at least one of: contact, company, or deal.\nThe communication will be assigned to the current user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "SMS",
+              "WHATS_APP",
+              "LINKEDIN_MESSAGE",
+              "PHYSICAL_MAIL",
+              "CUSTOM_CHANNEL_CONVERSATION"
+            ],
+            "description": "Communication channel type."
+          },
+          "when_occurred": {
+            "type": "string",
+            "description": "When the communication occurred (ISO date format: YYYY-MM-DDTHH:MM:SS)."
+          },
+          "body_text": {
+            "type": "string",
+            "description": "Full message content. Defaults to no message content."
+          },
+          "associate_to_contact_id": {
+            "type": "integer",
+            "description": "Contact ID to associate this communication with. Defaults to no contact."
+          },
+          "associate_to_company_id": {
+            "type": "integer",
+            "description": "Company ID to associate this communication with. Defaults to no company."
+          },
+          "associate_to_deal_id": {
+            "type": "integer",
+            "description": "Deal ID to associate this communication with. Defaults to no deal."
+          }
+        },
+        "required": [
+          "channel",
+          "when_occurred"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_CreateCompany",
+      "description": "Create a new company in HubSpot.\n\nindustry_type must be one of HubSpot's predefined industry values; an invalid value is\nrejected with the list of valid ones.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_name": {
+            "type": "string",
+            "description": "The company name"
+          },
+          "web_domain": {
+            "type": "string",
+            "description": "The company web domain (e.g., example.com). Defaults to no domain."
+          },
+          "industry_type": {
+            "type": "string",
+            "description": "The company industry type (case-insensitive). Defaults to no industry type."
+          },
+          "company_city": {
+            "type": "string",
+            "description": "The company city location. Defaults to no city."
+          },
+          "company_state": {
+            "type": "string",
+            "description": "The company state or province. Defaults to no state."
+          },
+          "company_country": {
+            "type": "string",
+            "description": "The company country. Defaults to no country."
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "The company main phone number. Defaults to no phone number."
+          },
+          "website_url": {
+            "type": "string",
+            "description": "The company website URL. Defaults to no website."
+          }
+        },
+        "required": [
+          "company_name"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_CreateContact",
+      "description": "Create a contact associated with a company.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "integer",
+            "description": "The ID of the company to create the contact for."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "The first name of the contact."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "The last name of the contact. Defaults to no last name."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email address of the contact. Defaults to no email address."
+          },
+          "phone": {
+            "type": "string",
+            "description": "The phone number of the contact. Defaults to no phone number."
+          },
+          "mobile_phone": {
+            "type": "string",
+            "description": "The mobile phone number of the contact. Defaults to no mobile phone number."
+          },
+          "job_title": {
+            "type": "string",
+            "description": "The job title of the contact. Defaults to no job title."
+          }
+        },
+        "required": [
+          "company_id",
+          "first_name"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_CreateDeal",
+      "description": "Create a new deal in HubSpot.\n\nIf pipeline_id is not provided, the default pipeline will be used.\n\nFor custom pipelines, deal_stage must be a valid stage ID within\nthe selected pipeline. If deal_stage is not specified,\nthe first stage in the pipeline will be used automatically.\n\nIt is recommended have already pipeline data available when\nplanning to call this tool.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deal_name": {
+            "type": "string",
+            "description": "The deal name"
+          },
+          "deal_amount": {
+            "type": "number",
+            "description": "The deal amount/value. Defaults to no amount."
+          },
+          "deal_stage": {
+            "type": "string",
+            "description": "The deal stage. Defaults to the first stage of the pipeline."
+          },
+          "deal_type": {
+            "type": "string",
+            "enum": [
+              "newbusiness",
+              "existingbusiness"
+            ],
+            "description": "The deal type. Defaults to no deal type."
+          },
+          "expected_close_date": {
+            "type": "string",
+            "description": "Expected close date in YYYY-MM-DD format. Defaults to no close date."
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Pipeline id. Use 'default' for default pipeline or pass a pipeline id (integer). Defaults to the default pipeline."
+          },
+          "deal_owner": {
+            "type": "string",
+            "description": "The deal owner user ID. Defaults to no owner."
+          },
+          "priority_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "Priority level. Defaults to no priority."
+          },
+          "deal_description": {
+            "type": "string",
+            "description": "The deal description. Defaults to no description."
+          }
+        },
+        "required": [
+          "deal_name"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_CreateEmailActivity",
+      "description": "Create a logged email engagement activity with essential fields including email headers.\nMust be associated with at least one of: contact, company, or deal.\nThe email will be assigned to the current user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Email subject."
+          },
+          "when_occurred": {
+            "type": "string",
+            "description": "When the email occurred (ISO date format: YYYY-MM-DDTHH:MM:SS)."
+          },
+          "from_email": {
+            "type": "string",
+            "description": "Sender email address."
+          },
+          "to_email": {
+            "type": "string",
+            "description": "Primary recipient email address."
+          },
+          "body_text": {
+            "type": "string",
+            "description": "Email body in plain text. Defaults to no plain-text body."
+          },
+          "body_html": {
+            "type": "string",
+            "description": "Email body in HTML format. Defaults to no HTML body."
+          },
+          "from_first_name": {
+            "type": "string",
+            "description": "Sender first name. Defaults to no first name."
+          },
+          "from_last_name": {
+            "type": "string",
+            "description": "Sender last name. Defaults to no last name."
+          },
+          "to_first_name": {
+            "type": "string",
+            "description": "Primary recipient first name. Defaults to an empty string, which records no first name."
+          },
+          "to_last_name": {
+            "type": "string",
+            "description": "Primary recipient last name. Defaults to an empty string, which records no last name."
+          },
+          "cc_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "CC recipient email addresses. Defaults to no CC recipients."
+          },
+          "bcc_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "BCC recipient email addresses. Defaults to no BCC recipients."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "INCOMING_EMAIL",
+              "FORWARDED_EMAIL"
+            ],
+            "description": "Direction the email was sent (EMAIL, INCOMING_EMAIL, FORWARDED_EMAIL). Defaults to EMAIL (outgoing)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "BOUNCED",
+              "FAILED",
+              "SCHEDULED",
+              "SENDING",
+              "SENT"
+            ],
+            "description": "Email status indicating the state of the email. Defaults to no status."
+          },
+          "associate_to_contact_id": {
+            "type": "integer",
+            "description": "Contact ID to associate this email with. Defaults to no contact."
+          },
+          "associate_to_company_id": {
+            "type": "integer",
+            "description": "Company ID to associate this email with. Defaults to no company."
+          },
+          "associate_to_deal_id": {
+            "type": "integer",
+            "description": "Deal ID to associate this email with. Defaults to no deal."
+          }
+        },
+        "required": [
+          "subject",
+          "when_occurred",
+          "from_email",
+          "to_email"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_CreateMeetingActivity",
+      "description": "Create a meeting with essential fields including separate date and time.\n\nThe start_date and start_time are combined to create the meeting timestamp.\nDuration can be specified in HH:MM format.\nMust be associated with at least one of: contact, company, or deal.\nThe meeting will be assigned to the current user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Meeting title."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date (YYYY-MM-DD format)."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Start time (HH:MM or HH:MM:SS format)."
+          },
+          "duration": {
+            "type": "string",
+            "description": "Meeting duration in HH:MM format (e.g., 1:30 for 1 hour 30 minutes). Defaults to no end time."
+          },
+          "location": {
+            "type": "string",
+            "description": "Meeting location. Defaults to no location."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "SCHEDULED",
+              "COMPLETED",
+              "RESCHEDULED",
+              "NO_SHOW",
+              "CANCELED"
+            ],
+            "description": "Meeting outcome. Defaults to no outcome."
+          },
+          "associate_to_contact_id": {
+            "type": "integer",
+            "description": "Contact ID to associate this meeting with. Defaults to no contact."
+          },
+          "associate_to_company_id": {
+            "type": "integer",
+            "description": "Company ID to associate this meeting with. Defaults to no company."
+          },
+          "associate_to_deal_id": {
+            "type": "integer",
+            "description": "Deal ID to associate this meeting with. Defaults to no deal."
+          }
+        },
+        "required": [
+          "title",
+          "start_date",
+          "start_time"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_CreateNoteActivity",
+      "description": "Create a note engagement activity with required owner and associations.\nMust be associated with at least one of: contact, company, or deal.\nAssign to the current user if not specified otherwise.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "The note content/body."
+          },
+          "when_occurred": {
+            "type": "string",
+            "description": "When the note was created (ISO date format: YYYY-MM-DDTHH:MM:SS)."
+          },
+          "associate_to_contact_id": {
+            "type": "integer",
+            "description": "Contact ID to associate this note with. Defaults to no contact."
+          },
+          "associate_to_company_id": {
+            "type": "integer",
+            "description": "Company ID to associate this note with. Defaults to no company."
+          },
+          "associate_to_deal_id": {
+            "type": "integer",
+            "description": "Deal ID to associate this note with. Defaults to no deal."
+          }
+        },
+        "required": [
+          "body",
+          "when_occurred"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_GetDeal",
+      "description": "Retrieve a specific deal by its ID with associated contacts, companies, calls, emails,\nmeetings, notes, and tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deal_id": {
+            "type": "integer",
+            "description": "The ID of the deal to retrieve"
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          }
+        },
+        "required": [
+          "deal_id"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_GetSystemGuidance",
+      "description": "Get guidance and considerations for using the HubSpot toolkit effectively.\n\nThis tool provides important context and best practices for working with HubSpot tools.\nBased on all available HubSpot toolkit tools, some suggestions may apply to tools that are not\navailable in the current agent's configuration.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_GetUser",
+      "description": "Get detailed information about a specific user/owner by their ID.\n\nThis tool retrieves comprehensive information about a specific user\nin your HubSpot portal using their owner ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner_id": {
+            "type": "integer",
+            "description": "The HubSpot owner/user ID to retrieve"
+          }
+        },
+        "required": [
+          "owner_id"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_LinkActivityToDeal",
+      "description": "Associate a single activity object to a deal using HubSpot standard association type.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "activity_type": {
+            "type": "string",
+            "enum": [
+              "note",
+              "call",
+              "email",
+              "meeting",
+              "task",
+              "communication"
+            ],
+            "description": "Engagement activity type."
+          },
+          "activity_id": {
+            "type": "integer",
+            "description": "The activity object ID"
+          },
+          "deal_id": {
+            "type": "integer",
+            "description": "The deal ID to associate to"
+          }
+        },
+        "required": [
+          "activity_type",
+          "activity_id",
+          "deal_id"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_LinkContactToDeal",
+      "description": "Associate a contact with an existing deal in HubSpot.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deal_id": {
+            "type": "integer",
+            "description": "The ID of the deal to associate the contact with"
+          },
+          "contact_id": {
+            "type": "integer",
+            "description": "The ID of the contact to associate with the deal"
+          }
+        },
+        "required": [
+          "deal_id",
+          "contact_id"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_ListCompanies",
+      "description": "List companies with associated contacts, deals, calls, emails, meetings, notes, and tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of companies to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "LATEST_MODIFIED",
+              "OLDEST_MODIFIED",
+              "ALPHABETICAL"
+            ],
+            "description": "Sort order for results. Defaults to LATEST_MODIFIED."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_ListContacts",
+      "description": "List contacts with associated companies, deals, calls, emails, meetings, notes, and tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of contacts to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "company_id": {
+            "type": "integer",
+            "description": "Only include contacts associated with the company with this ID. Defaults to contacts of any company."
+          },
+          "deal_id": {
+            "type": "integer",
+            "description": "Only include contacts associated with the deal with this ID. Defaults to contacts of any deal."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "LATEST_MODIFIED",
+              "OLDEST_MODIFIED",
+              "ALPHABETICAL"
+            ],
+            "description": "Sort order for results. Defaults to LATEST_MODIFIED."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_ListDealPipelines",
+      "description": "List HubSpot deal pipelines with their stages, optionally filtered by a search string.\n\nRecommended to be used before creating a new deal.\n\nFor example updating the stage of a deal without changing the pipeline.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Only include pipelines whose id or label contains this text, matched case-insensitively. Defaults to all pipelines."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_ListDealStages",
+      "description": "List stages for a specific HubSpot deal pipeline.\n\nUseful to get the stage IDs for a specific pipeline.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pipeline_id": {
+            "type": "string",
+            "description": "The pipeline id (e.g., 'default' or a pipeline GUID)"
+          }
+        },
+        "required": [
+          "pipeline_id"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_ListDeals",
+      "description": "List deals with associated contacts, companies, calls, emails, meetings, notes, and tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of deals to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "contact_id": {
+            "type": "integer",
+            "description": "Only include deals associated with the contact with this ID. Defaults to deals of any contact."
+          },
+          "company_id": {
+            "type": "integer",
+            "description": "Only include deals associated with the company with this ID. Defaults to deals of any company."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "LATEST_MODIFIED",
+              "OLDEST_MODIFIED",
+              "ALPHABETICAL"
+            ],
+            "description": "Sort order for results. Defaults to LATEST_MODIFIED."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_ListIndustryTypes",
+      "description": "Get all available industry types for HubSpot companies.\n\nReturns a sorted list of valid industry type values that can be used\nwhen creating companies.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_ListUsers",
+      "description": "Get all users/owners in the HubSpot portal.\n\nThis tool retrieves a list of all users (owners) in your HubSpot portal,\nUseful for user management and assignment operations.\n\nUse this tool when needing information about ALL users in the HubSpot portal.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_SearchCallActivities",
+      "description": "Search for call activities with associated contacts, companies, and deals.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_terms": {
+            "type": "string",
+            "description": "Search phrase or terms to find in CALL properties."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of calls to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "truncate_big_strings": {
+            "type": "boolean",
+            "description": "Whether to truncate string properties longer than 100 characters. Defaults to False."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "search_terms"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_SearchCommunicationActivities",
+      "description": "Search for communication activities with associated contacts, companies, and deals.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_terms": {
+            "type": "string",
+            "description": "Search phrase or terms to find in COMMUNICATION properties."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of communications to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "truncate_big_strings": {
+            "type": "boolean",
+            "description": "Whether to truncate string properties longer than 100 characters. Defaults to False."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "search_terms"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_SearchCompanies",
+      "description": "Retrieve company data with associated contacts, deals, calls, emails,\nmeetings, notes, and tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "The keywords to search for companies. It will match against the company name, phone, and website."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of companies to return. Max is 10. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_SearchContacts",
+      "description": "Retrieve contact data with associated companies, deals, calls, emails,\nmeetings, notes, and tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "The keywords to search for contacts. It will match against the contact's first and last name, email addresses, phone numbers, and company name."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of contacts to return. Max is 100. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_SearchDeals",
+      "description": "Retrieve deal data with associated contacts, companies, calls, emails,\nmeetings, notes, and tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "The keywords to search for deals. It will match against the deal name and description."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of deals to return. Max is 10. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_SearchEmailActivities",
+      "description": "Search for email activities with associated contacts, companies, and deals.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_terms": {
+            "type": "string",
+            "description": "Search phrase or terms to find in EMAIL properties."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of emails to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "truncate_big_strings": {
+            "type": "boolean",
+            "description": "Whether to truncate string properties longer than 100 characters. Defaults to False."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "search_terms"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_SearchMeetingActivities",
+      "description": "Search for meeting activities with associated contacts, companies, and deals.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_terms": {
+            "type": "string",
+            "description": "Search phrase or terms to find in MEETING properties."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of meetings to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "truncate_big_strings": {
+            "type": "boolean",
+            "description": "Whether to truncate string properties longer than 100 characters. Defaults to False."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "search_terms"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_SearchNoteActivities",
+      "description": "Search for note activities with associated contacts, companies, and deals.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_terms": {
+            "type": "string",
+            "description": "Search phrase or terms to find in NOTE properties."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of notes to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "truncate_big_strings": {
+            "type": "boolean",
+            "description": "Whether to truncate string properties longer than 100 characters. Defaults to False."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "search_terms"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_SearchTaskActivities",
+      "description": "Search for task activities with associated contacts, companies, and deals.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search_terms": {
+            "type": "string",
+            "description": "Search phrase or terms to find in TASK properties."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of tasks to return. Max is 50. Defaults to 10."
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "truncate_big_strings": {
+            "type": "boolean",
+            "description": "Whether to truncate string properties longer than 100 characters. Defaults to False."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The token to get the next page of results. Defaults to the first page."
+          }
+        },
+        "required": [
+          "search_terms"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_UpdateCallActivity",
+      "description": "Update a call activity directly by ID or surface matches when searching by keywords.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "type": "integer",
+            "description": "The call activity ID to update. Defaults to searching by keywords."
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for call summaries or titles. Provide when call_id is not known. Defaults to updating by call_id."
+          },
+          "title": {
+            "type": "string",
+            "description": "Updated call title. Defaults to leaving the title unchanged."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "INBOUND",
+              "OUTBOUND"
+            ],
+            "description": "Updated call direction. Defaults to leaving the direction unchanged."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Updated call summary. Defaults to leaving the summary unchanged."
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Updated call duration in seconds. Defaults to leaving the duration unchanged."
+          },
+          "to_number": {
+            "type": "string",
+            "description": "Updated number called to. Defaults to leaving the number unchanged."
+          },
+          "from_number": {
+            "type": "string",
+            "description": "Updated number called from. Defaults to leaving the number unchanged."
+          },
+          "when_occurred": {
+            "type": "string",
+            "description": "Updated call timestamp (ISO format: YYYY-MM-DDTHH:MM:SS). Defaults to leaving the timestamp unchanged."
+          },
+          "matches_limit": {
+            "type": "integer",
+            "description": "Maximum number of calls to return when searching by keywords. Max is 20. Defaults to 5."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_UpdateCommunicationActivity",
+      "description": "Update a communication activity by ID or return matches for keyword searches.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "communication_id": {
+            "type": "integer",
+            "description": "The communication activity ID to update. Defaults to searching by keywords."
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for communication body text. Provide when communication_id is not known. Defaults to updating by communication_id."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "SMS",
+              "WHATS_APP",
+              "LINKEDIN_MESSAGE",
+              "PHYSICAL_MAIL",
+              "CUSTOM_CHANNEL_CONVERSATION"
+            ],
+            "description": "Updated communication channel. Defaults to leaving the channel unchanged."
+          },
+          "body_text": {
+            "type": "string",
+            "description": "Updated message body. Defaults to leaving the message body unchanged."
+          },
+          "when_occurred": {
+            "type": "string",
+            "description": "Updated timestamp (ISO format: YYYY-MM-DDTHH:MM:SS). Defaults to leaving the timestamp unchanged."
+          },
+          "matches_limit": {
+            "type": "integer",
+            "description": "Maximum number of communications to return when searching by keywords. Max is 20. Defaults to 5."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_UpdateCompany",
+      "description": "Update a company directly by ID or surface matches when searching by keywords.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "integer",
+            "description": "The ID of the company to update. Defaults to searching by keywords."
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for the company (name, domain, website). Provide when company_id is not known. Defaults to updating by company_id."
+          },
+          "company_name": {
+            "type": "string",
+            "description": "New name for the company. Defaults to leaving the name unchanged."
+          },
+          "web_domain": {
+            "type": "string",
+            "description": "New web domain for the company (e.g., example.com). Defaults to leaving the domain unchanged."
+          },
+          "industry_type": {
+            "type": "string",
+            "description": "New industry type for the company (case-insensitive). Defaults to leaving the industry type unchanged."
+          },
+          "company_city": {
+            "type": "string",
+            "description": "New city for the company. Defaults to leaving the city unchanged."
+          },
+          "company_state": {
+            "type": "string",
+            "description": "New state or province for the company. Defaults to leaving the state unchanged."
+          },
+          "company_country": {
+            "type": "string",
+            "description": "New country for the company. Defaults to leaving the country unchanged."
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "New main phone number for the company. Defaults to leaving the phone number unchanged."
+          },
+          "website_url": {
+            "type": "string",
+            "description": "New website URL for the company. Defaults to leaving the website unchanged."
+          },
+          "matches_limit": {
+            "type": "integer",
+            "description": "The maximum number of companies to return when searching by keywords. Max is 20. Defaults to 5."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_UpdateContact",
+      "description": "Update a contact directly by ID or list possible matches when searching by keywords.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer",
+            "description": "The ID of the contact to update. Defaults to searching by keywords."
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for the contact (name, email, phone). Provide when contact_id is not known. Defaults to updating by contact_id."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "New first name for the contact. Defaults to leaving the first name unchanged."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "New last name for the contact. Defaults to leaving the last name unchanged."
+          },
+          "email": {
+            "type": "string",
+            "description": "New email address for the contact. Defaults to leaving the email address unchanged."
+          },
+          "phone": {
+            "type": "string",
+            "description": "New phone number for the contact. Defaults to leaving the phone number unchanged."
+          },
+          "mobile_phone": {
+            "type": "string",
+            "description": "New mobile phone number for the contact. Defaults to leaving the mobile phone number unchanged."
+          },
+          "job_title": {
+            "type": "string",
+            "description": "New job title for the contact. Defaults to leaving the job title unchanged."
+          },
+          "matches_limit": {
+            "type": "integer",
+            "description": "The maximum number of contacts to return when searching by keywords. Max is 20. Defaults to 5."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_UpdateDeal",
+      "description": "Update a deal directly by ID or surface matches when searching by keywords.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deal_id": {
+            "type": "integer",
+            "description": "The ID of the deal to update. Defaults to searching by keywords."
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for the deal (name, description). Provide when deal_id is not known. Defaults to updating by deal_id."
+          },
+          "deal_name": {
+            "type": "string",
+            "description": "New name for the deal. Defaults to leaving the name unchanged."
+          },
+          "deal_amount": {
+            "type": "number",
+            "description": "New amount for the deal. Defaults to leaving the amount unchanged."
+          },
+          "deal_stage": {
+            "type": "string",
+            "description": "ID of the stage to move the deal to. Defaults to leaving the stage unchanged."
+          },
+          "deal_type": {
+            "type": "string",
+            "description": "New type for the deal. Accepts enum values as strings (e.g., 'newbusiness', 'existingbusiness'). Defaults to leaving the deal type unchanged."
+          },
+          "expected_close_date": {
+            "type": "string",
+            "description": "New expected close date for the deal, in YYYY-MM-DD format. Defaults to leaving the close date unchanged."
+          },
+          "deal_owner": {
+            "type": "string",
+            "description": "User ID of the new deal owner. Defaults to leaving the owner unchanged."
+          },
+          "priority_level": {
+            "type": "string",
+            "description": "New priority level for the deal. Accepts enum values as strings (e.g., 'low', 'medium', 'high'). Defaults to leaving the priority unchanged."
+          },
+          "deal_description": {
+            "type": "string",
+            "description": "New description for the deal. Defaults to leaving the description unchanged."
+          },
+          "matches_limit": {
+            "type": "integer",
+            "description": "The maximum number of deals to return when searching by keywords. Max is 20. Defaults to 5."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_UpdateDealCloseDate",
+      "description": "Update the expected close date of an existing deal with associated contacts, companies,\ncalls, emails, meetings, notes, and tasks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deal_id": {
+            "type": "integer",
+            "description": "The ID of the deal to update"
+          },
+          "expected_close_date": {
+            "type": "string",
+            "description": "New expected close date in YYYY-MM-DD format"
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          }
+        },
+        "required": [
+          "deal_id",
+          "expected_close_date"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_UpdateDealStage",
+      "description": "Update a deal's stage with associated contacts, companies, calls, emails,\nmeetings, notes, and tasks.\n\nSend current_pipeline_id to skip fetching the deal.\nIf pipeline changes are allowed, updates the stage and HubSpot\nmay move the deal to another pipeline.\n\nIt is recommended have already pipeline data available when\nplanning to call this tool.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deal_id": {
+            "type": "integer",
+            "description": "The ID of the deal to update"
+          },
+          "deal_stage": {
+            "type": "string",
+            "description": "New deal stage ID"
+          },
+          "associations_limit": {
+            "type": "integer",
+            "description": "The maximum number of each associated object type to return. Defaults to 10."
+          },
+          "current_pipeline_id": {
+            "type": "string",
+            "description": "Current pipeline id for this deal, if already known (skips fetching the deal). Defaults to fetching the deal to find its pipeline."
+          },
+          "allow_pipeline_change": {
+            "type": "boolean",
+            "description": "If true, allows changing the deal's pipeline when the stage belongs to another pipeline. Defaults to False."
+          }
+        },
+        "required": [
+          "deal_id",
+          "deal_stage"
+        ]
+      }
+    },
+    {
+      "name": "Hubspot_UpdateEmailActivity",
+      "description": "Update an email activity directly by ID or surface matches when searching by keywords.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email_id": {
+            "type": "integer",
+            "description": "The email activity ID to update. Defaults to searching by keywords."
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for email subjects or body text. Provide when email_id is not known. Defaults to updating by email_id."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Updated email subject. Defaults to leaving the subject unchanged."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "INCOMING_EMAIL",
+              "FORWARDED_EMAIL"
+            ],
+            "description": "Updated email direction. Defaults to leaving the direction unchanged."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "BOUNCED",
+              "FAILED",
+              "SCHEDULED",
+              "SENDING",
+              "SENT"
+            ],
+            "description": "Updated email status. Defaults to leaving the status unchanged."
+          },
+          "body_text": {
+            "type": "string",
+            "description": "Updated plain-text body. Defaults to leaving the plain-text body unchanged."
+          },
+          "body_html": {
+            "type": "string",
+            "description": "Updated HTML body. Defaults to leaving the HTML body unchanged."
+          },
+          "when_occurred": {
+            "type": "string",
+            "description": "Updated email timestamp (ISO format: YYYY-MM-DDTHH:MM:SS). Defaults to leaving the timestamp unchanged."
+          },
+          "matches_limit": {
+            "type": "integer",
+            "description": "Maximum number of emails to return when searching by keywords. Max is 20. Defaults to 5."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_UpdateMeetingActivity",
+      "description": "Update a meeting activity directly by ID or surface matches when searching by keywords.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "integer",
+            "description": "The meeting activity ID to update. Defaults to searching by keywords."
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for meeting titles. Provide when meeting_id is not known. Defaults to updating by meeting_id."
+          },
+          "title": {
+            "type": "string",
+            "description": "Updated meeting title. Defaults to leaving the title unchanged."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Updated start date (YYYY-MM-DD). Defaults to leaving the start date unchanged."
+          },
+          "start_time": {
+            "type": "string",
+            "description": "Updated start time (HH:MM or HH:MM:SS). Defaults to leaving the start time unchanged."
+          },
+          "duration": {
+            "type": "string",
+            "description": "Updated duration in HH:MM format. Defaults to leaving the duration unchanged."
+          },
+          "location": {
+            "type": "string",
+            "description": "Updated meeting location. Defaults to leaving the location unchanged."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "SCHEDULED",
+              "COMPLETED",
+              "RESCHEDULED",
+              "NO_SHOW",
+              "CANCELED"
+            ],
+            "description": "Updated meeting outcome. Defaults to leaving the outcome unchanged."
+          },
+          "matches_limit": {
+            "type": "integer",
+            "description": "Maximum number of meetings to return when searching by keywords. Max is 20. Defaults to 5."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_UpdateNoteActivity",
+      "description": "Update a note directly by ID or surface matches when searching by keywords.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "integer",
+            "description": "The note ID to update. Defaults to searching by keywords."
+          },
+          "keywords": {
+            "type": "string",
+            "description": "Keywords to search for the note content. Provide when note_id is not known. Defaults to updating by note_id."
+          },
+          "body": {
+            "type": "string",
+            "description": "Updated note content. Defaults to leaving the content unchanged."
+          },
+          "when_occurred": {
+            "type": "string",
+            "description": "Updated creation timestamp (ISO format: YYYY-MM-DDTHH:MM:SS). Defaults to leaving the timestamp unchanged."
+          },
+          "matches_limit": {
+            "type": "integer",
+            "description": "Maximum number of notes to return when searching by keywords. Max is 20. Defaults to 5."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Hubspot_WhoAmI",
+      "description": "Get current user information from HubSpot.\n\nThis is typically the first tool called to understand the current user context.\n\nUse this tool when needing information about the current user basic HubSpot information.\nand the associated HubSpot portal.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "app": "HubspotMeetingsApi",
+  "version": "0.2.1",
+  "tools": [
+    {
+      "name": "HubspotMeetingsApi_BookHubspotMeeting",
+      "description": "Book a meeting using Hubspot's scheduling feature.\n\nUse this tool to book a meeting for a specified meeting page through Hubspot. It is ideal for scheduling meetings directly through Hubspot's platform.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMeetingsApi_GetMeetingSchedulerDetails",
+      "description": "Get necessary details for setting up a meeting scheduler.\n\nUse this tool to obtain the essential information required to set up a meeting scheduler via Hubspot. It retrieves the initial data needed to schedule meetings.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "meeting_slug": {
+            "type": "string",
+            "description": "A unique identifier for the meeting link, used to retrieve specific scheduler details."
+          }
+        },
+        "required": [
+          "meeting_slug"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMeetingsApi_GetNextMeetingAvailability",
+      "description": "Fetch the next availability times for a meeting page.\n\nThis tool retrieves the upcoming available time slots for booking a meeting on a specified page using a given slug. It should be called when a user wants to check or display free time slots for a meeting.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "availability_page_slug": {
+            "type": "string",
+            "description": "The unique slug identifier for the meeting page to check available time slots."
+          }
+        },
+        "required": [
+          "availability_page_slug"
+        ]
+      }
+    },
+    {
+      "name": "HubspotMeetingsApi_ListMeetingSchedulingPages",
+      "description": "Retrieve a paged list of meeting scheduling links.\n\nUse this tool to get a paged list of meeting scheduling pages from Hubspot. It is useful when you need to see or manage the scheduling links available.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "HubspotMeetingsApi_ScheduleMeetingHubspot",
+      "description": "Schedule a meeting using Hubspot's calendar integration.\n\nThis tool allows you to schedule meetings through Hubspot's external calendar integration, streamlining event creation and ensuring synchronization with Hubspot's scheduling system.\n\nNote: Understanding the request schema is necessary to properly create\nthe stringified JSON input object for execution.\n\nModes:\n- GET_REQUEST_SCHEMA: Returns the schema. Only call if you don't\n  already have it. Do NOT call repeatedly if you already received\n  the schema.\n- EXECUTE: Performs the operation with the provided request body\n  JSON.\n\nIf you need the schema, call with mode='get_request_schema' ONCE, then execute.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "get_request_schema",
+              "execute"
+            ],
+            "description": "Operation mode: 'get_request_schema' returns the OpenAPI spec for the request body, 'execute' performs the actual operation"
+          },
+          "request_body": {
+            "type": "string",
+            "description": "Stringified JSON representing the request body. Required when mode is 'execute', ignored when mode is 'get_request_schema'"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    }
+  ]
+}

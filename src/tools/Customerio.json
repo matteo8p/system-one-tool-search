@@ -1,0 +1,457 @@
+{
+  "app": "Customerio",
+  "version": "3.0.1",
+  "tools": [
+    {
+      "name": "Customerio_AggregateCampaignMetrics",
+      "description": "Read a campaign's aggregate delivery metrics over a period.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "campaign_id": {
+            "type": "string",
+            "description": "Id of the campaign whose metrics to read."
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "hours",
+              "days",
+              "weeks",
+              "months"
+            ],
+            "description": "Granularity of the metric series. Defaults to days."
+          },
+          "steps": {
+            "type": "integer",
+            "description": "Number of periods to report, counting back from now. Defaults to 30."
+          }
+        },
+        "required": [
+          "campaign_id"
+        ]
+      }
+    },
+    {
+      "name": "Customerio_AggregateNewsletterMetrics",
+      "description": "Read a newsletter's aggregate delivery metrics over a period.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "newsletter_id": {
+            "type": "string",
+            "description": "Id of the newsletter whose metrics to read."
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "hours",
+              "days",
+              "weeks",
+              "months"
+            ],
+            "description": "Granularity of the metric series. Defaults to days."
+          },
+          "steps": {
+            "type": "integer",
+            "description": "Number of periods to report, counting back from now. Defaults to 30."
+          }
+        },
+        "required": [
+          "newsletter_id"
+        ]
+      }
+    },
+    {
+      "name": "Customerio_CreatePersonEvent",
+      "description": "Record a named custom event on a person's timeline to drive lifecycle\njourneys.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "description": "Id of the person the event is recorded against."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the custom event (e.g. purchased, signed_up)."
+          },
+          "identifier_type": {
+            "type": "string",
+            "enum": [
+              "id",
+              "email",
+              "cio_id"
+            ],
+            "description": "Which kind of value person_id is, so the event targets the right profile. Defaults to the external id you assigned the person; use the Customer.io internal id when person_id is a cio_id (people with no external id are returned that way), or email when it is an email address."
+          },
+          "data": {
+            "type": "object",
+            "description": "Event data as a flat mapping of property name to value. Defaults to an event with no data."
+          }
+        },
+        "required": [
+          "person_id",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Customerio_DeletePerson",
+      "description": "Delete a person record to honor a data-removal request.\n\nDeleting a person who does not exist is accepted as a no-op.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "description": "Id of the person to delete."
+          },
+          "identifier_type": {
+            "type": "string",
+            "enum": [
+              "id",
+              "email",
+              "cio_id"
+            ],
+            "description": "Which kind of value person_id is, so the delete targets the right profile. Defaults to the external id you assigned the person; use the Customer.io internal id when person_id is a cio_id (people with no external id are returned that way), or email when it is an email address."
+          }
+        },
+        "required": [
+          "person_id"
+        ]
+      }
+    },
+    {
+      "name": "Customerio_GetPerson",
+      "description": "Look up a person's profile by email or id.\n\nResolves the person by whichever identifier is supplied; an email shared by\nseveral people reports every match in the result.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address to look up the person by. Provide this or a person id. Defaults to looking up by person id."
+          },
+          "person_id": {
+            "type": "string",
+            "description": "Customer.io person id to look up. Provide this or an email. Defaults to looking up by email."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListBroadcasts",
+      "description": "List the workspace's broadcasts to discover ids that can be triggered.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListCampaigns",
+      "description": "List the campaigns in the workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum campaigns to return (1-1000). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0 (first result)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListNewsletters",
+      "description": "List the newsletters in the workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum newsletters to return (1-1000). Defaults to 50."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "0-indexed starting position. Defaults to 0 (first result)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListPeople",
+      "description": "Find people by segment membership and/or an attribute, to build an\naudience without a known id. Supply at least one of a segment or an\nattribute name; both combine with AND.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": "string",
+            "description": "Restrict to members of this segment. Defaults to any segment."
+          },
+          "attribute_name": {
+            "type": "string",
+            "description": "Restrict to people who have this attribute. Combine with an attribute value to match a specific value, or leave the value empty to match anyone the attribute is set on. Defaults to no attribute filter."
+          },
+          "attribute_value": {
+            "type": "string",
+            "description": "Value the named attribute must equal. Ignored unless an attribute name is given. Defaults to any value the attribute is set to."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum people to return (1-1000). Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a prior page. Defaults to an empty string, which returns the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListPersonActivities",
+      "description": "List a person's recent activities, most recent first, resolved by email\nor id. Optionally filter by activity type and/or name; filtering by name\nrequires an activity type. When an email matches several people, the first\nmatch's activities are returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "description": "Customer.io person id. Provide this or an email. Defaults to looking up by email."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email of the person. Provide this or a person id. Defaults to looking up by person id."
+          },
+          "activity_type": {
+            "type": "string",
+            "enum": [
+              "event",
+              "page",
+              "attribute_change",
+              "attribute_delete",
+              "secondary_id_change"
+            ],
+            "description": "Restrict to one activity type. Defaults to all types."
+          },
+          "name": {
+            "type": "string",
+            "description": "Restrict to activities with this exact name (e.g. an event name). Requires an activity type to also be set. Defaults to any name."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum activities to return (1-1000). Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a prior page. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListPersonMessages",
+      "description": "List a person's message and delivery history, most recent first,\nresolved by email or id. When an email matches several people, the first\nmatch's messages are returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "description": "Customer.io person id. Provide this or an email. Defaults to looking up by email."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email of the person. Provide this or a person id. Defaults to looking up by person id."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum messages to return (1-1000). Defaults to 50."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a prior page. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListPersonSegments",
+      "description": "List the segments a person belongs to, resolved by email or id. When an\nemail matches several people, the first match's segments are returned.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "description": "Customer.io person id. Provide this or an email. Defaults to looking up by email."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email of the person. Provide this or a person id. Defaults to looking up by person id."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListSegmentMembers",
+      "description": "List the ids of the people in a segment and the segment's total size.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": "string",
+            "description": "Id of the segment whose members to list."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum member ids to return (1-1000). Defaults to 100."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a prior page. Defaults to the first page."
+          }
+        },
+        "required": [
+          "segment_id"
+        ]
+      }
+    },
+    {
+      "name": "Customerio_ListSegments",
+      "description": "List the segments defined in the workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_ListTransactionalMessages",
+      "description": "List the transactional message templates in the workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "Customerio_SavePerson",
+      "description": "Create or update a person and their attributes.\n\nExisting attributes not named in this call are preserved; named attributes\nare added or overwritten.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "description": "Stable id that identifies the person; creates the person if new."
+          },
+          "identifier_type": {
+            "type": "string",
+            "enum": [
+              "id",
+              "email",
+              "cio_id"
+            ],
+            "description": "Which kind of value person_id is, so the write targets the right profile. Defaults to the external id you assigned the person; use the Customer.io internal id when person_id is a cio_id (people with no external id are returned that way), or email when it is an email address."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email to set on the person. Provided values are stored as the email attribute. Defaults to leaving the email unchanged."
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Attributes to set or update on the person, as a flat mapping of attribute name to value. Defaults to leaving all attributes unchanged."
+          }
+        },
+        "required": [
+          "person_id"
+        ]
+      }
+    },
+    {
+      "name": "Customerio_SendTransactionalEmail",
+      "description": "Send a transactional email to one recipient by its template id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "transactional_message_id": {
+            "type": "string",
+            "description": "Id of the transactional message template to send."
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient email address. The send is associated with the person who has this email; provide an email address, not a person id."
+          },
+          "message_data": {
+            "type": "object",
+            "description": "Values for the template's variables, as a flat mapping of name to value. Defaults to no variables."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject line override. Defaults to the template's subject."
+          },
+          "from_address": {
+            "type": "string",
+            "description": "From address override. Defaults to the template's sender."
+          },
+          "bcc": {
+            "type": "string",
+            "description": "BCC address. Defaults to no BCC."
+          },
+          "reply_to": {
+            "type": "string",
+            "description": "Reply-to address override. Defaults to the template's reply-to."
+          }
+        },
+        "required": [
+          "transactional_message_id",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "Customerio_StartBroadcast",
+      "description": "Trigger an API broadcast to a segment or an explicit recipient list.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "broadcast_id": {
+            "type": "string",
+            "description": "Id of the API-triggered broadcast to launch."
+          },
+          "data": {
+            "type": "object",
+            "description": "Trigger data referenced by the broadcast's content/liquid, as a flat mapping of name to value. Defaults to no data."
+          },
+          "segment_id": {
+            "type": "string",
+            "description": "Segment id to send to. Defaults to the broadcast's configured audience or an explicit recipient list."
+          },
+          "recipient_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Explicit external customer ids to send to (the id you assigned the person, not a Customer.io cio_id). Defaults to targeting a segment, recipient emails, or the configured audience."
+          },
+          "recipient_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Explicit recipient email addresses to send to. Prefer this when you only have an email or a cio_id. Defaults to targeting a segment or ids."
+          }
+        },
+        "required": [
+          "broadcast_id"
+        ]
+      }
+    }
+  ]
+}

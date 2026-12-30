@@ -1,0 +1,695 @@
+{
+  "app": "Vercel",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Vercel_AddProjectDomain",
+      "description": "Attach a custom domain to a project; the result reports its verification status.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name to attach the domain to."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Fully-qualified domain name to attach (e.g. app.example.com)."
+          },
+          "redirect": {
+            "type": "string",
+            "description": "Domain to redirect this domain to. Defaults to serving the project directly."
+          },
+          "git_branch": {
+            "type": "string",
+            "description": "Git branch to bind the domain to. Defaults to the production branch."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project",
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_CancelDeployment",
+      "description": "Cancel an in-progress deployment.\n\nCanceling a deployment that has already finished is not an error: its current (terminal) state\nis returned unchanged rather than reporting a cancellation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "type": "string",
+            "description": "Deployment id (dpl_...) to cancel."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "deployment"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_CreateDeployment",
+      "description": "Trigger a new deployment from inline source files, a git repository, or a prior deployment.\n\nThe target project must already exist (create it first); an unknown project name or id is\nrejected rather than silently auto-created. Exactly one source is required: pass files to\nupload source inline (no Git connection needed, the way to ship a first deployment on an\naccount without a connected repository), git_repo together with git_ref to deploy from a\nconnected repository, or redeploy_of to rebuild a prior deployment's source. Deploying from a\nrepository requires the Vercel account to have a connected Git integration for that provider.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Project name the deployment belongs to."
+          },
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name to deploy. Defaults to the project named by name."
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "production",
+              "preview"
+            ],
+            "description": "Environment to deploy to. A project's very first deployment is always promoted to production by Vercel regardless of this value. Defaults to a preview deployment."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content",
+                "path"
+              ]
+            },
+            "description": "Source files to deploy inline, without any connected Git repository. Each entry is a file path and its UTF-8 text content. Use this to ship a first deployment for a project that has no Git integration. Defaults to no inline files."
+          },
+          "git_repo": {
+            "type": "string",
+            "description": "Repository to deploy from, as owner/repo. Defaults to no repository; use files or redeploy_of instead."
+          },
+          "git_ref": {
+            "type": "string",
+            "description": "Branch name or commit SHA to deploy from the repository. Required whenever git_repo is set (Vercel does not infer a default branch). Defaults to no ref."
+          },
+          "git_provider": {
+            "type": "string",
+            "enum": [
+              "github",
+              "gitlab",
+              "bitbucket"
+            ],
+            "description": "Git host the repository lives on. Defaults to github."
+          },
+          "redeploy_of": {
+            "type": "string",
+            "description": "Deployment id to redeploy. Rebuilds that deployment's source while picking up the project's current environment variables and build settings, so use this to roll out config changes (env vars edited after a deployment do not affect the running build until a rebuild). Defaults to a fresh deployment rather than a redeploy."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_CreateProject",
+      "description": "Create a new project, optionally connecting a git repository to deploy from.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name for the new project (lowercase letters, digits, and hyphens)."
+          },
+          "framework": {
+            "type": "string",
+            "description": "Framework preset slug (e.g. nextjs, vite, sveltekit). Defaults to auto-detecting the framework."
+          },
+          "git_repository": {
+            "type": "string",
+            "description": "Repository to connect, as owner/repo (e.g. acme/marketing-site). Connecting a repository is what lets you deploy and scope preview variables to a branch. Defaults to no connected repository."
+          },
+          "git_provider": {
+            "type": "string",
+            "enum": [
+              "github",
+              "gitlab",
+              "bitbucket"
+            ],
+            "description": "Git host the connected repository lives on. Defaults to github."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_DeleteEnvironmentVariable",
+      "description": "Delete an environment variable from a project.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name the variable belongs to."
+          },
+          "env_id": {
+            "type": "string",
+            "description": "Id of the environment variable to delete."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project",
+          "env_id"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_DeleteProject",
+      "description": "Permanently delete a project and all of its deployments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or project name to delete."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_GetDeployment",
+      "description": "Return a single deployment's state and metadata.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "type": "string",
+            "description": "Deployment id (dpl_...) or deployment URL to inspect."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "deployment"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_GetProject",
+      "description": "Return a single project's settings and latest deployment state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or project name to inspect."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_GetProjectDomain",
+      "description": "Return a project domain's verification status and DNS-configuration state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name the domain is attached to."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Fully-qualified domain name to inspect."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project",
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_GetTeam",
+      "description": "Return a team's details, including its billing plan.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to look up."
+          }
+        },
+        "required": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_ListDeploymentLogs",
+      "description": "Read a deployment's build and runtime log events to diagnose why it failed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "type": "string",
+            "description": "Deployment id (dpl_...) or deployment URL to read logs for."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of log events to return (1-1000). Defaults to 100."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "forward",
+              "backward"
+            ],
+            "description": "Order to read events in. Defaults to forward (oldest first)."
+          },
+          "since": {
+            "type": "integer",
+            "description": "Only return events created at or after this epoch-millisecond time. Defaults to no lower bound."
+          },
+          "until": {
+            "type": "integer",
+            "description": "Only return events created at or before this epoch-millisecond time. Defaults to no upper bound."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "deployment"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_ListDeployments",
+      "description": "List deployments in the active scope, optionally filtered by project, target, and state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name to scope to. Defaults to all projects in scope."
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "production",
+              "preview"
+            ],
+            "description": "Only include deployments for this environment. Defaults to all environments."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "INITIALIZING",
+              "BUILDING",
+              "READY",
+              "ERROR",
+              "CANCELED",
+              "DELETED"
+            ],
+            "description": "Only include deployments in this state. Defaults to all states."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of deployments to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a prior call's next_cursor. Defaults to the first page."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Vercel_ListEnvironmentVariables",
+      "description": "List a project's environment variables across all environments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name to list variables for."
+          },
+          "decrypt": {
+            "type": "boolean",
+            "description": "Whether to include decrypted plaintext values in the result (only effective when the plan supports decryption). Defaults to False."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_ListProjectDomains",
+      "description": "List the custom domains attached to a project.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name to list domains for."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of domains to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a prior call's next_cursor. Defaults to the first page."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_ListProjects",
+      "description": "List the projects in the active scope, optionally narrowed by a fuzzy name search.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Only include projects whose name contains this fragment, matched case-insensitively. Defaults to all projects."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of projects to return (1-100). Without a search filter, a call returns up to this many. With a search filter, the listing is paged until at least this many matches are gathered (a call may return a few more from the last page scanned); use next_cursor for additional matches. Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a prior call's next_cursor. Defaults to the first page."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Vercel_ListTeams",
+      "description": "List the teams the access token can act on, to discover a valid team scope.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of teams to return (1-100). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor from a prior call's next_cursor. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Vercel_PromoteDeployment",
+      "description": "Make a deployment the project's current production deployment (\"ship this one\").\n\nA deployment that already targeted production (a staged or prior production build) is\npromoted instantly without a rebuild. A preview deployment cannot be aliased to production\ndirectly, because preview and production builds can differ (e.g. environment variables), so\nthis rebuilds the preview's source as a new production deployment — the same complete-rebuild\npath the Vercel dashboard uses to promote a preview. In that case the returned deployment is\nthe new build (still building), not the preview that was passed in.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name whose production to repoint."
+          },
+          "deployment": {
+            "type": "string",
+            "description": "Deployment id (dpl_...) to make the current production deployment."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project",
+          "deployment"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_RemoveProjectDomain",
+      "description": "Detach a custom domain from a project.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name the domain is attached to."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Fully-qualified domain name to detach."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project",
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_RollbackDeployment",
+      "description": "Roll production back to a prior deployment, making it the current production deployment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name whose production to repoint."
+          },
+          "deployment": {
+            "type": "string",
+            "description": "Prior deployment id (dpl_...) to roll production back to."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project",
+          "deployment"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_SaveEnvironmentVariable",
+      "description": "Create or update a project environment variable.\n\nOmit env_id to create (key, value, and target are required); pass env_id to update an existing\nvariable in place, changing only the fields you supply. Saving a variable does not affect\nalready-built deployments: a new deployment must be triggered for the change to take effect.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name the variable belongs to."
+          },
+          "env_id": {
+            "type": "string",
+            "description": "Id of an existing variable to update. Defaults to creating a new variable."
+          },
+          "key": {
+            "type": "string",
+            "description": "Name to give a new variable, required when creating. Ignored when updating, since a variable's name is fixed. Defaults to no name."
+          },
+          "value": {
+            "type": "string",
+            "description": "Value to store in the variable. When creating, this is required. When updating, providing it changes the value. Defaults to leaving the value unchanged on update."
+          },
+          "target": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "production",
+                "preview",
+                "development"
+              ]
+            },
+            "description": "Environments the variable applies to. When creating, this is required. When updating, providing it replaces the set. Defaults to leaving the set unchanged on update."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "encrypted",
+              "plain",
+              "sensitive"
+            ],
+            "description": "How the value is stored, applied only when creating. Defaults to encrypted."
+          },
+          "git_branch": {
+            "type": "string",
+            "description": "Git branch to scope a preview variable to (requires a project with a connected repository). When updating, providing it changes the scope. Defaults to all branches on create and to leaving the scope unchanged on update."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Note describing the variable. When updating, providing it changes the note. Defaults to no note on create and to leaving the note unchanged on update."
+          },
+          "overwrite": {
+            "type": "boolean",
+            "description": "When creating, whether to overwrite an existing variable with the same key and target instead of returning a conflict. Defaults to False."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_UpdateProjectSettings",
+      "description": "Update a project's build and framework settings; unset fields are left unchanged.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or project name to update."
+          },
+          "name": {
+            "type": "string",
+            "description": "New project name. Defaults to leaving the name unchanged."
+          },
+          "framework": {
+            "type": "string",
+            "description": "New framework preset slug (e.g. nextjs, vite). Pass an empty string to clear the preset so the project type reverts to no framework (Other / static). Defaults to leaving the preset unchanged."
+          },
+          "build_command": {
+            "type": "string",
+            "description": "Override the build command. Defaults to leaving the build command unchanged."
+          },
+          "install_command": {
+            "type": "string",
+            "description": "Override the install command. Defaults to leaving the install command unchanged."
+          },
+          "output_directory": {
+            "type": "string",
+            "description": "Override the build output directory. Defaults to leaving the output directory unchanged."
+          },
+          "root_directory": {
+            "type": "string",
+            "description": "Override the project root directory. Defaults to leaving the root directory unchanged."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_VerifyProjectDomain",
+      "description": "Trigger verification of a project domain and return its resulting status.\n\nAn unmet DNS challenge is the normal polling path, not an error: this returns the domain's\nstill-unverified status (with the outstanding challenge records) rather than failing.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project id (prj_...) or name the domain is attached to."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Fully-qualified domain name to verify."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team id (team_...) or team slug to scope the request to. Defaults to the token's own personal scope."
+          }
+        },
+        "required": [
+          "project",
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "Vercel_WhoAmI",
+      "description": "Return the Vercel account the access token authenticates as.\n\nCall this first in a session to confirm which account you are acting on\nbefore making any changes.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

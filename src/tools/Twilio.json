@@ -1,0 +1,99 @@
+{
+  "app": "Twilio",
+  "version": "2.0.1",
+  "tools": [
+    {
+      "name": "Twilio_ListConversationMessages",
+      "description": "List SMS messages exchanged with one contact, newest first.\n\nIncludes messages that contact sent to the Twilio number and messages sent to that contact\nfrom the Twilio number. Pass the returned cursor to read older messages. A cursor only\ncontinues the same numbers and page size.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "contact_number": {
+            "type": "string",
+            "description": "Only include SMS messages exchanged with this phone number, in E.164 format."
+          },
+          "on_number": {
+            "type": "string",
+            "description": "Read the conversation on this Twilio phone number, in E.164 format. Defaults to the account's only SMS-capable number."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continue an earlier page of this same conversation. Defaults to the first page."
+          }
+        },
+        "required": [
+          "contact_number"
+        ]
+      }
+    },
+    {
+      "name": "Twilio_ListPhoneNumbers",
+      "description": "List SMS-capable phone numbers on the Twilio account, in ascending order by phone number.\n\nA page can be shorter than the limit when numbers on it cannot send SMS. Pass the returned\ncursor to read the next page.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continue an earlier page of SMS-capable numbers. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Twilio_ListReceivedMessages",
+      "description": "List SMS messages received on a Twilio number, newest first.\n\nPass the returned cursor to read the next, older page. A page cursor only continues the\nsame number and page size.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "on_number": {
+            "type": "string",
+            "description": "Only include SMS messages received by this Twilio phone number, in E.164 format. Defaults to the account's only SMS-capable number."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return (1-50). Defaults to 20."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continue an earlier page of messages received by the same number. Defaults to the first page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "Twilio_SendSms",
+      "description": "Send an SMS from a Twilio phone number on this account.\n\nReturns the new message SID and Twilio's status for it. A trial account can text only\nverified destination numbers. If Twilio does not confirm the send, the message may already\nexist.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Send the SMS to this phone number, in E.164 format."
+          },
+          "body": {
+            "type": "string",
+            "description": "The text of the SMS. At most 1600 characters."
+          },
+          "from_number": {
+            "type": "string",
+            "description": "Send the SMS from this Twilio phone number, in E.164 format. Defaults to the account's only SMS-capable number."
+          }
+        },
+        "required": [
+          "to",
+          "body"
+        ]
+      }
+    }
+  ]
+}

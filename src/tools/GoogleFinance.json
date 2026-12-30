@@ -1,0 +1,62 @@
+{
+  "app": "GoogleFinance",
+  "version": "4.0.1",
+  "tools": [
+    {
+      "name": "GoogleFinance_GetStockHistory",
+      "description": "Fetch historical stock price data over a specified time window\n\nReturns a stock's price and volume data over a specified time window",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticker_symbol": {
+            "type": "string",
+            "description": "The stock ticker to get summary for. For example, 'GOOG' is the ticker symbol for Google"
+          },
+          "exchange_identifier": {
+            "type": "string",
+            "description": "The exchange identifier. This part indicates the market where the stock is traded. For example, 'NASDAQ', 'NYSE', 'TSE', 'LSE', etc."
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "1D",
+              "5D",
+              "1M",
+              "6M",
+              "YTD",
+              "1Y",
+              "5Y",
+              "MAX"
+            ],
+            "description": "Time window for the graph data. Defaults to 1 month"
+          }
+        },
+        "required": [
+          "ticker_symbol",
+          "exchange_identifier"
+        ]
+      }
+    },
+    {
+      "name": "GoogleFinance_GetStockSummary",
+      "description": "Retrieve the summary information for a given stock ticker using the Google Finance API.\n\nGets the stock's current price as well as price movement from the most recent trading day.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticker_symbol": {
+            "type": "string",
+            "description": "The stock ticker to get summary for. For example, 'GOOG' is the ticker symbol for Google"
+          },
+          "exchange_identifier": {
+            "type": "string",
+            "description": "The exchange identifier. This part indicates the market where the stock is traded. For example, 'NASDAQ', 'NYSE', 'TSE', 'LSE', etc."
+          }
+        },
+        "required": [
+          "ticker_symbol",
+          "exchange_identifier"
+        ]
+      }
+    }
+  ]
+}
