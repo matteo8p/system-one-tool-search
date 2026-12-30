@@ -27,5 +27,6 @@ Each run prints a summary and saves it to `src/results/`, along with every full 
 | `runner/evaluation.py` | `Evaluation`: runs all tests and summarizes the results |
 | `runner/test_runner.py` | `TestRunner`: runs one test against Claude |
 | `runner/search_log.py` | `SearchLog`: records each search and the tools it loaded |
+| `runner/search_tools/` | `CustomSearchTool`: build your own tool search tool here |
 | `runner/test_case.py` | `TestCase`: one test and its expected tools |
 | `runner/tool_catalog.py` | `ToolCatalog`: loads the tools for the chosen apps |

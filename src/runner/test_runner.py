@@ -5,13 +5,19 @@ from dataclasses import dataclass, field
 from anthropic import Anthropic, APIError
 
 from .search_log import SearchLog
+from .search_tools import CUSTOM_SEARCH_TOOLS
 from .test_case import TestCase
 from .tool_catalog import ToolCatalog
 
-SEARCH_TOOLS = {
+ANTHROPIC_SEARCH_TOOLS = {
     "bm25": {"type": "tool_search_tool_bm25_20251119", "name": "tool_search_tool_bm25"},
     "regex": {"type": "tool_search_tool_regex_20251119", "name": "tool_search_tool_regex"},
 }
+
+
+class SearchToolError(Exception):
+    """A bug in a custom search tool, as opposed to bad parameters from Claude."""
+
 
 @dataclass
 class TestResult:
@@ -34,7 +40,18 @@ class TestRunner:
         self.client = client
         self.config = config
         self.max_iterations = config["max_iterations"]
-        self.tools = [SEARCH_TOOLS[config["search_method"]], *catalog.deferred()]
+        self.custom_search = None
+
+        method = config["search_method"]
+        if method in ANTHROPIC_SEARCH_TOOLS:
+            search_tool = ANTHROPIC_SEARCH_TOOLS[method]
+        elif method in CUSTOM_SEARCH_TOOLS:
+            self.custom_search = CUSTOM_SEARCH_TOOLS[method](catalog.tools)
+            search_tool = self.custom_search.definition()
+        else:
+            options = ", ".join([*ANTHROPIC_SEARCH_TOOLS, *CUSTOM_SEARCH_TOOLS])
+            raise ValueError(f"Unknown search_method {method!r}. Use one of: {options}")
+        self.tools = [search_tool, *catalog.deferred()]
 
     def run(self, test: TestCase) -> TestResult:
         messages, log, error = list(test.messages), SearchLog(), None
@@ -43,6 +60,8 @@ class TestRunner:
             error = self._chat(test, messages, log)
         except APIError as api_error:
             error = str(api_error)
+        except SearchToolError as search_error:
+            error = f"Search tool crashed: {search_error!r}"
         return self._score(test, messages, log, time.time() - started, error)
 
     def _chat(self, test: TestCase, messages: list[dict], log: SearchLog) -> str | None:
@@ -58,27 +77,46 @@ class TestRunner:
             messages.append({"role": "assistant", "content": content})
             log.add(content)
 
+            if response.stop_reason == "tool_use":
+                messages.append({"role": "user", "content": self._tool_results(test, content, log)})
             if self._found_at(test, log) or len(log.iterations) >= self.max_iterations:
                 return None
             if response.stop_reason in ("refusal", "max_tokens"):
                 return response.stop_reason
-            if response.stop_reason == "tool_use":
-                messages.append({"role": "user", "content": self._mock_results(test, content)})
-            elif response.stop_reason != "pause_turn":  # A paused turn continues when resent.
-                return None
+            if response.stop_reason not in ("tool_use", "pause_turn"):
+                return None  # Claude finished. A paused turn continues when resent.
         return None
 
-    def _mock_results(self, test: TestCase, content: list[dict]) -> list[dict]:
-        """Real tools never run. Claude gets a fake result so it can keep going."""
-        return [
-            {
-                "type": "tool_result",
-                "tool_use_id": block["id"],
-                "content": json.dumps(test.mock_results.get(block["name"], {"status": "ok"})),
-            }
-            for block in content
-            if block["type"] == "tool_use"
-        ]
+    def _tool_results(self, test: TestCase, content: list[dict], log: SearchLog) -> list[dict]:
+        """Run custom searches. Any other tool gets a fake result, because real tools never run."""
+        results, queries, found = [], [], []
+        for block in content:
+            if block["type"] != "tool_use":
+                continue
+            if self.custom_search and block["name"] == self.custom_search.name:
+                names, result = self._search(block["input"])
+                queries.append(block["input"])
+                found += names
+            else:
+                mock = test.mock_results.get(block["name"], {"status": "ok"})
+                result = {"content": json.dumps(mock)}
+            results.append({"type": "tool_result", "tool_use_id": block["id"], **result})
+        if queries:
+            log.add_iteration(queries, found)
+        return results
+
+    def _search(self, params: dict) -> tuple[list[str], dict]:
+        """Run the custom search tool. Returns the tools it found and the result for Claude."""
+        try:
+            names = list(dict.fromkeys(self.custom_search.search(**params)))
+        except ValueError as error:
+            return [], {"content": str(error), "is_error": True}
+        except Exception as error:
+            raise SearchToolError(error) from error
+        if not names:
+            return [], {"content": "No tools found."}
+        # The API swaps each reference for the full tool definition.
+        return names, {"content": [{"type": "tool_reference", "tool_name": n} for n in names]}
 
     def _found_at(self, test: TestCase, log: SearchLog) -> int | None:
         if not test.expected_tools:

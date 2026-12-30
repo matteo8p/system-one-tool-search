@@ -16,7 +16,7 @@ This measures whether tool search finds the right tools, in as few iterations as
 }
 ```
 
-- `search_method` is `bm25` or `regex`.
+- `search_method` is `bm25`, `regex`, or a custom search tool. See [CUSTOM_TOOL_SEARCH_SPEC.md](CUSTOM_TOOL_SEARCH_SPEC.md).
 - `apps` are file names in `src/tools/`. There are 129 to choose from.
 - There is no system prompt.
 

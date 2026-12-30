@@ -10,6 +10,7 @@ class SearchLog:
         self._waiting = False
 
     def add(self, content: list[dict]) -> None:
+        """Record the searches Anthropic's servers ran during a response."""
         for block in content:
             if block["type"] == "server_tool_use":
                 if not self._waiting:
@@ -21,6 +22,10 @@ class SearchLog:
                 found = block["content"].get("tool_references", [])
                 self.iterations[-1]["tools"] += [tool["tool_name"] for tool in found]
                 self._waiting = False
+
+    def add_iteration(self, queries: list[dict], tools: list[str]) -> None:
+        """Record one round of searches run by a custom search tool."""
+        self.iterations.append({"queries": queries, "tools": tools})
 
     def loaded(self, iterations: int) -> set[str]:
         """Tools loaded within the first N iterations."""
