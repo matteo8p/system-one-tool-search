@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from anthropic import Anthropic, APIError
 
 from .search_log import SearchLog
-from .search_tools import CUSTOM_SEARCH_TOOLS
+from .search_tools import CUSTOM_SEARCH_TOOLS, SearchResult
 from .test_case import TestCase
 from .tool_catalog import ToolCatalog
 
@@ -89,34 +89,40 @@ class TestRunner:
 
     def _tool_results(self, test: TestCase, content: list[dict], log: SearchLog) -> list[dict]:
         """Run custom searches. Any other tool gets a fake result, because real tools never run."""
-        results, queries, found = [], [], []
+        results, queries, found, tokens, cost = [], [], [], 0, 0
         for block in content:
             if block["type"] != "tool_use":
                 continue
             if self.custom_search and block["name"] == self.custom_search.name:
-                names, result = self._search(block["input"])
+                search, result = self._search(block["input"])
                 queries.append(block["input"])
-                found += names
+                found += search.names
+                tokens += search.tokens
+                cost += search.cost
             else:
                 mock = test.mock_results.get(block["name"], {"status": "ok"})
                 result = {"content": json.dumps(mock)}
             results.append({"type": "tool_result", "tool_use_id": block["id"], **result})
         if queries:
-            log.add_iteration(queries, found)
+            log.add_iteration(queries, found, tokens, cost)
         return results
 
-    def _search(self, params: dict) -> tuple[list[str], dict]:
-        """Run the custom search tool. Returns the tools it found and the result for Claude."""
+    def _search(self, params: dict) -> tuple[SearchResult, dict]:
+        """Run the custom search tool. Returns what it found and the result for Claude."""
         try:
-            names = list(dict.fromkeys(self.custom_search.search(**params)))
+            search = self.custom_search.search(**params)
         except ValueError as error:
-            return [], {"content": str(error), "is_error": True}
+            return SearchResult([]), {"content": str(error), "is_error": True}
         except Exception as error:
             raise SearchToolError(error) from error
-        if not names:
-            return [], {"content": "No tools found."}
+        if isinstance(search, list):
+            search = SearchResult(search)
+        search.names = list(dict.fromkeys(search.names))
+        if not search.names:
+            return search, {"content": "No tools found."}
         # The API swaps each reference for the full tool definition.
-        return names, {"content": [{"type": "tool_reference", "tool_name": n} for n in names]}
+        references = [{"type": "tool_reference", "tool_name": name} for name in search.names]
+        return search, {"content": references}
 
     def _found_at(self, test: TestCase, log: SearchLog) -> int | None:
         if not test.expected_tools:

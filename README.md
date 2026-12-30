@@ -14,6 +14,13 @@ uv run main.py configs/bm25_large.json
 uv run main.py configs/regex_large.json
 ```
 
+Two more searches use small models that run on your computer, so they need no extra key. The first run downloads the model.
+
+```bash
+uv run main.py configs/embedding_large.json  # Standard embedding search
+uv run main.py configs/rerank_large.json     # BM25 plus a standard re-ranker
+```
+
 To run the System One search, also set a [TypeSafe](https://console.typesafe.ai) key:
 
 ```bash

@@ -31,6 +31,7 @@ class KeywordSearch(CustomSearchTool):
 2. **Tools:** `self.tools` holds every available tool, with its `name`, `description` and `input_schema`.
 3. **Setup:** to load a model or build an index once per run, override `__init__(self, tools)` and call `super().__init__(tools)`.
 4. **Result:** return tool names, best first. Return only the ones worth loading, because extras count as irrelevant.
+5. **Cost:** if a search calls a paid API, return `SearchResult(names, tokens, cost)` instead of a list. The cost is in US dollars. See `jev_search.py`.
 
 Then add it to `CUSTOM_SEARCH_TOOLS` in `src/runner/search_tools/__init__.py`, and use that key as the `search_method` in a config:
 

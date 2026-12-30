@@ -23,9 +23,13 @@ class SearchLog:
                 self.iterations[-1]["tools"] += [tool["tool_name"] for tool in found]
                 self._waiting = False
 
-    def add_iteration(self, queries: list[dict], tools: list[str]) -> None:
+    def add_iteration(
+        self, queries: list[dict], tools: list[str], tokens: int, cost: float
+    ) -> None:
         """Record one round of searches run by a custom search tool."""
-        self.iterations.append({"queries": queries, "tools": tools})
+        self.iterations.append(
+            {"queries": queries, "tools": tools, "tokens": tokens, "cost": cost}
+        )
 
     def loaded(self, iterations: int) -> set[str]:
         """Tools loaded within the first N iterations."""

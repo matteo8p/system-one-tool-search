@@ -2,10 +2,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 from typesafe_sdk import Noul, RetryPolicy, TypeSafeClient
 
-from .base import CustomSearchTool
+from .base import CustomSearchTool, SearchResult
 from .bm25 import BM25
 
 MODEL = "jev-1.16.0"  # Pinned, because thresholds can shift between versions.
+# Regular price in US dollars, without launch discounts. Output tokens are free.
+PRICE_PER_MILLION_TOKENS = 0.042  # https://typesafe.ai/pricing
 DESCRIPTION_LIMIT = 600  # Characters.
 
 # Defaults, which Claude can change on each search.
@@ -78,7 +80,7 @@ class JevSearch(CustomSearchTool):
         threshold: float = THRESHOLD,
         shortlist: int = SHORTLIST,
         question: str = QUESTION,
-    ) -> list[str]:
+    ) -> SearchResult:
         if not tasks:
             raise ValueError("List at least one task.")
         if not 0 <= threshold <= 1:
@@ -86,23 +88,31 @@ class JevSearch(CustomSearchTool):
         if not 1 <= shortlist <= MAX_SHORTLIST:
             raise ValueError(f"shortlist must be between 1 and {MAX_SHORTLIST}.")
 
-        def search_one(task: str) -> list[str]:
+        def search_one(task: str) -> tuple[list[str], int]:
             return self._search_one(task, threshold, shortlist, question)
 
         with ThreadPoolExecutor(len(tasks)) as pool:
-            return [name for names in pool.map(search_one, tasks) for name in names]
+            results = list(pool.map(search_one, tasks))
+        names = [name for found, _ in results for name in found]
+        tokens = sum(used for _, used in results)
+        return SearchResult(names, tokens, tokens * PRICE_PER_MILLION_TOKENS / 1_000_000)
 
-    def _search_one(self, task: str, threshold: float, shortlist: int, question: str) -> list[str]:
+    def _search_one(
+        self, task: str, threshold: float, shortlist: int, question: str
+    ) -> tuple[list[str], int]:
+        """Return the tools that fit the task, and how many tokens Jev read."""
         candidates = self.bm25.search(task, shortlist)
         if not candidates:
-            return []
+            return [], 0
         response = self.client.system_one(
             state={"task": task},
             questions={name: self._question(question, name) for name in candidates},
         )
+        if response.usage.input_tokens is None:
+            raise RuntimeError("Jev did not report its token usage, so the cost is unknown.")
         scores = {name: answer.noul for name, answer in response.nouls.items()}
         fits = [name for name in candidates if scores[name] >= threshold]
-        return sorted(fits, key=scores.get, reverse=True)
+        return sorted(fits, key=scores.get, reverse=True), response.usage.input_tokens
 
     def _question(self, question: str, name: str) -> Noul:
         return Noul(

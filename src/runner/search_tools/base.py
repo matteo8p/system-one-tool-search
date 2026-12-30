@@ -1,4 +1,14 @@
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+
+@dataclass
+class SearchResult:
+    """Return this from search() instead of a list if the search costs money."""
+
+    names: list[str]
+    tokens: int = 0
+    cost: float = 0  # US dollars.
 
 
 class CustomSearchTool(ABC):
@@ -17,7 +27,7 @@ class CustomSearchTool(ABC):
         self.tools = tools
 
     @abstractmethod
-    def search(self, **params) -> list[str]:
+    def search(self, **params) -> list[str] | SearchResult:
         """Return the names of the tools to load, best first.
 
         Raise ValueError if Claude passed bad parameters. It sees the message and can
