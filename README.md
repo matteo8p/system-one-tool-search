@@ -14,6 +14,13 @@ uv run main.py configs/bm25.json
 uv run main.py configs/regex.json
 ```
 
+To run the System One search, also set a [TypeSafe](https://console.typesafe.ai) key:
+
+```bash
+export TYPESAFE_API_KEY=...
+uv run main.py configs/jev_large.json
+```
+
 Each run prints a summary and saves it to `src/results/`, along with every full conversation.
 
 ## What's in `src/`

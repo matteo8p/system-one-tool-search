@@ -2,4 +2,7 @@
 name = "tool-search-evals"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["anthropic>=2.25,<3"]
+dependencies = [
+    "anthropic>=2.25,<3",
+    "typesafe-sdk>=0.7.6,<0.8",
+]
