@@ -45,3 +45,4 @@ Each run prints a summary and saves it to `src/results/`, along with every full 
 | `runner/search_tools/` | `CustomSearchTool`: build your own tool search tool here |
 | `runner/test_case.py` | `TestCase`: one test and its expected tools |
 | `runner/tool_catalog.py` | `ToolCatalog`: loads the tools for the chosen apps |
+| `toolret/` | Tests the search methods on ToolRet, a public benchmark. See its [README](src/toolret/README.md) |
