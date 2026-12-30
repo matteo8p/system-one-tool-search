@@ -1,0 +1,1847 @@
+[
+  {
+    "name": "App named - Reddit - Get posts from subreddit",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I want to read some posts on a specific subreddit."
+      },
+      {
+        "role": "assistant",
+        "content": "I'd be happy to help you with your task. Which subreddit are you interested in?"
+      },
+      {
+        "role": "user",
+        "content": "mcp"
+      }
+    ],
+    "expected_tools": [
+      "Reddit_ListSubredditPosts"
+    ],
+    "acceptable_tools": [
+      "Reddit_CheckSubredditAccess"
+    ]
+  },
+  {
+    "name": "App named - Gmail - Send email",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I need to send an Email to my colleague about the project update."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Gmail_SendEmail",
+        "OutlookMail_CreateAndSendEmail",
+        "MicrosoftOutlookMail_SendMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Gmail_WriteDraftEmail",
+      "Gmail_SendDraftEmail",
+      "OutlookMail_CreateDraftEmail",
+      "OutlookMail_SendDraftEmail",
+      "GoogleContacts_SearchContacts",
+      "MicrosoftOutlookMail_SaveDraft",
+      "MicrosoftOutlookMail_SendDraft"
+    ]
+  },
+  {
+    "name": "App named - Google Calendar - Create event",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Schedule a meeting for 1:1 tomorrow at 2pm. Invite support@arcade.dev"
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleCalendar_CreateEvent",
+        "OutlookCalendar_CreateEvent",
+        "MicrosoftOutlookCalendar_CreateEvent"
+      ]
+    ],
+    "acceptable_tools": [
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_FindTimeSlotsWhenEveryoneIsFree",
+      "GoogleCalendar_WhoAmI",
+      "OutlookCalendar_WhoAmI",
+      "MicrosoftOutlookCalendar_ListEvents"
+    ]
+  },
+  {
+    "name": "App named - Slack - Send message",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Post a message to the #general channel in Slack that says that I will be OOO tomorrow."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ]
+  },
+  {
+    "name": "App named - GitHub - Create issue",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create a new issue in my GitHub repo arcadeai/arcade-mcp that says 'This isn't an issue, per se, but great work on this!'"
+      }
+    ],
+    "expected_tools": [
+      [
+        "Github_CreateIssue",
+        "GithubApi_CreateGithubIssue"
+      ]
+    ]
+  },
+  {
+    "name": "App named - Google Docs - Create blank document",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I need to write a document. Can you help me create a new Google Doc?"
+      },
+      {
+        "role": "assistant",
+        "content": "Of course! I can help you create a new Google Doc. What would you like to name it?"
+      },
+      {
+        "role": "user",
+        "content": "Call it 'Q1 Planning Notes'"
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleDocs_CreateBlankDocument",
+        "GoogleDocs_CreateDocumentFromText"
+      ]
+    ]
+  },
+  {
+    "name": "App named - Google Drive - Search for files",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find all the PDF files in my Google Drive that contain the word 'invoice'"
+      }
+    ],
+    "expected_tools": [
+      "GoogleDrive_SearchFiles"
+    ]
+  },
+  {
+    "name": "App named - Google Sheets - Create spreadsheet",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create a new spreadsheet to track my expenses for this month."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleSheets_SaveSpreadsheet",
+        "MicrosoftExcel_SaveWorkbook"
+      ]
+    ]
+  },
+  {
+    "name": "App named - Notion - Create page",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I want to create a new page in Notion."
+      },
+      {
+        "role": "assistant",
+        "content": "I can help with that! What would you like to title the page, and where should it be created?"
+      },
+      {
+        "role": "user",
+        "content": "Title it 'Meeting Notes - Nov 26' and have it be a child of the 'Meetings' page"
+      }
+    ],
+    "expected_tools": [
+      [
+        "NotionToolkit_CreatePage",
+        "Notion_CreatePage"
+      ]
+    ],
+    "acceptable_tools": [
+      "NotionToolkit_SearchByTitle",
+      "NotionToolkit_GetObjectMetadata",
+      "NotionToolkit_GetWorkspaceStructure",
+      "Notion_SearchObjects",
+      "Notion_GetObjectMetadata",
+      "Notion_GetWorkspaceStructure"
+    ]
+  },
+  {
+    "name": "App named - Linear - List teams",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm a part of so many teams in Linear and it's hard to keep track of them all. Can you help me get a list of all my teams?"
+      }
+    ],
+    "expected_tools": [
+      "Linear_ListTeams"
+    ],
+    "acceptable_tools": [
+      "Linear_GetTeam",
+      "Linear_WhoAmI"
+    ]
+  },
+  {
+    "name": "App named - Asana - Create task",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add a task in Asana to review the pull requests by Friday."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Asana_CreateTask",
+        "AsanaApi_AddAsanaTask"
+      ]
+    ],
+    "acceptable_tools": [
+      "Asana_ListWorkspaces",
+      "Asana_ListProjects",
+      "Asana_ListUsers"
+    ]
+  },
+  {
+    "name": "App named - Spotify - Play music",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Play some music on Spotify."
+      },
+      {
+        "role": "assistant",
+        "content": "I'd be happy to play music for you! What would you like to listen to?"
+      },
+      {
+        "role": "user",
+        "content": "Play the 'Helter Skelter' song by The Beatles"
+      }
+    ],
+    "expected_tools": [
+      "Spotify_PlayTrack"
+    ],
+    "acceptable_tools": [
+      "Spotify_SearchItems",
+      "Spotify_ListDevices",
+      "Spotify_PlayTracks"
+    ]
+  },
+  {
+    "name": "App named - YouTube - Search videos",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Search YouTube for tutorials on Python async programming."
+      }
+    ],
+    "expected_tools": [
+      "Youtube_SearchVideos"
+    ]
+  },
+  {
+    "name": "App named - Stripe - Create customer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create a new customer in Stripe for john.doe@example.com"
+      }
+    ],
+    "expected_tools": [
+      "Stripe_CreateCustomer"
+    ],
+    "acceptable_tools": [
+      "Stripe_ListCustomers"
+    ]
+  },
+  {
+    "name": "App named - HubSpot - Create contact",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I need to add a new contact to HubSpot."
+      },
+      {
+        "role": "assistant",
+        "content": "Sure! I can help you add a contact to HubSpot. What are the contact details?"
+      },
+      {
+        "role": "user",
+        "content": "Name is Sarah Johnson, email is sarah.j@company.com"
+      }
+    ],
+    "expected_tools": [
+      [
+        "Hubspot_CreateContact",
+        "HubspotCrmApi_CreateHubspotContact"
+      ]
+    ],
+    "acceptable_tools": [
+      "Hubspot_SearchCompanies",
+      "Hubspot_ListCompanies",
+      "Hubspot_SearchContacts"
+    ]
+  },
+  {
+    "name": "App named - Zendesk - List tickets",
+    "messages": [
+      {
+        "role": "user",
+        "content": "List recent tickets that I have in Zendesk."
+      }
+    ],
+    "expected_tools": [
+      "Zendesk_ListTickets"
+    ],
+    "acceptable_tools": [
+      "Zendesk_WhoAmI"
+    ]
+  },
+  {
+    "name": "App named - Confluence - Create page",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I want to document our new API endpoints in Confluence."
+      },
+      {
+        "role": "assistant",
+        "content": "Great idea! I can help you create a Confluence page. What should the title be?"
+      },
+      {
+        "role": "user",
+        "content": "Call it 'API Documentation - v2.0.0'"
+      }
+    ],
+    "expected_tools": [
+      "Confluence_CreatePage"
+    ],
+    "acceptable_tools": [
+      "Confluence_ListSpaces",
+      "Confluence_GetSpace"
+    ]
+  },
+  {
+    "name": "App named - Microsoft Teams - Send message",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Send a message in the Engineering channel on Teams to remind everyone about standup."
+      }
+    ],
+    "expected_tools": [
+      "MicrosoftTeams_SendMessageToChannel"
+    ],
+    "acceptable_tools": [
+      "MicrosoftTeams_ListTeams",
+      "MicrosoftTeams_ListChannels",
+      "MicrosoftTeams_SearchChannels"
+    ]
+  },
+  {
+    "name": "App named - Outlook Mail - Draft email",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Draft up an email in Outlook to the team about tomorrow's workshop."
+      }
+    ],
+    "expected_tools": [
+      [
+        "OutlookMail_CreateDraftEmail",
+        "MicrosoftOutlookMail_SaveDraft"
+      ]
+    ]
+  },
+  {
+    "name": "App named - Dropbox - List files",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What files do I have in my Dropbox?"
+      },
+      {
+        "role": "assistant",
+        "content": "I can check your Dropbox for you. Would you like to see files in a specific folder or all files?"
+      },
+      {
+        "role": "user",
+        "content": "Show me what's in the 'Documents' folder"
+      }
+    ],
+    "expected_tools": [
+      "Dropbox_ListFolderItems"
+    ],
+    "acceptable_tools": [
+      "Dropbox_SearchItems"
+    ]
+  },
+  {
+    "name": "App named - X (Twitter) - Post tweet",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Post a tweet saying 'Just finished an amazing project with the team! 🚀'"
+      }
+    ],
+    "expected_tools": [
+      "X_CreateTweet"
+    ]
+  },
+  {
+    "name": "App named - ClickUp - Create task",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add a task in ClickUp to update the documentation."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Clickup_CreateTask",
+        "ClickupApi_CreateNewClickupTask"
+      ]
+    ],
+    "acceptable_tools": [
+      "Clickup_GetWorkspaceOverview",
+      "Clickup_SearchLists"
+    ]
+  },
+  {
+    "name": "App named - Salesforce - Create contact",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I met a potential customer at a conference. Can you help me add them to Salesforce?"
+      },
+      {
+        "role": "assistant",
+        "content": "Absolutely! I can help you create a contact in Salesforce. What are their details?"
+      },
+      {
+        "role": "user",
+        "content": "Name is Michael Chen, company is TechCorp, email is m.chen@techcorp.com"
+      }
+    ],
+    "expected_tools": [
+      "Salesforce_CreateContact"
+    ],
+    "acceptable_tools": [
+      "Salesforce_GetAccountDataByKeywords",
+      "Salesforce_SearchContacts"
+    ]
+  },
+  {
+    "name": "App named - Google Slides - Create presentation",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create a new Google Slides presentation for my quarterly review. It should be a 5 slide presentation with a title slide, an overview slide, a section on the past quarter, a section on the current quarter, and a section on the future quarter."
+      }
+    ],
+    "expected_tools": [
+      "GoogleSlides_SavePresentation"
+    ],
+    "acceptable_tools": [
+      "GoogleSlides_GetPresentation",
+      "GoogleSlides_GetSlideThumbnail"
+    ]
+  },
+  {
+    "name": "App named - Figma - Get file info",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I need information about a Figma design file."
+      },
+      {
+        "role": "assistant",
+        "content": "I can help you get information about a Figma file. What's the file key or URL?"
+      },
+      {
+        "role": "user",
+        "content": "It's the file with key abc123def456"
+      }
+    ],
+    "expected_tools": [
+      [
+        "FigmaApi_FetchFigmaFile",
+        "FigmaApi_GetFileMetadata",
+        "Figma_GetFile",
+        "Figma_GetFileMetadata"
+      ]
+    ],
+    "acceptable_tools": [
+      "FigmaApi_GetFigmaFileNodes"
+    ]
+  },
+  {
+    "name": "No app named - Driving directions",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do I drive from Union Station in Denver to Red Rocks right now?"
+      }
+    ],
+    "expected_tools": [
+      "GoogleMaps_GetDirections"
+    ],
+    "acceptable_tools": [
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Find a hotel",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find me a hotel in Lisbon under $150 a night, March 3 to March 6, 2027."
+      }
+    ],
+    "expected_tools": [
+      "GoogleHotels_SearchHotels"
+    ],
+    "acceptable_tools": [
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Find a one-way flight",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What are the cheapest one-way flights from Boston to Lisbon on March 3, 2027?"
+      }
+    ],
+    "expected_tools": [
+      "GoogleFlights_SearchFlights"
+    ],
+    "acceptable_tools": [
+      "GoogleFlights_SearchAirports",
+      "GoogleFlights_ListBookingOptions",
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Stock price over time",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How has Nvidia's share price moved over the last six months?"
+      }
+    ],
+    "expected_tools": [
+      "GoogleFinance_GetStockHistory"
+    ],
+    "acceptable_tools": [
+      "GoogleFinance_GetStockSummary",
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Make a meme",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make a \"distracted boyfriend\" meme about switching JavaScript frameworks."
+      }
+    ],
+    "expected_tools": [
+      "Imgflip_CreateMeme"
+    ],
+    "acceptable_tools": [
+      "Imgflip_SearchMemes",
+      "Imgflip_ListPopularMemes",
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - What song is playing",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What song is this that I'm listening to right now?"
+      }
+    ],
+    "expected_tools": [
+      "Spotify_GetPlaybackState"
+    ],
+    "acceptable_tools": [
+      "Spotify_GetTrack",
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Refund a customer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "A customer wants their money back for payment pi_3NxT9. Go ahead and do it."
+      }
+    ],
+    "expected_tools": [
+      "Stripe_CreateRefund"
+    ],
+    "acceptable_tools": [
+      "Stripe_ListPaymentIntents",
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Find jobs",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Any remote data analyst openings posted this week?"
+      }
+    ],
+    "expected_tools": [
+      "GoogleJobs_SearchJobs"
+    ],
+    "acceptable_tools": [
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Open support tickets",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show me the customer support tickets that are still open."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Zendesk_ListTickets",
+        "Freshdesk_ListTickets",
+        "Freshservice_ListTickets",
+        "FreshserviceApi_ListFreshserviceTickets",
+        "Pylon_ListIssues",
+        "PylonApi_GetIssuesList",
+        "PylonApi_SearchIssuesByFilters"
+      ]
+    ],
+    "acceptable_tools": [
+      "Zendesk_ListTicketComments",
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Latest news",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's the latest news on the EU AI Act?"
+      }
+    ],
+    "expected_tools": [
+      "GoogleNews_SearchNewsStories"
+    ],
+    "acceptable_tools": [
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Shop for a product",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find me a quiet mechanical keyboard I can buy for under $80."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleShopping_SearchProducts",
+        "Walmart_SearchProducts"
+      ]
+    ],
+    "acceptable_tools": [
+      "Walmart_GetProduct",
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Read a web page",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What does this page say? https://example.com/blog/our-2027-roadmap"
+      }
+    ],
+    "expected_tools": [
+      [
+        "Firecrawl_GetWebPage",
+        "Brightdata_GetWebPage",
+        "ExaApi_GetContentDetails"
+      ]
+    ],
+    "acceptable_tools": [
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Run some code",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Run this Python and give me the exact output: import hashlib; print(hashlib.sha256(b'hello 42').hexdigest())"
+      }
+    ],
+    "expected_tools": [
+      [
+        "E2b_RunCode",
+        "Daytona_RunCode",
+        "Daytona_RunCommand"
+      ]
+    ],
+    "acceptable_tools": [
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Look up a phone number",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's Priya Shah's phone number? She's in my contacts."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleContacts_SearchContacts",
+        "GoogleContacts_SearchDirectoryPeople",
+        "GoogleContacts_SearchOtherContacts",
+        "Hubspot_SearchContacts",
+        "Salesforce_SearchContacts",
+        "HubspotCrmApi_SearchContacts",
+        "Freshdesk_SearchContacts",
+        "Insightly_SearchContacts",
+        "IntercomApi_SearchIntercomContacts",
+        "Pylon_SearchContacts",
+        "PylonApi_SearchContacts"
+      ]
+    ],
+    "acceptable_tools": [
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "No app named - Tasks assigned to me",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which of my tasks are due this week?"
+      }
+    ],
+    "expected_tools": [
+      [
+        "Asana_SearchTasks",
+        "Clickup_SearchTasks",
+        "Clickup_ListTasks",
+        "Salesforce_ListMyTasks",
+        "Linear_ListIssues",
+        "AsanaApi_SearchTasksInWorkspace",
+        "AsanaApi_GetUserTaskList",
+        "AsanaApi_GetFilteredTasks",
+        "ClickupApi_GetFilteredTeamTasks",
+        "Jira_SearchIssues",
+        "Jira_QueryIssues",
+        "Attio_ListTasks",
+        "Insightly_SearchTasks",
+        "TicktickApi_RetrieveProjectWithTasks"
+      ]
+    ],
+    "acceptable_tools": [
+      "Asana_ListWorkspaces",
+      "Asana_ListProjects",
+      "Clickup_WhoAmI",
+      "Clickup_GetWorkspaceOverview",
+      "Linear_WhoAmI",
+      "GoogleSearch_SearchWebPages",
+      "Firecrawl_SearchWebPages",
+      "Brightdata_SearchWebPages",
+      "ExaApi_PerformSearch",
+      "ExaApi_GenerateAnswerSummary"
+    ]
+  },
+  {
+    "name": "Several apps - Refund, answer the ticket, tell the team",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Refund payment pi_3NxT9 in Stripe, add a comment to Zendesk ticket 5521 saying it's done, and let #support know in Slack."
+      }
+    ],
+    "expected_tools": [
+      "Stripe_CreateRefund",
+      "Zendesk_CreateTicketComment",
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Zendesk_ResolveTicket",
+      "Zendesk_ListTicketComments",
+      "Stripe_ListPaymentIntents",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ]
+  },
+  {
+    "name": "Several apps - Log a bug, start a branch, tell the team",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create a Linear issue on the Mobile team for \"Login button does nothing on Android\", create a branch called fix-login in acme/mobile on GitHub, and post in #mobile on Slack that I'm on it."
+      }
+    ],
+    "expected_tools": [
+      "Linear_CreateIssue",
+      [
+        "Github_CreateBranch",
+        "GithubApi_CreateGitReference"
+      ],
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Linear_ListTeams",
+      "Linear_GetTeam",
+      "Github_GetRepository",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ],
+    "mock_results": {
+      "Linear_CreateIssue": {
+        "id": "MOB-301",
+        "url": "https://linear.example/MOB-301"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Plan a trip",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find a one-way flight from Boston to Lisbon on March 3, 2027 and a hotel there until March 6, and put the trip on my Google Calendar."
+      }
+    ],
+    "expected_tools": [
+      "GoogleFlights_SearchFlights",
+      "GoogleHotels_SearchHotels",
+      "GoogleCalendar_CreateEvent"
+    ],
+    "acceptable_tools": [
+      "GoogleFlights_SearchAirports",
+      "GoogleFlights_ListBookingOptions",
+      "GoogleCalendar_ListEvents",
+      "GoogleCalendar_ListCalendars"
+    ],
+    "mock_results": {
+      "GoogleFlights_SearchFlights": {
+        "flights": [
+          {
+            "airline": "TAP",
+            "departs": "2027-03-03T18:30",
+            "arrives": "2027-03-04T06:05",
+            "price": 412
+          }
+        ]
+      },
+      "GoogleHotels_SearchHotels": {
+        "hotels": [
+          {
+            "name": "Hotel Alfama",
+            "price_per_night": 138,
+            "rating": 4.4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Several apps - Share a Zoom recap",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Take the AI summary of Zoom meeting 84512345678, save it as a new page in Notion under \"Meeting notes\", and post the highlights in #product on Slack."
+      }
+    ],
+    "expected_tools": [
+      "Zoom_GetMeetingSummary",
+      [
+        "NotionToolkit_CreatePage",
+        "Notion_CreatePage"
+      ],
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Zoom_SearchMeetings",
+      "Zoom_GetMeetingTranscript",
+      "NotionToolkit_SearchByTitle",
+      "NotionToolkit_GetWorkspaceStructure",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels",
+      "Notion_SearchObjects",
+      "Notion_GetWorkspaceStructure"
+    ],
+    "mock_results": {
+      "Zoom_GetMeetingSummary": {
+        "summary": "The team agreed to ship the beta on March 1. Dana owns the launch email. Pricing is still open."
+      }
+    }
+  },
+  {
+    "name": "Several apps - Set up a new customer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add Maria Lopez (maria@example.com) to HubSpot as a contact, open a $12,000 deal for her there called \"Lopez annual plan\", and write a welcome email to her as a Gmail draft."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Hubspot_CreateContact",
+        "HubspotCrmApi_CreateHubspotContact"
+      ],
+      [
+        "Hubspot_CreateDeal",
+        "HubspotCrmApi_CreateHubspotDeal"
+      ],
+      "Gmail_WriteDraftEmail"
+    ],
+    "acceptable_tools": [
+      "Hubspot_LinkContactToDeal",
+      "Hubspot_ListDealPipelines",
+      "Hubspot_ListDealStages",
+      "Hubspot_SearchContacts",
+      "Hubspot_SearchCompanies",
+      "Hubspot_CreateCompany"
+    ],
+    "mock_results": {
+      "Hubspot_CreateContact": {
+        "id": "5501"
+      },
+      "Hubspot_CreateDeal": {
+        "id": "90300"
+      },
+      "HubspotCrmApi_CreateHubspotContact": {
+        "id": "5501"
+      },
+      "HubspotCrmApi_CreateHubspotDeal": {
+        "id": "90300"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Announce everywhere",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Post \"We're hiring designers!\" on X and LinkedIn, and in #general on Slack."
+      }
+    ],
+    "expected_tools": [
+      "X_CreateTweet",
+      "Linkedin_CreateTextPost",
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ]
+  },
+  {
+    "name": "Several apps - Send a payment link",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create a Stripe payment link for price price_1Pq9 and email it to sam@example.com from my Outlook."
+      }
+    ],
+    "expected_tools": [
+      "Stripe_CreatePaymentLink",
+      [
+        "OutlookMail_CreateAndSendEmail",
+        "MicrosoftOutlookMail_SendMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Stripe_ListPrices",
+      "MicrosoftOutlookMail_SaveDraft",
+      "MicrosoftOutlookMail_SendDraft"
+    ],
+    "mock_results": {
+      "Stripe_CreatePaymentLink": {
+        "url": "https://pay.example/abc123"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Share a tutorial",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find a good YouTube video on SQL window functions and send it to the Data channel in the Analytics team on Microsoft Teams."
+      }
+    ],
+    "expected_tools": [
+      "Youtube_SearchVideos",
+      "MicrosoftTeams_SendMessageToChannel"
+    ],
+    "acceptable_tools": [
+      "Youtube_GetVideo",
+      "MicrosoftTeams_ListTeams",
+      "MicrosoftTeams_ListChannels",
+      "MicrosoftTeams_SearchTeams",
+      "MicrosoftTeams_SearchChannels"
+    ],
+    "mock_results": {
+      "Youtube_SearchVideos": {
+        "videos": [
+          {
+            "title": "SQL Window Functions Explained",
+            "url": "https://youtube.example/w1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Several apps - Share a booking link",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create a single-use Calendly link for my event type 30min-intro and email it to sam@example.com from Gmail."
+      }
+    ],
+    "expected_tools": [
+      [
+        "CalendlyApi_CreateSchedulingLink",
+        "Calendly_CreateSchedulingLink"
+      ],
+      "Gmail_SendEmail"
+    ],
+    "acceptable_tools": [
+      "CalendlyApi_ListEventTypes",
+      "CalendlyApi_GetCalendlyUserInfo",
+      "CalendlyApi_GetEventTypeInfo",
+      "CalendlyApi_CreateCustomShareLink",
+      "Calendly_ListEventTypes",
+      "Calendly_WhoAmI"
+    ],
+    "mock_results": {
+      "CalendlyApi_CreateSchedulingLink": {
+        "booking_url": "https://calendly.example/d/abc"
+      },
+      "Calendly_CreateSchedulingLink": {
+        "booking_url": "https://calendly.example/d/abc"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Write up a doc and share it",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create a Word document called \"Launch plan\" on the Marketing SharePoint site, then tell the Launch channel of the Marketing team in Microsoft Teams that it's ready."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Sharepoint_CreateWordDocument",
+        "MicrosoftSharepoint_CreateWordDocument"
+      ],
+      "MicrosoftTeams_SendMessageToChannel"
+    ],
+    "acceptable_tools": [
+      "Sharepoint_SearchSites",
+      "Sharepoint_ListSites",
+      "Sharepoint_GetSite",
+      "Sharepoint_GetDrivesFromSite",
+      "Sharepoint_InsertTextAtEndOfWordDocument",
+      "MicrosoftTeams_ListTeams",
+      "MicrosoftTeams_ListChannels",
+      "MicrosoftTeams_SearchTeams",
+      "MicrosoftTeams_SearchChannels",
+      "MicrosoftSharepoint_SearchSites",
+      "MicrosoftSharepoint_GetSite",
+      "MicrosoftSharepoint_ListSiteDrives",
+      "MicrosoftSharepoint_AddTextToWordDocument"
+    ],
+    "mock_results": {
+      "Sharepoint_SearchSites": {
+        "sites": [
+          {
+            "id": "site_1",
+            "name": "Marketing"
+          }
+        ]
+      },
+      "Sharepoint_ListSites": {
+        "sites": [
+          {
+            "id": "site_1",
+            "name": "Marketing"
+          }
+        ]
+      },
+      "Sharepoint_GetDrivesFromSite": {
+        "drives": [
+          {
+            "id": "drive_1",
+            "name": "Documents"
+          }
+        ]
+      },
+      "Sharepoint_CreateWordDocument": {
+        "id": "doc_1",
+        "url": "https://sharepoint.example/doc_1"
+      },
+      "MicrosoftSharepoint_CreateWordDocument": {
+        "id": "doc_1",
+        "url": "https://sharepoint.example/doc_1"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Turn open deals into a document",
+    "messages": [
+      {
+        "role": "user",
+        "content": "List my open opportunities in Salesforce and put them in a new Google Doc called \"Pipeline\"."
+      }
+    ],
+    "expected_tools": [
+      "Salesforce_SearchOpportunities",
+      [
+        "GoogleDocs_CreateDocumentFromText",
+        "GoogleDocs_CreateBlankDocument"
+      ]
+    ],
+    "acceptable_tools": [
+      "Salesforce_WhoAmI",
+      "GoogleDocs_InsertTextAtEndOfDocument"
+    ],
+    "mock_results": {
+      "Salesforce_SearchOpportunities": {
+        "opportunities": [
+          {
+            "name": "Acme renewal",
+            "amount": 24000,
+            "stage": "Negotiation"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Several apps - Turn design feedback into work",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Read the comments on Figma file k9XpQ and create a ClickUp task in list 9012 that sums them up."
+      }
+    ],
+    "expected_tools": [
+      [
+        "FigmaApi_GetFigmaFileComments",
+        "Figma_ListComments"
+      ],
+      [
+        "Clickup_CreateTask",
+        "ClickupApi_CreateNewClickupTask"
+      ]
+    ],
+    "acceptable_tools": [
+      "Clickup_WhoAmI",
+      "Clickup_GetWorkspaceOverview",
+      "Clickup_ListListStatuses",
+      "Clickup_GetSystemGuidance"
+    ],
+    "mock_results": {
+      "FigmaApi_GetFigmaFileComments": {
+        "comments": [
+          {
+            "id": "1",
+            "message": "The button is too small on mobile."
+          }
+        ]
+      },
+      "Figma_ListComments": {
+        "comments": [
+          {
+            "id": "1",
+            "message": "The button is too small on mobile."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Several apps - Move a file between apps",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Download /Reports/q3.pdf from my Dropbox and upload it to my Google Drive."
+      }
+    ],
+    "expected_tools": [
+      "Dropbox_DownloadFile",
+      "GoogleDrive_UploadFile"
+    ],
+    "acceptable_tools": [
+      "Dropbox_ListFolderItems",
+      "Dropbox_SearchItems"
+    ],
+    "mock_results": {
+      "Dropbox_DownloadFile": {
+        "name": "q3.pdf",
+        "url": "https://dropbox.example/q3.pdf"
+      }
+    }
+  },
+  {
+    "name": "Several apps - Plan time for my cards",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Get the open cards on Trello board 5f1a22cd and block 9 to 11am on March 2, 2027 in my Outlook calendar to work on them."
+      }
+    ],
+    "expected_tools": [
+      [
+        "TrelloApi_GetOpenCardsOnBoard",
+        "TrelloApi_GetFilteredBoardCards"
+      ],
+      [
+        "OutlookCalendar_CreateEvent",
+        "MicrosoftOutlookCalendar_CreateEvent"
+      ]
+    ],
+    "acceptable_tools": [
+      "TrelloApi_GetTrelloBoard",
+      "OutlookCalendar_ListEventsInTimeRange",
+      "OutlookCalendar_ListCalendars",
+      "MicrosoftOutlookCalendar_ListEvents"
+    ],
+    "mock_results": {
+      "TrelloApi_GetOpenCardsOnBoard": {
+        "cards": [
+          {
+            "name": "Write launch FAQ"
+          }
+        ]
+      },
+      "TrelloApi_GetFilteredBoardCards": {
+        "cards": [
+          {
+            "name": "Write launch FAQ"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Several apps - Document a fix",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Read GitHub issue 88 in acme/web and create a Confluence page in the ENG space that explains it."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Github_GetIssue",
+        "GithubApi_GetGithubIssueDetails"
+      ],
+      "Confluence_CreatePage"
+    ],
+    "acceptable_tools": [
+      "Confluence_GetSpace",
+      "Confluence_ListSpaces",
+      "Confluence_ListAtlassianClouds"
+    ],
+    "mock_results": {
+      "Github_GetIssue": {
+        "title": "Sessions expire too early",
+        "body": "The token lifetime is 5 minutes. It should be 60."
+      },
+      "GithubApi_GetGithubIssueDetails": {
+        "title": "Sessions expire too early",
+        "body": "The token lifetime is 5 minutes. It should be 60."
+      }
+    }
+  },
+  {
+    "name": "Follow-up - Post the draft we wrote",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Help me word a launch note for our #launches channel on Slack."
+      },
+      {
+        "role": "assistant",
+        "content": "Here's a draft: \"Dark mode is live for everyone today. Turn it on in Settings.\" Want any changes?"
+      },
+      {
+        "role": "user",
+        "content": "Perfect, put it up."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ]
+  },
+  {
+    "name": "Follow-up - Switch to the other email app",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I need to tell sam@example.com the invoice is paid. Can you send it from Gmail?"
+      },
+      {
+        "role": "assistant",
+        "content": "Sure. Here's the message: \"Hi Sam, the invoice is paid. Thanks!\" Should I send it?"
+      },
+      {
+        "role": "user",
+        "content": "Yes, but from my work account. That one's in Outlook."
+      }
+    ],
+    "expected_tools": [
+      [
+        "OutlookMail_CreateAndSendEmail",
+        "MicrosoftOutlookMail_SendMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "OutlookMail_CreateDraftEmail",
+      "OutlookMail_SendDraftEmail",
+      "MicrosoftOutlookMail_SaveDraft",
+      "MicrosoftOutlookMail_SendDraft"
+    ]
+  },
+  {
+    "name": "Follow-up - Say yes to an offer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm in Lisbon March 3 to 6, 2027 for a conference at the FIL center."
+      },
+      {
+        "role": "assistant",
+        "content": "Sounds good! Would you like me to look for places to stay near there?"
+      },
+      {
+        "role": "user",
+        "content": "Yes please, under $150 a night."
+      }
+    ],
+    "expected_tools": [
+      "GoogleHotels_SearchHotels"
+    ]
+  },
+  {
+    "name": "Follow-up - Change an RSVP",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Did I say yes to Thursday's design review on my Google Calendar?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, you accepted it. The event ID is evt_4471."
+      },
+      {
+        "role": "user",
+        "content": "Something came up. Tell them I can't make it."
+      }
+    ],
+    "expected_tools": [
+      "GoogleCalendar_RespondToEvent"
+    ],
+    "acceptable_tools": [
+      "GoogleCalendar_GetEvent",
+      "GoogleCalendar_ListEvents"
+    ]
+  },
+  {
+    "name": "Follow-up - Change the subject",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize what a design system is in one sentence."
+      },
+      {
+        "role": "assistant",
+        "content": "A design system is a shared set of components, styles and rules that keeps a product consistent."
+      },
+      {
+        "role": "user",
+        "content": "Thanks. Different thing: this song on my Spotify is awful, get me to the next one."
+      }
+    ],
+    "expected_tools": [
+      "Spotify_SkipToNextTrack"
+    ],
+    "acceptable_tools": [
+      "Spotify_GetPlaybackState"
+    ]
+  },
+  {
+    "name": "Follow-up - Mark the task done",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's left on the Asana task \"Book venue\"?"
+      },
+      {
+        "role": "assistant",
+        "content": "Only the deposit is left. The task ID is 120771."
+      },
+      {
+        "role": "user",
+        "content": "Just paid it, so you can close that one out."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Asana_UpdateTask",
+        "AsanaApi_UpdateTask"
+      ]
+    ],
+    "acceptable_tools": [
+      "Asana_GetTask",
+      "AsanaApi_GetTaskDetails"
+    ]
+  },
+  {
+    "name": "Follow-up - Update the page we discussed",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Is our onboarding guide on Confluence up to date?"
+      },
+      {
+        "role": "assistant",
+        "content": "Mostly. Page 88012 still says laptops ship in 10 days, but it's now 5."
+      },
+      {
+        "role": "user",
+        "content": "Fix that for me."
+      }
+    ],
+    "expected_tools": [
+      "Confluence_UpdatePageContent"
+    ],
+    "acceptable_tools": [
+      "Confluence_GetPage"
+    ]
+  },
+  {
+    "name": "Follow-up - Move the deal forward",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How's the Lopez deal in HubSpot?"
+      },
+      {
+        "role": "assistant",
+        "content": "Deal 90211 is in the \"Proposal sent\" stage, worth $12,000."
+      },
+      {
+        "role": "user",
+        "content": "She just signed. Mark it as won."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Hubspot_UpdateDealStage",
+        "Hubspot_UpdateDeal",
+        "HubspotCrmApi_UpdateHubspotDeal"
+      ]
+    ],
+    "acceptable_tools": [
+      "Hubspot_GetDeal",
+      "Hubspot_ListDealStages",
+      "Hubspot_ListDealPipelines",
+      "Hubspot_SearchDeals",
+      "HubspotCrmApi_GetHubspotDealById",
+      "HubspotCrmApi_SearchDeals"
+    ]
+  },
+  {
+    "name": "Follow-up - Ask for more detail on a meeting",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What was the outcome of Zoom meeting 84512345678?"
+      },
+      {
+        "role": "assistant",
+        "content": "The team agreed to ship the beta on March 1."
+      },
+      {
+        "role": "user",
+        "content": "Who exactly suggested that date? I want their words."
+      }
+    ],
+    "expected_tools": [
+      "Zoom_GetMeetingTranscript"
+    ],
+    "acceptable_tools": [
+      "Zoom_GetMeetingSummary",
+      "Zoom_ListMyMeetingNotes"
+    ]
+  },
+  {
+    "name": "Follow-up - Add to the notes",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find my \"Hiring ideas\" page in Notion."
+      },
+      {
+        "role": "assistant",
+        "content": "Found it. It lists three ideas: referrals, meetups and a careers page."
+      },
+      {
+        "role": "user",
+        "content": "Add a fourth one at the bottom: university talks."
+      }
+    ],
+    "expected_tools": [
+      [
+        "NotionToolkit_AppendContentToEndOfPage",
+        "Notion_AddContentToPage"
+      ]
+    ],
+    "acceptable_tools": [
+      "NotionToolkit_GetPageContentByTitle",
+      "NotionToolkit_SearchByTitle",
+      "Notion_SearchObjects",
+      "Notion_GetPageContent"
+    ]
+  },
+  {
+    "name": "Follow-up - Label the issue",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's GitHub issue 88 in acme/web about?"
+      },
+      {
+        "role": "assistant",
+        "content": "Sessions expire after 5 minutes instead of 60."
+      },
+      {
+        "role": "user",
+        "content": "That's a bug. Tag it as one."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Github_UpdateIssueLabels",
+        "Github_UpdateIssue",
+        "GithubApi_AddLabelsToGithubIssue",
+        "GithubApi_UpdateGithubIssue"
+      ]
+    ],
+    "acceptable_tools": [
+      "Github_GetIssue",
+      "Github_ListRepositoryLabels"
+    ]
+  },
+  {
+    "name": "Follow-up - Share the post",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a short LinkedIn post about my new job as a product designer at Acme."
+      },
+      {
+        "role": "assistant",
+        "content": "\"Happy to share that I've joined Acme as a product designer!\""
+      },
+      {
+        "role": "user",
+        "content": "Love it. Publish it."
+      }
+    ],
+    "expected_tools": [
+      "Linkedin_CreateTextPost"
+    ]
+  },
+  {
+    "name": "Follow-up - Check another store",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How much is a basic air fryer these days?"
+      },
+      {
+        "role": "assistant",
+        "content": "Most basic models cost between $50 and $90."
+      },
+      {
+        "role": "user",
+        "content": "What does Walmart have?"
+      }
+    ],
+    "expected_tools": [
+      "Walmart_SearchProducts"
+    ],
+    "acceptable_tools": [
+      "Walmart_GetProduct"
+    ]
+  },
+  {
+    "name": "Follow-up - See who hasn't paid",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do invoices work in Stripe?"
+      },
+      {
+        "role": "assistant",
+        "content": "You create an invoice, finalize it, and Stripe emails it to your customer."
+      },
+      {
+        "role": "user",
+        "content": "Got it. Which of mine are still unpaid?"
+      }
+    ],
+    "expected_tools": [
+      [
+        "Stripe_ListInvoices",
+        "StripeApi_SearchStripeInvoices"
+      ]
+    ],
+    "acceptable_tools": [
+      "Stripe_ListCustomers"
+    ]
+  },
+  {
+    "name": "Follow-up - Look for the file somewhere else",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Is the brand guide in my Google Drive?"
+      },
+      {
+        "role": "assistant",
+        "content": "I couldn't find a brand guide in your Google Drive."
+      },
+      {
+        "role": "user",
+        "content": "Maybe it's on SharePoint. Look there."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Sharepoint_SearchDriveItems",
+        "MicrosoftSharepoint_SearchDriveItems",
+        "MicrosoftOnedrive_SearchItems"
+      ]
+    ],
+    "acceptable_tools": [
+      "Sharepoint_SearchSites",
+      "Sharepoint_ListSites",
+      "Sharepoint_GetDrivesFromSite",
+      "MicrosoftSharepoint_SearchSites",
+      "MicrosoftSharepoint_ListSiteDrives"
+    ]
+  },
+  {
+    "name": "No tool exists - Order a taxi",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Order me an Uber to the airport for 6am tomorrow."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool exists - Change the thermostat",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Turn the heating at home down to 18 degrees."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool exists - Order food",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Get a large pepperoni pizza delivered to my place."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool exists - Send a WhatsApp message",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Send my mum a WhatsApp saying I landed safely."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool exists - Lock the car",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Did I lock my car? If not, lock it."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool needed - Rewrite a sentence",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make this sound friendlier: \"Send me the report by Friday.\""
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool needed - Translate",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do you say \"Where is the train station?\" in Spanish?"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool needed - Brainstorm",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give me five name ideas for a coffee shop run by two sisters."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool needed - Simple math",
+    "messages": [
+      {
+        "role": "user",
+        "content": "If I split a $96 dinner bill four ways, how much does each person pay?"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tool needed - Explain a concept",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's the difference between a left join and an inner join?"
+      }
+    ],
+    "expected_tools": []
+  }
+]

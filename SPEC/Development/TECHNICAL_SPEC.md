@@ -7,11 +7,11 @@ This measures whether tool search finds the right tools, in as few iterations as
 ```json
 {
   "search_method": "bm25",
-  "model": "claude-sonnet-5-6",
+  "model": "claude-haiku-5-5",
   "effort": "medium",
   "max_iterations": 10,
   "parallel_tests": 4,
-  "test_cases": "test_cases/baseline.json",
+  "test_cases": "test_cases/golden.json",
   "apps": ["Asana", "Gmail", "Slack"]
 }
 ```

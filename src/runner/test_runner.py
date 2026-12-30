@@ -13,7 +13,6 @@ SEARCH_TOOLS = {
     "regex": {"type": "tool_search_tool_regex_20251119", "name": "tool_search_tool_regex"},
 }
 
-
 @dataclass
 class TestResult:
     name: str
