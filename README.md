@@ -4,11 +4,9 @@ Matthew Wang · [Read the paper (PDF)](Scaling-Agents-and-MCP-to-Thousands-of-To
 
 ## Overview
 
-MCP server and agent developers are limited in how many tools they can give an agent, because every tool definition takes up context. Tool search removes that limit by hiding tools until the agent looks them up, but it only works if the search finds the right ones.
+Today, developers limit how many tools they give an agent, because the keyword search built to find those tools breaks down as they add more. Our research shows that this limit can be lifted by changing how search works. Instead of returning the closest keyword matches, a decision model judges whether each tool actually fits the task. This changes how we think about building agents and MCP servers: the number of tools we can expose to an agent no longer has to be the constraint. Developers can design around what an agent should be able to do, rather than how few tools they can get away with.
 
-We gave an agent up to 7,598 tools and compared five search methods over 2,500 conversations. BM25 + Jev, which filters keyword search results with a decision model by TypeSafe, keeps finding the right tools as the number of tools grows. BM25 + MiniLM, which re-ranks them with a small open model, also holds up. Keyword search and embeddings alone do not. BM25 + Jev also loads a third as many irrelevant tools as the next best method, and a single search call is enough 90% of the time. The tradeoff is the added cost of the decision model, about $0.0005 per task per search.
-
-These early results suggest that BM25 + Jev and BM25 + MiniLM are valid methods for scaling agents to thousands of tools with little loss in search performance. Developers could build MCP servers and agents with fewer limits on how many tools they offer. Exposing fewer irrelevant tools saves context and leaves the agent fewer wrong options, and needing fewer searches lets it start working sooner. MCP gateways, agent SDKs and production agents are natural places to adopt better tool search.
+**Key finding: tool search can scale to thousands of tools with a decision model.** With 7,598 tools, BM25 + Jev found every tool a request needed 94% of the time, compared to 51% for the BM25 keyword search built into the Claude API.
 
 ## What we found
 
