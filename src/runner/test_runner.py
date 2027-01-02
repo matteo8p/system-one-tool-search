@@ -1,6 +1,7 @@
 import json
+import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 
 from anthropic import Anthropic, APIError
 
@@ -13,6 +14,10 @@ ANTHROPIC_SEARCH_TOOLS = {
     "bm25": {"type": "tool_search_tool_bm25_20251119", "name": "tool_search_tool_bm25"},
     "regex": {"type": "tool_search_tool_regex_20251119", "name": "tool_search_tool_regex"},
 }
+
+
+ATTEMPTS = 3  # Only API and search service failures are retried, never misses.
+TYPES = {"string": str, "integer": int, "number": (int, float), "boolean": bool, "array": list, "object": dict}
 
 
 class SearchToolError(Exception):
@@ -40,7 +45,9 @@ class TestRunner:
         self.client = client
         self.config = config
         self.max_iterations = config["max_iterations"]
+        self.max_requests = config["max_requests"]
         self.custom_search = None
+        self.local = threading.local()
 
         method = config["search_method"]
         if method in ANTHROPIC_SEARCH_TOOLS:
@@ -52,6 +59,19 @@ class TestRunner:
             options = ", ".join([*ANTHROPIC_SEARCH_TOOLS, *CUSTOM_SEARCH_TOOLS])
             raise ValueError(f"Unknown search_method {method!r}. Use one of: {options}")
         self.tools = [search_tool, *catalog.deferred()]
+
+    def run_with_retries(self, test: TestCase) -> dict:
+        failures = []
+        for _ in range(ATTEMPTS):
+            self.local.responses = []
+            result = asdict(self.run(test))
+            result["responses"] = self.local.responses
+            result["failed_attempts"] = failures.copy()
+            if not result["error"] or result["error"] in ("refusal", "max_tokens"):
+                break
+            failures.append(result["error"])
+            time.sleep(5)
+        return result
 
     def run(self, test: TestCase) -> TestResult:
         messages, log, error = list(test.messages), SearchLog(), None
@@ -65,7 +85,8 @@ class TestRunner:
         return self._score(test, messages, log, time.time() - started, error)
 
     def _chat(self, test: TestCase, messages: list[dict], log: SearchLog) -> str | None:
-        for _ in range(self.max_iterations):
+        for _ in range(self.max_requests):
+            started = time.time()
             response = self.client.messages.create(
                 model=self.config["model"],
                 max_tokens=16000,
@@ -73,7 +94,17 @@ class TestRunner:
                 tools=self.tools,
                 messages=messages,
             )
-            content = response.to_dict(mode="json")["content"]
+            data = response.to_dict(mode="json")
+            content = data["content"]
+            self.local.responses.append(
+                {
+                    "id": data["id"],
+                    "model": data["model"],
+                    "stop_reason": data["stop_reason"],
+                    "usage": data["usage"],
+                    "seconds": round(time.time() - started, 2),
+                }
+            )
             messages.append({"role": "assistant", "content": content})
             log.add(content)
 
@@ -85,7 +116,7 @@ class TestRunner:
                 return response.stop_reason
             if response.stop_reason not in ("tool_use", "pause_turn"):
                 return None  # Claude finished. A paused turn continues when resent.
-        return None
+        return "request limit"
 
     def _tool_results(self, test: TestCase, content: list[dict], log: SearchLog) -> list[dict]:
         """Run custom searches. Any other tool gets a fake result, because real tools never run."""
@@ -111,6 +142,8 @@ class TestRunner:
 
     def _search(self, params: dict) -> tuple[SearchResult, dict]:
         """Run the custom search tool. Returns what it found and the result for Claude."""
+        if problems := self._problems(params):
+            return SearchResult([]), {"content": " ".join(problems), "is_error": True}
         started = time.perf_counter()
         try:
             search = self.custom_search.search(**params)
@@ -127,6 +160,20 @@ class TestRunner:
         # The API swaps each reference for the full tool definition.
         references = [{"type": "tool_reference", "tool_name": name} for name in search.names]
         return search, {"content": references}
+
+    def _problems(self, params: dict) -> list[str]:
+        """Badly formed parameters. Claude is told about them, so it can try again."""
+        schema = self.custom_search.input_schema
+        problems = [f"{name} is required." for name in schema.get("required", []) if name not in params]
+        for name, value in params.items():
+            expected = schema["properties"].get(name)
+            if not expected:
+                problems.append(f"Unknown parameter: {name}.")
+            elif not isinstance(value, TYPES[expected["type"]]) or (
+                isinstance(value, bool) and expected["type"] != "boolean"
+            ):
+                problems.append(f"{name} must be of type {expected['type']}.")
+        return problems
 
     def _found_at(self, test: TestCase, log: SearchLog) -> int | None:
         if not test.expected_tools:

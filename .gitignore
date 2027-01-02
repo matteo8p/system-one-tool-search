@@ -2,7 +2,14 @@
 __pycache__/
 .env
 .DS_Store
-src/results/
 test.txt
-paper/
+
+# Your own runs
+runs/local/
+
+# Private notes and earlier drafts
 SPEC/
+OTHER_IDEAS.md
+/paper/
+/experiments/
+src/results/

@@ -21,8 +21,11 @@ class TestCase:
     def expected_groups(self) -> list[set[str]]:
         return [{e} if isinstance(e, str) else set(e) for e in self.expected_tools]
 
+    def labeled(self) -> set[str]:
+        return set(self.acceptable_tools).union(*self.expected_groups())
+
     def missing(self, loaded: set[str]) -> list[set[str]]:
         return [group for group in self.expected_groups() if not group & loaded]
 
     def irrelevant(self, loaded: set[str]) -> set[str]:
-        return loaded - set(self.acceptable_tools).union(*self.expected_groups())
+        return loaded - self.labeled()

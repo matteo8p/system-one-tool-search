@@ -1,0 +1,11 @@
+{
+  "search_method": "embedding",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "max_iterations": 10,
+  "max_requests": 40,
+  "parallel_tests": 6,
+  "test_cases": "evals/test_cases.json",
+  "tools": "tools",
+  "catalog_sizes": [500, 1000, 2000, 4000, 7598]
+}
