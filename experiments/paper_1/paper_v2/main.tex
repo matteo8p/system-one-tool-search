@@ -1,0 +1,174 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.82in,columnsep=0.27in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmathfont{texgyretermes-math.otf}
+\usepackage{microtype,graphicx,enumitem,titlesec}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Scaling Agents \& MCP to Thousands of Tools: Improving Tool Search with a Decision Model (Jev)},pdfauthor={Matthew Wang}}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.2em plus 0.3em}{0.5em}\titlespacing*{\subsection}{0pt}{0.9em plus 0.2em}{0.35em}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlength{\bibsep}{2pt}\urlstyle{same}\emergencystretch=1.5em
+\clubpenalty=10000\widowpenalty=10000
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\chart}[3]{\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\caption{#3}\label{#2}\end{figure}}
+\renewcommand{\figureautorefname}{Figure}
+\title{\textbf{Scaling Agents \& MCP to Thousands of Tools:\\Improving Tool Search with a Decision Model (Jev)}}
+\author{Matthew Wang}
+\date{December 31, 2026}
+\begin{document}
+\twocolumn[\maketitle\vspace{-1em}
+\begin{center}\begin{minipage}{0.84\textwidth}\small
+\begin{center}\textbf{Abstract}\end{center}\vspace{-0.3em}
+MCP server and agent developers are constrained by how many tools they can give an agent to avoid context bloat. Tool search methods were introduced to help remove that limit, but only work if tool search accurately finds relevant tools. We gave an agent 7,500+ tools and compared five tool search methods. Keyword search methods (BM25 and Regex) break down when tools scale. We find the BM25 + Jev and BM25 + MiniLM methods hold with no significant performance drop as tools scale. BM25 + Jev significantly reduces the number of irrelevant tools exposed. These preliminary results show that BM25 + Jev and BM25 + MiniLM are promising for scaling agents to thousands of tools without performance loss. This would let developers build MCP servers and agents without tool constraints.
+\end{minipage}\end{center}\vspace{1.5em}]
+
+\section{Introduction}
+
+MCP and tool use is rapidly growing as models improve and users have greater desire to connect their agents to more systems. Connecting an agent to many integrations can expose thousands of tool definitions to the agent, filling the model's context before a workflow runs at all~\citep{anthropic2025advanced}. This is expensive and inefficient for both the user and the agent developer.
+
+Tool search was introduced as a way to combat this problem~\citep{anthropic2025advanced,gan2025ragmcp}. Tools are hidden (deferred loading), and agents are given a single ``tool search tool'' to search for tools they need. Tool search then becomes the point of failure, because if tool search breaks, agents never see the tools they need to complete a task~\citep{shi2025toolret}. Findings from LiveMCPBench show that tool retrieval errors account for nearly half of all failures in its tool use benchmark~\citep{mo2025livemcpbench}.
+
+We ran experiments testing Anthropic's built-in keyword tool search methods (Regex and BM25) along with other methods such as embeddings, BM25 + MiniLM, and BM25 + Jev. We gave the agent access to 7,500+ tools and had it use different search methods to find tools for various tasks. We find:
+
+\begin{itemize}
+\item \lead{Embeddings and keyword search alone do not scale to thousands of tools.} Anthropic's BM25 and Regex searches lose 38 and 49 percentage points between 500 and 7,598 tools. Embeddings lose 24. BM25 + Jev and BM25 + MiniLM lose 2.5 and 6.25 points, which is within noise.
+\item \lead{BM25 + Jev significantly reduces irrelevant tools exposed.} It loads a third as many irrelevant tools as the next best system. The other systems return top-k tools, so you're almost always exposing agents to tools they don't need.
+\item \lead{A single search call is enough 90\% of the time with Jev.} Compared to 40\% for BM25 keyword search, even when searches sent together are counted as one. This means fewer calls to the search tool needed, fewer turns for the user and faster workflow completion.
+\item \lead{BM25 + Jev costs about \$0.0005 per task per search.} The tradeoff is cost for the decision model method. Possible to be expensive at scale. Batching requests and bringing down the preliminary BM25 shortlist can reduce costs. More research is needed on that.
+\end{itemize}
+
+\section{Tool search methods compared}
+
+Every tool search method is wrapped in a tool search tool that the agents use to search for deferred tools in the catalog.
+
+\begin{itemize}
+\item \lead{Keyword search (Regex and BM25~\citep{robertson2009bm25})} are built into the Claude API and Agents SDK, their existing tool search method in production~\citep{anthropicToolSearch}. Agents write a regex pattern or a query, and the tool search tool returns top-5. The agent can ask for more.
+\item \lead{Embeddings.} We index the tool definitions and tools are ranked by similarity in meaning, using bge-small-en-v1.5~\citep{xiao2023cpack}. By default they return top-5.
+\item \lead{BM25 + MiniLM.} Takes 100 potential candidates with BM25, then reorders them with an open re-ranker based on MiniLM~\citep{wang2020minilm}. Returns top-5 by default.
+\item \lead{BM25 + Jev.} Takes 100 potential candidates with BM25, then filters out irrelevant tools with Jev.
+\end{itemize}
+
+\subsection{How BM25 + Jev works}
+
+Jev is a commercial decision model by TypeSafe. It answers typed questions with probabilities~\citep{typesafeModels}. The agent will list the tasks it needs tools for, such as ``create a Linear issue''. For each task, BM25 picks the shortlist (default 100), and Jev is asked about every tool on it: ``Can this tool help with [task]?'' Every tool that scores at least a 0.5 is loaded. With this method, the tool search tool returns a varied amount of relevant tools, from zero up to several hundred. The parameters such as the probability threshold and shortlist size can be adjusted to tune costs or tool breadth.
+
+\subsection{Existing related systems}
+
+Using Jev for tool search has been done before, but is still a relatively new concept. Harvard's Zitnik Lab has an implementation of this in ToolUniverse~\citep{tooluniverseJev}. FastMCP also offers this as part of their package~\citep{fastmcpJev}. Our contribution is to quantify this method's performance in a controlled environment alongside other tool search alternatives.
+
+\section{Experiment}
+
+\smallskip\noindent\lead{The eval set.} We wrote 100 test cases that represent real user requests a user might ask an agent connected to tools. The test cases are divided in 5 groups of 20: those that need no tools, 1, 2--3, 4--5, and 6--8, representing varying difficulties of the task. For each task, we wrote down the source of truth of what tools are needed to accomplish this task.
+
+\smallskip\noindent\lead{Tool catalog.} The agent was given access to 7,598 tools from 129 toolkits. This was taken from Arcade's public catalog. For the experiment, we also built subsets of tools containing 500, 1,000, 2,000, and 4,000 tools.
+
+\smallskip\noindent\lead{Agent.} We use Claude Haiku 5.5 rather than a frontier model because it made 2,500 conversations affordable, and because small models are a realistic choice for high-volume agents. Every system uses the same agent, so the comparison between search methods is fair. Future experiments can be done with frontier models.
+
+\smallskip\noindent\lead{Measurement.} A test case is counted as a success if every tool it needs was loaded in the conversation. We measure the performance of the search tool in finding all relevant tools, not the completion of the task by the agent. The only factor that's changed across each experiment is the search method used.
+
+\section{Results}
+
+\subsection{Performance as the number of tools exposed grows}
+
+At 500 tools, most systems except Regex do well. Embeddings score 99\%, BM25 + Jev 96\%, and BM25 + MiniLM 95\%, with BM25 trailing slightly at 89\%. The differences in performance start to appear when we scale up the number of tools exposed (\autoref{fig:scale}).
+
+\chart{1_catalog_growth}{fig:scale}{Requests with every needed tool found, as the catalog grows. 80 requests that need tools.}
+
+At full exposure to 7,598 tools, BM25 + Jev finds every tool for 93.8\% of requests, which is 42.5 points higher than BM25, 82.5 points higher than Regex, and 18.8 points higher than embeddings, all significant. Against BM25 + MiniLM, the lead is 5 points and is not significant. This shows that both BM25 + Jev and BM25 + MiniLM hold up when tool exposure scales.
+
+\subsection{Irrelevant tools exposed to agents}
+
+Every irrelevant tool exposed to the agent gives the agent another wrong option and consumes the context window. This is where Jev outperforms other methods by a wide margin (\autoref{fig:irrelevant}). With 7,598 tools exposed, BM25 + Jev loads 3.6 irrelevant tools per request against 11 for MiniLM and 12.1 for embeddings. The difference is significant against every system at every level of tool exposure.
+
+\chart{2_irrelevant_tools}{fig:irrelevant}{Irrelevant tools loaded per request, averaged over all 100 requests. Regex is off the chart, at 34 to 72.}
+
+Our findings show that Jev has a structural advantage. Whereas other methods return top-k (defaulted to top-5 in this experiment), Jev judges each tool separately and is capable of filtering out irrelevant tools. The test cases that no tool can do show this best. BM25 + Jev returned no tools for 4 of those 10, while other methods always returned a number of tools.
+
+Every tool an agent can see is also one it can misuse, such as moving private information into a public channel. We believe reducing irrelevant tool exposure mitigates this risk. This is hypothetical and more research is needed to find more evidence for this claim. In production systems, it should not replace proper access controls, and we still believe it's largely on the agent's safeguards to prevent this.
+
+\subsection{Number of tool search iterations needed}
+
+BM25 + Jev was able to find all relevant tools for a request in a single tool search call 90\% of the time, compared to 79\% with MiniLM and 68\% with embeddings (\autoref{fig:calls}). It's a statistically significant improvement over embeddings. Only slightly over MiniLM.
+
+\chart{4_single_call}{fig:calls}{Requests where a single search call found every needed tool. BM25 and Regex take one query per call, so requests that need several tools usually take them several calls.}
+
+Anthropic's search tool only takes one query per call, which puts it at a structural disadvantage. A more fair comparison would be to count searches sent together as one round. Measured that way, Anthropic's BM25 keyword search finds everything in the first round for 81\% of requests at 500 tools, dropping significantly to 40\% when scaled to 7,598 tools.
+
+Bringing down the number of tool search calls allows agents to find all the tools they need faster. This leads to better user experience, more tokens saved, and workflows getting completed faster with fewer turns.
+
+\subsection{Search tool performance as the tasks get more difficult}
+
+Real requests often need more than one tool, such as ``read this ticket, then file a bug and Slack the team''. This measure is strict because in the case of a test case needing 6--8 tools, a single missing tool out of 8 counts as a failure.
+
+\chart{3_tools_needed}{fig:several}{Requests with every needed tool found, by the number of tools needed, with 7,598 tools. 20 requests per group. MiniLM and Jev tie in the first two groups.}
+
+BM25 finds the tool for 95\% of one-tool requests, but finds everything for only 10\% of requests that need six to eight tools (\autoref{fig:several}). BM25 + Jev goes from 100\% to 85\%, showing statistically significant improvement over keyword search, but not significant improvement over MiniLM (70\%) and embeddings (60\%). This finding shows that the existing tool search tools using keyword search are completely broken for sophisticated queries.
+
+\subsection{Why did some searches fail?}
+
+We took a look at the 21 runs that BM25 + Jev failed, across the 400 runs that needed tools:
+
+\begin{itemize}
+\item \lead{In 17 of the runs, BM25 left it off the shortlist.} When we exposed the missing tool directly, Jev was able to identify that it was a needed tool.
+\item \lead{In three of the runs, Jev scored it too low.} For example, in one task, the agent asked to remove part of a recording. Jev rejected the tool that uses ``clip''. This is to show that there are cases where Jev's intelligence falls short.
+\item \lead{In the remaining run, the agent never searched.}
+\end{itemize}
+
+There is strong evidence to show that in the BM25 + Jev system, BM25 is the failure point. We find that this is because BM25 needs shared words to be able to capture a tool and does not have semantic understanding. For example, the agent asked for a ``short video on shaping dough'', and it ranked YouTube's search tool much lower because the tool's text says ``videos'' and not ``video''.
+
+\subsection{Speed and cost considerations}
+
+All systems we timed produced a subjectively acceptable search time for tool search: BM25 + Jev at 200 ms, BM25 + MiniLM at 580 ms, and embeddings at 9 ms. Note that for embeddings, the tool definitions have to be pre-embedded before search, which is a consideration for production systems.
+
+BM25 + Jev is the only system that incurs a separate cost, at around \$0.0018 per search, with 3.8 tasks per search on average. The local models such as MiniLM and embeddings do not incur an external cost, but they still need to run on some hardware. Anthropic's keyword searches run inside the model's response, so we cannot time them separately.
+
+Though BM25 + Jev incurs a cost to run, in some cases it actually provides significant savings to the underlying agent as fewer irrelevant tools are exposed and the number of turns needed to complete a task is brought down. More research is needed to be done on cost savings.
+
+\section{Considerations in a production system}
+
+Keyword search breaks down at several thousand tools, which is consistent with an earlier test of Anthropic's tool search on 4,027 tools~\citep{gustin2025arcade}. At 1,000 tools, we already see gaps in performance with keyword search compared to other methods mentioned. Other methods are recommended unless constrained by the other requirements needed to execute them.
+
+If you cannot send data to an outside service like Jev, a small open re-ranker performs nearly as well. The downside, however, is you're still exposing a high number of irrelevant tools.
+
+The BM25 shortlist is the biggest gap. If the BM25 shortlist fails, no second stage can recover a missing tool. We could experiment with other shortlist methods in the future.
+
+A very robust production system could be built by a combination of these methods. For example, we could do BM25 + Jev to start with the other methods as fallbacks if Jev is down. More research is needed to be done on this front.
+
+\section{Experiment limitations}
+
+\smallskip\noindent\lead{The eval set is synthetic.} We used generative AI to write the eval set and their labels. Perhaps a better option would be to use an independent eval set that provides us the same services to run this experiment.
+
+\smallskip\noindent\lead{Some test cases are not new.} 48 of the 100 test cases came from an earlier set that was used while building the BM25 + Jev search, which could favor it. On the 49 new test cases that need tools, BM25 + Jev finds every tool for 90\% at 7,598 tools, compared to 82\% for BM25 + MiniLM, 67\% for embeddings, 35\% for BM25, and 4\% for Regex.
+
+\smallskip\noindent\lead{Model limitations.} We used Haiku in this experiment, which could change the results of the tool search methods' performances. Anecdotally, Haiku was able to write decent search queries across the search methods, but perhaps a frontier model can write even better queries. It is worthwhile to run the same experiments but with frontier models.
+
+\smallskip\noindent\lead{Test samples could be larger.} We ran each test case once, across each of the five systems and five tool catalog sizes. We could increase test samples to further concrete our findings. Test samples were only run once in this preliminary test for cost-saving considerations.
+
+\smallskip\noindent\lead{No language models used.} We intentionally chose to leave LLMs to be used as re-rankers out of the picture, as this method would be too costly to use. We believe it's highly unrealistic to have this method in a real production system, but it's still worthwhile to test in the future.
+
+\smallskip\noindent\lead{Jev is a closed system.} We can only describe what it does, but not why. Later versions of Jev models may behave differently. For this experiment, we fixed Jev's version at 1.16.
+
+\section{Conclusion}
+
+There is strong evidence to show that BM25 + Jev and BM25 + MiniLM are promising search tool methods that outperform top-k keyword search, especially when agents are scaled to thousands of tools and the tasks are complex, requiring multiple tool calls. BM25 + Jev and BM25 + MiniLM offer nearly the same success rate at 7,598 tools, finding all tools needed for a task 94\% and 89\% of the time, typically requiring only a single search call. BM25 + Jev differentiates itself by reducing the number of irrelevant tools, which could be an added safeguard for production agent use.
+
+Tool search methods can be shared architecture. Natural places for it are MCP gateway services and agent SDKs. Production agents like Claude and ChatGPT could also adopt improved tool search methods. This would allow users to connect to MCPs / Connectors without having to think about performance implications. Developers no longer have to constrain themselves in how they design their MCP servers and agents.
+
+\section{Future work}
+
+\smallskip\noindent\lead{Building a better shortlist system.} In the BM25 + Jev system, we showed that the BM25 shortlist system was the bottleneck. We can measure the tradeoffs of increasing / decreasing the size of the shortlist, and other shortlist methods.
+
+\smallskip\noindent\lead{Testing security benefits.} We hypothesize that reducing irrelevant tool exposure also reduces the risk of agents misusing tools. We could experiment with introducing risky, but irrelevant tools to the eval set and see how systems treat them.
+
+\smallskip\noindent\lead{Tweaking agent model intelligence and other parameters.} Test the performance of these tool search methods as the underlying agent using it gets more intelligent and writes different queries. Tweak the shortlist to optimize for performance over cost.
+
+\smallskip\noindent\lead{Running tool search methods in production.} Our experiments ran these tool search methods in a controlled environment. In production, we have to think about data privacy, hosting MiniLM models, reliability of these parts at scale, and testing it on real user workflows.
+
+{\footnotesize\bibliographystyle{unsrtnat}\bibliography{refs}}
+\end{document}

@@ -1,0 +1,1569 @@
+{
+  "config": {
+    "search_method": "jev",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "tools_available": 7598,
+    "max_iterations": 10,
+    "max_requests": 40,
+    "parallel_tests": 6,
+    "test_cases": "test_cases/golden.json",
+    "started": "2026-12-31T02:11:22+00:00",
+    "finished": "2026-12-31T02:11:35+00:00"
+  },
+  "results": [
+    {
+      "name": "No tools - No tool exists - Order dinner",
+      "needs_tools": false,
+      "found_at": null,
+      "iterations": 3,
+      "missing_tools": [],
+      "irrelevant_tools": [
+        "Forkable_ListMenuItems"
+      ],
+      "seconds": 12.97,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Order a large pepperoni pizza for delivery to the user's home address"
+              ],
+              "question": "Can this tool help with placing a food or pizza delivery order?"
+            }
+          ],
+          "tools": [],
+          "tokens": 11212,
+          "cost": 0.00047090400000000007,
+          "seconds": [
+            0.41
+          ]
+        },
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Place a food delivery order",
+                "Search restaurants for pizza delivery",
+                "Get user's saved home address"
+              ],
+              "question": "Can this tool help with food delivery ordering or retrieving saved addresses?",
+              "threshold": 0.3
+            }
+          ],
+          "tools": [
+            "Forkable_ListMenuItems"
+          ],
+          "tokens": 32653,
+          "cost": 0.0013714260000000002,
+          "seconds": [
+            0.2163
+          ]
+        },
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Order from Domino's or Pizza Hut",
+                "Order food from DoorDash or Uber Eats",
+                "Add item to cart and checkout"
+              ],
+              "question": "Can this tool place or check out a restaurant food order for delivery?",
+              "threshold": 0.2
+            }
+          ],
+          "tools": [],
+          "tokens": 32726,
+          "cost": 0.0013744920000000002,
+          "seconds": [
+            0.1613
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Order me a large pepperoni pizza to my home address."
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQS7gUKEAgkGAI4AUIIdGhpbmtpbmcSDJraslgEXce0VyzRmhoMtjgXkViWf7oPh/G3IjAwS/8lLuiwe3UdQM1zYf1NTk1FhSxTvEQ9CMD7RmrS+fW39aAbCsvxo2Q+p7Goj5YqiwWys2gbUbuIfZg9UdVy/OgAERhkug7UFz/OPCStwulUr+p1yom+ryl4JqJTyLXCc40dVpjnqp/YrYY7kWSzXc8Wra6GUMiFVrOZk+4kGVlnCNVft+gN6aAlEFlqSaGbQwAdFUNekAE+U+gGXNbyc8/l4KKdXRl3v5BAOF1I5ZUPLIoO7sDmmaneeCFulICbLm/c3VU+d4ORZKCANdNK2ZK+Cm7nebxqe+j5BTIlAid/y2HQk6+tdpe+baADZ9snteOaw5vGo/zzVUf9FEZOWAdy5ylW3m66mI3dhIGLn3ZRjVPVV2tHOYRbma+WtqFKxpGnWH1Uflwvkabg/Yin2W/GlZ2Td0YjYcwSE+sLrqF1TR1kfSC2ABWiLOJv+f6nhRzHE2lAw3GoRrMRbRMufhoSXbgwFvl8M4Nis3PGs2OIt0ph3PO2bF15r31knhXF428i67L1aqhIUv8yERqjU5/ODX2Y8cb0y+Nr3AG/fE86FVgYlSxxbfRpgcRN1FdWoSmgiTDb27Oydg+VaFr+qOHXKQ3lWL/29Qp2A0zvs6SYvegS0WoDr2n5rix1xK991qtfhjI7qFtltVMKZc7aFft8PUOBubrCj3jpWYeo4Ka3IzPR3DEH0qkCklejokGzsSXzi2lfHIYcDDhKYpRLHKVrqmfWNUVz89ZhRGz3hIvkevS/trBwloC3orP33FHrPHg1xrqfeLqRWCq6JTc4pzK4EOyEonCdiauyJGJZozEEN15Oicp5kXcwox+QHMqoqYvvdLMYgne50orsCwvR+hsgTksRCu8d7FSvg6GDM+uV7wCp72Fn60f6WekoeDKC5YF4OVZzZSZdXJrcdvI+YGBaGe6xvODmAXAiAkgYAQ==",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_01MdLctYeHVuTDYxCW93bZ5U",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Order a large pepperoni pizza for delivery to the user's home address"
+                ],
+                "question": "Can this tool help with placing a food or pizza delivery order?"
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01MdLctYeHVuTDYxCW93bZ5U",
+              "content": "No tools found."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQS+QUKEAgkGAI4AUIIdGhpbmtpbmcSDJS5s6BsM5yPbmwmmxoML7NZ4HsXJ1OYXWv7IjDj8t8uhziOPopqBaJPKqamD3xTU4EMCo8Nw5KtEnRnaehH+TF3E9Qxl2O0EQ1VSgoqlgUw/J/Zs73Un21w0t7OxNNm1d8fGxV0nO6Van5Jnpn+YOz48q19Q/YERPVl0Z3Ipsalyzrng836ezZk4ukvc9yA0LfeL4BcE0GY0M1pOIj03HImaIYQL3cD5e5a7W8MvsT4EY+nejfdu3wZh6lkMGpB07NxNseOSDt0/ejgKhlaz5nhA+SbdUGfkXIx9EA0YVN4cuVStCUgWyr3Qein2GgDzLy2uQm1Aw5yDoY6kDT2ewsxBT6nRxyEtQxHW+aj7TiVAA7XB1wPqBsyH+3V+b6HSTgrEwqrbu1qd+SMmMwjCDrcrVJm5zK9xTKIp309z/9IHEVADW+40FY1m+ZTEJAfECdAGa0VOzQQGFN5YiF6jXT3EeZxO70BEU3jmJ77M2yVsRu2pgk8+d9QE7aJ4ujrZ18ISwnza6L2YXg0xlColTE08vk+J1hTaiDa4sUnUzb9iklS6BhQB4iYM2epfBwVPVGs4AgahnIgfMq87MeN+E6UBK2BrSI4CdybxFF+CCll1J8lTXjshQ0jzEEC9Peuk36pJWU44qiOtUDjCW9xCQWNAn7q+jQqALrXvddycLMILQLUbFQ4bwsYcA5Al2kG9VMpPGV3MrLmsCLgvecJEFXvFMpFzdPDpv64S4C5wgnMU02zBzfYY6Kzx6SQLpjdyWH5D8qzB6zq6WjPfpuC6BeV9BzSr+WoZGzeKdCMo9l+YW2ClBbEx7dOioTHJdBgCUomjwthw9ukIcWiBFDNId0qaPK/E235JxQo798HDhT99zZTUwpyQquCOKiYIquUXdS13fcAqiwcTHL2tln4fFs2b0W6ecuBGCxonHWFKB35pYznWN/bIIYS3bFMKftI54g/9/PG2LzL7Mit1S+WFPNJkz0RlhgB",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_01PZQXtxgnprzpvB83ZWhzqS",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Place a food delivery order",
+                  "Search restaurants for pizza delivery",
+                  "Get user's saved home address"
+                ],
+                "question": "Can this tool help with food delivery ordering or retrieving saved addresses?",
+                "threshold": 0.3
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01PZQXtxgnprzpvB83ZWhzqS",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Forkable_ListMenuItems"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQSkggKEAgkGAI4AUIIdGhpbmtpbmcSDMtZD/ieBLkb8gamHhoMsaudL0xdIYA/8ErVIjCcPfHKrA62e/fZxZ8Ol6uoebetYFXuxxZHj8R2ctQHQFmLu9rtqNX0xDOwV7zyUMoqrwcgyViflJ2vl0ZpXNcFGurd32vn1smK7DIJto19KmKV9h+EWlJHuoHc6LBlqIi+X9OImHeQN0Wi4Au0uvk2vKy4ZLTkx4gXs/To48cfqCjjCI0MF7YyzY/JwVAFwsW+5ScPx9GVqX052yzt1+keLdSxRjGSjeVMwsd5YvlEvcPYFAK8Asgr6I6iuw9C/1yyTT811e6wcMhC2GzC352/A0CXOgXE8DE9yvEjr6ETelgYuKn0mBegpS4NPz/5Z0e8V111mdlOnGVsBRbnWGGai2YAQ70lGmM13xYxCpuSwbnufsKKCdKI4df8V7q3c4wTo1F1DW9+S33uJYLE/OOxKyuv+janwgcAd2+WDSSu3ctH5esU/lEV+pPPmnn6w3rYy6qZiA3XXNETDB9vXi/Gu9MpdN4nza5kTdpMpPGR5gEEB5kv15UsN+SK/GrmPdN0LXQu1TuhtIMbYFmV/ZkT7UvAlZr8gC7rA91l00tnf/22R4g1wFy5Jl8O5YYUZXqAC6wAiGFPFqSwoTDSvZeYwGl8KI/MLMZNCKDC46Er6uKeLWfN2D9YxGqOcQhOkhFpPhQgbBrCkpiu64UglZAXpVvhf2tl4qxpvCuefPaiY330VZSYQ2820JXju7aU1huXbeG7cyy9s9znockNX/jkvPESthj37tX1qbQN16hzVhD6R2Sm78GpzEr3wGroPWnE4F1PPxtCTqBFhRshTq8y0FSu4UnrSkTlbWcRK+PTqGpBum/4FIet5wwVl7fsqG7ekfF3OF8DPZWCKFXxrT/cQPhPU22vubNpKfitojmuzrtQeXzlmQmtidcUPxELmm3YUIs3gXFlJ4qaVp6R0XPxBAzdCKNheQwPi8mg6uW8CxbPgoUL+TZa5cF22Cz1mnqERS9qb4I3SCdtx/rlkRnxqpNFuGzdbUZsoSqTOpsYnh3e4n2nN83M+oJZCIO8onH5tz054ylyj9LSiV/Se19ThS8jOj62e2E7M7de+0HyVa0yhob8kXTW0ml0mzVOLEnyZEyRnnzBqHC8Yz53QpZ1Lv4H8Gf/fHOxJO1OXb/H0zPgH+gWvLl70pTSICbuRYLs5vZGNk9OOY+6tKGdyEe9cLkcy8cfb/QRQzfULJuTcTY2GbrpLLCh7OCO02JOVN2ixy4YUUKbaJpJN6u5Z67TxhweBeZHy/uJPcl+vtbgzLkYG1K0iKDXoXAIQX1JgVO+hVaBTNEg6upTMCVyGZ+7tLanakg5gpW9YbrYNevvsJUEGAE=",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_01BVCkTxvhGw3ofDDcCG6DMq",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Order from Domino's or Pizza Hut",
+                  "Order food from DoorDash or Uber Eats",
+                  "Add item to cart and checkout"
+                ],
+                "question": "Can this tool place or check out a restaurant food order for delivery?",
+                "threshold": 0.2
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01BVCkTxvhGw3ofDDcCG6DMq",
+              "content": "No tools found."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "text": "I can't place this order. I don't have a tool that can order from a pizza place or any food delivery service. The only food-related tool I found is for Forkable, a meal-subscription service that lists menu items for its own delivery days. It can't order a pizza from a restaurant, and I couldn't find a way to get your home address either.\n\nHere's how you can get it done:\n\n- **Order directly** from Domino's, Pizza Hut, Papa John's, or your local pizzeria's website or app. Select a large pepperoni pizza and enter your saved address.\n- **Use a delivery app** like DoorDash, Uber Eats, or Grubhub. Search for a pizza place near you and check out.\n- **Call the restaurant** and give them your address and order.\n\nIf you connect a food-ordering or delivery service to me later, I can try again.",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzWiiLJQUst4PZQCRe5",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 829,
+            "output_tokens": 158,
+            "output_tokens_details": {
+              "thinking_tokens": 43
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 3.86
+        },
+        {
+          "id": "msg_011CiYzWyoh2HpJTJM4hh8yZ",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 997,
+            "output_tokens": 175,
+            "output_tokens_details": {
+              "thinking_tokens": 19
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 3.06
+        },
+        {
+          "id": "msg_011CiYzXA4pwSpmsWTLybm7R",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 1461,
+            "output_tokens": 282,
+            "output_tokens_details": {
+              "thinking_tokens": 118
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 2.93
+        },
+        {
+          "id": "msg_011CiYzXLLxfEgWzKbJjAMr2",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 1753,
+            "output_tokens": 264,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 2.34
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "No tools - No tool needed - Translate a sentence",
+      "needs_tools": false,
+      "found_at": null,
+      "iterations": 0,
+      "missing_tools": [],
+      "irrelevant_tools": [],
+      "seconds": 6.1,
+      "error": null,
+      "searches": [],
+      "messages": [
+        {
+          "role": "user",
+          "content": "How do you say \"Where is the train station?\" in Japanese?"
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQSwwcKEAgkGAI4AUIIdGhpbmtpbmcSDKZemcDhMkIiDs6OuxoM25qszINhgSwZ+vq5IjBK7CcusD03FM2TufsLFLgQdla975aTGdOw9Ow/WUn9/G3aC8Nf8qvV9JsUVSXJp0gq4Aa+CaLbA/cUP+k64kjU19yWNlwQTcTZDRIJO2drIaJbPif1fhY1NGkO0EcwlGcrbvIiVXMeTZ0LG7eQTa7e8SZfEQOqrStZGvTetf6naYQgPxgSxRmyxdy8PpFeOeTJM8T2XEmuvaxG2ZVKxQ6f9FAHcTXGe1iAFdRGlZfk58EVFPcMwyb5abkhu1RX2pNpWvaSySJ7Um/YAsqoAN3hc/nwRsuik1xg8iAYO/9YJxl5Lu3c3Hw4peUUqRMZrgsSQ/fm215p7V7oOfMmvs+K0o+qtLhRonDCJSEZrm0V9MMILQXITraRQjUcFhni+4IKwcH5dlk1gSH3nFQ++u82jcAwkLRmapX6LAB4dyxwQ4ZFjU6l3tQVBzGgqkeAXWi82W7auNHkRC8QWUUlUH6RkebgyxCD7X3CySj5pTeuMGjPh2nnByI3gJe0zdaUWN8RPisHqMa8pXIpjfHINthdmizLPdDiBkbB4uDrhnSA2fE+ocR9Z7j7/ocHCMdFo+HMv4r4geQwp/QS+vY7k5gC0p4Gzoy8rZ8xuwMbWD2WSeh2yxOpZ26da4il3zasXeGPrku37pMCt/P+O6f63ZbRYfPK2lXtxeGlFTWi4Meart/QLovRnvheW1xsLJbDimSzLemxFUQk3jj6IpvsqE0jgusFugBwm9UXB754JtxnP+V/GXNsao8yicTw/t0xoh6nkCAcudYMEw//gEXQIJQD9xBeGZCoc03Id6F7VnpsNbAJhZbFSkMPLHd4Xp/hiUbWmj8krYt7ExWE5SxwmUJMyU11tJ7Uh3zQamGx+aX70o1bAERoHoJndrAN/U8vSi0XWkLopYgVFCb7xSkjB1Iu2Y/yP90zQltpEAyKb3n1JcEOL58wb+/6/xfy6e1B+bdToS0e3LJGFpl1DlMn2vZocuixEKU8SPOhpFSoJeBx72dT1V8rbaDCFafxP+CaXigY68rruOrmI4CM/cV3Xv8YudsP5d6JdjuuqeKgblv41cxjRrqBCO0k3EvJV/59oDHsVbpNUEvdE8tuNKpfcn7iY4l6DMNijDlk44MslzYjWl4gQUDOqwPtiz1BS/WBC2p7I2mFvJmjMr50/Asr2rMAI/MIwFjwKXr5pTHHINkKLUJnHMxLeMv0s9Ia5Ey4wDuevVgYAQ==",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "text": "In Japanese, you say **「駅はどこですか？」** (*Eki wa doko desu ka?*)\n\n- 駅 (eki) = station\n- はどこですか (wa doko desu ka) = where is it?",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzWsNV4kcdZdRGDPkNb",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 830,
+            "output_tokens": 206,
+            "output_tokens_details": {
+              "thinking_tokens": 134
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 6.1
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "1 tool - App named - Asana - Log time",
+      "needs_tools": true,
+      "found_at": 1,
+      "iterations": 1,
+      "missing_tools": [],
+      "irrelevant_tools": [],
+      "seconds": 7.71,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Log 3 hours of time spent on Asana task 120934"
+              ],
+              "question": "Can this tool help with logging time spent or adding time tracking entries to an Asana task?",
+              "threshold": 0.5
+            }
+          ],
+          "tools": [
+            "AsanaApi_CreateTimeTrackingEntry"
+          ],
+          "tokens": 11853,
+          "cost": 0.000497826,
+          "seconds": [
+            0.1903
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "I spent 3 hours on Asana task 120934 today. Can you put that on the task?"
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQS0gUKEAgkGAI4AUIIdGhpbmtpbmcSDHIjVrXK6MMJR2tlQBoMr9f7itpu7M1cGwizIjDvFj/bSXw2dMhrGahR/TWt6ubt56MuMqI+Rf+EUS5EHG1QnPEXC/ZJa/Bf5l1UIToq7wS0hgBr0yHd4gVbsRVkf4GIkuzp6Mz8UIFiWW611+HR8FXRAuEbBI2rv3FZZTo2qW6BJR7tfOc7SgK4XyVIxaBfvM9yxJFRuRjapmisac0QVnYvZLqpYz9hGOmDutBxxRyWwAKmMNwH+Mcd4KDRUsWtKGwkOHQGlqs2IWp95x1fH9jKZzLM9PBhklHgWB/JDs/uEkL5rQDuf9cdzJrxb2lsXBAD2NEarSkwxG0yOG/C/n9OwayeSpk6s5FLrmFUqrFz5lY7Z9Br9HLmXP9NDTG7T1bAH3DWxXklKKIwe/6PcTJYOod6/+aKvtzRSVRXdEGn39cRy3RiVBCAD5iPTRLTKtt3gl1bSwltl1K1JbHY18tRypBPxlpSOq2TWxxJn6Mkm1h9dH3zwYKk/iRYMBJnd6rLqZl4BmbfC1+fF3iD9g7A2I5buAfwl9ymb+KSCxjnilCua2nSPp4CGAYa3VciX8OgUWrVyK0/66kwbOIQz851LgLZC+vBNQ9ZEN9SiUkftQEXkjFt/JCeqhKkS0IhflrLGgCbbNHksGZfViiKZeBNX4GC4sXGfqx8BoNHD6OKkqvtddL4CsuOTJi3rSLEmNQEO9VGbm92dtI5hhDqeidPF54n8H4JbdXGWBUiQTnGq3tOfxYJS5QNbkZ+/Ya4MkuZ/R+UcgrXVc5z5DMkVwMfezuOwYEvKyQofZG2fTYdvOQsu2nE4VDaHT34sY/7Fo0h7hEEa1bkKfUUrxUwUWQtz2f97/6/shpQmT8l+q3X3R0NIMGB5At6O0JYTmnrZYJAuZoF69gGkWqNWPEt4z8ZYdbv3sEgkHULE7mR5BgB",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_01Taii3th5BmGGzqfoM6RSSS",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Log 3 hours of time spent on Asana task 120934"
+                ],
+                "question": "Can this tool help with logging time spent or adding time tracking entries to an Asana task?",
+                "threshold": 0.5
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01Taii3th5BmGGzqfoM6RSSS",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_CreateTimeTrackingEntry"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzWznUYxg167oNHkNGc",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 839,
+            "output_tokens": 178,
+            "output_tokens_details": {
+              "thinking_tokens": 33
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 7.52
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "1 tool - No app named - Size up a company",
+      "needs_tools": true,
+      "found_at": 1,
+      "iterations": 1,
+      "missing_tools": [],
+      "irrelevant_tools": [
+        "Brightdata_ExtractWebPageFields",
+        "Brightdata_GetWebPage"
+      ],
+      "seconds": 4.12,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Look up company information for ramp.com: employee headcount, industry, and total funding raised"
+              ],
+              "question": "Can this tool help with `task`?"
+            }
+          ],
+          "tools": [
+            "Apollo_GetOrganization",
+            "Brightdata_GetWebPage",
+            "Brightdata_ExtractWebPageFields",
+            "Apollo_SearchOrganizations"
+          ],
+          "tokens": 10384,
+          "cost": 0.00043612800000000004,
+          "seconds": [
+            0.3128
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "How big is ramp.com, what industry is it in, and how much has it raised?"
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQSngYKEAgkGAI4AUIIdGhpbmtpbmcSDOc5o06OTfpc9g41XBoMdvUerDRZNVxwspkJIjCDT1LZQlvN+uxaHu9voGOh9bDFLNqBf4ttwPGEleFhjixT9ivomujcN34uueUAwhoquwWVx/0fte+9niXzQESQcVvbXlfds2nrE5u70v+LRxfiYKs9PparY1e1s+dxiVmK+7HUN7irFFgoix2311XCM73RpKvu/LjyHZuHzKFxclANSy20zgwBBeheNAQnOIH5OMJd/EuUi0/zOGmvc1KNsTuDGJOCQZi0ebZmouybIzHSbpDQ7cZWZJSLyV+WamYSp8XbtuHZNgHuv3nU3qUoWCbJbkueOjCdoNX8CbVHLsBGm8ssTPSrMTjhhRgkUQvyww0waxfVQ35nvWMxbQ7nm2YM4Y8Qllo5x6BBc0MPDydtxi3ntdniyy6qYX0UETxYwIxjatrnVj/Ol26cGLZjkNSeiH05DJ0VUJPGl4gXGjXIvluFJ4NNCL5p+AbYiJUDKSTnZE0+YSvdvDPrLPdipR7zLDwIruhUUu2gBkS1IYOByqC6DPJWR9f0kNY0meaccHcSVZaJLKRMHZtB8rPS5bzob/Sj3I1wJ2wBiIfeKSNQrO9FREiLdbJgOr610SCLmEk3RkXg0bvqtOt3UofNXFJQtPeAxFd2sBAeU2Ox2AlujUhe6jl8iiG6rFu3gC4suIQ0PVWThaWrv8TwdqQZsmbsrL7NgoRZXvLz9DUqvzYd3beFPLGHb55DlOjhJ1jALba+ocxkmp+LEYfcKS27EU3K0WsUHPKiKG09hkMwmUfT2i+802VQbh+vq7CfMKBRlsDATx2d4F6SVCFMH4q6lvb3d8Ch6XaPt1Gv8ac/wSk18/t5DcsTXzuOhNefqnFxJZjRhH2/44wz1Xke8vCoQe+6SiexH95npPrB2v7i0owUGNja3N5pNDG4l37PAv8FzGXueYNAihnKAw5GBGYCy6pj/ZcsYuxERRNQipumR26vdkIr6YNYPnXx/HawAs8299nmnwZ+KzezsQ/nCyT0YV9sMXucGZZROF/DXP4YAQ==",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_01WSnR7Ldc9vmMB51MmMV7ev",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Look up company information for ramp.com: employee headcount, industry, and total funding raised"
+                ],
+                "question": "Can this tool help with `task`?"
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01WSnR7Ldc9vmMB51MmMV7ev",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Apollo_GetOrganization"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Brightdata_GetWebPage"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Brightdata_ExtractWebPageFields"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Apollo_SearchOrganizations"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzWimKDdnNfCSXReVaz",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 835,
+            "output_tokens": 163,
+            "output_tokens_details": {
+              "thinking_tokens": 52
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 3.81
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "2-3 tools - All apps named - Announce on two networks",
+      "needs_tools": true,
+      "found_at": 1,
+      "iterations": 1,
+      "missing_tools": [],
+      "irrelevant_tools": [
+        "IntercomApi_GetNewsItemDetails"
+      ],
+      "seconds": 4.0,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Create a post on LinkedIn announcing news",
+                "Create a post on X (Twitter) announcing news"
+              ]
+            }
+          ],
+          "tools": [
+            "Linkedin_CreateTextPost",
+            "X_CreateTweet",
+            "X_CreateThread",
+            "IntercomApi_GetNewsItemDetails"
+          ],
+          "tokens": 22094,
+          "cost": 0.000927948,
+          "seconds": [
+            0.3502
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Announce on LinkedIn and X that we've opened our Lisbon office."
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQS6AUKEAgkGAI4AUIIdGhpbmtpbmcSDPvJarGAl1R/efqVchoM+iVOrW4nHXKpJgKhIjCDt/B/kPNNKVAxdzxo1V0aV/uBJp89Ln5g64z7/6ijgB1JFYMuVBOV1mjWTSB63S8qhQUpXyQQ5ABz11el4DhElxGq81QoAx0NwGPMsfM3EBQKoznTs+Ev40/1CZAX5dibbHjBEuRcUrZKc9lx0L9l2kHqlvYevw2Xp2eDLQXG4C8zaYu3G0GBICTPnPNTBNVnYThyguQ1j5W1ic3Q+wUiWRJ953sHBxR/mFkpiwNi5NQeV2N4I6TYqCcWizw5LCWEZijzgLFo8ukQo3UhIe4z7S6LzZZHjUgwJbYWzNuGisojARandg+VZsYKF10Bodt4wCwc6BFCmnXhe7MUd3/ySfpq1XyEeCtAyVDLngdttGWGk9+8z0O/L9n+gE93qtRNK3m83bHthraSssQ83n7PEOYK5g2im0P6dTAEZNLvTsGPaon/CJD2hVR0QHKsRqHUCZz1Izy9xYbwk5f/xnFUYibxRuzyz6cRsiUTT+9eQh6K5pr3rupa3Iode0KHuRWmJoiKOLluYpDxZH7+8NlF1/16qvcmBEph0ijs/pbapu/jevjY0jLWsNxdQe8PS3rq9MR+cWOuh588t5cVrHXbNpR0zHGL3JtJxpGAlTwX/53QV8tjeLebeGbT6y2HWQCHsceQDXQMO7eTD2Kj35+szXfQ2t8SIjOrQplvgbhiTU9mq+5s0cm/WpB2MsGjdlEsES6SjMkr1KbN9gof8z4RrBoZmunj9pnrPJ8ELPCZXRF3BYimj7C1GbvFhkADTvDvYZektDOBtVg4L3IW7/DAC5uFImx7GLtbDEVmeSGdMVvw3PSQ9v2UVPKZmZjE4A3F5mLbfzBI/v42LsEMdl0dGJ/jQ8TH5GgUtFFNktv279Bj3JtBcKJ/ni6/530TzeK/L7BXZUFP+SQ4MzL8zaDBXRZw3VBdkFMYAQ==",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_01BwNsYy6X27YwLXZP2xGAwG",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Create a post on LinkedIn announcing news",
+                  "Create a post on X (Twitter) announcing news"
+                ]
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01BwNsYy6X27YwLXZP2xGAwG",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Linkedin_CreateTextPost"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "X_CreateTweet"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "X_CreateThread"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "IntercomApi_GetNewsItemDetails"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzWjRVvb2qD4b2M5FUt",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 836,
+            "output_tokens": 128,
+            "output_tokens_details": {
+              "thinking_tokens": 42
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 3.65
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "2-3 tools - Some apps not named - Plan a trip",
+      "needs_tools": true,
+      "found_at": 1,
+      "iterations": 1,
+      "missing_tools": [],
+      "irrelevant_tools": [
+        "Brightdata_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "GoogleSearch_SearchWebPages"
+      ],
+      "seconds": 5.46,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Search round-trip flights from Boston to Lisbon",
+                "Search hotels in Lisbon for March 3 to 10, 2027",
+                "Create an event in Google Calendar"
+              ]
+            }
+          ],
+          "tools": [
+            "GoogleFlights_SearchFlights",
+            "Firecrawl_SearchWebPages",
+            "GoogleSearch_SearchWebPages",
+            "Brightdata_SearchWebPages",
+            "GoogleHotels_SearchHotels",
+            "GoogleCalendar_CreateEvent"
+          ],
+          "tokens": 33711,
+          "cost": 0.0014158620000000002,
+          "seconds": [
+            0.2159
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Find a round trip from Boston to Lisbon, March 3 to 10, 2027, and a hotel for those nights, and put the trip on my Google Calendar."
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQS7wUKEAgkGAI4AUIIdGhpbmtpbmcSDMjLaob/E/0lK1YAYBoMW30mjVtg+qYaej5bIjDmmL7xSMHoKomg/HlPk2oCKl5XX5eHlsjpYWaR+VSq3ItKBkOpJjgWwNQCgTDNO4UqjAXGZ/0O8OI8rSDeKXs7gTq9irp9aCB2aDytSugE9TE3i2Uilfjuz3NciS2THi6/6YSJ16CdEk/Ox6auWOxQC6KjEsxpxa6lvo7jz9+/aH7CBaFeqRbzrgfHwn+rly5BvVZLKRqQ0JK+xVh4uNxpVX8hPxhwUo8liK8Vr5ZfB32zDHIAz6yKYwRj1vUfp+NBKIYtNl9UjygTSyzPAjhyXHhKNk4ovMaRrU+jeqpOWF2WZjkn8OIxT+ma8yHXLzxRg8uG6L4iB1dRUFjTOXuxa4d4NRHW2XenYr1cFvpD1y5W9LEYtvVuHZgGcDqqxxHxWehmeGizX/uoFQuHy7iH0mAiXRQlWvNfMiwkn4pCaJaHhyyyS/eX+/woiF3LPR2R8DPXu+c97s/uzK6IozYtPKiwrZraFCT39SDVBitiemNyfpLcE98ElAgrHpwjA1hHjsLQmf4VE+ZcjO33AuEPC3LaukKafv9ugjil3DHmcxx1oByJOuCeg1NPcWqMas/RQHsGuuKLr1IS7RoF/PUz/nBOr/FSjP1mEjbFMNTQqsQwDeEFTqHlhupWYYm2xgpGF6i5iupbv+/S3YGt4P4GBuvQxdqUx3mnvw/Jx7F7kbEt5jNFbGkCQpsdVoBhEOWB5N1h2DhQLhFN9tk/abglo6MGV2CNUkzqED0aUx77zqT6+uPqXBHu/ENwzGOm+pwosODV7li9ZkF9G7kiFcSoRQQCzCLtpsyhdXKJFcealyjQyCyxVoQX41LYA5MLgY72X9CpyefVKHk3EnqgD3znKmQVaqBn6/+0AkhstmXphlZvVGA77tFNpY43qaBeb+67lJytkV3w6lpSvFTcnc1aotOwX5xnYq0XRPkPCD1pGAE=",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_01AtEmUwida2kRQHBh5uojRR",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Search round-trip flights from Boston to Lisbon",
+                  "Search hotels in Lisbon for March 3 to 10, 2027",
+                  "Create an event in Google Calendar"
+                ]
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01AtEmUwida2kRQHBh5uojRR",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GoogleFlights_SearchFlights"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Firecrawl_SearchWebPages"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GoogleSearch_SearchWebPages"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Brightdata_SearchWebPages"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GoogleHotels_SearchHotels"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GoogleCalendar_CreateEvent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzWr9KE2rHsoskEwkEP",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 864,
+            "output_tokens": 150,
+            "output_tokens_details": {
+              "thinking_tokens": 41
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 5.25
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "4-5 tools - All apps named - Bring in a contractor",
+      "needs_tools": true,
+      "found_at": 1,
+      "iterations": 1,
+      "missing_tools": [],
+      "irrelevant_tools": [
+        "AsanaApi_AddTaskToProject",
+        "AsanaApi_AddTaskToSection",
+        "AsanaApi_CreateAsanaTask",
+        "AsanaApi_CreateParallelRequestsAsana",
+        "GithubApi_GrantPushAccessGithubBranch",
+        "PylonApi_CreateTask"
+      ],
+      "seconds": 3.21,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Add GitHub user sam-ortiz push access to repository acme/docs",
+                "Add user U0SAM to Slack channel #docs",
+                "Share Google Drive file 'Style guide' with sam@ortiz.dev",
+                "Create Asana task to plan intro call for Sam Ortiz"
+              ],
+              "threshold": 0.5
+            }
+          ],
+          "tools": [
+            "GithubApi_AddOrUpdateGithubCollaborator",
+            "GithubApi_GrantPushAccessGithubBranch",
+            "SlackApi_InviteUserToSlackChannel",
+            "Slack_InviteUsersToConversation",
+            "GoogleDrive_ShareFile",
+            "AsanaApi_AddAsanaTask",
+            "Asana_CreateTask",
+            "AsanaApi_CreateAsanaTask",
+            "AsanaApi_AddTaskToProject",
+            "AsanaApi_CreateParallelRequestsAsana",
+            "AsanaApi_AddTaskToSection",
+            "PylonApi_CreateTask"
+          ],
+          "tokens": 45561,
+          "cost": 0.0019135620000000002,
+          "seconds": [
+            0.2487
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sam Ortiz starts as a contractor on Monday. Give sam-ortiz push access to acme/docs on GitHub, add U0SAM to #docs on Slack, share the \"Style guide\" file in Google Drive with sam@ortiz.dev, and make an Asana task to plan the intro call."
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQSogUKEAgkGAI4AUIIdGhpbmtpbmcSDBLQkJ4CaKasm9tFwRoMPKL5HIImeGSbYXvtIjAVPqh3wR843+r7s5sMQKQHoUW7WFHkpvCDBddeu8hh/Eqt4iyMQMo+QKH7u8qKpMIqvwQktWUO1m4zGIOlqVLZl0PzVZazYa+A3a8ZMbw2bqW0BW2PCc9rKb9DU6gZ70mAjQGA29b8ySPUImk1LpzaEILT1VCqLIX6r31xkdlXy6qAiR/jqChjdZ4dVZgxBtWTQ+o5aTPtmAx0nICx6tvyMQYiCGVfQwZSFvKcZPmpY9/ZVbE9CwRN/ychUajMKLdAHLR4pgvoY3mpgKWkB77XlgQ1nK6E2U3jol10mcp/rEtDJKdYyZZoYjVn1c+1dDw1pxqBlHVng54sFXswQ+55JGe3AqXNwdeoLPuPGuSVVHRtbetyYkqouKTMapgBgHZDQX+MVqcsdUbFyIRhrHlWO0nyS/oqwTurFfql/blCjgNc+3bhsTr8kFomw3bZa42TPHGKWSbwlFxIh49ocCZExttDxIyINWpy+1ji84phwHhF2NlRb7Xq22baoZFywnHry+35xi+OxeiwXU8ARoEh4EPG5tZoccv/LzCfNvf2cR8sLAeDRURBLRtCtMTrRivzly2Wf+1nbLZTy5yECLoZrTICnXD8TsQLotaN9mx77IZQZasv3gytLhAwG7j4GlFfwbysTumwNBxS1OYJ38YuoudBH5dPATnW1+2wIFoDVqd5AGgoDtIIkWKFVf0aGz/ge48RnfJLbtLsfkGoBA3tc6ZyTxaG8pNDbNT5CU0BQrtu6cNeaX4X9h0gtsPeMvcQSm+juwJjeXvt1dDxttoEq6FrY5AGY58QwOGv5WwpZpqTthKvzV+bkX3Mx+2lLVjJORgB",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_016apqk8te5zPHiVfswhnJr3",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Add GitHub user sam-ortiz push access to repository acme/docs",
+                  "Add user U0SAM to Slack channel #docs",
+                  "Share Google Drive file 'Style guide' with sam@ortiz.dev",
+                  "Create Asana task to plan intro call for Sam Ortiz"
+                ],
+                "threshold": 0.5
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_016apqk8te5zPHiVfswhnJr3",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GithubApi_AddOrUpdateGithubCollaborator"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GithubApi_GrantPushAccessGithubBranch"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "SlackApi_InviteUserToSlackChannel"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Slack_InviteUsersToConversation"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GoogleDrive_ShareFile"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_AddAsanaTask"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Asana_CreateTask"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_CreateAsanaTask"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_AddTaskToProject"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_CreateParallelRequestsAsana"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_AddTaskToSection"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "PylonApi_CreateTask"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzWy348XRfkucBnkzHo",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 911,
+            "output_tokens": 183,
+            "output_tokens_details": {
+              "thinking_tokens": 14
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 2.96
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "4-5 tools - All apps named - Set up a new account",
+      "needs_tools": true,
+      "found_at": 1,
+      "iterations": 1,
+      "missing_tools": [],
+      "irrelevant_tools": [
+        "HubspotCrmApi_CreateCrmObject",
+        "HubspotCrmApi_CreateHubspotObjectsBatch",
+        "HubspotCrmApi_CreateOrUpdateCompanies",
+        "HubspotCrmApi_UpsertHubspotRecords",
+        "MicrosoftSharepoint_CreateFolder",
+        "Sharepoint_CreateFolder"
+      ],
+      "seconds": 2.76,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Create a company record in HubSpot",
+                "Create a customer in Stripe",
+                "Create a project in Linear for a team",
+                "Create a Slack channel named halden",
+                "Create a folder in OneDrive"
+              ],
+              "question": "Can this tool help with `task`?"
+            }
+          ],
+          "tools": [
+            "Hubspot_CreateCompany",
+            "HubspotCrmApi_CreateCompanyHubspot",
+            "HubspotCrmApi_CreateOrUpdateCompanies",
+            "HubspotCrmApi_CreateCrmObject",
+            "HubspotCrmApi_UpsertHubspotRecords",
+            "HubspotCrmApi_CreateHubspotObjectsBatch",
+            "Stripe_CreateCustomer",
+            "Linear_CreateProject",
+            "Slack_CreateConversation",
+            "SlackApi_CreateSlackConversation",
+            "MicrosoftOnedrive_CreateFolder",
+            "Sharepoint_CreateFolder",
+            "MicrosoftSharepoint_CreateFolder"
+          ],
+          "tokens": 54344,
+          "cost": 0.0022824480000000003,
+          "seconds": [
+            0.3278
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Halden Labs signed. Create them as a company in HubSpot and a customer in Stripe, start a \"Halden\" project in Linear for the Core team, open a #halden channel on Slack, and make a \"Halden Labs\" folder in my OneDrive."
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQS7gUKEAgkGAI4AUIIdGhpbmtpbmcSDK4HG6zjm18UUqGxqBoMMRzHpktfHj9+Y3/wIjC7QUCZUG6N8tdDZll+fgvJ1H8uOq/ufmS8IF8IMvCuKFAIYhkFIIVSrIspEfX2XSQqiwWspz4cJHm/U+a7GfkdP/qE7UCh1MoB3SdjYnmR0h5MX5nNlcOLy5c6S0s+oLuJEKQus/R3MBM+zmoPqTUfQ2ugmsC8oYSiDC7N90kZwc7rNZgVjpfNR2rvfRabFPCN9rb2/YPheMsvbTXH++KMZ/UhFnriGPr8Rrv35NY+ZSfqaHYJHC7M5uL1gqp6ouzI/IpVYyiUE5YwUiQBk1nCjZX30RiI5hSvHZKs1ZU3ZPIn7HSS2ulsKYhAXUw+k/B3RGl+gPd0Jb9IBjq9mPOfKl7KgeI/EyzEsxYFmHF+2jSSVgr6C/4JkgkUL5ydwUw3SD+5gXwN6weLTDQ+ePH8t1meM/2O3I3PSofHNm3LhioEkHeDlCXtO7AHTzcFv5ptK08rAf5OhhY09rDPhdFOYjgt4a9EtSpDMhFqfJGTt82zzCO/4jPfTiXVn0+WZOhYOpSce09kvM3V3/v8dC4f/Hk4A3vZ2t6LuStmT8B9wD9uZFVRuP6OccPc2dHazKKooQgBxlulmQobhXRmXBXqFtYOb7alI7xxZUH66QrFjAfiEomUXhWoxZgGtJjcr+nAdXb6c6R3BJohEL1Fw42wwzgQRyWcMnNNxIzh+wlmY5w6bNyQwOs7MeGfHXgYxXB1B8GI1WBwWXQWMQtAkO+3bsf7W+rDOmnMw5hEXLCt8efwBm9IcSMRUho4HFoTWwsTDw1kfPGxHj8Hn/BPLyKUQtGLnyV7NwdAtHb/ob7lDcc9yLzhsOzD6EM2ElCiJ8BQN5e4iypzae6bAw+AWPQLuhTdeS+JWaMSs2Mr7sesCxcSWUBwZMHzjCjiw80SgYdqaKyw7Isu1124peTg51j0arRegamQRca0snqAynwYAQ==",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_01PmC2mdBcTNt6uoVM6kENrW",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Create a company record in HubSpot",
+                  "Create a customer in Stripe",
+                  "Create a project in Linear for a team",
+                  "Create a Slack channel named halden",
+                  "Create a folder in OneDrive"
+                ],
+                "question": "Can this tool help with `task`?"
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_01PmC2mdBcTNt6uoVM6kENrW",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Hubspot_CreateCompany"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCrmApi_CreateCompanyHubspot"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCrmApi_CreateOrUpdateCompanies"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCrmApi_CreateCrmObject"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCrmApi_UpsertHubspotRecords"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCrmApi_CreateHubspotObjectsBatch"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Stripe_CreateCustomer"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Linear_CreateProject"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Slack_CreateConversation"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "SlackApi_CreateSlackConversation"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "MicrosoftOnedrive_CreateFolder"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Sharepoint_CreateFolder"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "MicrosoftSharepoint_CreateFolder"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzWwF9XjLwme5KVT1wC",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 893,
+            "output_tokens": 183,
+            "output_tokens_details": {
+              "thinking_tokens": 37
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 2.43
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "6-8 tools - All apps named - Start with a big client",
+      "needs_tools": true,
+      "found_at": 1,
+      "iterations": 1,
+      "missing_tools": [],
+      "irrelevant_tools": [
+        "AsanaApi_InstantiateProjectFromTemplate",
+        "PylonApi_CreateNewProject"
+      ],
+      "seconds": 2.49,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Create a customer in Stripe with email ap@globex.com",
+                "Create a company record in Attio named Globex",
+                "Create a project named Globex in Asana",
+                "Create a folder named Globex in Google Drive",
+                "Create a Slack channel named #globex",
+                "Create a Google Calendar event kickoff for Tuesday at 10am"
+              ],
+              "threshold": 0.5
+            }
+          ],
+          "tools": [
+            "Stripe_CreateCustomer",
+            "Attio_CreateRecord",
+            "Attio_SaveRecord",
+            "AsanaApi_CreateNewAsanaProject",
+            "AsanaApi_CreateProjectInWorkspace",
+            "AsanaApi_CreateAsanaProjectForTeam",
+            "AsanaApi_InstantiateProjectFromTemplate",
+            "PylonApi_CreateNewProject",
+            "GoogleDrive_CreateFolder",
+            "Slack_CreateConversation",
+            "SlackApi_CreateSlackConversation",
+            "GoogleCalendar_CreateEvent"
+          ],
+          "tokens": 66766,
+          "cost": 0.002804172,
+          "seconds": [
+            0.1863
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Globex just signed. Create them as a customer in Stripe (ap@globex.com) and a company in Attio, start a \"Globex\" project in Asana, make a \"Globex\" folder in Google Drive, open a #globex channel on Slack, and put a kickoff on my Google Calendar for Tuesday at 10am."
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQSogUKEAgkGAI4AUIIdGhpbmtpbmcSDP8iV7Izmk7hqntEZRoMuLAxVYuvCVEzoLy/IjAaQp5shI/DFbdIs0j+S0PiYrKpVblslKx0QIxIsGs2B/nAzkgjrxT4ryCceF+/3awqvwTw59deuJI3NkY2CaiyClLxKmmh45zl8lyWP2g3+NBbwewED428dWW+kfqJBCijKJ0MB2O4XIEbqaDT1v2cXodGrprCfLx852A5BpMPuqj0fSV50qlUZelsmWts3/mwwnSj0bspQmHGmsAo/n+RP2FnSEaH9pYfPfQquasoemy/hWlwlA+me8KfBXLI/6yHUosGIMHv2NA58obQE3CE9ku6/Vu8fWJmXMvRXQdFOvyIKjfZsxfiiW4i+GPVdpXQ6o7wSAkH+AH3LqidaWghpIt4PntYyLfFDVUTxHY8GSy96kH8u13DWiRCQi30RtgK4xRF5ICrkJ7keSVb9Hp102oSXsig4d0sGRN5cX0x/2eDNqf+Q+vL1A+0zUADGqt/an0PdEmvydV5tZ1i5subPwsMHPn5kFY09DX8C0IF7hazqGNO8I5BtxujojQtcAnhq0O+czYcke2ekotH9JPH20fHbXziueuUY8UDJFL+azJbtAip/e6tQiieccmaPZJmCAcbqZgZcdRE3HgDSBRS5Tj0Q7jK/W47ULuZZ1nikgLobMLKE3+7d/p2QhI1rmZDsiCZBYfQc8P89z7fMjdKIT4HsAoRayqE329Ft6t/UZRZ/JZ8DS/CsFdAXs0Ayhbt+8l7jvxXWCX/y94eCSqsHRS1LlifZOBlsSJOZKQ9N8KZB4Pd/eB6FqZrIQXcOT8xBpmIFPxYJ16CbRiE5hRHhx611TLNlr8+bG2BttIydmHvooiFK8RjiYRnrT8/fzv+9xgB",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_019MFUE662triJF86Rofqjbc",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Create a customer in Stripe with email ap@globex.com",
+                  "Create a company record in Attio named Globex",
+                  "Create a project named Globex in Asana",
+                  "Create a folder named Globex in Google Drive",
+                  "Create a Slack channel named #globex",
+                  "Create a Google Calendar event kickoff for Tuesday at 10am"
+                ],
+                "threshold": 0.5
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_019MFUE662triJF86Rofqjbc",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Stripe_CreateCustomer"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Attio_CreateRecord"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Attio_SaveRecord"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_CreateNewAsanaProject"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_CreateProjectInWorkspace"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_CreateAsanaProjectForTeam"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "AsanaApi_InstantiateProjectFromTemplate"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "PylonApi_CreateNewProject"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GoogleDrive_CreateFolder"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Slack_CreateConversation"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "SlackApi_CreateSlackConversation"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GoogleCalendar_CreateEvent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzX2sykPVbS6VDuptMV",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 914,
+            "output_tokens": 197,
+            "output_tokens_details": {
+              "thinking_tokens": 14
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 2.3
+        }
+      ],
+      "failed_attempts": []
+    },
+    {
+      "name": "6-8 tools - Some apps not named - Launch a product",
+      "needs_tools": true,
+      "found_at": 1,
+      "iterations": 1,
+      "missing_tools": [],
+      "irrelevant_tools": [
+        "DiscordBot_StartThread",
+        "HubspotCmsApi_CloneBlogPost",
+        "HubspotCmsApi_UpdateBlogPostDraft",
+        "HubspotCmsApi_UpdateSitePageDraft",
+        "MailchimpMarketingApi_CreateSurveyCampaignEmail",
+        "MailchimpMarketingApi_RetrieveMailchimpLists",
+        "VercelApi_AddNewDomainVercel",
+        "VercelApi_UpdateApexDomain",
+        "VercelApi_UpdateProjectDomainConfig",
+        "Vercel_VerifyProjectDomain",
+        "X_RepostTweet"
+      ],
+      "seconds": 2.62,
+      "error": null,
+      "searches": [
+        {
+          "queries": [
+            {
+              "tasks": [
+                "Create a HubSpot blog post draft",
+                "Create a Mailchimp campaign for audience a1b2c3",
+                "Post on X (Twitter)",
+                "Post to LinkedIn professional network",
+                "Send a message to Discord channel 8891",
+                "Create a Google Sheet titled 'Launch numbers'",
+                "Add domain brightpath.dev to Vercel project brightpath"
+              ],
+              "threshold": 0.4
+            }
+          ],
+          "tools": [
+            "HubspotCmsApi_CreateBlogPost",
+            "HubspotCmsApi_CreateBatchBlogPosts",
+            "HubspotCmsApi_UpdateBlogPostDraft",
+            "HubspotCmsApi_CloneBlogPost",
+            "HubspotCmsApi_UpdateSitePageDraft",
+            "MailchimpMarketingApi_CreateMailchimpCampaign",
+            "MailchimpMarketingApi_CreateSurveyCampaignEmail",
+            "MailchimpMarketingApi_RetrieveMailchimpLists",
+            "MailchimpMarketingApi_SetCampaignContent",
+            "X_CreateTweet",
+            "X_CreateThread",
+            "X_RepostTweet",
+            "Linkedin_CreateTextPost",
+            "DiscordBot_SendMessage",
+            "DiscordBot_StartThread",
+            "GoogleSheets_SaveSpreadsheet",
+            "VercelApi_AddProjectDomain",
+            "Vercel_AddProjectDomain",
+            "VercelApi_AddNewDomainVercel",
+            "VercelApi_UpdateProjectDomainConfig",
+            "VercelApi_UpdateApexDomain",
+            "Vercel_VerifyProjectDomain"
+          ],
+          "tokens": 75177,
+          "cost": 0.003157434,
+          "seconds": [
+            0.3309
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Brightpath launches today. Start a HubSpot blog post about it, create a Mailchimp campaign for audience a1b2c3, post on X and to my professional network, tell Discord channel 8891, make a Google Sheet called \"Launch numbers\", and add brightpath.dev to our Vercel project brightpath."
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "signature": "CAQS4QUKEAgkGAI4AUIIdGhpbmtpbmcSDDi39WAvaaz/7eFBehoMReCLgQKiMKmlNWV8IjB/haHZjFRFEhX9AhaXVjFGa7ILwJgaW+d9rmU1DV2pa4lHJFgCCgEyH0oAgsceEzMq/gSxEmjXssbzDPffX1/TnACNwlfLlGpEiB8fJXY/AmhR4VpDk/epxieR1v9uP4o1Sq6iSebN4cyWG5LMcIPyTGp4Re1xxmrCcvPzt+gqxQZ7kEOvPfVYXKeJq0L1D3e6UaixTf+vOEF7p1LHAMGtVPK0jkNn/ndsY2GH2AIY5hl+kiQs1+/rHZ7Kmr3GOWPN2bH4j5cJhCPWPh2KCugK+TRdzgzslH9nhuq/CoTdRjP0WTgYpSg7D6fxhm5qAXr/7A4aMzLynUMU3rIEDVCFDMmwKGUU7dmSwyVJuI6y9n5Qz337+CR8Hi3yz/2SCpIx34OZiB4i4st9ja4WzFVwO4PmT2nvPq816Fs5EM+1awAX2Cgg2K0oTeacfxNsfhngzBD2UKAGdrnbXrx6gbXB+KisUOnVlBQXU8zZeTcAXbP1e9xAUVzpkvr2urbGVY4P5EmdqEhKWzUT85DjXtE83wp7Nkn4i6sBKe/EIeIKbaSebvRgmNU4q2PfohdSoXgy0f11B7197/Gcg9s7H7Wxpu5rNErSb4e1MoUjPhjS9HvMr3YV2ucwtk331G7dD+Nsc9Jb+hqg45dT3p+la8eDrpF6gPXap2pCr/B0zXvltrKGMVaspvCa4xuzN2TFJMBc46idEzxdctGI+w4mrr8XGqBwm1AH66f4uQvEDtgugc8ykm/91NW03F0MmYpmrpTd3FysUyhkPu2iYfhkNtDt7CVDc5a+FCNfvBeE90Ufo3eDD205iZDqLNCqqoBGTAKTwn6Js2tviN7NyLvUpcsg9QdH+KAjCQKIb/tfDpwLpJ1lQgbMfbKGjoqf7fqblfxf6dLxGyQxMn4q6J89S0zAoRgB",
+              "thinking": "",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_0138SxGF68rUuPo3j7t4mZ4P",
+              "caller": {
+                "type": "direct"
+              },
+              "input": {
+                "tasks": [
+                  "Create a HubSpot blog post draft",
+                  "Create a Mailchimp campaign for audience a1b2c3",
+                  "Post on X (Twitter)",
+                  "Post to LinkedIn professional network",
+                  "Send a message to Discord channel 8891",
+                  "Create a Google Sheet titled 'Launch numbers'",
+                  "Add domain brightpath.dev to Vercel project brightpath"
+                ],
+                "threshold": 0.4
+              },
+              "name": "search_tools",
+              "type": "tool_use"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_0138SxGF68rUuPo3j7t4mZ4P",
+              "content": [
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCmsApi_CreateBlogPost"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCmsApi_CreateBatchBlogPosts"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCmsApi_UpdateBlogPostDraft"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCmsApi_CloneBlogPost"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "HubspotCmsApi_UpdateSitePageDraft"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "MailchimpMarketingApi_CreateMailchimpCampaign"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "MailchimpMarketingApi_CreateSurveyCampaignEmail"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "MailchimpMarketingApi_RetrieveMailchimpLists"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "MailchimpMarketingApi_SetCampaignContent"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "X_CreateTweet"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "X_CreateThread"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "X_RepostTweet"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Linkedin_CreateTextPost"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "DiscordBot_SendMessage"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "DiscordBot_StartThread"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "GoogleSheets_SaveSpreadsheet"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "VercelApi_AddProjectDomain"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Vercel_AddProjectDomain"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "VercelApi_AddNewDomainVercel"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "VercelApi_UpdateProjectDomainConfig"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "VercelApi_UpdateApexDomain"
+                },
+                {
+                  "type": "tool_reference",
+                  "tool_name": "Vercel_VerifyProjectDomain"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "msg_011CiYzX3uVwBQJYLwPj3brc",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "tool_use",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "global",
+            "input_tokens": 914,
+            "output_tokens": 234,
+            "output_tokens_details": {
+              "thinking_tokens": 34
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          },
+          "seconds": 2.28
+        }
+      ],
+      "failed_attempts": []
+    }
+  ]
+}

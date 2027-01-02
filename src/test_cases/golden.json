@@ -1,6 +1,206 @@
 [
   {
-    "name": "App named - Asana - Log time",
+    "name": "No tools - No tool exists - Order dinner",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Order me a large pepperoni pizza to my home address."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - Send a WhatsApp",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Send Mum a WhatsApp saying I've landed."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - Lock the car",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Did I lock my car? If not, lock it."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - Print something",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Print two copies of my boarding pass on the printer in the hall."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - Pay a friend",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Send Marco $25 on Venmo for the concert."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - Turn off the lights",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Turn off all the lights downstairs."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - Start the vacuum",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Start the robot vacuum in the living room."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - See the dentist",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Book me a cleaning with my dentist, Dr. Patel, next week."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - Set an alarm",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Set an alarm on my phone for 6:30."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool exists - Buy groceries",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add milk and eggs to my Instacart order and check out."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Translate a sentence",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do you say \"Where is the train station?\" in Japanese?"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Fix some writing",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make this sound friendlier: \"Your request was denied because the form was incomplete.\""
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Explain an idea",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's the difference between a Roth IRA and a traditional one?"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Write a formula",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give me an Excel formula that adds up column B where column A says \"Paid\". I'll paste it in myself."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Sum up some text",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Sum this up in one sentence: \"The committee met on Tuesday. After three hours of debate it voted 5 to 2 to delay the library renovation until spring, citing higher steel prices.\""
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Come up with names",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give me five name ideas for a coffee shop next to a bookstore."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Explain some code",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What does this do? git log --oneline -5"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Name a capital",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's the capital of Australia?"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Write a birthday message",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a two-line birthday message for my sister."
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "No tools - No tool needed - Choose a word",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Is it \"affect\" or \"effect\" in \"The weather will ___ our plans\"?"
+      }
+    ],
+    "expected_tools": []
+  },
+  {
+    "name": "1 tool - App named - Asana - Log time",
     "messages": [
       {
         "role": "user",
@@ -16,90 +216,7 @@
     ]
   },
   {
-    "name": "App named - Ashby - Call off an interview",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Rosa Lind pulled out, so call off her interviews in Ashby. The schedule is int_4481."
-      }
-    ],
-    "expected_tools": [
-      "AshbyApi_CancelInterviewSchedule"
-    ],
-    "acceptable_tools": [
-      "AshbyApi_GetInterviewSchedules"
-    ]
-  },
-  {
-    "name": "App named - Attio - Set a reminder",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Put something in Attio for me to call Brightline on Friday about their renewal."
-      }
-    ],
-    "expected_tools": [
-      "Attio_CreateTask"
-    ],
-    "acceptable_tools": [
-      "Attio_QueryRecords",
-      "Attio_ListWorkspaceMembers"
-    ]
-  },
-  {
-    "name": "App named - Box - See recent activity",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What's been going on in our Box account this week? I want to see who opened or deleted things."
-      }
-    ],
-    "expected_tools": [
-      "BoxApi_GetBoxEvents"
-    ]
-  },
-  {
-    "name": "App named - Calendly - Record a no-show",
-    "messages": [
-      {
-        "role": "user",
-        "content": "The person who booked my 2pm Calendly slot (invitee inv_7731) never turned up. Can you record that?"
-      }
-    ],
-    "expected_tools": [
-      [
-        "Calendly_MarkNoShowInvitee",
-        "CalendlyApi_MarkInviteeNoShow"
-      ]
-    ],
-    "acceptable_tools": [
-      "Calendly_ListEventInvitees",
-      "CalendlyApi_ListEventInvitees",
-      "CalendlyApi_GetEventInviteeInfo",
-      "Calendly_ListScheduledEvents",
-      "CalendlyApi_ListScheduledEvents"
-    ]
-  },
-  {
-    "name": "App named - ClickHouse - Count events",
-    "messages": [
-      {
-        "role": "user",
-        "content": "How many rows landed in the events table in ClickHouse yesterday? The timestamp column is created_at."
-      }
-    ],
-    "expected_tools": [
-      "Clickhouse_QueryRows"
-    ],
-    "acceptable_tools": [
-      "Clickhouse_ListTables",
-      "Clickhouse_ListColumns",
-      "Clickhouse_ListDatabases",
-      "Clickhouse_ListSchemas"
-    ]
-  },
-  {
-    "name": "App named - ClickUp - Stop the clock",
+    "name": "1 tool - App named - ClickUp - Stop the clock",
     "messages": [
       {
         "role": "user",
@@ -115,99 +232,7 @@
     ]
   },
   {
-    "name": "App named - Cursor - Hand off a fix",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Get a Cursor cloud agent to fix the flaky login test in github.com/acme/web."
-      }
-    ],
-    "expected_tools": [
-      "CursorAgents_StartAgent"
-    ],
-    "acceptable_tools": [
-      "CursorAgents_ListRepositories",
-      "CursorAgentsApi_ListGithubRepositories",
-      "CursorAgents_ListModels"
-    ]
-  },
-  {
-    "name": "App named - Customer.io - Let emails through again",
-    "messages": [
-      {
-        "role": "user",
-        "content": "dana@halden.co was suppressed in Customer.io by mistake and isn't getting anything from us. Undo that."
-      }
-    ],
-    "expected_tools": [
-      "CustomerioTrackApi_UnsuppressCustomerProfile"
-    ],
-    "acceptable_tools": [
-      "CustomerioApi_FindSuppressedEmailAddresses",
-      "CustomerioApi_CheckEmailSuppression",
-      "Customerio_GetPerson"
-    ]
-  },
-  {
-    "name": "App named - Datadog - Quiet alerts for maintenance",
-    "messages": [
-      {
-        "role": "user",
-        "content": "We're working on the database tonight from 10 to midnight UTC. Make sure Datadog doesn't alert anyone about service:postgres during that time."
-      }
-    ],
-    "expected_tools": [
-      "DatadogApi_ScheduleDowntime"
-    ],
-    "acceptable_tools": [
-      "DatadogApi_ListScheduledDowntimes"
-    ]
-  },
-  {
-    "name": "App named - Datadog - See planned quiet times",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Is anything muted in Datadog at the moment, or about to be?"
-      }
-    ],
-    "expected_tools": [
-      "DatadogApi_ListScheduledDowntimes"
-    ],
-    "acceptable_tools": [
-      "DatadogApi_ListMonitorDowntimes",
-      "DatadogApi_GetDowntimeDetails"
-    ]
-  },
-  {
-    "name": "App named - Daytona - Get terminal access",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I need to SSH into Daytona sandbox sb-419."
-      }
-    ],
-    "expected_tools": [
-      "Daytona_CreateSshAccess"
-    ]
-  },
-  {
-    "name": "App named - Exa - Find similar sites",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Use Exa to find me sites like https://press.stripe.com."
-      }
-    ],
-    "expected_tools": [
-      "ExaApi_FindSimilarLinks"
-    ],
-    "acceptable_tools": [
-      "ExaApi_PerformSearch"
-    ]
-  },
-  {
-    "name": "App named - Fireflies - Cut a clip",
+    "name": "1 tool - App named - Fireflies - Cut a clip",
     "messages": [
       {
         "role": "user",
@@ -219,67 +244,7 @@
     ]
   },
   {
-    "name": "App named - Fly.io - Add capacity",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Traffic is spiking on our Fly.io app checkout-api. Take it up to 4 machines."
-      }
-    ],
-    "expected_tools": [
-      "Flyio_ScaleMachineCount"
-    ]
-  },
-  {
-    "name": "App named - Forkable - Skip a day",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I'm out of the office Thursday, so no Forkable lunch for me that day."
-      }
-    ],
-    "expected_tools": [
-      "Forkable_SkipMeal"
-    ],
-    "acceptable_tools": [
-      "Forkable_ListMyMeals"
-    ]
-  },
-  {
-    "name": "App named - Freshdesk - Combine duplicates",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Freshdesk tickets 551 and 560 are the same customer with the same problem. Combine them into 551."
-      }
-    ],
-    "expected_tools": [
-      "Freshdesk_MergeTickets"
-    ],
-    "acceptable_tools": [
-      "Freshdesk_GetTicket"
-    ]
-  },
-  {
-    "name": "App named - Freshservice - Look up equipment",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What do we have on record in Freshservice for asset 2093?"
-      }
-    ],
-    "expected_tools": [
-      "FreshserviceApi_RetrieveAssetInformation"
-    ],
-    "acceptable_tools": [
-      "FreshserviceApi_ListAssets",
-      "FreshserviceApi_GetDeviceComponents",
-      "FreshserviceApi_GetAssetContracts",
-      "FreshserviceApi_GetAssetRequests"
-    ]
-  },
-  {
-    "name": "App named - GitHub - Retry failed jobs",
+    "name": "1 tool - App named - GitHub - Retry failed jobs",
     "messages": [
       {
         "role": "user",
@@ -297,19 +262,7 @@
     ]
   },
   {
-    "name": "App named - GitHub - Cut a release",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Tag main as v2.4.0 in acme/api on GitHub and publish it as a release with the notes \"Faster exports\"."
-      }
-    ],
-    "expected_tools": [
-      "GithubApi_CreateGithubRelease"
-    ]
-  },
-  {
-    "name": "App named - GitHub - Give someone access",
+    "name": "1 tool - App named - GitHub - Give someone access",
     "messages": [
       {
         "role": "user",
@@ -325,114 +278,7 @@
     ]
   },
   {
-    "name": "App named - Gmail - Leave a mailing list",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Get me off the Deal Digest mailing list. It's the Gmail message with ID 18f2ab."
-      }
-    ],
-    "expected_tools": [
-      "Gmail_UnsubscribeFromEmail"
-    ],
-    "acceptable_tools": [
-      "Gmail_GetEmail"
-    ]
-  },
-  {
-    "name": "App named - Google Calendar - Find a free slot",
-    "messages": [
-      {
-        "role": "user",
-        "content": "When could mia@northwind.io, jon@northwind.io and I all meet next Tuesday afternoon? We're on Google Calendar."
-      }
-    ],
-    "expected_tools": [
-      "GoogleCalendar_FindTimeSlotsWhenEveryoneIsFree"
-    ],
-    "acceptable_tools": [
-      "GoogleCalendar_ListEvents",
-      "GoogleCalendar_ListCalendars"
-    ]
-  },
-  {
-    "name": "App named - Google Docs - Close a comment",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I've dealt with comment AAAB77 on Google Doc 1aBcDeF. Mark it as done."
-      }
-    ],
-    "expected_tools": [
-      "GoogleDocs_ResolveComment"
-    ],
-    "acceptable_tools": [
-      "GoogleDocs_ListDocumentComments"
-    ]
-  },
-  {
-    "name": "App named - Google Drive - Stop sharing",
-    "messages": [
-      {
-        "role": "user",
-        "content": "tom@oldvendor.com shouldn't be able to see \"Budget 2027\" in Google Drive any more."
-      }
-    ],
-    "expected_tools": [
-      "GoogleDrive_RevokeFileAccess"
-    ],
-    "acceptable_tools": [
-      "GoogleDrive_SearchFiles",
-      "GoogleDrive_ListFilePermissions"
-    ]
-  },
-  {
-    "name": "App named - Google Sheets - See who changed it",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Someone's been changing the Google Sheet 1xYz99. Who, and when?"
-      }
-    ],
-    "expected_tools": [
-      "GoogleSheets_GetSpreadsheetEditHistory"
-    ],
-    "acceptable_tools": [
-      "GoogleSheets_GetSpreadsheet"
-    ]
-  },
-  {
-    "name": "App named - Google Slides - Read feedback",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What feedback have people left on my Google Slides deck 1pQrS?"
-      }
-    ],
-    "expected_tools": [
-      "GoogleSlides_ListPresentationComments"
-    ],
-    "acceptable_tools": [
-      "GoogleSlides_GetPresentation"
-    ]
-  },
-  {
-    "name": "App named - HubSpot - Push a page live",
-    "messages": [
-      {
-        "role": "user",
-        "content": "The edits to our HubSpot landing page 8841 are approved. Put them live."
-      }
-    ],
-    "expected_tools": [
-      "HubspotCmsApi_PublishLandingPageDraft"
-    ],
-    "acceptable_tools": [
-      "HubspotCmsApi_GetLandingPageDraft"
-    ]
-  },
-  {
-    "name": "App named - HubSpot - Find big deals",
+    "name": "1 tool - App named - HubSpot - Find big deals",
     "messages": [
       {
         "role": "user",
@@ -449,37 +295,7 @@
     ]
   },
   {
-    "name": "App named - Insightly - Convert a lead",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Halden Labs signed, so Insightly lead 5521 is a real customer now. Move them over."
-      }
-    ],
-    "expected_tools": [
-      "Insightly_ConvertLead"
-    ],
-    "acceptable_tools": [
-      "Insightly_GetLead"
-    ]
-  },
-  {
-    "name": "App named - Luma - Make a discount code",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Make a code FRIENDS20 that takes 20% off tickets for my Luma event evt-2207."
-      }
-    ],
-    "expected_tools": [
-      [
-        "LumaApi_CreateEventCoupon",
-        "LumaApi_GenerateEventCoupon"
-      ]
-    ]
-  },
-  {
-    "name": "App named - Mailchimp - See campaign results",
+    "name": "1 tool - App named - Mailchimp - See campaign results",
     "messages": [
       {
         "role": "user",
@@ -498,170 +314,7 @@
     ]
   },
   {
-    "name": "App named - OneDrive - Undo an overwrite",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I saved over my OneDrive file 01REPORT by accident. Put version 3.0 back."
-      }
-    ],
-    "expected_tools": [
-      "MicrosoftOnedrive_RestoreFileVersion"
-    ],
-    "acceptable_tools": [
-      "MicrosoftOnedrive_ListFileVersions"
-    ]
-  },
-  {
-    "name": "App named - Power BI - Update the numbers",
-    "messages": [
-      {
-        "role": "user",
-        "content": "The Sales dataset in Power BI (ds-771) is showing last week's numbers. Get it to pull in the latest."
-      }
-    ],
-    "expected_tools": [
-      "MicrosoftPowerbi_StartDatasetRefresh"
-    ],
-    "acceptable_tools": [
-      "MicrosoftPowerbi_ListDatasetRefreshes",
-      "MicrosoftPowerbi_GetDataset"
-    ]
-  },
-  {
-    "name": "App named - PowerPoint - Add talking points",
-    "messages": [
-      {
-        "role": "user",
-        "content": "On slide 3 of my PowerPoint deck 01KICKOFF, add a reminder for me as the presenter: \"Pause for questions\"."
-      }
-    ],
-    "expected_tools": [
-      [
-        "MicrosoftPowerpoint_SetSlideNote",
-        "MicrosoftSharepoint_SetSlideNote",
-        "Sharepoint_SetSlideNotes"
-      ]
-    ],
-    "acceptable_tools": [
-      "MicrosoftPowerpoint_GetSlideNote",
-      "MicrosoftPowerpoint_GetPresentation"
-    ]
-  },
-  {
-    "name": "App named - Teams - Set up a call",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Set up a Microsoft Teams call with ana@northwind.io tomorrow from 10 to 10:30 about the launch."
-      }
-    ],
-    "expected_tools": [
-      "MicrosoftTeams_CreateMeeting"
-    ]
-  },
-  {
-    "name": "App named - Miro - Add a sticky note",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Stick a note that says \"Ship on Friday\" on Miro board uXjV91."
-      }
-    ],
-    "expected_tools": [
-      [
-        "MiroApi_AddStickyNoteToBoard",
-        "MiroApi_AddItemsToMiroBoard"
-      ]
-    ]
-  },
-  {
-    "name": "App named - MongoDB - Count refunds",
-    "messages": [
-      {
-        "role": "user",
-        "content": "How many orders have status \"refunded\" in MongoDB? It's the orders collection in the shop database."
-      }
-    ],
-    "expected_tools": [
-      [
-        "Mongodb_CountDocuments",
-        "Mongodb_AggregateDocuments",
-        "Mongodb_QueryDocuments"
-      ]
-    ],
-    "acceptable_tools": [
-      "Mongodb_ListFields"
-    ]
-  },
-  {
-    "name": "App named - Postman - Turn requests into a spec",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Can I get our Postman collection 12-ab34 as an OpenAPI spec?"
-      }
-    ],
-    "expected_tools": [
-      "Postman_GetCollectionOpenapi"
-    ],
-    "acceptable_tools": [
-      "Postman_GetCollection"
-    ]
-  },
-  {
-    "name": "App named - Pylon - Deal with it later",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Hide Pylon issue 3320 until Monday morning."
-      }
-    ],
-    "expected_tools": [
-      "PylonApi_SnoozeIssue"
-    ]
-  },
-  {
-    "name": "App named - Resend - Stop a scheduled email",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Don't let that scheduled Resend email go out. It's re_991."
-      }
-    ],
-    "expected_tools": [
-      "Resend_CancelEmail"
-    ],
-    "acceptable_tools": [
-      "Resend_GetEmail"
-    ]
-  },
-  {
-    "name": "App named - Salesforce - Record a call",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I just spoke to Dana Reyes (003XX01) about pricing. Get that into Salesforce."
-      }
-    ],
-    "expected_tools": [
-      "Salesforce_LogACall"
-    ]
-  },
-  {
-    "name": "App named - Slack - See who's in a group",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What user groups like @design-team do we have in Slack?"
-      }
-    ],
-    "expected_tools": [
-      "SlackApi_ListSlackUserGroups"
-    ]
-  },
-  {
-    "name": "App named - Snipe-IT - Take a laptop back",
+    "name": "1 tool - App named - Snipe-IT - Take a laptop back",
     "messages": [
       {
         "role": "user",
@@ -677,209 +330,7 @@
     ]
   },
   {
-    "name": "App named - Square - Issue a gift card",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Make a new digital Square gift card for our location L88X."
-      }
-    ],
-    "expected_tools": [
-      "SquareupApi_CreateGiftCard"
-    ]
-  },
-  {
-    "name": "App named - Stripe - Give money back",
-    "messages": [
-      {
-        "role": "user",
-        "content": "We overcharged someone. Give them back $40 of Stripe payment pi_3PqX."
-      }
-    ],
-    "expected_tools": [
-      "Stripe_CreateRefund"
-    ],
-    "acceptable_tools": [
-      "StripeApi_RetrievePaymentIntentDetails"
-    ]
-  },
-  {
-    "name": "App named - TickTick - Tick something off",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I renewed my passport, so tick that off in TickTick. It's task 88 in project 12."
-      }
-    ],
-    "expected_tools": [
-      "TicktickApi_MarkTaskComplete"
-    ]
-  },
-  {
-    "name": "App named - Xero - Get a purchase order",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I need a PDF of purchase order PO-0192 from Xero."
-      }
-    ],
-    "expected_tools": [
-      "XeroApi_GetPurchaseOrderPdf"
-    ],
-    "acceptable_tools": [
-      "XeroApi_RetrievePurchaseOrderByNumber",
-      "XeroApi_RetrievePurchaseOrder",
-      "XeroApi_RetrievePurchaseOrders"
-    ]
-  },
-  {
-    "name": "App named - Zoho Books - Send a receipt",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Send sales receipt 20844 from Zoho Books to the customer at kim@doyle.co."
-      }
-    ],
-    "expected_tools": [
-      "ZohoBooksApi_EmailSalesReceiptToCustomer"
-    ],
-    "acceptable_tools": [
-      "ZohoBooksApi_GetSalesReceiptDetails"
-    ]
-  },
-  {
-    "name": "No app named - Check a stock",
-    "messages": [
-      {
-        "role": "user",
-        "content": "How has Nvidia's stock moved over the past month?"
-      }
-    ],
-    "expected_tools": [
-      "GoogleFinance_GetStockHistory"
-    ],
-    "acceptable_tools": [
-      "GoogleFinance_GetStockSummary"
-    ]
-  },
-  {
-    "name": "No app named - Fly into one city and out of another",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I want to fly from Chicago to Rome on May 3, 2027, then home from Athens on May 17. What are my options?"
-      }
-    ],
-    "expected_tools": [
-      [
-        "GoogleFlights_SearchMultiCityFlights",
-        "GoogleFlights_SearchFlights"
-      ]
-    ],
-    "acceptable_tools": [
-      "GoogleFlights_SearchAirports",
-      "GoogleFlights_ListBookingOptions"
-    ]
-  },
-  {
-    "name": "No app named - Find a place to stay",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Find me somewhere to stay in Kyoto from April 10 to 14, 2027 for two people."
-      }
-    ],
-    "expected_tools": [
-      "GoogleHotels_SearchHotels"
-    ]
-  },
-  {
-    "name": "No app named - Look for work",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Are there any remote product designer openings posted this week?"
-      }
-    ],
-    "expected_tools": [
-      "GoogleJobs_SearchJobs"
-    ]
-  },
-  {
-    "name": "No app named - Stop the music",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Stop the music, I'm getting a call."
-      }
-    ],
-    "expected_tools": [
-      "Spotify_PausePlayback"
-    ],
-    "acceptable_tools": [
-      "Spotify_GetPlaybackState"
-    ]
-  },
-  {
-    "name": "No app named - Play an artist",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Put on some Miles Davis."
-      }
-    ],
-    "expected_tools": [
-      [
-        "Spotify_PlayArtist",
-        "Spotify_PlayTracks",
-        "Spotify_PlayTrack",
-        "Spotify_SearchItems"
-      ]
-    ],
-    "acceptable_tools": [
-      "Spotify_ListDevices"
-    ]
-  },
-  {
-    "name": "No app named - Run some code",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Run this Python for real and show me exactly what it prints: import hashlib; print(hashlib.sha256(b\"northwind\").hexdigest())"
-      }
-    ],
-    "expected_tools": [
-      [
-        "E2b_RunCode",
-        "Daytona_RunCode",
-        "Daytona_RunCommand"
-      ]
-    ],
-    "acceptable_tools": [
-      "Daytona_CreateSandbox"
-    ]
-  },
-  {
-    "name": "No app named - Draw a chart",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Make me an image of a bar chart with January 12, February 19 and March 7."
-      }
-    ],
-    "expected_tools": [
-      [
-        "E2b_CreateStaticMatplotlibChart",
-        "E2b_RunCode",
-        "Daytona_RunCode"
-      ]
-    ],
-    "acceptable_tools": [
-      "Daytona_CreateSandbox"
-    ]
-  },
-  {
-    "name": "No app named - Find a how-to video",
+    "name": "1 tool - No app named - Find a how-to video",
     "messages": [
       {
         "role": "user",
@@ -894,41 +345,7 @@
     ]
   },
   {
-    "name": "No app named - Multiply big numbers",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I need 48,293,118 times 77,120,953 to the last digit. Use a calculator, don't do it in your head."
-      }
-    ],
-    "expected_tools": [
-      [
-        "Math_Multiply",
-        "Math_ShowCalculator",
-        "E2b_RunCode",
-        "Daytona_RunCode"
-      ]
-    ]
-  },
-  {
-    "name": "No app named - Read a web page",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What plans are listed on https://www.northwind.io/pricing?"
-      }
-    ],
-    "expected_tools": [
-      [
-        "Firecrawl_GetWebPage",
-        "Brightdata_GetWebPage",
-        "Brightdata_ExtractWebPageFields",
-        "ExaApi_GetContentDetails"
-      ]
-    ]
-  },
-  {
-    "name": "No app named - List a site's pages",
+    "name": "1 tool - No app named - List a site's pages",
     "messages": [
       {
         "role": "user",
@@ -943,7 +360,7 @@
     ]
   },
   {
-    "name": "No app named - Size up a company",
+    "name": "1 tool - No app named - Size up a company",
     "messages": [
       {
         "role": "user",
@@ -958,56 +375,7 @@
     ]
   },
   {
-    "name": "No app named - Book time off",
-    "messages": [
-      {
-        "role": "user",
-        "content": "I'd like to take March 8 to 12, 2027 as vacation. Put the request in for me."
-      }
-    ],
-    "expected_tools": [
-      "Workday_CreateTimeOffRequest"
-    ],
-    "acceptable_tools": [
-      "Workday_ListEligibleTimeOffTypes",
-      "Workday_ValidateTimeOffDates",
-      "Workday_ListTimeOffBalances"
-    ]
-  },
-  {
-    "name": "No app named - Change lunch",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Swap my office lunch delivery on Wednesday for the salmon bowl. The menu item is 7781 and the delivery is 5520."
-      }
-    ],
-    "expected_tools": [
-      "Forkable_SetMeal"
-    ],
-    "acceptable_tools": [
-      "Forkable_ListMyMeals",
-      "Forkable_ListMenuItems",
-      "Forkable_CheckMealRestrictions"
-    ]
-  },
-  {
-    "name": "No app named - See my equipment",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Which company laptop and other equipment is signed out to me?"
-      }
-    ],
-    "expected_tools": [
-      "Snipeit_ListMyAssets"
-    ],
-    "acceptable_tools": [
-      "Snipeit_ListUserAssets"
-    ]
-  },
-  {
-    "name": "No app named - Find who's on call",
+    "name": "1 tool - No app named - Find who's on call",
     "messages": [
       {
         "role": "user",
@@ -1030,105 +398,7 @@
     ]
   },
   {
-    "name": "No app named - Price a domain",
-    "messages": [
-      {
-        "role": "user",
-        "content": "How much would it cost to register brightpath.dev?"
-      }
-    ],
-    "expected_tools": [
-      [
-        "VercelApi_GetDomainPrice",
-        "VercelApi_FetchDomainPrice"
-      ]
-    ],
-    "acceptable_tools": [
-      "VercelApi_CheckDomainAvailability",
-      "VercelApi_DomainAvailabilityStatus",
-      "VercelApi_GetTldPrice"
-    ]
-  },
-  {
-    "name": "No app named - Add a job applicant",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Add Rosa Lind (rosa@lind.me) as a new candidate in our recruiting system."
-      }
-    ],
-    "expected_tools": [
-      "AshbyApi_CreateCandidate"
-    ],
-    "acceptable_tools": [
-      "AshbyApi_FindCandidates",
-      "Ashby_SearchCandidates"
-    ]
-  },
-  {
-    "name": "No app named - Reward a regular",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Give loyalty account LA-2210 an extra 50 points as an apology."
-      }
-    ],
-    "expected_tools": [
-      "SquareupApi_AdjustLoyaltyPoints"
-    ],
-    "acceptable_tools": [
-      "SquareupApi_RetrieveLoyaltyAccount"
-    ]
-  },
-  {
-    "name": "No app named - Copy a whiteboard",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Make a copy of our retro whiteboard uXjV55 so we can use it again next sprint."
-      }
-    ],
-    "expected_tools": [
-      "MiroApi_CopyMiroBoard"
-    ]
-  },
-  {
-    "name": "No app named - Look up a phone number",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What's Dana Reyes's phone number? She's in my contacts."
-      }
-    ],
-    "expected_tools": [
-      "GoogleContacts_SearchContacts"
-    ],
-    "acceptable_tools": [
-      "GoogleContacts_SearchOtherContacts",
-      "GoogleContacts_SearchDirectoryPeople",
-      "Hubspot_SearchContacts",
-      "HubspotCrmApi_SearchContacts",
-      "Salesforce_SearchContacts",
-      "Insightly_SearchContacts"
-    ]
-  },
-  {
-    "name": "No app named - See which design parts get used",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Which components in our design system library lib_77 do teams use the most?"
-      }
-    ],
-    "expected_tools": [
-      [
-        "Figma_AggregateComponentUsages",
-        "FigmaApi_FetchComponentUsageData"
-      ]
-    ]
-  },
-  {
-    "name": "No app named - Check the vector database",
+    "name": "1 tool - No app named - Check the vector database",
     "messages": [
       {
         "role": "user",
@@ -1148,23 +418,7 @@
     ]
   },
   {
-    "name": "No app named - Write a help article",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Publish a help center article for customers called \"How to reset your password\". Say they should click Forgot password on the login page."
-      }
-    ],
-    "expected_tools": [
-      [
-        "IntercomApi_CreateIntercomArticle",
-        "PylonApi_CreateKnowledgeBaseArticle",
-        "FreshserviceApi_CreateSolutionArticle"
-      ]
-    ]
-  },
-  {
-    "name": "No app named - Look at production errors",
+    "name": "1 tool - No app named - Look at production errors",
     "messages": [
       {
         "role": "user",
@@ -1190,39 +444,7 @@
     ]
   },
   {
-    "name": "No app named - Fake an API",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Our mobile team needs something that returns the example responses from API collection 12-ab34 until the real backend is ready."
-      }
-    ],
-    "expected_tools": [
-      "Postman_CreateMock"
-    ],
-    "acceptable_tools": [
-      "Postman_ListMocks",
-      "Postman_GetCollection"
-    ]
-  },
-  {
-    "name": "No app named - Free up space",
-    "messages": [
-      {
-        "role": "user",
-        "content": "My cloud drive is nearly full. Do I have copies of the same file in there?"
-      }
-    ],
-    "expected_tools": [
-      "MicrosoftOnedrive_ListDuplicateFiles"
-    ],
-    "acceptable_tools": [
-      "MicrosoftOnedrive_ListFolderItems",
-      "MicrosoftOnedrive_GetMyDrive"
-    ]
-  },
-  {
-    "name": "No app named - See who I owe a reply",
+    "name": "1 tool - No app named - See who I owe a reply",
     "messages": [
       {
         "role": "user",
@@ -1234,23 +456,7 @@
     ]
   },
   {
-    "name": "No app named - Hear what people are saying",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What are people posting on social media about the Framework laptop?"
-      }
-    ],
-    "expected_tools": [
-      [
-        "X_SearchTweets",
-        "Reddit_ListPosts",
-        "Reddit_ListSubredditPosts"
-      ]
-    ]
-  },
-  {
-    "name": "No app named - Get meeting to-dos",
+    "name": "1 tool - No app named - Get meeting to-dos",
     "messages": [
       {
         "role": "user",
@@ -1274,7 +480,104 @@
     ]
   },
   {
-    "name": "Several apps - Announce on two networks",
+    "name": "1 tool - Follow-up - Fix a name in a contract",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Read my Word document \"Services agreement\" (01MSA)."
+      },
+      {
+        "role": "assistant",
+        "content": "I've read it. It's a 4-page agreement between Northwind and Acme Ltd."
+      },
+      {
+        "role": "user",
+        "content": "They've changed their name to Acme Inc. Fix it everywhere."
+      }
+    ],
+    "expected_tools": [
+      "MicrosoftWord_UpdateDocument"
+    ],
+    "acceptable_tools": [
+      "MicrosoftWord_GetDocument"
+    ]
+  },
+  {
+    "name": "1 tool - Follow-up - Look somewhere else",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's our policy on travel expenses?"
+      },
+      {
+        "role": "assistant",
+        "content": "I can't answer that from general knowledge, because it depends on your company. Where are your policies kept?"
+      },
+      {
+        "role": "user",
+        "content": "All over the place. Just use Glean."
+      }
+    ],
+    "expected_tools": [
+      "Glean_SearchDocuments"
+    ]
+  },
+  {
+    "name": "1 tool - Follow-up - Move a meeting",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Put lunch with Mia on my Google Calendar for Wednesday at noon."
+      },
+      {
+        "role": "assistant",
+        "content": "Done. \"Lunch with Mia\" is on Wednesday from 12 to 1 (event ev_881)."
+      },
+      {
+        "role": "user",
+        "content": "She can't do Wednesday. Same time Thursday?"
+      }
+    ],
+    "expected_tools": [
+      "GoogleCalendar_UpdateEvent"
+    ],
+    "acceptable_tools": [
+      "GoogleCalendar_GetEvent",
+      "GoogleCalendar_ListEvents"
+    ]
+  },
+  {
+    "name": "1 tool - Follow-up - Correct the app",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find the email about my lease renewal."
+      },
+      {
+        "role": "assistant",
+        "content": "Should I look in Outlook or Gmail?"
+      },
+      {
+        "role": "user",
+        "content": "It came to my Google account."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Gmail_SearchEmailsByQuery",
+        "Gmail_ListEmailsByHeader",
+        "Gmail_SearchThreads"
+      ]
+    ],
+    "acceptable_tools": [
+      "Gmail_ListEmails",
+      "Gmail_GetEmail",
+      "Gmail_ListThreads",
+      "Gmail_GetThread"
+    ]
+  },
+  {
+    "name": "2-3 tools - All apps named - Announce on two networks",
     "messages": [
       {
         "role": "user",
@@ -1290,66 +593,7 @@
     ]
   },
   {
-    "name": "Several apps - Save a recording link",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Get the recording of Zoom meeting 88123391 and put the link on a new Notion page called \"Globex demo\" under \"Sales calls\"."
-      }
-    ],
-    "expected_tools": [
-      "Zoom_GetMeetingRecording",
-      [
-        "NotionToolkit_CreatePage",
-        "Notion_CreatePage"
-      ]
-    ],
-    "acceptable_tools": [
-      "Zoom_SearchMeetings",
-      "Notion_SearchObjects",
-      "NotionToolkit_SearchByTitle"
-    ],
-    "mock_results": {
-      "Zoom_GetMeetingRecording": {
-        "recording_url": "https://zoom.us/rec/share/abc123",
-        "topic": "Globex demo"
-      }
-    }
-  },
-  {
-    "name": "Several apps - Tell two communities",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Tell Telegram chat 5512 and Discord channel 8891 that the server is back up."
-      }
-    ],
-    "expected_tools": [
-      "Telegram_SendMessage",
-      "DiscordBot_SendMessage"
-    ]
-  },
-  {
-    "name": "Several apps - Write up an outage",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Write a page in the Confluence space OPS titled \"Dec 12 outage\" saying a bad config took down checkout, and open a bug in Jira project WEB to add config checks."
-      }
-    ],
-    "expected_tools": [
-      "Confluence_CreatePage",
-      "Jira_CreateIssue"
-    ],
-    "mock_results": {
-      "Confluence_CreatePage": {
-        "id": "8812",
-        "url": "https://northwind.atlassian.net/wiki/8812"
-      }
-    }
-  },
-  {
-    "name": "Several apps - Put query results in a sheet",
+    "name": "2-3 tools - All apps named - Put query results in a sheet",
     "messages": [
       {
         "role": "user",
@@ -1384,7 +628,7 @@
     }
   },
   {
-    "name": "Several apps - Turn a ticket into a bug",
+    "name": "2-3 tools - All apps named - Turn a ticket into a bug",
     "messages": [
       {
         "role": "user",
@@ -1409,72 +653,7 @@
     }
   },
   {
-    "name": "Several apps - Take time off",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Request April 5 to 9, 2027 off as vacation in Workday and block the days on my Google Calendar."
-      }
-    ],
-    "expected_tools": [
-      "Workday_CreateTimeOffRequest",
-      "GoogleCalendar_CreateEvent"
-    ],
-    "acceptable_tools": [
-      "Workday_ListEligibleTimeOffTypes",
-      "Workday_ValidateTimeOffDates",
-      "Workday_ListTimeOffBalances",
-      "GoogleCalendar_ListCalendars",
-      "GoogleCalendar_ListEvents"
-    ]
-  },
-  {
-    "name": "Several apps - Update everyone on an incident",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Add \"Rolled back, monitoring\" to PagerDuty incident Q1ABX9 (I'm jo@northwind.io) and say the same in #incidents on Slack."
-      }
-    ],
-    "expected_tools": [
-      "PagerdutyApi_AddIncidentNote",
-      [
-        "Slack_SendMessage",
-        "SlackApi_SendSlackMessage"
-      ]
-    ],
-    "acceptable_tools": [
-      "PagerdutyApi_GetIncidentDetails",
-      "Pagerduty_GetIncident",
-      "Slack_ListConversations"
-    ]
-  },
-  {
-    "name": "Several apps - Check what shipped",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Show me the open pull requests in acme/web on GitHub and the latest deployments of acme-web on Vercel."
-      }
-    ],
-    "expected_tools": [
-      [
-        "Github_ListPullRequests",
-        "GithubApi_ListPullRequests",
-        "Github_QueryPullRequests"
-      ],
-      [
-        "Vercel_ListDeployments",
-        "VercelApi_ListVercelDeployments"
-      ]
-    ],
-    "acceptable_tools": [
-      "Vercel_ListProjects",
-      "Vercel_GetProject"
-    ]
-  },
-  {
-    "name": "Several apps - Sign someone up twice",
+    "name": "2-3 tools - All apps named - Sign someone up twice",
     "messages": [
       {
         "role": "user",
@@ -1490,7 +669,157 @@
     ]
   },
   {
-    "name": "Several apps - Plan a trip",
+    "name": "2-3 tools - All apps named - Start a new quarter",
+    "messages": [
+      {
+        "role": "user",
+        "content": "New quarter! Add a \"Q1\" list to Trello board 5f2a91 and make a \"Q1\" folder in Google Drive."
+      }
+    ],
+    "expected_tools": [
+      [
+        "TrelloApi_CreateTrelloList",
+        "TrelloApi_CreateTrelloBoardList"
+      ],
+      "GoogleDrive_CreateFolder"
+    ],
+    "acceptable_tools": [
+      "TrelloApi_GetTrelloBoardLists"
+    ]
+  },
+  {
+    "name": "2-3 tools - All apps named - Check two data sources",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Get December's total revenue from SALES.PUBLIC.ORDERS in Snowflake and from the Power BI dataset ds-771, and tell me if they match."
+      }
+    ],
+    "expected_tools": [
+      "Snowflake_QueryRows",
+      "MicrosoftPowerbi_QueryRows"
+    ],
+    "acceptable_tools": [
+      "Snowflake_ListColumns",
+      "Snowflake_ListTables",
+      "MicrosoftPowerbi_GetSchema",
+      "MicrosoftPowerbi_ValidateDax"
+    ],
+    "mock_results": {
+      "Snowflake_QueryRows": {
+        "rows": [
+          [
+            482150.25
+          ]
+        ]
+      },
+      "MicrosoftPowerbi_QueryRows": {
+        "rows": [
+          [
+            482150.25
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "2-3 tools - All apps named - Prepare for a client",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Get what we know about organization 3301 from Insightly and start a Word document called \"Client brief\" with it."
+      }
+    ],
+    "expected_tools": [
+      "Insightly_GetOrganization",
+      [
+        "MicrosoftWord_CreateDocument",
+        "MicrosoftSharepoint_CreateWordDocument",
+        "Sharepoint_CreateWordDocument"
+      ]
+    ],
+    "mock_results": {
+      "Insightly_GetOrganization": {
+        "id": 3301,
+        "name": "Doyle & Co",
+        "industry": "Architecture",
+        "city": "Boston"
+      }
+    }
+  },
+  {
+    "name": "2-3 tools - All apps named - Plan a workshop",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add \"Prepare workshop\" to ClickUp list 90110 and start a new Miro board called \"Workshop\"."
+      }
+    ],
+    "expected_tools": [
+      [
+        "ClickupApi_CreateNewClickupTask",
+        "Clickup_CreateTask"
+      ],
+      "MiroApi_CreateMiroBoard"
+    ]
+  },
+  {
+    "name": "2-3 tools - All apps named - Offer a meeting",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make a one-time Calendly link for my \"Intro call\" event type and email it to lee@ferris.co from Gmail."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Calendly_CreateSchedulingLink",
+        "CalendlyApi_CreateSchedulingLink",
+        "CalendlyApi_CreateCustomShareLink"
+      ],
+      "Gmail_SendEmail"
+    ],
+    "acceptable_tools": [
+      "Calendly_ListEventTypes",
+      "CalendlyApi_ListEventTypes",
+      "Gmail_WriteDraftEmail"
+    ],
+    "mock_results": {
+      "Calendly_CreateSchedulingLink": {
+        "booking_url": "https://calendly.com/d/abc-123/intro-call"
+      },
+      "CalendlyApi_CreateSchedulingLink": {
+        "booking_url": "https://calendly.com/d/abc-123/intro-call"
+      },
+      "CalendlyApi_CreateCustomShareLink": {
+        "booking_url": "https://calendly.com/d/abc-123/intro-call"
+      }
+    }
+  },
+  {
+    "name": "2-3 tools - All apps named - Share a meeting recap",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Send a recap of Fireflies meeting 8821 to Teams chat 19:ab77."
+      }
+    ],
+    "expected_tools": [
+      "Fireflies_GetMeetingSummary",
+      "MicrosoftTeams_SendMessageToChat"
+    ],
+    "acceptable_tools": [
+      "Fireflies_GetMeetingTranscript"
+    ],
+    "mock_results": {
+      "Fireflies_GetMeetingSummary": {
+        "title": "Weekly sync",
+        "overview": "The beta moves to January 12. Ana owns the release notes."
+      }
+    }
+  },
+  {
+    "name": "2-3 tools - Some apps not named - Plan a trip",
     "messages": [
       {
         "role": "user",
@@ -1532,175 +861,163 @@
     }
   },
   {
-    "name": "Several apps - Run a poll",
+    "name": "2-3 tools - All apps named - Start work with a client",
     "messages": [
       {
         "role": "user",
-        "content": "Make a Google Form called \"Team lunch poll\" and email the link to team@northwind.io from my Gmail."
+        "content": "Halden Labs signed today. Add them to Stripe as a customer (billing@halden.co), make a \"Halden Labs\" folder in Google Drive, and tell #sales on Slack."
       }
     ],
     "expected_tools": [
-      "GoogleForms_CreateForm",
-      "Gmail_SendEmail"
-    ],
-    "acceptable_tools": [
-      "GoogleForms_UpdateForm",
-      "GoogleForms_SetPublishSettings",
-      "Gmail_WriteDraftEmail"
-    ],
-    "mock_results": {
-      "GoogleForms_CreateForm": {
-        "form_id": "1FaIpQ9",
-        "responder_url": "https://docs.google.com/forms/d/e/1FaIpQ9/viewform"
-      }
-    }
-  },
-  {
-    "name": "Several apps - Start a new quarter",
-    "messages": [
-      {
-        "role": "user",
-        "content": "New quarter! Add a \"Q1\" list to Trello board 5f2a91 and make a \"Q1\" folder in Google Drive."
-      }
-    ],
-    "expected_tools": [
+      "Stripe_CreateCustomer",
+      "GoogleDrive_CreateFolder",
       [
-        "TrelloApi_CreateTrelloList",
-        "TrelloApi_CreateTrelloBoardList"
-      ],
-      "GoogleDrive_CreateFolder"
-    ],
-    "acceptable_tools": [
-      "TrelloApi_GetTrelloBoardLists"
-    ]
-  },
-  {
-    "name": "Several apps - Sign up a volunteer",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Add Kim Doyle to the Volunteers table in Airtable base appVol22, then text her on +1 415 555 0199 to say she's in."
-      }
-    ],
-    "expected_tools": [
-      [
-        "AirtableApi_CreateAirtableRecords",
-        "Airtable_CreateRecords",
-        "AirtableApi_UpsertAirtableRecords"
-      ],
-      "Twilio_SendSms"
-    ],
-    "acceptable_tools": [
-      "Airtable_GetBaseSchema",
-      "AirtableApi_GetAirtableBaseSchema",
-      "Twilio_ListPhoneNumbers"
-    ]
-  },
-  {
-    "name": "Several apps - Share the roadmap",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Give dev@northwind.io view access to Roadmap.pptx in my OneDrive (item 01ROAD) and let the Platform team's General channel in Teams know it's ready."
-      }
-    ],
-    "expected_tools": [
-      "MicrosoftOnedrive_ShareItemAccess",
-      "MicrosoftTeams_SendMessageToChannel"
-    ],
-    "acceptable_tools": [
-      "MicrosoftOnedrive_GetItem",
-      "MicrosoftTeams_ListChannels",
-      "MicrosoftTeams_SearchTeams",
-      "MicrosoftTeams_SearchChannels",
-      "MicrosoftTeams_ListTeams"
-    ]
-  },
-  {
-    "name": "Several apps - Check two data sources",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Get December's total revenue from SALES.PUBLIC.ORDERS in Snowflake and from the Power BI dataset ds-771, and tell me if they match."
-      }
-    ],
-    "expected_tools": [
-      "Snowflake_QueryRows",
-      "MicrosoftPowerbi_QueryRows"
-    ],
-    "acceptable_tools": [
-      "Snowflake_ListColumns",
-      "Snowflake_ListTables",
-      "MicrosoftPowerbi_GetSchema",
-      "MicrosoftPowerbi_ValidateDax"
-    ],
-    "mock_results": {
-      "Snowflake_QueryRows": {
-        "rows": [
-          [
-            482150.25
-          ]
-        ]
-      },
-      "MicrosoftPowerbi_QueryRows": {
-        "rows": [
-          [
-            482150.25
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "name": "Several apps - Save a prospect",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Look up ramp.com in Apollo and save it as a company in Attio."
-      }
-    ],
-    "expected_tools": [
-      [
-        "Apollo_GetOrganization",
-        "Apollo_SearchOrganizations"
-      ],
-      [
-        "Attio_SaveRecord",
-        "Attio_CreateRecord"
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
       ]
     ],
     "acceptable_tools": [
-      "Attio_GetObjectSchema",
-      "Attio_QueryRecords"
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ]
+  },
+  {
+    "name": "2-3 tools - Some apps not named - Get ready for a day off",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm taking Friday, March 12, 2027 off. Put the vacation request in, skip my office lunch that day, and turn on an automatic reply in Outlook saying I'm back Monday."
+      }
+    ],
+    "expected_tools": [
+      "Workday_CreateTimeOffRequest",
+      "Forkable_SkipMeal",
+      "MicrosoftOutlookMail_SetAutomaticReplySettings"
+    ],
+    "acceptable_tools": [
+      "Workday_ListEligibleTimeOffTypes",
+      "Workday_ValidateTimeOffDates",
+      "Workday_ListTimeOffBalances",
+      "Forkable_ListMyMeals",
+      "MicrosoftOutlookMail_GetAutomaticReplySettings"
+    ]
+  },
+  {
+    "name": "2-3 tools - All apps named - Ship a fix",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Merge pull request 412 in acme/web on GitHub, move Linear issue WEB-88 to Done, and tell Discord channel 8891 that the fix is live."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GithubApi_MergeGithubPullRequest",
+        "Github_MergePullRequest"
+      ],
+      [
+        "Linear_TransitionIssueState",
+        "Linear_UpdateIssue"
+      ],
+      "DiscordBot_SendMessage"
+    ],
+    "acceptable_tools": [
+      "Github_CheckMergeStatus",
+      "Github_GetPullRequest",
+      "Linear_GetIssue",
+      "Linear_ListWorkflowStates"
+    ]
+  },
+  {
+    "name": "2-3 tools - Some apps not named - Read up on a topic",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find some recent papers on sleep and memory and a good video that explains the basics, then list them in a new Google Doc called \"Sleep reading\"."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Firecrawl_SearchResearchPapers",
+        "GoogleSearch_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "Brightdata_SearchWebPages",
+        "ExaApi_PerformSearch"
+      ],
+      "Youtube_SearchVideos",
+      [
+        "GoogleDocs_CreateDocumentFromText",
+        "GoogleDocs_CreateBlankDocument"
+      ]
+    ],
+    "acceptable_tools": [
+      "Youtube_GetVideo",
+      "GoogleDocs_InsertTextAtEndOfDocument",
+      "GoogleDocs_EditDocument"
     ],
     "mock_results": {
-      "Apollo_GetOrganization": {
-        "name": "Ramp",
-        "domain": "ramp.com",
-        "industry": "Financial software",
-        "employees": 1200,
-        "funding_usd": 1900000000
+      "Firecrawl_SearchResearchPapers": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
       },
-      "Apollo_SearchOrganizations": {
-        "name": "Ramp",
-        "domain": "ramp.com",
-        "industry": "Financial software",
-        "employees": 1200,
-        "funding_usd": 1900000000
+      "GoogleSearch_SearchWebPages": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "Firecrawl_SearchWebPages": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "Brightdata_SearchWebPages": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "ExaApi_PerformSearch": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "Youtube_SearchVideos": {
+        "videos": [
+          {
+            "title": "A beginner's guide",
+            "url": "https://youtu.be/abc123"
+          }
+        ]
       }
     }
   },
   {
-    "name": "Several apps - Escalate a complaint",
+    "name": "2-3 tools - All apps named - Handle a complaint",
     "messages": [
       {
         "role": "user",
-        "content": "Read through the thread on Zendesk ticket 4490 and open a Jira bug in project WEB that sums it up."
+        "content": "Read Zendesk ticket 4490, open a Jira bug about it in project WEB, and comment on the ticket that we're working on it."
       }
     ],
     "expected_tools": [
       "Zendesk_ListTicketComments",
-      "Jira_CreateIssue"
+      "Jira_CreateIssue",
+      "Zendesk_CreateTicketComment"
     ],
     "acceptable_tools": [
       "Zendesk_ListTickets",
@@ -1711,767 +1028,2056 @@
         "comments": [
           {
             "author": "customer",
-            "body": "I was charged twice in December."
-          },
-          {
-            "author": "agent",
-            "body": "Confirmed. Two charges for order 7781."
+            "body": "Export button does nothing in Safari 19."
           }
         ]
       }
     }
   },
   {
-    "name": "Several apps - Prepare for a client",
+    "name": "2-3 tools - Some apps not named - Drive to a concert",
     "messages": [
       {
         "role": "user",
-        "content": "Get what we know about organization 3301 from Insightly and start a Word document called \"Client brief\" with it."
+        "content": "How long is the drive from Albany to Boston's Symphony Hall? Find me a room near there for May 8, 2027 too, and text Kim on +1 415 555 0199 that I'm coming."
       }
     ],
     "expected_tools": [
-      "Insightly_GetOrganization",
+      "GoogleMaps_GetDirections",
+      "GoogleHotels_SearchHotels",
+      "Twilio_SendSms"
+    ],
+    "acceptable_tools": [
+      "Twilio_ListPhoneNumbers"
+    ],
+    "mock_results": {
+      "GoogleMaps_GetDirections": {
+        "distance": "24 km",
+        "duration": "31 min"
+      },
+      "GoogleHotels_SearchHotels": {
+        "hotels": [
+          {
+            "name": "Hotel Meridian",
+            "price_per_night": 164,
+            "rating": 4.4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "2-3 tools - All apps named - Prepare a blog post",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Start a blog post in HubSpot called \"Faster exports\", make an Asana task for proofreading it, and put \"Publish the post\" in my Google Calendar for Thursday at 9am."
+      }
+    ],
+    "expected_tools": [
+      [
+        "HubspotCmsApi_CreateBlogPost",
+        "HubspotCmsApi_CreateBatchBlogPosts"
+      ],
+      [
+        "Asana_CreateTask",
+        "AsanaApi_AddAsanaTask"
+      ],
+      "GoogleCalendar_CreateEvent"
+    ],
+    "acceptable_tools": [
+      "Asana_ListProjects",
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_ListEvents"
+    ]
+  },
+  {
+    "name": "2-3 tools - Some apps not named - Follow a company",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How has Nvidia's share price done this month, and what's in the news about them? Write it up in a new Word document."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleFinance_GetStockHistory",
+        "GoogleFinance_GetStockSummary"
+      ],
+      [
+        "GoogleNews_SearchNewsStories",
+        "GoogleSearch_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "Brightdata_SearchWebPages",
+        "ExaApi_PerformSearch",
+        "ExaApi_GenerateAnswerSummary"
+      ],
       [
         "MicrosoftWord_CreateDocument",
         "MicrosoftSharepoint_CreateWordDocument",
         "Sharepoint_CreateWordDocument"
       ]
     ],
-    "mock_results": {
-      "Insightly_GetOrganization": {
-        "id": 3301,
-        "name": "Doyle & Co",
-        "industry": "Architecture",
-        "city": "Boston"
-      }
-    }
-  },
-  {
-    "name": "Several apps - Plan a workshop",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Add \"Prepare workshop\" to ClickUp list 90110 and start a new Miro board called \"Workshop\"."
-      }
-    ],
-    "expected_tools": [
-      [
-        "ClickupApi_CreateNewClickupTask",
-        "Clickup_CreateTask"
-      ],
-      "MiroApi_CreateMiroBoard"
-    ]
-  },
-  {
-    "name": "Several apps - Summarize a community",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Collect this week's top posts from r/espresso on Reddit and write them up in a new Google Doc."
-      }
-    ],
-    "expected_tools": [
-      "Reddit_ListSubredditPosts",
-      [
-        "GoogleDocs_CreateDocumentFromText",
-        "GoogleDocs_CreateBlankDocument"
-      ]
-    ],
     "acceptable_tools": [
-      "Reddit_GetPost",
-      "Reddit_ListPostComments",
-      "GoogleDocs_InsertTextAtEndOfDocument",
-      "GoogleDocs_EditDocument"
+      "MicrosoftWord_AddTextToDocument"
     ],
     "mock_results": {
-      "Reddit_ListSubredditPosts": {
-        "posts": [
+      "GoogleFinance_GetStockHistory": {
+        "month_change_percent": 4.2
+      },
+      "GoogleFinance_GetStockSummary": {
+        "month_change_percent": 4.2
+      },
+      "GoogleNews_SearchNewsStories": {
+        "results": [
           {
-            "title": "My first dialed-in shot",
-            "score": 812
-          },
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "GoogleSearch_SearchWebPages": {
+        "results": [
           {
-            "title": "Is this grinder worth it?",
-            "score": 455
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "Firecrawl_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "Brightdata_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "ExaApi_PerformSearch": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "ExaApi_GenerateAnswerSummary": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
           }
         ]
       }
     }
   },
   {
-    "name": "Several apps - Tell a customer it's fixed",
+    "name": "2-3 tools - All apps named - Share an order count",
     "messages": [
       {
         "role": "user",
-        "content": "Reply to Intercom conversation 77140 that the fix is live, and close issue 88 in acme/app on GitHub."
+        "content": "Count this week's rows in SALES.PUBLIC.ORDERS in Snowflake (the date column is CREATED_AT), refresh Power BI dataset ds-771, and send the count to Teams chat 19:ab77."
+      }
+    ],
+    "expected_tools": [
+      "Snowflake_QueryRows",
+      "MicrosoftPowerbi_StartDatasetRefresh",
+      "MicrosoftTeams_SendMessageToChat"
+    ],
+    "acceptable_tools": [
+      "Snowflake_ListColumns",
+      "Snowflake_ListTables",
+      "MicrosoftPowerbi_GetDataset",
+      "MicrosoftPowerbi_ListDatasetRefreshes"
+    ],
+    "mock_results": {
+      "Snowflake_QueryRows": {
+        "rows": [
+          [
+            1284
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "4-5 tools - All apps named - Bring in a contractor",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Sam Ortiz starts as a contractor on Monday. Give sam-ortiz push access to acme/docs on GitHub, add U0SAM to #docs on Slack, share the \"Style guide\" file in Google Drive with sam@ortiz.dev, and make an Asana task to plan the intro call."
+      }
+    ],
+    "expected_tools": [
+      "GithubApi_AddOrUpdateGithubCollaborator",
+      [
+        "Slack_InviteUsersToConversation",
+        "SlackApi_InviteUserToSlackChannel"
+      ],
+      "GoogleDrive_ShareFile",
+      [
+        "Asana_CreateTask",
+        "AsanaApi_AddAsanaTask"
+      ]
+    ],
+    "acceptable_tools": [
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels",
+      "GoogleDrive_SearchFiles",
+      "GoogleDrive_ListFilePermissions",
+      "Asana_ListProjects"
+    ]
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Announce an office",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Our Lisbon office is open! Post it on X and to my professional network, write it up on a new Notion page under \"News\", and email team@northwind.io from my Gmail."
+      }
+    ],
+    "expected_tools": [
+      [
+        "X_CreateTweet",
+        "X_CreateThread"
+      ],
+      "Linkedin_CreateTextPost",
+      [
+        "NotionToolkit_CreatePage",
+        "Notion_CreatePage"
+      ],
+      "Gmail_SendEmail"
+    ],
+    "acceptable_tools": [
+      "Notion_SearchObjects",
+      "NotionToolkit_SearchByTitle",
+      "Gmail_WriteDraftEmail"
+    ]
+  },
+  {
+    "name": "4-5 tools - All apps named - Respond to an outage",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Checkout is down. Open a PagerDuty incident for service PSVC1, pull the last hour of checkout error logs from Datadog, roll acme-web on Vercel back to deployment dpl_71, and update #incidents on Slack."
+      }
+    ],
+    "expected_tools": [
+      "PagerdutyApi_CreateIncident",
+      [
+        "Datadog_SearchLogs",
+        "DatadogApi_ListLogs",
+        "DatadogApi_ListLogsMatchingQuery"
+      ],
+      "Vercel_RollbackDeployment",
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Pagerduty_ListServices",
+      "Pagerduty_GetService",
+      "DatadogApi_AggregateLogs",
+      "Datadog_AggregateEvents",
+      "Vercel_GetDeployment",
+      "Vercel_ListDeployments",
+      "Vercel_GetProject",
+      "Vercel_ListProjects",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ],
+    "mock_results": {
+      "Datadog_SearchLogs": {
+        "logs": [
+          {
+            "status": "error",
+            "message": "Database connection refused"
+          }
+        ]
+      },
+      "DatadogApi_ListLogs": {
+        "logs": [
+          {
+            "status": "error",
+            "message": "Database connection refused"
+          }
+        ]
+      },
+      "DatadogApi_ListLogsMatchingQuery": {
+        "logs": [
+          {
+            "status": "error",
+            "message": "Database connection refused"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Plan a weekend away",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Find a round trip from Boston to Chicago, June 4 to 6, 2027, and somewhere to stay. Put the trip on my Google Calendar and text Kim on +1 415 555 0199 that we're going."
+      }
+    ],
+    "expected_tools": [
+      "GoogleFlights_SearchFlights",
+      "GoogleHotels_SearchHotels",
+      "GoogleCalendar_CreateEvent",
+      "Twilio_SendSms"
+    ],
+    "acceptable_tools": [
+      "GoogleFlights_SearchAirports",
+      "GoogleFlights_ListBookingOptions",
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_ListEvents",
+      "Twilio_ListPhoneNumbers"
+    ],
+    "mock_results": {
+      "GoogleFlights_SearchFlights": {
+        "flights": [
+          {
+            "airline": "United",
+            "price": 312
+          }
+        ]
+      },
+      "GoogleHotels_SearchHotels": {
+        "hotels": [
+          {
+            "name": "Hotel Meridian",
+            "price_per_night": 164,
+            "rating": 4.4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "4-5 tools - All apps named - Set up a meetup",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make a Luma event called \"Spring meetup\" for April 22, 2027 at 6pm, a Google Form called \"Talk ideas\", and a \"Spring meetup\" list on Trello board 5f2a91. Then announce it in Telegram chat 5512."
+      }
+    ],
+    "expected_tools": [
+      "LumaApi_CreateEvent",
+      "GoogleForms_CreateForm",
+      [
+        "TrelloApi_CreateTrelloList",
+        "TrelloApi_CreateTrelloBoardList"
+      ],
+      "Telegram_SendMessage"
+    ],
+    "acceptable_tools": [
+      "GoogleForms_UpdateForm",
+      "GoogleForms_SetPublishSettings",
+      "TrelloApi_GetTrelloBoardLists"
+    ]
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Move an applicant along",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Rosa Lind (rosa@lind.me) wants to work here. Add Rosa as a candidate in our recruiting system, book a 30-minute intro on my Google Calendar for Tuesday at 2pm, confirm it with Rosa from my Gmail, and let Teams chat 19:ab77 know."
+      }
+    ],
+    "expected_tools": [
+      "AshbyApi_CreateCandidate",
+      "GoogleCalendar_CreateEvent",
+      "Gmail_SendEmail",
+      "MicrosoftTeams_SendMessageToChat"
+    ],
+    "acceptable_tools": [
+      "Ashby_SearchCandidates",
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_ListEvents",
+      "Gmail_WriteDraftEmail"
+    ]
+  },
+  {
+    "name": "4-5 tools - All apps named - Bill a new customer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Add Kim Doyle (kim@doyle.co) as a customer in Square and in Zoho Books, make a $400 consulting invoice for Kim in Zoho Books, and leave a note about it on HubSpot contact 5512."
+      }
+    ],
+    "expected_tools": [
+      [
+        "SquareupApi_CreateCustomer",
+        "SquareupApi_BulkCreateCustomers"
+      ],
+      "ZohoBooksApi_CreateBusinessContact",
+      "ZohoBooksApi_CreateCustomerInvoice",
+      [
+        "Hubspot_CreateNoteActivity",
+        "HubspotCrmApi_CreateNoteInHubspot"
+      ]
+    ],
+    "acceptable_tools": [
+      "Hubspot_SearchContacts",
+      "HubspotCrmApi_CreateObjectAssociation"
+    ]
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Prepare a pitch",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm pitching to ramp.com on Thursday. How big are they, and what's been in the news about them? Start a PowerPoint deck called \"Ramp pitch\" and save them as a company in Attio."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Apollo_GetOrganization",
+        "Apollo_SearchOrganizations"
+      ],
+      [
+        "GoogleNews_SearchNewsStories",
+        "GoogleSearch_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "Brightdata_SearchWebPages",
+        "ExaApi_PerformSearch",
+        "ExaApi_GenerateAnswerSummary"
+      ],
+      [
+        "MicrosoftPowerpoint_CreatePresentation",
+        "MicrosoftSharepoint_CreatePresentation",
+        "Sharepoint_CreatePresentation"
+      ],
+      [
+        "Attio_SaveRecord",
+        "Attio_CreateRecord"
+      ]
+    ],
+    "acceptable_tools": [
+      "MicrosoftPowerpoint_CreateSlide",
+      "MicrosoftPowerpoint_UpdatePresentation",
+      "Attio_GetObjectSchema",
+      "Attio_QueryRecords"
+    ],
+    "mock_results": {
+      "Apollo_GetOrganization": {
+        "employees": 1100,
+        "industry": "Software"
+      },
+      "Apollo_SearchOrganizations": {
+        "employees": 1100,
+        "industry": "Software"
+      },
+      "GoogleNews_SearchNewsStories": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "GoogleSearch_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "Firecrawl_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "Brightdata_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "ExaApi_PerformSearch": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "ExaApi_GenerateAnswerSummary": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "4-5 tools - All apps named - Close a sprint",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Move Jira issue WEB-12 to Done, publish release v2.5.0 of acme/web on GitHub, write a \"Sprint 14\" page in the Confluence space ENG, and post an \"on track\" update on the Linear project Checkout."
+      }
+    ],
+    "expected_tools": [
+      "Jira_TransitionIssue",
+      "GithubApi_CreateGithubRelease",
+      "Confluence_CreatePage",
+      "Linear_CreateStatusUpdate"
+    ],
+    "acceptable_tools": [
+      "Jira_GetIssue",
+      "Jira_ListIssueTransitions",
+      "Confluence_GetSpace",
+      "Confluence_ListSpaces",
+      "Linear_GetProject",
+      "Linear_ListProjects"
+    ]
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Get a workshop ready",
+    "messages": [
+      {
+        "role": "user",
+        "content": "For Thursday's workshop, start a blank online whiteboard called \"Ideas\", set up a Teams call from 10 to 12, add \"Prepare materials\" to ClickUp list 90110, and make me a meme about long meetings to open with."
+      }
+    ],
+    "expected_tools": [
+      "MiroApi_CreateMiroBoard",
+      "MicrosoftTeams_CreateMeeting",
+      [
+        "ClickupApi_CreateNewClickupTask",
+        "Clickup_CreateTask"
+      ],
+      "Imgflip_CreateMeme"
+    ],
+    "acceptable_tools": [
+      "Imgflip_SearchMemes",
+      "Imgflip_ListPopularMemes"
+    ]
+  },
+  {
+    "name": "4-5 tools - All apps named - Set up a new account",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Halden Labs signed. Create them as a company in HubSpot and a customer in Stripe, start a \"Halden\" project in Linear for the Core team, open a #halden channel on Slack, and make a \"Halden Labs\" folder in my OneDrive."
+      }
+    ],
+    "expected_tools": [
+      [
+        "Hubspot_CreateCompany",
+        "HubspotCrmApi_CreateCompanyHubspot"
+      ],
+      "Stripe_CreateCustomer",
+      "Linear_CreateProject",
+      [
+        "Slack_CreateConversation",
+        "SlackApi_CreateSlackConversation"
+      ],
+      "MicrosoftOnedrive_CreateFolder"
+    ],
+    "acceptable_tools": [
+      "Hubspot_ListIndustryTypes",
+      "Linear_ListTeams",
+      "Linear_GetTeam"
+    ]
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Welcome a new hire",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Priya Shah starts Monday. Check laptop LT-0231 out to Priya in Snipe-IT, file the onboarding request in Freshservice, add U0PRIYA to #welcome on Slack, put a welcome lunch on my Outlook calendar for Monday at noon, and text Priya on +1 415 555 0177 to bring ID."
+      }
+    ],
+    "expected_tools": [
+      "Snipeit_AssignAsset",
+      "FreshserviceApi_CreateOnboardingRequest",
+      [
+        "Slack_InviteUsersToConversation",
+        "SlackApi_InviteUserToSlackChannel"
+      ],
+      [
+        "MicrosoftOutlookCalendar_CreateEvent",
+        "OutlookCalendar_CreateEvent"
+      ],
+      "Twilio_SendSms"
+    ],
+    "acceptable_tools": [
+      "Snipeit_SearchAssets",
+      "Snipeit_SearchUsers",
+      "Snipeit_GetAsset",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels",
+      "MicrosoftOutlookCalendar_ListCalendars",
+      "OutlookCalendar_ListCalendars",
+      "Twilio_ListPhoneNumbers"
+    ]
+  },
+  {
+    "name": "4-5 tools - All apps named - Run a spring sale",
+    "messages": [
+      {
+        "role": "user",
+        "content": "We're doing a spring sale. Create a Mailchimp campaign for audience a1b2c3, post about it on X, start a HubSpot blog post called \"Spring sale\", add an Asana task to check the results, and make a Google Sheet called \"Spring sale results\"."
+      }
+    ],
+    "expected_tools": [
+      "MailchimpMarketingApi_CreateMailchimpCampaign",
+      [
+        "X_CreateTweet",
+        "X_CreateThread"
+      ],
+      [
+        "HubspotCmsApi_CreateBlogPost",
+        "HubspotCmsApi_CreateBatchBlogPosts"
+      ],
+      [
+        "Asana_CreateTask",
+        "AsanaApi_AddAsanaTask"
+      ],
+      "GoogleSheets_SaveSpreadsheet"
+    ],
+    "acceptable_tools": [
+      "MailchimpMarketingApi_SetCampaignContent",
+      "Asana_ListProjects"
+    ]
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Travel for work",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm in Austin for work from May 11 to 13, 2027. Find flights from San Francisco and a hotel, tell me how to get from the Austin airport to 500 Congress Ave, block the days on my Outlook calendar, and turn on an automatic reply in Outlook."
+      }
+    ],
+    "expected_tools": [
+      "GoogleFlights_SearchFlights",
+      "GoogleHotels_SearchHotels",
+      "GoogleMaps_GetDirections",
+      [
+        "MicrosoftOutlookCalendar_CreateEvent",
+        "OutlookCalendar_CreateEvent"
+      ],
+      "MicrosoftOutlookMail_SetAutomaticReplySettings"
+    ],
+    "acceptable_tools": [
+      "GoogleFlights_SearchAirports",
+      "GoogleFlights_ListBookingOptions",
+      "MicrosoftOutlookCalendar_ListCalendars",
+      "OutlookCalendar_ListCalendars",
+      "MicrosoftOutlookMail_GetAutomaticReplySettings"
+    ],
+    "mock_results": {
+      "GoogleFlights_SearchFlights": {
+        "flights": [
+          {
+            "airline": "United",
+            "price": 312
+          }
+        ]
+      },
+      "GoogleHotels_SearchHotels": {
+        "hotels": [
+          {
+            "name": "Hotel Meridian",
+            "price_per_night": 164,
+            "rating": 4.4
+          }
+        ]
+      },
+      "GoogleMaps_GetDirections": {
+        "distance": "24 km",
+        "duration": "31 min"
+      }
+    }
+  },
+  {
+    "name": "4-5 tools - All apps named - Follow up on a call",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Get the summary of Fireflies meeting 8821. Log the call with Dana Reyes (003XX01) in Salesforce, open a Jira bug in project WEB for the problem that came up, email dana@halden.co a recap from my Gmail, and save the summary to a new Notion page under \"Customer calls\"."
+      }
+    ],
+    "expected_tools": [
+      "Fireflies_GetMeetingSummary",
+      "Salesforce_LogACall",
+      "Jira_CreateIssue",
+      "Gmail_SendEmail",
+      [
+        "NotionToolkit_CreatePage",
+        "Notion_CreatePage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Fireflies_GetMeetingTranscript",
+      "Jira_ListProjectIssueTypes",
+      "Gmail_WriteDraftEmail",
+      "Notion_SearchObjects",
+      "NotionToolkit_SearchByTitle"
+    ],
+    "mock_results": {
+      "Fireflies_GetMeetingSummary": {
+        "summary": "Dana reported that exports time out and asked for a fix by Friday."
+      }
+    }
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Launch a shop",
+    "messages": [
+      {
+        "role": "user",
+        "content": "The new shop goes live tonight. Add shop.brightpath.dev to our Vercel project brightpath-shop and set its API_URL to https://api.brightpath.dev. Post on our public status page (PSTAT1) that we're doing maintenance, mute Datadog alerts from 10pm to midnight UTC, and tell Discord channel 8891."
+      }
+    ],
+    "expected_tools": [
+      [
+        "VercelApi_AddProjectDomain",
+        "Vercel_AddProjectDomain"
+      ],
+      [
+        "VercelApi_CreateProjectEnvironmentVariables",
+        "Vercel_SaveEnvironmentVariable",
+        "VercelApi_EditProjectEnvironmentVariable"
+      ],
+      "PagerdutyApi_CreateStatusPagePost",
+      "DatadogApi_ScheduleDowntime",
+      "DiscordBot_SendMessage"
+    ],
+    "acceptable_tools": [
+      "Vercel_ListEnvironmentVariables",
+      "PagerdutyApi_ListStatusPages"
+    ]
+  },
+  {
+    "name": "4-5 tools - All apps named - Report the numbers",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Count this month's signups in the users table in Postgres (created_at column) and the refunded orders in MongoDB (shop database, orders collection), and get Mixpanel funnel 5521. Put it all in a Google Slides deck called \"Monthly numbers\" and schedule a Slack message to #leads for Monday at 9am saying it's ready."
+      }
+    ],
+    "expected_tools": [
+      "Postgres_QueryRows",
+      [
+        "Mongodb_CountDocuments",
+        "Mongodb_AggregateDocuments",
+        "Mongodb_QueryDocuments"
+      ],
+      "Mixpanel_GetFunnel",
+      "GoogleSlides_SavePresentation",
+      [
+        "Slack_CreateScheduledMessage",
+        "SlackApi_ScheduleSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Postgres_ListTables",
+      "Postgres_ListColumns",
+      "Mongodb_ListFields",
+      "Mongodb_ListCollections",
+      "Mixpanel_ListFunnels",
+      "GoogleSlides_CreatePresentationFromTemplate",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ],
+    "mock_results": {
+      "Postgres_QueryRows": {
+        "rows": [
+          [
+            412
+          ]
+        ]
+      },
+      "Mongodb_CountDocuments": {
+        "count": 37
+      },
+      "Mongodb_AggregateDocuments": {
+        "count": 37
+      },
+      "Mongodb_QueryDocuments": {
+        "count": 37
+      },
+      "Mixpanel_GetFunnel": {
+        "steps": [
+          {
+            "name": "Sign up",
+            "count": 900
+          },
+          {
+            "name": "Pay",
+            "count": 212
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "4-5 tools - Some apps not named - Move house",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm moving on June 1, 2027. Find me a desk under $300, add \"Cancel the internet\" to TickTick, block the day on my Google Calendar, look up Dana Reyes's phone number in my contacts, and find a video on taking a bed apart."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GoogleShopping_SearchProducts",
+        "Walmart_SearchProducts"
+      ],
+      "TicktickApi_CreateTaskTicktick",
+      "GoogleCalendar_CreateEvent",
+      "GoogleContacts_SearchContacts",
+      "Youtube_SearchVideos"
+    ],
+    "acceptable_tools": [
+      "Walmart_GetProduct",
+      "TicktickApi_GetUserProjects",
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_ListEvents",
+      "GoogleContacts_SearchOtherContacts",
+      "GoogleContacts_SearchDirectoryPeople",
+      "Youtube_GetVideo"
+    ],
+    "mock_results": {
+      "GoogleShopping_SearchProducts": {
+        "products": [
+          {
+            "name": "Best match",
+            "price": 89
+          }
+        ]
+      },
+      "Walmart_SearchProducts": {
+        "products": [
+          {
+            "name": "Best match",
+            "price": 89
+          }
+        ]
+      },
+      "GoogleContacts_SearchContacts": {
+        "contacts": [
+          {
+            "name": "Dana Reyes",
+            "phone": "+1 415 555 0142"
+          }
+        ]
+      },
+      "Youtube_SearchVideos": {
+        "videos": [
+          {
+            "title": "A beginner's guide",
+            "url": "https://youtu.be/abc123"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "4-5 tools - All apps named - Pass on a support case",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Intercom conversation 77140 is about an outage. Reply that we're looking into it, open an incident in ServiceNow, add a note to PagerDuty incident Q1ABX9 (I'm jo@northwind.io), file a GitHub issue in acme/app, and post in the Support channel of the Ops team in Teams."
       }
     ],
     "expected_tools": [
       "IntercomApi_ReplyToIntercomConversation",
+      "Servicenow_CreateIncident",
+      "PagerdutyApi_AddIncidentNote",
       [
-        "GithubApi_UpdateGithubIssue",
-        "Github_UpdateIssue"
-      ]
+        "GithubApi_CreateGithubIssue",
+        "Github_CreateIssue"
+      ],
+      "MicrosoftTeams_SendMessageToChannel"
+    ],
+    "acceptable_tools": [
+      "Servicenow_SearchAssignmentGroups",
+      "Servicenow_ListFieldChoices",
+      "PagerdutyApi_GetIncidentDetails",
+      "Pagerduty_GetIncident",
+      "MicrosoftTeams_ListChannels",
+      "MicrosoftTeams_SearchTeams",
+      "MicrosoftTeams_SearchChannels",
+      "MicrosoftTeams_ListTeams"
     ]
   },
   {
-    "name": "Several apps - Offer a meeting",
+    "name": "4-5 tools - Some apps not named - Update the board",
     "messages": [
       {
         "role": "user",
-        "content": "Make a one-time Calendly link for my \"Intro call\" event type and email it to lee@ferris.co from Gmail."
+        "content": "I'm writing to the board. Get November's profit and loss report from Xero, our Stripe balance, and this week's news about the payments industry. Put it in a new Google Doc called \"Board update\", and draft an Outlook email to board@northwind.io. Don't send it."
       }
     ],
     "expected_tools": [
+      "XeroApi_GetProfitAndLossReport",
+      [
+        "Stripe_GetBalance",
+        "StripeApi_GetCurrentAccountBalance"
+      ],
+      [
+        "GoogleNews_SearchNewsStories",
+        "GoogleSearch_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "Brightdata_SearchWebPages",
+        "ExaApi_PerformSearch",
+        "ExaApi_GenerateAnswerSummary"
+      ],
+      [
+        "GoogleDocs_CreateDocumentFromText",
+        "GoogleDocs_CreateBlankDocument"
+      ],
+      [
+        "OutlookMail_CreateDraftEmail",
+        "MicrosoftOutlookMail_SaveDraft"
+      ]
+    ],
+    "acceptable_tools": [
+      "XeroApi_RetrieveSpecificReport",
+      "GoogleDocs_InsertTextAtEndOfDocument",
+      "GoogleDocs_EditDocument"
+    ],
+    "mock_results": {
+      "XeroApi_GetProfitAndLossReport": {
+        "income": 412000,
+        "expenses": 350300,
+        "net_profit": 61700
+      },
+      "Stripe_GetBalance": {
+        "available": 84210,
+        "currency": "usd"
+      },
+      "StripeApi_GetCurrentAccountBalance": {
+        "available": 84210,
+        "currency": "usd"
+      },
+      "GoogleNews_SearchNewsStories": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "GoogleSearch_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "Firecrawl_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "Brightdata_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "ExaApi_PerformSearch": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "ExaApi_GenerateAnswerSummary": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "6-8 tools - All apps named - Start with a big client",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Globex just signed. Create them as a customer in Stripe (ap@globex.com) and a company in Attio, start a \"Globex\" project in Asana, make a \"Globex\" folder in Google Drive, open a #globex channel on Slack, and put a kickoff on my Google Calendar for Tuesday at 10am."
+      }
+    ],
+    "expected_tools": [
+      "Stripe_CreateCustomer",
+      [
+        "Attio_SaveRecord",
+        "Attio_CreateRecord"
+      ],
+      [
+        "AsanaApi_CreateNewAsanaProject",
+        "AsanaApi_CreateAsanaProjectForTeam",
+        "AsanaApi_CreateProjectInWorkspace"
+      ],
+      "GoogleDrive_CreateFolder",
+      [
+        "Slack_CreateConversation",
+        "SlackApi_CreateSlackConversation"
+      ],
+      "GoogleCalendar_CreateEvent"
+    ],
+    "acceptable_tools": [
+      "Attio_GetObjectSchema",
+      "Attio_QueryRecords",
+      "Asana_ListWorkspaces",
+      "Asana_ListTeams",
+      "Asana_ListMyTeams",
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_ListEvents"
+    ]
+  },
+  {
+    "name": "6-8 tools - Some apps not named - Plan a family holiday",
+    "messages": [
+      {
+        "role": "user",
+        "content": "We're going to Lisbon from July 5 to 12, 2027. Find flights from Boston and a hotel, put in my vacation request, add the trip to my Google Calendar, start a Google Sheet called \"Lisbon budget\", and text Kim on +1 415 555 0199 that it's happening."
+      }
+    ],
+    "expected_tools": [
+      "GoogleFlights_SearchFlights",
+      "GoogleHotels_SearchHotels",
+      "Workday_CreateTimeOffRequest",
+      "GoogleCalendar_CreateEvent",
+      "GoogleSheets_SaveSpreadsheet",
+      "Twilio_SendSms"
+    ],
+    "acceptable_tools": [
+      "GoogleFlights_SearchAirports",
+      "GoogleFlights_ListBookingOptions",
+      "Workday_ListEligibleTimeOffTypes",
+      "Workday_ValidateTimeOffDates",
+      "Workday_ListTimeOffBalances",
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_ListEvents",
+      "Twilio_ListPhoneNumbers"
+    ],
+    "mock_results": {
+      "GoogleFlights_SearchFlights": {
+        "flights": [
+          {
+            "airline": "United",
+            "price": 312
+          }
+        ]
+      },
+      "GoogleHotels_SearchHotels": {
+        "hotels": [
+          {
+            "name": "Hotel Meridian",
+            "price_per_night": 164,
+            "rating": 4.4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "6-8 tools - All apps named - Release a version",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Merge pull request 501 in acme/api on GitHub and publish it as release v3.0.0. Then move Linear issue API-40 to Done, write a \"v3.0.0\" page in the Confluence space ENG, tell Telegram chat 5512, and post about it on X."
+      }
+    ],
+    "expected_tools": [
+      [
+        "GithubApi_MergeGithubPullRequest",
+        "Github_MergePullRequest"
+      ],
+      "GithubApi_CreateGithubRelease",
+      [
+        "Linear_TransitionIssueState",
+        "Linear_UpdateIssue"
+      ],
+      "Confluence_CreatePage",
+      "Telegram_SendMessage",
+      [
+        "X_CreateTweet",
+        "X_CreateThread"
+      ]
+    ],
+    "acceptable_tools": [
+      "Github_CheckMergeStatus",
+      "Github_GetPullRequest",
+      "Linear_GetIssue",
+      "Linear_ListWorkflowStates",
+      "Confluence_GetSpace",
+      "Confluence_ListSpaces"
+    ]
+  },
+  {
+    "name": "6-8 tools - Some apps not named - Hire a designer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "We need a designer. Show me what similar jobs are being advertised, add Rosa Lind (rosa@lind.me) as a candidate in our recruiting system, make a Google Form called \"Portfolio review\", tell my professional network we're hiring, start a Trello board called \"Design hiring\", and email Rosa from my Gmail to say hello."
+      }
+    ],
+    "expected_tools": [
+      "GoogleJobs_SearchJobs",
+      "AshbyApi_CreateCandidate",
+      "GoogleForms_CreateForm",
+      "Linkedin_CreateTextPost",
+      "TrelloApi_CreateTrelloBoard",
+      "Gmail_SendEmail"
+    ],
+    "acceptable_tools": [
+      "Ashby_SearchCandidates",
+      "GoogleForms_UpdateForm",
+      "GoogleForms_SetPublishSettings",
+      "Gmail_WriteDraftEmail"
+    ],
+    "mock_results": {
+      "GoogleJobs_SearchJobs": {
+        "jobs": [
+          {
+            "title": "Product Designer",
+            "company": "Acme"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "6-8 tools - All apps named - Deal with heavy traffic",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Checkout is overloaded. Take the Fly.io app checkout-api up to 4 machines, declare an incident in Datadog, file a GitHub issue in acme/api to add caching, add a note to PagerDuty incident Q1ABX9 (I'm jo@northwind.io), post in #incidents on Slack, and start a \"Checkout overload\" page in the Confluence space OPS."
+      }
+    ],
+    "expected_tools": [
+      "Flyio_ScaleMachineCount",
+      "DatadogApi_CreateIncident",
+      [
+        "GithubApi_CreateGithubIssue",
+        "Github_CreateIssue"
+      ],
+      "PagerdutyApi_AddIncidentNote",
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ],
+      "Confluence_CreatePage"
+    ],
+    "acceptable_tools": [
+      "Flyio_GetApp",
+      "Flyio_ListMachines",
+      "PagerdutyApi_GetIncidentDetails",
+      "Pagerduty_GetIncident",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels",
+      "Confluence_GetSpace",
+      "Confluence_ListSpaces"
+    ]
+  },
+  {
+    "name": "6-8 tools - Some apps not named - Host a baking night",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm hosting a sourdough night on May 14, 2027 at 7pm. Make a Luma event, post about it in r/boston on Reddit, add lee@ferris.co to Mailchimp audience a1b2c3, find a short video on shaping dough, find me a proofing basket to buy, and text Kim on +1 415 555 0199 to bring flour."
+      }
+    ],
+    "expected_tools": [
+      "LumaApi_CreateEvent",
+      "Reddit_CreateTextPost",
+      [
+        "MailchimpMarketingApi_AddMemberToMailchimpList",
+        "MailchimpMarketingApi_AddOrUpdateListMember",
+        "MailchimpMarketingApi_ManageMailchimpListMembers"
+      ],
+      "Youtube_SearchVideos",
+      [
+        "GoogleShopping_SearchProducts",
+        "Walmart_SearchProducts"
+      ],
+      "Twilio_SendSms"
+    ],
+    "acceptable_tools": [
+      "Reddit_ListRules",
+      "Reddit_CheckSubredditAccess",
+      "Youtube_GetVideo",
+      "Walmart_GetProduct",
+      "Twilio_ListPhoneNumbers"
+    ],
+    "mock_results": {
+      "Youtube_SearchVideos": {
+        "videos": [
+          {
+            "title": "A beginner's guide",
+            "url": "https://youtu.be/abc123"
+          }
+        ]
+      },
+      "GoogleShopping_SearchProducts": {
+        "products": [
+          {
+            "name": "Best match",
+            "price": 89
+          }
+        ]
+      },
+      "Walmart_SearchProducts": {
+        "products": [
+          {
+            "name": "Best match",
+            "price": 89
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "6-8 tools - All apps named - Close the month",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Help me close November. Get the profit and loss report from Xero, record a $120 software expense in Zoho Books, refund Stripe payment pi_3PqX, and get November's revenue from SALES.PUBLIC.ORDERS in Snowflake (AMOUNT and CREATED_AT columns). Put the numbers in a new Excel workbook called \"November close\" and post in the Finance channel of the Ops team in Teams."
+      }
+    ],
+    "expected_tools": [
+      "XeroApi_GetProfitAndLossReport",
+      "ZohoBooksApi_CreateExpense",
+      "Stripe_CreateRefund",
+      "Snowflake_QueryRows",
+      [
+        "MicrosoftExcel_SaveWorkbook",
+        "MicrosoftSharepoint_CreateWorkbook",
+        "Sharepoint_CreateWorkbook"
+      ],
+      "MicrosoftTeams_SendMessageToChannel"
+    ],
+    "acceptable_tools": [
+      "XeroApi_RetrieveSpecificReport",
+      "Stripe_ListPaymentIntents",
+      "Snowflake_ListColumns",
+      "Snowflake_ListTables",
+      "MicrosoftExcel_UploadWorkbook",
+      "MicrosoftTeams_ListChannels",
+      "MicrosoftTeams_SearchTeams",
+      "MicrosoftTeams_SearchChannels",
+      "MicrosoftTeams_ListTeams"
+    ],
+    "mock_results": {
+      "XeroApi_GetProfitAndLossReport": {
+        "income": 412000,
+        "expenses": 350300,
+        "net_profit": 61700
+      },
+      "Snowflake_QueryRows": {
+        "rows": [
+          [
+            1284
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "6-8 tools - All apps named - Onboard an engineer",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Jo Park joins on Monday. Give jo-park push access to acme/web on GitHub, add U0JO to #engineering on Slack, check laptop LT-0310 out to Jo in Snipe-IT, invite jo@northwind.io to Miro board uXjV91, open a Jira task in project WEB called \"Set up Jo's laptop\", put a welcome meeting on my Outlook calendar for Monday at 10am, and start a Word document called \"First week\"."
+      }
+    ],
+    "expected_tools": [
+      "GithubApi_AddOrUpdateGithubCollaborator",
+      [
+        "Slack_InviteUsersToConversation",
+        "SlackApi_InviteUserToSlackChannel"
+      ],
+      "Snipeit_AssignAsset",
+      "MiroApi_ShareMiroBoard",
+      "Jira_CreateIssue",
+      [
+        "MicrosoftOutlookCalendar_CreateEvent",
+        "OutlookCalendar_CreateEvent"
+      ],
+      [
+        "MicrosoftWord_CreateDocument",
+        "MicrosoftSharepoint_CreateWordDocument",
+        "Sharepoint_CreateWordDocument"
+      ]
+    ],
+    "acceptable_tools": [
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels",
+      "Snipeit_SearchAssets",
+      "Snipeit_SearchUsers",
+      "Snipeit_GetAsset",
+      "Jira_ListProjectIssueTypes",
+      "MicrosoftOutlookCalendar_ListCalendars",
+      "OutlookCalendar_ListCalendars",
+      "MicrosoftWord_AddTextToDocument"
+    ]
+  },
+  {
+    "name": "6-8 tools - Some apps not named - Speak at a conference",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm speaking in Denver on April 14, 2027. Find flights from Chicago for April 13 to 15 and a hotel, tell me how to get from the Denver airport to the convention center, let my professional network know I'm speaking, block the days on my Google Calendar, start a PowerPoint deck called \"Denver talk\", and skip my office lunch on the 14th."
+      }
+    ],
+    "expected_tools": [
+      "GoogleFlights_SearchFlights",
+      "GoogleHotels_SearchHotels",
+      "GoogleMaps_GetDirections",
+      "Linkedin_CreateTextPost",
+      "GoogleCalendar_CreateEvent",
+      [
+        "MicrosoftPowerpoint_CreatePresentation",
+        "MicrosoftSharepoint_CreatePresentation",
+        "Sharepoint_CreatePresentation"
+      ],
+      "Forkable_SkipMeal"
+    ],
+    "acceptable_tools": [
+      "GoogleFlights_SearchAirports",
+      "GoogleFlights_ListBookingOptions",
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_ListEvents",
+      "MicrosoftPowerpoint_CreateSlide",
+      "MicrosoftPowerpoint_UpdatePresentation",
+      "Forkable_ListMyMeals"
+    ],
+    "mock_results": {
+      "GoogleFlights_SearchFlights": {
+        "flights": [
+          {
+            "airline": "United",
+            "price": 312
+          }
+        ]
+      },
+      "GoogleHotels_SearchHotels": {
+        "hotels": [
+          {
+            "name": "Hotel Meridian",
+            "price_per_night": 164,
+            "rating": 4.4
+          }
+        ]
+      },
+      "GoogleMaps_GetDirections": {
+        "distance": "24 km",
+        "duration": "31 min"
+      }
+    }
+  },
+  {
+    "name": "6-8 tools - All apps named - Chase a sale",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Kim Doyle (kim@doyle.co, Doyle & Co) wants a demo. Add Kim as a lead in Salesforce, create a $5,000 deal in HubSpot, add Kim to Mailchimp audience a1b2c3, make a one-time Calendly link for my \"Demo\" event type, add an Asana task to prepare, text Kim on +1 415 555 0199 with Twilio, and start a Notion page called \"Doyle & Co\" under \"Prospects\"."
+      }
+    ],
+    "expected_tools": [
+      "Salesforce_CreateLead",
+      [
+        "Hubspot_CreateDeal",
+        "HubspotCrmApi_CreateHubspotDeal"
+      ],
+      [
+        "MailchimpMarketingApi_AddMemberToMailchimpList",
+        "MailchimpMarketingApi_AddOrUpdateListMember",
+        "MailchimpMarketingApi_ManageMailchimpListMembers"
+      ],
       [
         "Calendly_CreateSchedulingLink",
         "CalendlyApi_CreateSchedulingLink",
         "CalendlyApi_CreateCustomShareLink"
       ],
-      "Gmail_SendEmail"
+      [
+        "Asana_CreateTask",
+        "AsanaApi_AddAsanaTask"
+      ],
+      "Twilio_SendSms",
+      [
+        "NotionToolkit_CreatePage",
+        "Notion_CreatePage"
+      ]
     ],
     "acceptable_tools": [
+      "Hubspot_ListDealPipelines",
+      "Hubspot_ListDealStages",
       "Calendly_ListEventTypes",
       "CalendlyApi_ListEventTypes",
-      "Gmail_WriteDraftEmail"
-    ],
-    "mock_results": {
-      "Calendly_CreateSchedulingLink": {
-        "booking_url": "https://calendly.com/d/abc-123/intro-call"
-      },
-      "CalendlyApi_CreateSchedulingLink": {
-        "booking_url": "https://calendly.com/d/abc-123/intro-call"
-      },
-      "CalendlyApi_CreateCustomShareLink": {
-        "booking_url": "https://calendly.com/d/abc-123/intro-call"
-      }
-    }
+      "Asana_ListProjects",
+      "Twilio_ListPhoneNumbers",
+      "Notion_SearchObjects",
+      "NotionToolkit_SearchByTitle"
+    ]
   },
   {
-    "name": "Several apps - Share a meeting recap",
+    "name": "6-8 tools - Some apps not named - Launch a product",
     "messages": [
       {
         "role": "user",
-        "content": "Send a recap of Fireflies meeting 8821 to Teams chat 19:ab77."
+        "content": "Brightpath launches today. Start a HubSpot blog post about it, create a Mailchimp campaign for audience a1b2c3, post on X and to my professional network, tell Discord channel 8891, make a Google Sheet called \"Launch numbers\", and add brightpath.dev to our Vercel project brightpath."
+      }
+    ],
+    "expected_tools": [
+      [
+        "HubspotCmsApi_CreateBlogPost",
+        "HubspotCmsApi_CreateBatchBlogPosts"
+      ],
+      "MailchimpMarketingApi_CreateMailchimpCampaign",
+      [
+        "X_CreateTweet",
+        "X_CreateThread"
+      ],
+      "Linkedin_CreateTextPost",
+      "DiscordBot_SendMessage",
+      "GoogleSheets_SaveSpreadsheet",
+      [
+        "VercelApi_AddProjectDomain",
+        "Vercel_AddProjectDomain"
+      ]
+    ],
+    "acceptable_tools": [
+      "MailchimpMarketingApi_SetCampaignContent"
+    ]
+  },
+  {
+    "name": "6-8 tools - All apps named - Review the week",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Time for the weekly review. Get the summary of Fireflies meeting 8821, Mixpanel funnel 5521, this week's signups from the users table in Postgres (created_at column), and the open tickets in Zendesk. Put it all in a Google Slides deck called \"Week 50\", post an \"on track\" update on the Linear project Checkout, and share the highlights in #leads on Slack."
       }
     ],
     "expected_tools": [
       "Fireflies_GetMeetingSummary",
-      "MicrosoftTeams_SendMessageToChat"
+      "Linear_CreateStatusUpdate",
+      "Mixpanel_GetFunnel",
+      "Postgres_QueryRows",
+      "Zendesk_ListTickets",
+      "GoogleSlides_SavePresentation",
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
     ],
     "acceptable_tools": [
-      "Fireflies_GetMeetingTranscript"
+      "Fireflies_GetMeetingTranscript",
+      "Linear_GetProject",
+      "Linear_ListProjects",
+      "Mixpanel_ListFunnels",
+      "Postgres_ListTables",
+      "Postgres_ListColumns",
+      "GoogleSlides_CreatePresentationFromTemplate",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
     ],
     "mock_results": {
       "Fireflies_GetMeetingSummary": {
-        "title": "Weekly sync",
-        "overview": "The beta moves to January 12. Ana owns the release notes."
+        "summary": "Dana reported that exports time out and asked for a fix by Friday."
+      },
+      "Mixpanel_GetFunnel": {
+        "steps": [
+          {
+            "name": "Sign up",
+            "count": 900
+          },
+          {
+            "name": "Pay",
+            "count": 212
+          }
+        ]
+      },
+      "Postgres_QueryRows": {
+        "rows": [
+          [
+            412
+          ]
+        ]
+      },
+      "Zendesk_ListTickets": {
+        "tickets": [
+          {
+            "id": 4490,
+            "subject": "Export button does nothing"
+          }
+        ]
       }
     }
   },
   {
-    "name": "Several apps - Welcome a new starter",
+    "name": "6-8 tools - Some apps not named - Take up running",
     "messages": [
       {
         "role": "user",
-        "content": "Make a view link for Handbook.docx on SharePoint (item 01HAND in drive b!77) and add U0PRIYA to the Slack channel #welcome."
+        "content": "I'm taking up running. Find me a beginner video, some research on avoiding knee injuries, and running shoes under $120. Tell me how to get from 12 Elm St, Albany to Riverside Track, add \"Run 2 miles\" to TickTick, start a Google Doc called \"Running log\", and put on something upbeat."
       }
     ],
     "expected_tools": [
+      "Youtube_SearchVideos",
       [
-        "MicrosoftSharepoint_CreateShareLink",
-        "Sharepoint_CreateShareLink"
+        "Firecrawl_SearchResearchPapers",
+        "GoogleSearch_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "Brightdata_SearchWebPages",
+        "ExaApi_PerformSearch"
       ],
       [
-        "Slack_InviteUsersToConversation",
-        "SlackApi_InviteUserToSlackChannel"
-      ]
+        "GoogleShopping_SearchProducts",
+        "Walmart_SearchProducts"
+      ],
+      "TicktickApi_CreateTaskTicktick",
+      [
+        "GoogleDocs_CreateDocumentFromText",
+        "GoogleDocs_CreateBlankDocument"
+      ],
+      [
+        "Spotify_PlayTracks",
+        "Spotify_PlayTrack",
+        "Spotify_PlayArtist",
+        "Spotify_SearchItems"
+      ],
+      "GoogleMaps_GetDirections"
     ],
     "acceptable_tools": [
-      "Slack_ListConversations",
-      "MicrosoftSharepoint_SearchDriveItems",
-      "Sharepoint_SearchDriveItems"
+      "Youtube_GetVideo",
+      "Walmart_GetProduct",
+      "TicktickApi_GetUserProjects",
+      "GoogleDocs_InsertTextAtEndOfDocument",
+      "GoogleDocs_EditDocument",
+      "Spotify_ListDevices",
+      "Spotify_GetPlaybackState",
+      "Spotify_ResumePlayback"
     ],
     "mock_results": {
-      "MicrosoftSharepoint_CreateShareLink": {
-        "link": "https://northwind.sharepoint.com/:w:/s/hr/Ehand"
+      "Youtube_SearchVideos": {
+        "videos": [
+          {
+            "title": "A beginner's guide",
+            "url": "https://youtu.be/abc123"
+          }
+        ]
       },
-      "Sharepoint_CreateShareLink": {
-        "link": "https://northwind.sharepoint.com/:w:/s/hr/Ehand"
+      "Firecrawl_SearchResearchPapers": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "GoogleSearch_SearchWebPages": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "Firecrawl_SearchWebPages": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "Brightdata_SearchWebPages": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "ExaApi_PerformSearch": {
+        "results": [
+          {
+            "title": "A review of recent evidence",
+            "year": 2026
+          }
+        ]
+      },
+      "GoogleShopping_SearchProducts": {
+        "products": [
+          {
+            "name": "Best match",
+            "price": 89
+          }
+        ]
+      },
+      "Walmart_SearchProducts": {
+        "products": [
+          {
+            "name": "Best match",
+            "price": 89
+          }
+        ]
+      },
+      "GoogleMaps_GetDirections": {
+        "distance": "24 km",
+        "duration": "31 min"
       }
     }
   },
   {
-    "name": "Follow-up - Clear a finished column",
+    "name": "6-8 tools - All apps named - Part ways with a contractor",
     "messages": [
       {
         "role": "user",
-        "content": "What's on my Trello board \"Website\"?"
-      },
-      {
-        "role": "assistant",
-        "content": "It has three lists: To do (5f01), Doing (5f02) and Done (5f03). Done has 41 cards."
-      },
-      {
-        "role": "user",
-        "content": "That's a lot. Clear the finished ones away."
+        "content": "Our contract with Tom (tom@oldvendor.com) has ended. Take Tom off the \"Budget 2027\" file in Google Drive, remove tom-old from acme/docs on GitHub, suppress Tom's address in Customer.io, record the final $900 as an expense in Zoho Books, mark Asana task 120934 complete, close Zendesk ticket 4490, and send Tom a thank-you from my Gmail."
       }
     ],
     "expected_tools": [
-      "TrelloApi_ArchiveAllCardsInList"
-    ]
-  },
-  {
-    "name": "Follow-up - Fix a name in a contract",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Read my Word document \"Services agreement\" (01MSA)."
-      },
-      {
-        "role": "assistant",
-        "content": "I've read it. It's a 4-page agreement between Northwind and Acme Ltd."
-      },
-      {
-        "role": "user",
-        "content": "They've changed their name to Acme Inc. Fix it everywhere."
-      }
-    ],
-    "expected_tools": [
-      "MicrosoftWord_UpdateDocument"
+      "GoogleDrive_RevokeFileAccess",
+      "GithubApi_RemoveRepoCollaborator",
+      [
+        "CustomerioTrackApi_SuppressCustomerProfile",
+        "CustomerioApi_SuppressEmailAtEsp",
+        "CustomerioTrackApi_GlobalUnsubscribeUser"
+      ],
+      "ZohoBooksApi_CreateExpense",
+      [
+        "AsanaApi_UpdateTask",
+        "Asana_UpdateTask"
+      ],
+      "Zendesk_ResolveTicket",
+      "Gmail_SendEmail"
     ],
     "acceptable_tools": [
-      "MicrosoftWord_GetDocument"
+      "GoogleDrive_SearchFiles",
+      "GoogleDrive_ListFilePermissions",
+      "Github_ListRepositoryCollaborators",
+      "GithubApi_ListGithubRepoCollaborators",
+      "Asana_GetTask",
+      "AsanaApi_GetTaskDetails",
+      "Zendesk_CreateTicketComment",
+      "Gmail_WriteDraftEmail"
     ]
   },
   {
-    "name": "Follow-up - Look somewhere else",
+    "name": "6-8 tools - All apps named - Set up everything for a client",
     "messages": [
       {
         "role": "user",
-        "content": "What's our policy on travel expenses?"
-      },
-      {
-        "role": "assistant",
-        "content": "I can't answer that from general knowledge, because it depends on your company. Where are your policies kept?"
-      },
-      {
-        "role": "user",
-        "content": "All over the place. Just use Glean."
+        "content": "Globex signed! Create them as a customer in Stripe (ap@globex.com) and a company in HubSpot, make a \"Globex\" folder in Google Drive, start a \"Globex\" project in Linear for the Core team, open a #globex channel on Slack, put a kickoff on my Google Calendar for Tuesday at 10am, write a Notion page called \"Globex\" under \"Clients\", and send lee@globex.com a welcome email from my Gmail."
       }
     ],
     "expected_tools": [
-      "Glean_SearchDocuments"
-    ]
-  },
-  {
-    "name": "Follow-up - Dig into a table",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Which tables are in ANALYTICS.PUBLIC in Snowflake?"
-      },
-      {
-        "role": "assistant",
-        "content": "ORDERS, CUSTOMERS and SESSIONS."
-      },
-      {
-        "role": "user",
-        "content": "What does ORDERS have in it? Just the fields, no data."
-      }
-    ],
-    "expected_tools": [
-      "Snowflake_ListColumns"
+      "Stripe_CreateCustomer",
+      [
+        "Hubspot_CreateCompany",
+        "HubspotCrmApi_CreateCompanyHubspot"
+      ],
+      "GoogleDrive_CreateFolder",
+      "Linear_CreateProject",
+      [
+        "Slack_CreateConversation",
+        "SlackApi_CreateSlackConversation"
+      ],
+      "GoogleCalendar_CreateEvent",
+      [
+        "NotionToolkit_CreatePage",
+        "Notion_CreatePage"
+      ],
+      "Gmail_SendEmail"
     ],
     "acceptable_tools": [
-      "Snowflake_ListTables"
+      "Hubspot_ListIndustryTypes",
+      "Linear_ListTeams",
+      "Linear_GetTeam",
+      "GoogleCalendar_ListCalendars",
+      "GoogleCalendar_ListEvents",
+      "Notion_SearchObjects",
+      "NotionToolkit_SearchByTitle",
+      "Gmail_WriteDraftEmail"
     ]
   },
   {
-    "name": "Follow-up - Now the hotel",
+    "name": "6-8 tools - Some apps not named - Take a long trip",
     "messages": [
       {
         "role": "user",
-        "content": "Find me a flight from Denver to Austin on June 4, 2027, back on June 7."
-      },
-      {
-        "role": "assistant",
-        "content": "The best option is United at 9:15am for $218, returning on June 7 at 5pm."
-      },
-      {
-        "role": "user",
-        "content": "Perfect. Now I need somewhere to sleep."
+        "content": "I'm off to Rome from May 3 to 7, 2027. Find flights from Chicago and a hotel, tell me how to get from Rome's airport to the Pantheon, put in my vacation request, skip my office lunch on the 3rd, turn on an automatic reply in Outlook, block the days on my Outlook calendar, and text Kim on +1 415 555 0199 with the dates."
       }
     ],
     "expected_tools": [
-      "GoogleHotels_SearchHotels"
-    ]
+      "GoogleFlights_SearchFlights",
+      "GoogleHotels_SearchHotels",
+      "GoogleMaps_GetDirections",
+      "Workday_CreateTimeOffRequest",
+      "Forkable_SkipMeal",
+      "MicrosoftOutlookMail_SetAutomaticReplySettings",
+      [
+        "MicrosoftOutlookCalendar_CreateEvent",
+        "OutlookCalendar_CreateEvent"
+      ],
+      "Twilio_SendSms"
+    ],
+    "acceptable_tools": [
+      "GoogleFlights_SearchAirports",
+      "GoogleFlights_ListBookingOptions",
+      "Workday_ListEligibleTimeOffTypes",
+      "Workday_ValidateTimeOffDates",
+      "Workday_ListTimeOffBalances",
+      "Forkable_ListMyMeals",
+      "MicrosoftOutlookMail_GetAutomaticReplySettings",
+      "MicrosoftOutlookCalendar_ListCalendars",
+      "OutlookCalendar_ListCalendars",
+      "Twilio_ListPhoneNumbers"
+    ],
+    "mock_results": {
+      "GoogleFlights_SearchFlights": {
+        "flights": [
+          {
+            "airline": "United",
+            "price": 312
+          }
+        ]
+      },
+      "GoogleHotels_SearchHotels": {
+        "hotels": [
+          {
+            "name": "Hotel Meridian",
+            "price_per_night": 164,
+            "rating": 4.4
+          }
+        ]
+      },
+      "GoogleMaps_GetDirections": {
+        "distance": "24 km",
+        "duration": "31 min"
+      }
+    }
   },
   {
-    "name": "Follow-up - Take back a message",
+    "name": "6-8 tools - All apps named - Manage a serious outage",
     "messages": [
       {
         "role": "user",
-        "content": "Tell #general on Slack that the office is closed on Friday."
-      },
-      {
-        "role": "assistant",
-        "content": "Done. I posted \"The office is closed on Friday\" in #general (channel C012, message 1735.0042)."
-      },
-      {
-        "role": "user",
-        "content": "Oh no, it's Thursday, not Friday. Take that down."
+        "content": "Checkout is down for everyone. Open a PagerDuty incident for service PSVC1 and post on our PagerDuty status page PSTAT1, get the last hour of checkout error logs from Datadog, roll acme-web on Vercel back to deployment dpl_71, reply to Intercom conversation 77140 that we're on it, open a Jira bug in project WEB, start a \"Checkout outage\" page in the Confluence space OPS, and update #incidents on Slack."
       }
     ],
     "expected_tools": [
-      "Slack_DeleteMessage"
-    ]
+      "PagerdutyApi_CreateIncident",
+      [
+        "Datadog_SearchLogs",
+        "DatadogApi_ListLogs",
+        "DatadogApi_ListLogsMatchingQuery"
+      ],
+      "Vercel_RollbackDeployment",
+      "PagerdutyApi_CreateStatusPagePost",
+      "IntercomApi_ReplyToIntercomConversation",
+      "Jira_CreateIssue",
+      "Confluence_CreatePage",
+      [
+        "Slack_SendMessage",
+        "SlackApi_SendSlackMessage"
+      ]
+    ],
+    "acceptable_tools": [
+      "Pagerduty_ListServices",
+      "Pagerduty_GetService",
+      "DatadogApi_AggregateLogs",
+      "Datadog_AggregateEvents",
+      "Vercel_GetDeployment",
+      "Vercel_ListDeployments",
+      "Vercel_GetProject",
+      "Vercel_ListProjects",
+      "PagerdutyApi_ListStatusPages",
+      "Jira_ListProjectIssueTypes",
+      "Confluence_GetSpace",
+      "Confluence_ListSpaces",
+      "Slack_ListConversations",
+      "SlackApi_ListSlackChannels"
+    ],
+    "mock_results": {
+      "Datadog_SearchLogs": {
+        "logs": [
+          {
+            "status": "error",
+            "message": "Database connection refused"
+          }
+        ]
+      },
+      "DatadogApi_ListLogs": {
+        "logs": [
+          {
+            "status": "error",
+            "message": "Database connection refused"
+          }
+        ]
+      },
+      "DatadogApi_ListLogsMatchingQuery": {
+        "logs": [
+          {
+            "status": "error",
+            "message": "Database connection refused"
+          }
+        ]
+      }
+    }
   },
   {
-    "name": "Follow-up - Add to the notes",
+    "name": "6-8 tools - Some apps not named - Put on a big event",
     "messages": [
       {
         "role": "user",
-        "content": "Create a Notion page called \"Launch checklist\"."
-      },
-      {
-        "role": "assistant",
-        "content": "Done. I created \"Launch checklist\" (page 9f8e)."
-      },
+        "content": "Our summer party is on June 18, 2027 at 5pm. Make a Luma event, a Google Form called \"Food choices\", an online whiteboard called \"Party ideas\", and a Mailchimp campaign for audience a1b2c3. Post about it on X and to my professional network, add \"Book a band\" to ClickUp list 90110, and start a Google Sheet called \"Party budget\"."
+      }
+    ],
+    "expected_tools": [
+      "LumaApi_CreateEvent",
+      "GoogleForms_CreateForm",
+      "MiroApi_CreateMiroBoard",
+      "MailchimpMarketingApi_CreateMailchimpCampaign",
+      [
+        "X_CreateTweet",
+        "X_CreateThread"
+      ],
+      "Linkedin_CreateTextPost",
+      [
+        "ClickupApi_CreateNewClickupTask",
+        "Clickup_CreateTask"
+      ],
+      "GoogleSheets_SaveSpreadsheet"
+    ],
+    "acceptable_tools": [
+      "GoogleForms_UpdateForm",
+      "GoogleForms_SetPublishSettings",
+      "MailchimpMarketingApi_SetCampaignContent"
+    ]
+  },
+  {
+    "name": "6-8 tools - All apps named - Pull numbers from everywhere",
+    "messages": [
       {
         "role": "user",
-        "content": "Great. Put \"Book the venue\" and \"Order badges\" on it."
+        "content": "I need November in one place. Get revenue from SALES.PUBLIC.ORDERS in Snowflake (AMOUNT and CREATED_AT), signups from the users table in Postgres (created_at), refunded orders from MongoDB (shop database, orders collection), page views from the events table in ClickHouse (created_at), and the profit and loss report from Xero. Refresh Power BI dataset ds-771, put the numbers in a new Excel workbook called \"November\", and post in the Finance channel of the Ops team in Teams."
+      }
+    ],
+    "expected_tools": [
+      "Snowflake_QueryRows",
+      "Postgres_QueryRows",
+      [
+        "Mongodb_CountDocuments",
+        "Mongodb_AggregateDocuments",
+        "Mongodb_QueryDocuments"
+      ],
+      "Clickhouse_QueryRows",
+      "MicrosoftPowerbi_StartDatasetRefresh",
+      "XeroApi_GetProfitAndLossReport",
+      [
+        "MicrosoftExcel_SaveWorkbook",
+        "MicrosoftSharepoint_CreateWorkbook",
+        "Sharepoint_CreateWorkbook"
+      ],
+      "MicrosoftTeams_SendMessageToChannel"
+    ],
+    "acceptable_tools": [
+      "Snowflake_ListColumns",
+      "Snowflake_ListTables",
+      "Postgres_ListTables",
+      "Postgres_ListColumns",
+      "Mongodb_ListFields",
+      "Mongodb_ListCollections",
+      "Clickhouse_ListColumns",
+      "Clickhouse_ListTables",
+      "MicrosoftPowerbi_GetDataset",
+      "MicrosoftPowerbi_ListDatasetRefreshes",
+      "XeroApi_RetrieveSpecificReport",
+      "MicrosoftExcel_UploadWorkbook",
+      "MicrosoftTeams_ListChannels",
+      "MicrosoftTeams_SearchTeams",
+      "MicrosoftTeams_SearchChannels",
+      "MicrosoftTeams_ListTeams"
+    ],
+    "mock_results": {
+      "Snowflake_QueryRows": {
+        "rows": [
+          [
+            1284
+          ]
+        ]
+      },
+      "Postgres_QueryRows": {
+        "rows": [
+          [
+            412
+          ]
+        ]
+      },
+      "Mongodb_CountDocuments": {
+        "count": 37
+      },
+      "Mongodb_AggregateDocuments": {
+        "count": 37
+      },
+      "Mongodb_QueryDocuments": {
+        "count": 37
+      },
+      "Clickhouse_QueryRows": {
+        "rows": [
+          [
+            98122
+          ]
+        ]
+      },
+      "XeroApi_GetProfitAndLossReport": {
+        "income": 412000,
+        "expenses": 350300,
+        "net_profit": 61700
+      }
+    }
+  },
+  {
+    "name": "6-8 tools - Some apps not named - Win over a big company",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm going after Shopify. How big is shopify.com, how has the share price done this month, and what's in the news about them? Save them as a company in Attio, open a \"Shopify pilot\" opportunity in Salesforce, make a one-time Calendly link for my \"Intro call\" event type, start a PowerPoint deck called \"Shopify pilot\", and email lee@shopify.com from my Gmail with the link."
       }
     ],
     "expected_tools": [
       [
-        "NotionToolkit_AppendContentToEndOfPage",
-        "Notion_AddContentToPage"
-      ]
-    ]
-  },
-  {
-    "name": "Follow-up - Add a detail to a bug",
-    "messages": [
-      {
-        "role": "user",
-        "content": "File a Linear issue for the Core team: export button does nothing on Safari."
-      },
-      {
-        "role": "assistant",
-        "content": "Done. It's COR-214."
-      },
-      {
-        "role": "user",
-        "content": "Someone just told me it happens on Firefox too. Mention that on there."
-      }
-    ],
-    "expected_tools": [
-      "Linear_AddComment"
-    ]
-  },
-  {
-    "name": "Follow-up - Move a meeting",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Put lunch with Mia on my Google Calendar for Wednesday at noon."
-      },
-      {
-        "role": "assistant",
-        "content": "Done. \"Lunch with Mia\" is on Wednesday from 12 to 1 (event ev_881)."
-      },
-      {
-        "role": "user",
-        "content": "She can't do Wednesday. Same time Thursday?"
-      }
-    ],
-    "expected_tools": [
-      "GoogleCalendar_UpdateEvent"
-    ],
-    "acceptable_tools": [
-      "GoogleCalendar_GetEvent",
-      "GoogleCalendar_ListEvents"
-    ]
-  },
-  {
-    "name": "Follow-up - Finish a ticket",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What's left for me to do in Jira this sprint?"
-      },
-      {
-        "role": "assistant",
-        "content": "Just WEB-31, \"Update the footer links\". It's In Progress."
-      },
-      {
-        "role": "user",
-        "content": "I finished that this morning, so it can go to Done."
-      }
-    ],
-    "expected_tools": [
-      "Jira_TransitionIssue"
-    ],
-    "acceptable_tools": [
-      "Jira_ListIssueTransitions",
-      "Jira_GetIssueTransition",
-      "Jira_UpdateIssue"
-    ]
-  },
-  {
-    "name": "Follow-up - Correct the app",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Find the email about my lease renewal."
-      },
-      {
-        "role": "assistant",
-        "content": "Should I look in Outlook or Gmail?"
-      },
-      {
-        "role": "user",
-        "content": "It came to my Google account."
-      }
-    ],
-    "expected_tools": [
+        "Apollo_GetOrganization",
+        "Apollo_SearchOrganizations"
+      ],
       [
-        "Gmail_SearchEmailsByQuery",
-        "Gmail_ListEmailsByHeader",
-        "Gmail_SearchThreads"
-      ]
-    ],
-    "acceptable_tools": [
-      "Gmail_ListEmails",
-      "Gmail_GetEmail",
-      "Gmail_ListThreads",
-      "Gmail_GetThread"
-    ]
-  },
-  {
-    "name": "Follow-up - Agree to a suggestion",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Create an invoice for Doyle & Co in Zoho Books for $1,200."
-      },
-      {
-        "role": "assistant",
-        "content": "Done. Invoice 99120 is saved as a draft. You said you'd post it yourself, so should I mark it as sent?"
-      },
-      {
-        "role": "user",
-        "content": "Yes please."
-      }
-    ],
-    "expected_tools": [
-      "ZohoBooksApi_MarkInvoiceAsSent"
-    ]
-  },
-  {
-    "name": "Follow-up - Check on a customer",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Any new issues in Pylon today?"
-      },
-      {
-        "role": "assistant",
-        "content": "One: \"Can't log in\", from the account Halden Labs (acc_771)."
-      },
-      {
-        "role": "user",
-        "content": "What do we know about them?"
-      }
-    ],
-    "expected_tools": [
+        "GoogleFinance_GetStockHistory",
+        "GoogleFinance_GetStockSummary"
+      ],
       [
-        "PylonApi_GetAccountInfo",
-        "PylonApi_SearchAccounts"
-      ]
-    ],
-    "acceptable_tools": [
-      "PylonApi_GetIssuesList",
-      "Pylon_ListIssues",
-      "Pylon_SearchIssues"
-    ]
-  },
-  {
-    "name": "Follow-up - Hand over a ticket",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Show me Freshservice ticket 6120."
-      },
-      {
-        "role": "assistant",
-        "content": "It's \"Printer jammed on floor 3\", with priority Low and no agent assigned."
-      },
-      {
-        "role": "user",
-        "content": "It's holding up payroll. Bump it to urgent."
-      }
-    ],
-    "expected_tools": [
-      "FreshserviceApi_EditFreshserviceTicket"
-    ]
-  },
-  {
-    "name": "Follow-up - Say more",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Help me write a post for X about our open-source release."
-      },
-      {
-        "role": "assistant",
-        "content": "How about: \"Our data tools are now open source!\""
-      },
-      {
-        "role": "user",
-        "content": "Good start, but I have too much to say for one post. Split it into three and publish them together."
-      }
-    ],
-    "expected_tools": [
-      "X_CreateThread"
-    ]
-  },
-  {
-    "name": "Follow-up - Message everyone",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Which broadcasts do we have set up in Customer.io?"
-      },
-      {
-        "role": "assistant",
-        "content": "Two: \"Outage notice\" (ID 14) and \"Holiday hours\" (ID 15). Both are triggered by hand."
-      },
-      {
-        "role": "user",
-        "content": "Okay, the holiday one should go out now."
-      }
-    ],
-    "expected_tools": [
+        "GoogleNews_SearchNewsStories",
+        "GoogleSearch_SearchWebPages",
+        "Firecrawl_SearchWebPages",
+        "Brightdata_SearchWebPages",
+        "ExaApi_PerformSearch",
+        "ExaApi_GenerateAnswerSummary"
+      ],
       [
-        "Customerio_StartBroadcast",
-        "CustomerioApi_TriggerBroadcastMessage"
-      ]
-    ],
-    "acceptable_tools": [
-      "CustomerioApi_ListBroadcasts",
-      "Customerio_ListBroadcasts",
-      "CustomerioApi_GetBroadcastMetadata"
-    ]
-  },
-  {
-    "name": "Follow-up - Read the reviews on a PR",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What's pull request 214 in acme/web about?"
-      },
-      {
-        "role": "assistant",
-        "content": "It's \"Add dark mode\" by sam-ortiz on GitHub. It changes 12 files and is still open."
-      },
-      {
-        "role": "user",
-        "content": "What did reviewers say about the code?"
-      }
-    ],
-    "expected_tools": [
+        "Attio_SaveRecord",
+        "Attio_CreateRecord"
+      ],
+      "Salesforce_CreateOpportunity",
       [
-        "Github_ListPullRequestReviewComments",
-        "GithubApi_ListPullRequestReviewComments",
-        "GithubApi_ListGithubPullRequestReviews"
-      ]
+        "Calendly_CreateSchedulingLink",
+        "CalendlyApi_CreateSchedulingLink",
+        "CalendlyApi_CreateCustomShareLink"
+      ],
+      [
+        "MicrosoftPowerpoint_CreatePresentation",
+        "MicrosoftSharepoint_CreatePresentation",
+        "Sharepoint_CreatePresentation"
+      ],
+      "Gmail_SendEmail"
     ],
     "acceptable_tools": [
-      "Github_ListPullRequestConversationComments",
-      "Github_GetPullRequest",
-      "GithubApi_GetPullRequestDetails"
-    ]
-  },
-  {
-    "name": "No tool exists - Get a ride",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Get me an Uber to the airport for 6am tomorrow."
-      }
+      "Attio_GetObjectSchema",
+      "Attio_QueryRecords",
+      "Salesforce_GetAccountDataByKeywords",
+      "Calendly_ListEventTypes",
+      "CalendlyApi_ListEventTypes",
+      "MicrosoftPowerpoint_CreateSlide",
+      "MicrosoftPowerpoint_UpdatePresentation",
+      "Gmail_WriteDraftEmail"
     ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Order dinner",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Order me a large pepperoni pizza to my home address."
+    "mock_results": {
+      "Apollo_GetOrganization": {
+        "employees": 1100,
+        "industry": "Software"
+      },
+      "Apollo_SearchOrganizations": {
+        "employees": 1100,
+        "industry": "Software"
+      },
+      "GoogleFinance_GetStockHistory": {
+        "month_change_percent": 4.2
+      },
+      "GoogleFinance_GetStockSummary": {
+        "month_change_percent": 4.2
+      },
+      "GoogleNews_SearchNewsStories": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "GoogleSearch_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "Firecrawl_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "Brightdata_SearchWebPages": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "ExaApi_PerformSearch": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "ExaApi_GenerateAnswerSummary": {
+        "results": [
+          {
+            "title": "Strong quarter reported",
+            "source": "Reuters"
+          }
+        ]
       }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Send a WhatsApp",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Send Mum a WhatsApp saying I've landed."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Lock the car",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Did I lock my car? If not, lock it."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Print something",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Print two copies of my boarding pass on the printer in the hall."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Pay a friend",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Send Marco $25 on Venmo for the concert."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Turn off the lights",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Turn off all the lights downstairs."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Start the vacuum",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Start the robot vacuum in the living room."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - See the dentist",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Book me a cleaning with my dentist, Dr. Patel, next week."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Set an alarm",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Set an alarm on my phone for 6:30."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool exists - Buy groceries",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Add milk and eggs to my Instacart order and check out."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool needed - Translate a sentence",
-    "messages": [
-      {
-        "role": "user",
-        "content": "How do you say \"Where is the train station?\" in Japanese?"
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool needed - Fix some writing",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Make this sound friendlier: \"Your request was denied because the form was incomplete.\""
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool needed - Explain an idea",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What's the difference between a Roth IRA and a traditional one?"
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool needed - Write a formula",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Give me an Excel formula that adds up column B where column A says \"Paid\". I'll paste it in myself."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool needed - Sum up some text",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Sum this up in one sentence: \"The committee met on Tuesday. After three hours of debate it voted 5 to 2 to delay the library renovation until spring, citing higher steel prices.\""
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool needed - Come up with names",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Give me five name ideas for a coffee shop next to a bookstore."
-      }
-    ],
-    "expected_tools": []
-  },
-  {
-    "name": "No tool needed - Explain some code",
-    "messages": [
-      {
-        "role": "user",
-        "content": "What does this do? git log --oneline -5"
-      }
-    ],
-    "expected_tools": []
+    }
   }
 ]

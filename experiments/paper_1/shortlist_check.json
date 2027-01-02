@@ -1,0 +1,48 @@
+[
+ {
+  "task": "Search for a video explaining the basics of sleep and memory",
+  "missing": [
+   "Youtube_SearchVideos"
+  ],
+  "bm25_rank": 194,
+  "plural_bm25_rank": 2,
+  "embedding_rank": 1
+ },
+ {
+  "task": "Create a blank online whiteboard named 'Ideas'",
+  "missing": [
+   "MiroApi_CreateMiroBoard"
+  ],
+  "bm25_rank": 368,
+  "plural_bm25_rank": 456,
+  "embedding_rank": 62
+ },
+ {
+  "task": "Search for a short video on shaping dough",
+  "missing": [
+   "Youtube_SearchVideos"
+  ],
+  "bm25_rank": 174,
+  "plural_bm25_rank": 2,
+  "embedding_rank": 1
+ },
+ {
+  "task": "Search for running shoes under $120 for purchase",
+  "missing": [
+   "GoogleShopping_SearchProducts",
+   "Walmart_SearchProducts"
+  ],
+  "bm25_rank": 147,
+  "plural_bm25_rank": 147,
+  "embedding_rank": 2
+ },
+ {
+  "task": "Cancel or skip an office lunch event on May 3, 2027",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "bm25_rank": 239,
+  "plural_bm25_rank": 255,
+  "embedding_rank": 4
+ }
+]

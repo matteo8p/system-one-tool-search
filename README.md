@@ -37,7 +37,7 @@ Each run prints a summary and saves it to `src/results/`, along with every full 
 |---|---|
 | `main.py` | Starts a run |
 | `configs/` | Search method, model, apps and test file for each run |
-| `test_cases/` | Conversations and the tools that should be found for them. Tune on `golden.json`, and save `holdout.json` for the end |
+| `test_cases/` | Conversations and the tools that should be found for them. `golden.json` has 100 tests: 20 each that need no tools, 1, 2-3, 4-5 and 6-8 |
 | `tools/` | Tool schemas, one file per app |
 | `runner/evaluation.py` | `Evaluation`: runs all tests and summarizes the results |
 | `runner/test_runner.py` | `TestRunner`: runs one test against Claude |

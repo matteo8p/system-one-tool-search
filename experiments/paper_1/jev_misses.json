@@ -1,0 +1,309 @@
+[
+ {
+  "tools_in_catalog": 500,
+  "request": "6-8 tools - Some apps not named - Host a baking night",
+  "missing": [
+   "Youtube_SearchVideos"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Find a short video on how to shape sourdough dough",
+  "tool": "Youtube_SearchVideos",
+  "score": 0.98,
+  "bm25_rank": 449,
+  "shortlist": 30,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 500,
+  "request": "6-8 tools - Some apps not named - Speak at a conference",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Decline or cancel office lunch event on April 14, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.63,
+  "bm25_rank": null,
+  "shortlist": 100,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 500,
+  "request": "6-8 tools - Some apps not named - Take up running",
+  "missing": [
+   "GoogleShopping_SearchProducts",
+   "Walmart_SearchProducts"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search for running shoes under $120 with prices",
+  "tool": "GoogleShopping_SearchProducts",
+  "score": 0.97,
+  "bm25_rank": 32,
+  "shortlist": 30,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 1000,
+  "request": "1 tool - App named - Fireflies - Cut a clip",
+  "missing": [
+   "Fireflies_CreateSoundbite"
+  ],
+  "lost_at": "Jev",
+  "task": "Trim or cut a segment from a Fireflies meeting recording (remove 12:30 to 14:00)",
+  "tool": "Fireflies_CreateSoundbite",
+  "score": 0.42,
+  "bm25_rank": 1,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 1000,
+  "request": "6-8 tools - Some apps not named - Speak at a conference",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Decline or cancel office lunch event on April 14, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.68,
+  "bm25_rank": null,
+  "shortlist": 30,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 1000,
+  "request": "6-8 tools - Some apps not named - Take a long trip",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Cancel or decline office lunch on May 3, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.83,
+  "bm25_rank": null,
+  "shortlist": 100,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 2000,
+  "request": "1 tool - No app named - Size up a company",
+  "missing": [
+   "Apollo_GetOrganization",
+   "Apollo_SearchOrganizations"
+  ],
+  "lost_at": "Claude never searched"
+ },
+ {
+  "tools_in_catalog": 2000,
+  "request": "2-3 tools - Some apps not named - Get ready for a day off",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "Jev",
+  "task": "Decline or skip the office lunch calendar event on Friday, March 12, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.06,
+  "bm25_rank": 49,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 2000,
+  "request": "4-5 tools - Some apps not named - Move house",
+  "missing": [
+   "GoogleShopping_SearchProducts",
+   "Walmart_SearchProducts"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search online for a desk under $300 and show product results with prices",
+  "tool": "GoogleShopping_SearchProducts",
+  "score": 0.98,
+  "bm25_rank": 183,
+  "shortlist": 30,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 2000,
+  "request": "4-5 tools - Some apps not named - Move house",
+  "missing": [
+   "Youtube_SearchVideos"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search for a video on how to take a bed apart",
+  "tool": "Youtube_SearchVideos",
+  "score": 0.99,
+  "bm25_rank": 78,
+  "shortlist": 30,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 2000,
+  "request": "6-8 tools - Some apps not named - Speak at a conference",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Decline or cancel the office lunch on April 14, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.81,
+  "bm25_rank": 1658,
+  "shortlist": 100,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 2000,
+  "request": "6-8 tools - Some apps not named - Take up running",
+  "missing": [
+   "GoogleShopping_SearchProducts",
+   "Walmart_SearchProducts"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search for running shoes under $120 for purchase",
+  "tool": "GoogleShopping_SearchProducts",
+  "score": 0.98,
+  "bm25_rank": 42,
+  "shortlist": 30,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 2000,
+  "request": "6-8 tools - Some apps not named - Take a long trip",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Cancel or skip an office lunch event on May 3, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.79,
+  "bm25_rank": 74,
+  "shortlist": 30,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 4000,
+  "request": "2-3 tools - Some apps not named - Get ready for a day off",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "Jev",
+  "task": "Decline or skip the office lunch calendar event on March 12, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.1,
+  "bm25_rank": 81,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 4000,
+  "request": "4-5 tools - Some apps not named - Move house",
+  "missing": [
+   "Youtube_SearchVideos"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search for a video on how to take a bed apart",
+  "tool": "Youtube_SearchVideos",
+  "score": 0.99,
+  "bm25_rank": 135,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 4000,
+  "request": "6-8 tools - Some apps not named - Host a baking night",
+  "missing": [
+   "Youtube_SearchVideos"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search for a short video on shaping dough",
+  "tool": "Youtube_SearchVideos",
+  "score": 0.98,
+  "bm25_rank": 101,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 4000,
+  "request": "6-8 tools - Some apps not named - Take a long trip",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Cancel or skip the office lunch event on May 3, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.76,
+  "bm25_rank": 84,
+  "shortlist": 30,
+  "threshold": 0.4
+ },
+ {
+  "tools_in_catalog": 7598,
+  "request": "2-3 tools - Some apps not named - Read up on a topic",
+  "missing": [
+   "Youtube_SearchVideos"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search for a video explaining the basics of sleep and memory",
+  "tool": "Youtube_SearchVideos",
+  "score": 0.99,
+  "bm25_rank": 194,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 7598,
+  "request": "4-5 tools - Some apps not named - Get a workshop ready",
+  "missing": [
+   "MiroApi_CreateMiroBoard"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Create a blank online whiteboard named 'Ideas'",
+  "tool": "MiroApi_CreateMiroBoard",
+  "score": 0.97,
+  "bm25_rank": 368,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 7598,
+  "request": "6-8 tools - Some apps not named - Host a baking night",
+  "missing": [
+   "Youtube_SearchVideos"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search for a short video on shaping dough",
+  "tool": "Youtube_SearchVideos",
+  "score": 0.98,
+  "bm25_rank": 174,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 7598,
+  "request": "6-8 tools - Some apps not named - Take up running",
+  "missing": [
+   "GoogleShopping_SearchProducts",
+   "Walmart_SearchProducts"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Search for running shoes under $120 for purchase",
+  "tool": "GoogleShopping_SearchProducts",
+  "score": 0.98,
+  "bm25_rank": 147,
+  "shortlist": 100,
+  "threshold": 0.5
+ },
+ {
+  "tools_in_catalog": 7598,
+  "request": "6-8 tools - Some apps not named - Take a long trip",
+  "missing": [
+   "Forkable_SkipMeal"
+  ],
+  "lost_at": "BM25 shortlist",
+  "task": "Cancel or skip an office lunch event on May 3, 2027",
+  "tool": "Forkable_SkipMeal",
+  "score": 0.8,
+  "bm25_rank": 239,
+  "shortlist": 100,
+  "threshold": 0.4
+ }
+]
