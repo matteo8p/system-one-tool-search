@@ -1,24 +1,42 @@
-# Scaling Agents & MCP to Thousands of Tools
+# Scaling Agents & MCP to Thousands of Tools: Improving Tool Search with a Decision Model (Jev)
 
-**Improving Tool Search with a Decision Model (Jev)**, by Matthew Wang
+Matthew Wang · [Read the paper (PDF)](Scaling-Agents-and-MCP-to-Thousands-of-Tools.pdf)
 
-[Read the paper (PDF)](Scaling-Agents-and-MCP-to-Thousands-of-Tools.pdf)
+## Overview
 
-An agent connected to many apps can have thousands of tools, too many to fit in its context. Tool search hides them and lets the agent look up the ones it needs. That only works if the search finds the right tools.
+MCP server and agent developers are limited in how many tools they can give an agent, because every tool definition takes up context. Tool search removes that limit by hiding tools until the agent looks them up, but it only works if the search finds the right ones.
 
-We gave an agent up to 7,598 tools and compared five ways to search them, over 2,500 conversations.
+We gave an agent up to 7,598 tools and compared five search methods over 2,500 conversations. BM25 + Jev, which filters keyword search results with a decision model by TypeSafe, keeps finding the right tools as the number of tools grows. BM25 + MiniLM, which re-ranks them with a small open model, also holds up. Keyword search and embeddings alone do not. BM25 + Jev also loads a third as many irrelevant tools as the next best method, and a single search call is enough 90% of the time. The tradeoff is the added cost of the decision model, about $0.0005 per task per search.
+
+These early results suggest that BM25 + Jev and BM25 + MiniLM are valid methods for scaling agents to thousands of tools with little loss in search performance. Developers could build MCP servers and agents with fewer limits on how many tools they offer. Exposing fewer irrelevant tools saves context and leaves the agent fewer wrong options, and needing fewer searches lets it start working sooner. MCP gateways, agent SDKs and production agents are natural places to adopt better tool search.
 
 ## What we found
 
-**Keyword search breaks down as tools scale. BM25 + Jev and BM25 + MiniLM hold up.** Jev is a decision model by TypeSafe that answers yes/no questions with a probability. BM25 picks 100 candidates for each task, then Jev judges each one.
+### 1. BM25 + Jev keeps finding the right tools as the number of tools scales
+
+It finds every needed tool for 96% of requests at 500 tools and 94% at 7,598, a drop that is within noise. BM25 + MiniLM also holds up, going from 95% to 89%.
 
 <img src="src/paper/figures/readme/1_catalog_growth.png" width="640" alt="Line chart of requests with every tool found, from 500 to 7,598 tools. BM25 + Jev ends at 94%, BM25 + MiniLM at 89%, embeddings at 75%, BM25 at 51% and Regex at 11%.">
 
-**BM25 + Jev loads about a third as many irrelevant tools as the next best system.** The others return a set number of tools, so they nearly always include some the agent doesn't need.
+### 2. Keyword search and embeddings alone do not scale to thousands of tools
+
+Over the same range, BM25 falls from 89% to 51%, Regex from 60% to 11%, and embeddings from 99% to 75%.
+
+### 3. BM25 + Jev significantly reduces irrelevant tools exposed
+
+It loads a third as many irrelevant tools as the next best method. The others return a set number of top results, so they almost always expose the agent to tools it doesn't need.
 
 <img src="src/paper/figures/readme/2_irrelevant_tools.png" width="640" alt="Line chart of irrelevant tools loaded per request. At 7,598 tools, BM25 + Jev loads 3.6, BM25 + MiniLM 11.0, embeddings 12.1 and BM25 16.7.">
 
-At 7,598 tools:
+### 4. A single search call is enough 90% of the time with BM25 + Jev
+
+That compares to 79% for BM25 + MiniLM and 68% for embeddings. Fewer searches mean the agent can start working sooner.
+
+### 5. BM25 + Jev costs about $0.0005 per task per search
+
+This is the tradeoff of using a decision model, and it could get expensive at scale. Embeddings and MiniLM can run on your own computer, with no API fee.
+
+### Results at 7,598 tools
 
 | Search method | Found every tool | Found with a single search call | Irrelevant tools loaded |
 |---|---:|---:|---:|
@@ -28,88 +46,20 @@ At 7,598 tools:
 | BM25 (Anthropic) | 51% | 19% | 16.7 |
 | Regex (Anthropic) | 11% | 1% | 71.9 |
 
-**Why it matters.** Agents may be able to work with thousands of tools with little loss in search performance, so developers would have fewer limits on how many tools they offer.
+## Limitations
 
-**What to keep in mind**
-- BM25 + Jev finds significantly more than Regex, BM25 and embeddings. Its lead over BM25 + MiniLM is not significant (p = 0.39). Its lead in irrelevant tools is significant against every system.
-- Anthropic's searches take one query per call, which holds down their single-call numbers.
-- We used one model (Claude Haiku 5.5), 100 test cases and one run of each. We measured whether tools were found, not whether the agent finished the task.
+- **BM25 + Jev and BM25 + MiniLM are close.** The gap in tools found (94% and 89%) is not statistically significant. The gap in irrelevant tools is.
+- **Anthropic's searches take one query per call.** This holds down their single-call numbers.
+- **This is a small, early study.** We used one model (Claude Haiku 5.5) and ran each test case once per method and catalog size.
+- **We only measured search.** We checked whether the agent found the right tools, not whether it finished the task.
 
-## What's in this repo
+The [paper](Scaling-Agents-and-MCP-to-Thousands-of-Tools.pdf) covers the method, statistical tests and failures in full.
 
-```
-Scaling-Agents-and-MCP-to-Thousands-of-Tools.pdf
-src/
-  main.py           Starts a run
-  configs/          One settings file per search method
-  evals/            The 100 test cases
-  tools/            7,598 tool definitions, one file per app
-  runner/           The agent, the scoring and the search tools
-  analysis/         Scripts behind the paper's numbers and charts
-  paper/            LaTeX source and figures
-runs/
-  transcripts/      All 2,500 conversations, one file per method and catalog size
-  results.csv       One row per conversation
-  significance.json Statistical tests
-  failures.json     Why each failed request failed, labeled by Claude Sonnet 5.6
-  jev_misses.json   Where BM25 + Jev lost each missing tool
-  shortlist_check.json  Where other shortlists rank those tools
-  timing.json       Time and cost of each search
-  tool_tokens.json  Context tokens each irrelevant tool takes up
-  catalogs.json     The tools in each catalog size
-```
+## Explore the repo
 
-## Run it yourself
-
-You need [uv](https://docs.astral.sh/uv/) and an [Anthropic API key](https://platform.claude.com). BM25 + Jev also needs a [TypeSafe key](https://console.typesafe.ai).
-
-```bash
-cd src
-cp .env.example .env    # Then add your keys
-uv run --env-file .env main.py configs/jev.json --sizes 500 --tests 5
-```
-
-That is a small trial. Leave out `--sizes` and `--tests` to run all 100 test cases at all five catalog sizes. The other configs are `regex`, `bm25`, `embedding` and `rerank` (BM25 + MiniLM). The last two download a small model and run it on your computer.
-
-Each run prints a summary and saves every conversation to `runs/local/`. If it stops halfway, run it again to continue. **There is no spending limit.** In our runs, a full set cost about $20 for Regex, $1.70 for BM25, $1.10 for BM25 + Jev and $0.55 each for the other two.
-
-### Try your own
-
-- **Settings:** copy a file in `configs/` and change the model, effort, search limit or catalog sizes.
-- **Test cases:** edit `evals/test_cases.json`. Each has the user's messages and the `expected_tools`. A list inside `expected_tools` means any one of those tools is correct. `acceptable_tools` are useful but not required.
-- **Tools:** add a JSON file to `tools/` in the same format as the others. This changes which tools are picked for the smaller catalogs.
-- **Search method:** add a class to `runner/search_tools/`, list it in that folder's `__init__.py`, then use its name as `search_method` in a config:
-
-```python
-from .base import CustomSearchTool
-
-
-class MySearch(CustomSearchTool):
-    name = "search_tools"
-    description = "Search for tools you can use. Most tools are hidden until you search for them."
-    input_schema = {
-        "type": "object",
-        "properties": {"query": {"type": "string"}},
-        "required": ["query"],
-    }
-
-    def search(self, query: str) -> list[str]:
-        """Return the names of the tools to load, best first."""
-        return [tool["name"] for tool in self.tools if query.lower() in tool["description"].lower()][:5]
-```
-
-### Check the paper's numbers
-
-These use the saved transcripts, so they need no API keys:
-
-```bash
-cd src
-uv run -m analysis.results                   # Rebuilds runs/results.csv
-uv run -m analysis.significance              # Rebuilds runs/significance.json
-uv run --group charts -m analysis.charts     # Redraws the charts
-```
-
-The other scripts in `analysis/` produced the rest of `runs/`. Most of them call paid APIs.
+- **[STARTING.md](STARTING.md):** run the experiments, or test your own search method, tools and test cases
+- **[`src/`](src):** the agent, search methods, test cases and analysis
+- **[`runs/`](runs):** every conversation and the data behind the paper
 
 ## Credits
 
