@@ -4,9 +4,13 @@ Matthew Wang · [Read the paper (PDF)](Scaling-Agents-and-MCP-to-Thousands-of-To
 
 ## Overview
 
-Today, developers limit how many tools they give an agent, because the keyword search built to find those tools breaks down as they add more. Our research shows that this limit can be lifted by changing how search works. Instead of returning the closest keyword matches, a decision model judges whether each tool actually fits the task. This changes how we think about building agents and MCP servers: the number of tools we can expose to an agent no longer has to be the constraint. Developers can design around what an agent should be able to do, rather than how few tools they can get away with.
+Agent and MCP server developers are constrained by how many tools they can give an agent. Tool search was introduced to mitigate this limit, but it only works when it accurately finds the right tools. 
 
-**Key finding: tool search can scale to thousands of tools with a decision model.** With 7,598 tools, BM25 + Jev found every tool a request needed 94% of the time, compared to 51% for the BM25 keyword search built into the Claude API.
+In our research, we give an agent 7,500 tools and compared five tool search methods. 
+
+**We find that pairing keyword search with a decision model lets agents scale to thousands of tools with little loss in search performance.** With 7,598 tools, BM25 + Jev found every tool a request needed 94% of the time, compared to 51% for the BM25 keyword search built into the Claude API.
+
+This changes how we think about building agents and MCP servers. The number of tools we can expose no longer has to be the constraint.
 
 ## What we found
 
